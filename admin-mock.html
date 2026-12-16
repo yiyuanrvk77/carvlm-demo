@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务管理 · 分析策略 v2.1（原型）</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--line:#e5e8ef;--text:#1f2329;--muted:#8a919f;--brand:#1677ff;--ok:#00a870;--warn:#d97706;--bad:#d93026}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+header{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:26px;padding:0 20px;position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600}
+.logo i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#1677ff,#69b1ff);display:inline-block}
+nav{display:flex;gap:22px;color:#5a6273;font-size:13px}
+nav b{color:var(--brand);position:relative}
+nav b::after{content:"";position:absolute;left:0;right:0;bottom:-17px;height:2px;background:var(--brand);border-radius:2px}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;color:#5a6273;font-size:13px}
+.avatar{width:24px;height:24px;border-radius:50%;background:#cfe3ff;display:grid;place-items:center;color:#1677ff;font-size:12px}
+main{display:grid;grid-template-columns:340px 1fr;gap:14px;padding:14px 18px 60px;max-width:1520px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.side{padding:14px;align-self:start;position:sticky;top:66px}
+.side h4{margin:0 0 10px;font-size:14px;font-weight:600}
+.lbl{font-size:12px;color:#5a6273;margin:10px 0 4px}
+.field{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:13px;background:#fff;color:var(--text)}
+textarea.field{min-height:56px;resize:vertical;color:var(--muted)}
+.opt{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#3d4452;margin:5px 0}
+.opt small{color:var(--muted)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--text)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.ghost{color:#5a6273}
+.row{display:flex;gap:8px;margin-top:10px}
+.row>*{flex:1}
+.list{overflow:hidden}
+.strip{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#fbfcfe}
+.strip .big{font-size:18px;font-weight:600}
+.strip .col{min-width:78px}
+.strip .col span{display:block;color:var(--muted);font-size:11px}
+.task{display:grid;grid-template-columns:1fr 300px;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.task:hover{background:#fafcff}
+.task.sel{background:#f3f8ff;box-shadow:inset 3px 0 0 var(--brand)}
+.t-title{font-size:15px;font-weight:500;margin-bottom:3px}
+.t-sub{color:var(--muted);font-size:12px;margin-bottom:6px;word-break:break-all}
+.t-meta{display:flex;gap:9px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:#5a6273;background:#fafbfc}
+.chip.ok{color:var(--ok);border-color:#b7ebd5;background:#f0fbf6}
+.chip.warn{color:var(--warn);border-color:#f5dfa8;background:#fffaf0}
+.chip.bad{color:var(--bad);border-color:#f7c9c4;background:#fff5f4}
+.chip.info{color:var(--brand);border-color:#bcd9ff;background:#f3f8ff}
+.dec{text-align:right}
+.dec .v{font-weight:600}
+.dec .w{color:var(--muted);font-size:12px;margin-top:2px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:540px;background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(15,30,60,.08);transform:translateX(100%);transition:.22s;z-index:30;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.d-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.d-head h3{margin:0;font-size:15px;flex:1;line-height:1.5}
+.d-body{padding:16px 18px;overflow:auto;flex:1}
+.sec{margin-bottom:16px}
+.sec h5{margin:0 0 8px;font-size:13px;color:#5a6273}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:4px 10px;font-size:13px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.rule{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.9}
+.ev{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.ev:last-child{border:0}
+.frame{width:40px;height:24px;border-radius:4px;background:#e8eefb;color:#3a5ea8;display:grid;place-items:center;font-size:11px;flex:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#1f2329;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:40}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.empty{padding:50px;text-align:center;color:var(--muted)}
+.foot{color:var(--muted);font-size:12px;padding:10px 16px}
+</style></head><body>
+<header>
+  <div class="logo"><i></i>智锐创想</div>
+  <nav><span>概览</span><b>任务管理</b><span>AI 研判</span><span>事件分析</span><span>导出数据</span><span>处置记录</span></nav>
+  <div class="who"><span>金鑫在用</span><div class="avatar">金</div></div>
+</header>
+
+<main>
+  <aside class="side card">
+    <h4>导入任务</h4>
+    <div class="lbl">链接（每行一条）</div>
+    <textarea class="field" placeholder="https://www.douyin.com/video/…&#10;https://www.xiaohongshu.com/explore/…"></textarea>
+
+    <div class="lbl">分析策略 <span class="chip info" style="margin-left:4px">本次优化点</span></div>
+    <select class="field" id="strategy">
+      <option value="v20">汽车行业分析 v2.0（现行）</option>
+      <option value="v21" selected>汽车行业分析 v2.1（证据 + 规则）</option>
+    </select>
+
+    <div class="lbl">策略参数（v2.1）</div>
+    <label class="opt"><input type="checkbox" id="p-strong" checked> 强特征门槛 <small>无强特征不判疑似</small></label>
+    <label class="opt"><input type="checkbox" id="p-brand" checked> unknown_brand 转人工</label>
+    <label class="opt"><input type="checkbox" id="p-ev" checked> 证据可核验 <small>帧号 + 实体词</small></label>
+    <label class="opt"><input type="checkbox" id="p-vp" checked> 手持/航拍置信上限 0.5</label>
+    <label class="opt"><input type="checkbox" id="p-roi"> ROI 裁剪 + 限倍率放大 <small>A/B 档位 0 变化，默认关</small></label>
+
+    <div class="lbl">采集选项</div>
+    <label class="opt"><input type="checkbox"> 采集评论（旁路）</label>
+    <label class="opt"><input type="checkbox"> 声纹 / BGM 识别</label>
+    <label class="opt"><input type="checkbox"> 截图取证</label>
+    <label class="opt"><input type="checkbox"> 采集互动（清博二期）</label>
+
+    <div class="row"><button class="btn primary" onclick="toast('原型：POST /api/v1/tasks（strategy=v2.1）')">导入并分析</button><button class="btn ghost" onclick="toast('原型：下载标准模板')">模板</button></div>
+  </aside>
+
+  <section class="list card">
+    <div class="strip">
+      <div class="col"><span>策略</span><b class="big" id="s-name">v2.1</b></div>
+      <div class="col"><span>一致</span><b class="big" id="s-ok" style="color:var(--ok)">—</b></div>
+      <div class="col"><span>负向</span><b class="big" id="s-neg" style="color:var(--bad)">—</b></div>
+      <div class="col"><span>仍错</span><b class="big" id="s-miss" style="color:var(--warn)">—</b></div>
+      <div class="col"><span>挂起</span><b class="big" id="s-hold">—</b></div>
+      <div class="col"><span>未覆盖</span><b class="big" id="s-na">—</b></div>
+      <div class="col" style="margin-left:auto"><span>取帧</span><b id="s-frames">—</b></div>
+    </div>
+    <div style="padding:8px 14px;border-bottom:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px" id="ab"></div>
+    <div id="rows"></div>
+    <div class="foot">原型：数据来自 2026-12-16 批跑（32 条，27 条有帧），判定由 rules.js 实时计算；平台/标题已脱敏。
+      　<a href="index.html" style="color:var(--brand)">← 规则演示页</a></div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer">
+  <div class="d-head"><h3 id="d-title">—</h3><button class="btn ghost" onclick="closeDrawer()">关闭</button></div>
+  <div class="d-body" id="d-body"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script type="module">
+import { decide, compare, score, verifyEvidence, badgeKind } from './rules.js';
+import { CASES } from './data.js';
+
+const $ = (id) => document.getElementById(id);
+const FAIL = { 1: 'src_no_video', 12: 'deleted', 19: 'unsupported_platform', 24: 'unsupported_platform', 26: 'download_timeout' };
+const EXTRA = [
+  { no: 1, kind: '车标·车型识别', label: '远景车标不可辨，须按车身特征认车型', expected: '可处置', tag: '疑似L系（特征计分）', plat: '抖音', batch: '12.11' },
+  { no: 12, kind: '画面行为·文案', label: '关键动作在补采画面里', expected: '可处置', tag: '关键动作在补采段', plat: '抖音', batch: '12.09' },
+  { no: 19, kind: '画面文字·OCR', label: '受限平台取不到画面', expected: '可处置', tag: '受限平台取画面', plat: '视频号', batch: '12.10' },
+  { no: 24, kind: '画面文字·OCR', label: '不可采集平台只能靠封面 OCR', expected: '可处置', tag: '封面OCR', plat: '视频号', batch: '12.12' },
+  { no: 26, kind: '关键帧·遮挡·画质', label: '车牌贴 emoji，补帧才看清车型', expected: '不可处置', tag: '车牌异常（贴纸）', plat: '抖音', batch: '12.13' },
+];
+for (const e of EXTRA) CASES.push({ ...e, frames: 0, frameIndex: [], framesSource: 'none', tsSource: 'unknown', ocr: '', veh: { badge: 'none', suspect: '', judgeable: false, features: [] }, behaviors: [], kpi: { tokens: 0, model_s: 0 }, failReason: FAIL[e.no] });
+CASES.sort((a, b) => a.no - b.no);
+
+const esc = (s) => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const verdictOf = (d) => d.verdict === '不可测' ? '未覆盖' : (d.verdict.startsWith('可处置') ? '可处置' : d.verdict);
+
+function opts() {
+  const v21 = $('strategy').value === 'v21';
+  return {
+    strongGate: v21 && $('p-strong').checked,
+    unknownBrand: v21 && $('p-brand').checked,
+    evidence: v21 && $('p-ev').checked,
+    viewpointCap: v21 && $('p-vp').checked,
+    v21,
+  };
+}
+function tally(o) {
+  const t = { 一致: 0, 负向: 0, 仍错: 0, 挂起: 0, 未覆盖: 0 };
+  for (const c of CASES) t[compare(c, decide(c, o))]++;
+  return t;
+}
+function chipCls(cmp) { return cmp === '一致' ? 'ok' : cmp === '负向' ? 'bad' : cmp === '未覆盖' ? '' : 'warn'; }
+
+function render() {
+  const o = opts(), t = tally(o);
+  $('s-name').textContent = o.v21 ? 'v2.1' : 'v2.0';
+  $('s-ok').textContent = t['一致']; $('s-neg').textContent = t['负向']; $('s-miss').textContent = t['仍错'];
+  $('s-hold').textContent = t['挂起']; $('s-na').textContent = t['未覆盖'];
+  const withFrames = CASES.filter(c => c.frames).length;
+  $('s-frames').textContent = `${withFrames}/${CASES.length} 有帧`;
+  const base = tally({ strongGate: false, unknownBrand: false, evidence: false, viewpointCap: false });
+  const d = (k) => { const n = t[k] - base[k]; return n === 0 ? '±0' : (n > 0 ? '+' + n : String(n)); };
+  $('ab').innerHTML = o.v21
+    ? `v2.0 基线：一致 ${base['一致']} · 负向 ${base['负向']} · 挂起 ${base['挂起']}　→　v2.1 变化：一致 <b>${d('一致')}</b> · 负向 <b>${d('负向')}</b> · 挂起 <b>${d('挂起')}</b>　<span style="color:#a06a00">代价：5/7/14 三条从「疑似」转「挂起」，换来 99（手持）不再误判</span>`
+    : `当前为 v2.0：所有门槛关闭，形态凑够分就出「疑似」——一致更多，但误判也会进来`;
+  $('rows').innerHTML = CASES.map(c => {
+    const d = decide(c, o), cmp = compare(c, d), v = verdictOf(d);
+    const state = c.frames ? `<span class="chip ok">已完成 · ${c.frames} 帧</span>` : `<span class="chip bad">采集失败 · ${c.failReason}</span>`;
+    const color = v === '可处置' ? 'var(--ok)' : v === '不可处置' ? 'var(--bad)' : 'var(--warn)';
+    return `<div class="task" data-no="${c.no}">
+      <div>
+        <div class="t-title">${esc(c.label || c.kind)}</div>
+        <div class="t-sub">${esc(c.plat || '')} · ${esc(c.batch || '')} · #${c.no} · ${esc(c.tag || '')}</div>
+        <div class="t-meta">${state}<span class="chip">${esc(c.kind)}</span>
+          <span>tokens ${c.kpi.tokens ? (c.kpi.tokens / 1000).toFixed(1) + 'k' : '—'}</span>
+          <span>${c.kpi.model_s ? c.kpi.model_s.toFixed(1) + 's' : '—'}</span>
+          <span class="chip ${chipCls(cmp)}">与复核 ${cmp}</span></div>
+      </div>
+      <div class="dec"><div class="v" style="color:${color}">${v}${d.tier === 'suspect' ? '（疑似）' : ''}</div>
+        <div class="w">${esc(d.why)}</div></div>
+    </div>`;
+  }).join('');
+  for (const el of document.querySelectorAll('.task')) el.addEventListener('click', () => open(Number(el.dataset.no)));
+}
+
+function open(no) {
+  const c = CASES.find(x => x.no === no), o = opts(), d = decide(c, o), cmp = compare(c, d);
+  const s = score((c.veh || {}).features || []), ev = (c.behaviors || [])[0];
+  for (const el of document.querySelectorAll('.task')) el.classList.toggle('sel', Number(el.dataset.no) === no);
+  $('d-title').textContent = `#${c.no} ${c.label || c.kind}`;
+  $('d-body').innerHTML = `
+  <div class="sec"><h5>判定（策略 ${o.v21 ? 'v2.1' : 'v2.0'}）</h5>
+    <div class="kv">
+      <dt>结论</dt><dd><b>${esc(d.verdict)}</b>${d.tier !== 'hold' ? ' · tier=' + d.tier : ''}</dd>
+      <dt>与复核</dt><dd><span class="chip ${chipCls(cmp)}">${cmp}</span></dd>
+      <dt>理由</dt><dd>${esc(d.why)}</dd>
+      <dt>人工期望</dt><dd>${esc(c.expected)}${c.platform ? '（平台原判：' + esc(c.platform) + '）' : ''}</dd>
+    </div>
+  </div>
+  <div class="sec"><h5>规则命中轨迹</h5><div class="rule">
+    ${c.kind.includes('车标') ? `可读标识 <b>${esc(c.veh.badge || 'none')}</b>（${badgeKind(c.veh.badge)}）· 权重分 <b>${s.score}</b> · 强特征 <b>${s.strong}</b> / 有效特征 ${s.n}<br>
+      强特征清单：${s.strongNames.length ? esc(s.strongNames.join('、')) : '<span style="color:var(--muted)">无</span>'}<br>
+      门槛：${s.strong >= 1 ? '通过' : '未通过（强特征 = 0 → 最高「证据不足」）'}`
+    : c.kind.includes('画面行为') ? `候选动作 <b>${esc(ev ? ev.candidate : '无')}</b> · 置信 ${ev ? Number(ev.confidence).toFixed(2) : '—'} · 视角 ${esc(ev && ev.viewpoint ? ev.viewpoint : '记录仪')}<br>
+      证据核验：${ev ? (verifyEvidence({ frame: ev.frame, what: ev.what }, c.frameIndex).ok ? '<b style="color:var(--ok)">通过</b>' : '<b style="color:var(--bad)">不通过</b>') : '—'}`
+    : c.kind.includes('画面文字') ? `OCR 命中主体词：${/理想/.test(c.ocr || '') ? '<b style="color:var(--ok)">是</b>' : '否'} · 可辨字数 ${String(c.ocr || '').replace(/[^\u4e00-\u9fa5]/g, '').length}`
+    : '该类型需要 line_visible / plate_status / segment_id，本链路未产出 → 记「未覆盖」'}
+  </div></div>
+  <div class="sec"><h5>证据</h5>
+    ${ev ? `<div class="ev"><span class="frame">帧 ${esc(String(ev.frame))}</span><div>${esc(ev.what)}<br><span style="color:var(--muted)">核验：${verifyEvidence({ frame: ev.frame, what: ev.what }, c.frameIndex).ok ? '帧号存在 + 实体词命中' : '不通过'}</span></div></div>`
+      : `<div style="color:var(--muted);font-size:12.5px">${c.kind.includes('画面文字') && c.ocr ? esc(c.ocr.slice(0, 100)) : '无行为证据，车标类见特征清单'}</div>`}
+  </div>
+  <div class="sec"><h5>帧计量</h5><div class="kv">
+    <dt>frame_coverage</dt><dd>${c.frames ? 'video' : 'none'}</dd>
+    <dt>frames_source</dt><dd class="mono">${esc(c.framesSource)}${c.failReason ? ' / ' + esc(c.failReason) : ''}</dd>
+    <dt>ts_source</dt><dd class="mono">${esc(c.tsSource)}</dd>
+    <dt>帧数 / tokens / 耗时</dt><dd>${c.frames} / ${c.kpi.tokens || 0} / ${c.kpi.model_s || 0}s</dd>
+  </div></div>
+  <div class="sec"><h5>操作</h5><div class="row">
+    <button class="btn" onclick="toast('原型：POST /api/v1/tasks/${c.no}/retry')">重新采集</button>
+    <button class="btn" onclick="toast('原型：转人工复核')">转人工</button>
+    <button class="btn ghost" onclick="toast('原型：写入处置记录')">处置</button>
+  </div></div>`;
+  $('drawer').classList.add('open');
+}
+window.closeDrawer = () => $('drawer').classList.remove('open');
+window.toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800); };
+
+for (const id of ['strategy', 'p-strong', 'p-brand', 'p-ev', 'p-vp', 'p-roi']) $(id).addEventListener('change', render);
+render();
+</script></body></html>

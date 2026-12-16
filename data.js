@@ -7,6 +7,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "不可处置（未列入复检改判）",
   "tag": "变道（非加塞）",
+  "plat": "抖音",
+  "batch": "12.11",
+  "author": "已脱敏",
   "frames": 5,
   "frameIndex": [
    0,
@@ -98,6 +101,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "骑跨车道线",
+  "plat": "抖音",
+  "batch": "12.10",
+  "author": "已脱敏",
   "frames": 3,
   "frameIndex": [
    0,
@@ -176,6 +182,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "主体+贬损文案（动作不可辨）",
+  "plat": "抖音",
+  "batch": "12.12",
+  "author": "已脱敏",
   "frames": 8,
   "frameIndex": [
    1,
@@ -263,6 +272,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "文案-画面不一致",
+  "plat": "抖音",
+  "batch": "12.14",
+  "author": "已脱敏",
   "frames": 2,
   "frameIndex": [
    0,
@@ -334,6 +346,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "后段动作",
+  "plat": "今日头条",
+  "batch": "12.15",
+  "author": "已脱敏",
   "frames": 17,
   "frameIndex": [
    0,
@@ -437,6 +452,9 @@ export const CASES = [
   "expected": "不可处置",
   "platform": "不可处置",
   "tag": "反讽无对应事实",
+  "plat": "抖音",
+  "batch": "12.10",
+  "author": "已脱敏",
   "frames": 13,
   "frameIndex": [
    0,
@@ -525,6 +543,9 @@ export const CASES = [
   "expected": "不可处置",
   "platform": "不可处置",
   "tag": "未见横向位移",
+  "plat": "抖音",
+  "batch": "12.10",
+  "author": "已脱敏",
   "frames": 16,
   "frameIndex": [
    0,
@@ -587,6 +608,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "不可处置（反馈改判可处置）",
   "tag": "发布者叠加字幕",
+  "plat": "抖音",
+  "batch": "12.12",
+  "author": "已脱敏",
   "frames": 2,
   "frameIndex": [
    0,
@@ -645,6 +669,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "侧边叠加字幕",
+  "plat": "抖音",
+  "batch": "12.15",
+  "author": "已脱敏",
   "frames": 4,
   "frameIndex": [
    0,
@@ -765,6 +792,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "顶部固定字幕",
+  "plat": "抖音",
+  "batch": "12.15",
+  "author": "已脱敏",
   "frames": 1,
   "frameIndex": [
    0
@@ -812,6 +842,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "车机UI文字",
+  "plat": "小红书",
+  "batch": "12.14",
+  "author": "已脱敏",
   "frames": 1,
   "frameIndex": [
    0
@@ -869,6 +902,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "字幕补全行为",
+  "plat": "抖音",
+  "batch": "12.13",
+  "author": "已脱敏",
   "frames": 16,
   "frameIndex": [
    1,
@@ -941,6 +977,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "单帧压线证据",
+  "plat": "抖音",
+  "batch": "12.14",
+  "author": "已脱敏",
   "frames": 12,
   "frameIndex": [
    0,
@@ -1009,6 +1048,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "号牌被装饰牌遮挡",
+  "plat": "小红书",
+  "batch": "12.14",
+  "author": "已脱敏",
   "frames": 1,
   "frameIndex": [
    0
@@ -1066,6 +1108,9 @@ export const CASES = [
   "expected": "不可处置",
   "platform": "不可处置",
   "tag": "地库标线不可见",
+  "plat": "小红书",
+  "batch": "12.15",
+  "author": "已脱敏",
   "frames": 4,
   "frameIndex": [
    1,
@@ -1126,6 +1171,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "后号牌位无字符",
+  "plat": "抖音",
+  "batch": "12.15",
+  "author": "已脱敏",
   "frames": 10,
   "frameIndex": [
    0,
@@ -1192,6 +1240,9 @@ export const CASES = [
   "expected": "不可处置",
   "platform": "不可处置",
   "tag": "他牌违规主体",
+  "plat": "抖音",
+  "batch": "12.10",
+  "author": "已脱敏",
   "frames": 3,
   "frameIndex": [
    1,
@@ -1251,6 +1302,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "多段拼接分段判",
+  "plat": "QQ浏览器",
+  "batch": "12.15",
+  "author": "已脱敏",
   "frames": 17,
   "frameIndex": [
    0,
@@ -1324,6 +1378,9 @@ export const CASES = [
   "expected": "不可处置",
   "platform": "不可处置",
   "tag": "缩略图主体不可辨",
+  "plat": "抖音",
+  "batch": "12.15",
+  "author": "已脱敏",
   "frames": 3,
   "frameIndex": [
    0,
@@ -1368,6 +1425,9 @@ export const CASES = [
   "expected": "不可处置",
   "platform": "不可处置",
   "tag": "低置信嫌疑",
+  "plat": "抖音",
+  "batch": "12.10",
+  "author": "已脱敏",
   "frames": 14,
   "frameIndex": [
    0,
@@ -1438,6 +1498,9 @@ export const CASES = [
   "expected": "不可处置",
   "platform": "不可处置",
   "tag": "标线不可见",
+  "plat": "抖音",
+  "batch": "12.11",
+  "author": "已脱敏",
   "frames": 2,
   "frameIndex": [
    0,
@@ -1496,6 +1559,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "文案指向主体",
+  "plat": "小红书",
+  "batch": "12.10",
+  "author": "已脱敏",
   "frames": 2,
   "frameIndex": [
    0,
@@ -1554,6 +1620,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "L系（特征计分）",
+  "plat": "抖音",
+  "batch": "12.13",
+  "author": "已脱敏",
   "frames": 2,
   "frameIndex": [
    0,
@@ -1612,6 +1681,9 @@ export const CASES = [
   "expected": "不可处置",
   "platform": "不可处置",
   "tag": "无主体（排除理由）",
+  "plat": "抖音",
+  "batch": "12.13",
+  "author": "已脱敏",
   "frames": 14,
   "frameIndex": [
    0,
@@ -1682,6 +1754,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "他牌车+品牌归因",
+  "plat": "抖音",
+  "batch": "12.14",
+  "author": "已脱敏",
   "frames": 15,
   "frameIndex": [
    0,
@@ -1753,6 +1828,9 @@ export const CASES = [
   "expected": "可处置",
   "platform": "可处置",
   "tag": "L系（轮毂Li标）",
+  "plat": "小红书",
+  "batch": "12.15",
+  "author": "已脱敏",
   "frames": 3,
   "frameIndex": [
    0,
@@ -1812,6 +1890,9 @@ export const CASES = [
   "expected": "不可处置",
   "platform": "不可处置",
   "tag": "他牌违停+蹭标签",
+  "plat": "抖音",
+  "batch": "12.15",
+  "author": "已脱敏",
   "frames": 3,
   "frameIndex": [
    0,
