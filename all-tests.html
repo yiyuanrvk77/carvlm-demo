@@ -1,0 +1,19 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content=width=device-width,initial-scale=1><title>三批 168 条 · 真实 API 测试总览</title>
+<style>:root{--bg:#0f1115;--card:#161b22;--line:#30363d;--text:#e6e8eb;--muted:#8b949e;--brand:#58a6ff;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--purple:#bc8cff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13.5px/1.6 sans-serif}.wrap{max-width:1280px;margin:0 auto;padding:22px 24px 40px}h1{font-size:21px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 9px}a{color:var(--brand)}.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.kpi b{font-size:22px}.kpi span{display:block;color:var(--muted);font-size:11.5px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.note{color:var(--muted);font-size:11.8px;line-height:1.8}.badge{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:0 6px;font-size:10.5px;margin:0 4px 3px 0}@media(max-width:900px){.sum{grid-template-columns:1fr 1fr}}</style></head><body><div class=wrap>
+<h1>三批 168 条 · 真实 API 测试总览</h1><div class=sub>20261215（32）+ 第二批（36）+ 第三批（100）。任务、帧、KG 是真实接口；RAG 为同批次参考案例与跨批次参考案例两种测试。<a href=datasets.html>三批总览</a>　<a href=boundary-live.html>第三批逐组</a>　<a href=local-video-test.html>本地视频</a></div>
+<div class=sum><div class=kpi><b>168</b><span>总案例</span></div><div class=kpi><b>143</b><span>MaaS 任务匹配</span></div><div class=kpi><b>988</b><span>详情帧（每案最多12）</span></div><div class=kpi><b>142</b><span>KG 标题命中</span></div><div class=kpi><b>88/80</b><span>可/不可</span></div></div>
+<h2>一、两种检索测试</h2><div class=card><table><tr><th>批次</th><th>案例</th><th>同批次 RAG 单条一致</th><th>同批次挂起</th><th>跨批次 RAG 单条一致</th><th>跨批次挂起</th></tr>
+<tr><td>20261215</td><td>32</td><td class="bad">3/32</td><td>26</td><td class="warn">7/32</td><td>19</td></tr>
+<tr><td>第二批</td><td>36</td><td class="warn">12/36</td><td>16</td><td class="warn">12/36</td><td>17</td></tr>
+<tr><td>第三批</td><td>100</td><td class="ok">89/100（39/50 pair）</td><td>0</td><td class="bad">30/100（5/50 pair）</td><td>49</td></tr>
+</table><div class=note>同批次 RAG：参考案例来自同一批，排除本条/本组；跨批次 RAG：参考案例来自另外两批。第三批是唯一按 50 组正反对照构造的批次，参考密度高；第一/二批类别多、每类样本少，RAG 更容易挂起。</div></div>
+<h2>二、Token 与模型耗时</h2><div class=card><table><tr><th>批次</th><th>同批次 tokens p50</th><th>跨批次 tokens p50</th><th>跨批次耗时 p50</th><th>跨批次耗时 p95</th></tr>
+<tr><td>20261215</td><td>1,416</td><td>1,814</td><td>2.46s</td><td>2.95s</td></tr>
+<tr><td>第二批</td><td>1,472</td><td>2,041</td><td>2.34s</td><td>3.18s</td></tr>
+<tr><td>第三批</td><td>1,903</td><td>1,924</td><td>2.35s</td><td>3.36s</td></tr>
+</table><div class=note>这里是 RAG 模型调用本身的 token/耗时，不含任务详情拉取与下载。模型侧 p50 约 2.3–2.5s，远低于 30s；完整视频链路（下载/抽帧/视觉+政策）此前实测 p50 22.7s、90s 内 8/8。</div></div>
+<h2>三、结论</h2><div class=card><div class=note>
+<b>1. 第三批能做高，是因为它按 50 组正反对照构造。</b>同批次参考密度高，RAG 89/100 单条、39/50 pair；但这是库内测试，不能直接当生产准确率。<br>
+<b>2. 第一/二批不是算法突然变差，是参考库太稀。</b>20261215 每类 7–9 条，第二批有的类只有 1–2 条，RAG 找不到足够相似的正反例，大量挂起。<br>
+<b>3. 跨批次迁移明显更难。</b>第三批跨批次只有 30/100、5/50 pair，说明类别/证据分布一变，检索参考就失效。<br>
+<b>4. 真正要补的是案例库密度和检索质量，不是继续加规则。</b>先按十类各补到 20–30 条人工结论，再做同批次/跨批次两套回归。</div></div><div class=note>入口：<a href=datasets.html>三批 168 条总览</a> · <a href=boundary-live.html>第三批逐组 RAG</a> · <a href=local-video-test.html>本地 8 条视频</a></div></div></body></html>
