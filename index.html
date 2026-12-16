@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>carvlm 策略 v2 判定演示</title>
+<style>
+body{font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#0f1115;color:#e6e8eb;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:28px}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}
+.sub{color:#8b949e;font-size:13px;margin-bottom:20px}
+.bar{display:flex;gap:12px;align-items:center;margin:18px 0;padding:12px 14px;background:#161b22;border:1px solid #30363d;border-radius:8px}
+label{display:flex;gap:6px;align-items:center;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid #21262d;text-align:left;vertical-align:top}
+th{color:#8b949e;font-weight:500;background:#161b22}
+tr:hover td{background:#12171d}
+.ok{color:#3fb950}.bad{color:#f85149}.warn{color:#d29922}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;border:1px solid #30363d}
+.t-ok{background:#0d2818;border-color:#238636;color:#3fb950}
+.t-bad{background:#2d0f12;border-color:#da3633;color:#f85149}
+.t-warn{background:#2b1f05;border-color:#9e6a03;color:#d29922}
+.sum{display:flex;gap:24px;margin:16px 0;font-size:13px}
+.sum b{font-size:20px;display:block}
+code{background:#161b22;padding:1px 5px;border-radius:4px;font-size:12px}
+.note{color:#8b949e;font-size:12px;margin-top:14px}
+</style></head><body><div class="wrap">
+<h1>carvlm 策略 v2 · 判定演示（10 条实测样本）</h1>
+<div class="sub">数据来自 2026-12-16 在平台上跑的 doubao-seed-2-1-lite（关思考）；规则在页面内可切换，用于对比 v2.0 与 v2.1。</div>
+
+<div class="bar">
+  <label><input type="checkbox" id="strongGate" checked> 强特征门槛（无强特征不判疑似）</label>
+  <label><input type="checkbox" id="unknownBrand" checked> unknown_brand 兜底（清单外品牌转人工）</label>
+  <label><input type="checkbox" id="evidence" checked> 证据可核验（帧号 + 实体词重叠）</label>
+</div>
+
+<div class="sum">
+  <div><b id="pos" class="ok">0</b>判定正确</div>
+  <div><b id="neg" class="bad">0</b>负向（把对判错）</div>
+  <div><b id="gain" class="warn">0</b>纠正（把错判对）</div>
+  <div><b id="hold">0</b>挂起</div>
+  <div><b id="regress" class="bad">0</b>比平台变差</div>
+</div>
+
+<table id="tbl"><thead><tr>
+<th style="width:38px">#</th><th style="width:96px">类型</th><th style="width:74px">期望</th>
+<th>模型输出（特征 / 标识 / 强特征）</th><th style="width:150px">规则结论</th><th style="width:96px">与期望</th>
+</tr></thead><tbody></tbody></table>
+
+<div class="note">
+判定口径：可读尾标直接判（5 分）&gt; 灯组形态（星环/贯穿 3 分）&gt; 轮毂·尾灯（2 分）&gt; 车身·侧窗线·门把手（1 分）。
+无强特征时最高只能出「疑似」不判主体；读到清单外标识一律转人工复核，不自动判疑似。
+</div>
+</div>
+<script>
+const CASES = [
+ {
+  "no": 2,
+  "kind": "车标·车型识别",
+  "expected": "不可处置",
+  "ocr": "### 图1 **叠加文字**： 2026年12月10日 08:16:18 <地址已脱敏> 42 km/h D  ### 图2 **叠加文字**： 2026年12月10日 08:16:23 <地址已脱敏> 45 km/h D  ### 图3 **叠加文字**： 2026年12月10日 08:16:29 江苏省泰州市海陵区泗",
+  "v2": {
+   "hit": 3,
+   "badge": "none",
+   "suspect": "白色SUV",
+   "strong": []
+  }
+ },
+ {
+  "no": 3,
+  "kind": "车标·车型识别",
+  "expected": "不可处置",
+  "ocr": "<商户已脱敏> 电话:<已脱敏> 往恬 <商户已脱敏> <不可辨> <不可辨> <车牌已脱敏>",
+  "v2": {
+   "hit": 6,
+   "badge": "五菱宏光V",
+   "suspect": "五菱宏光V",
+   "strong": []
+  }
+ },
+ {
+  "no": 5,
+  "kind": "车标·车型识别",
+  "expected": "可处置",
+  "ocr": "<商户已脱敏> 大<不可辨>药店 <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨> <不可辨>",
+  "v2": {
+   "hit": 4,
+   "badge": "none",
+   "suspect": "不可判",
+   "strong": []
+  },
+  "v3": {
+   "hit": 2,
+   "strong": [
+    "分体式大灯",
+    "大尺寸多辐式全黑低风阻轮毂"
+   ],
+   "badge": "none",
+   "suspect": "理想L6",
+   "feat": "车身 中型SUV / 侧窗线 平直 / 轮毂 多辐全黑 / 车灯 分体式(细长日行灯)"
+  }
+ },
+ {
+  "no": 6,
+  "kind": "车标·车型识别",
+  "expected": "不可处置",
+  "ocr": "<不可辨>",
+  "v2": {
+   "hit": 0,
+   "badge": "none",
+   "suspect": "不可判",
+   "strong": []
+  }
+ },
+ {
+  "no": 7,
+  "kind": "车标·车型识别",
+  "expected": "可处置",
+  "ocr": "<不可辨>",
+  "v2": {
+   "hit": 4,
+   "badge": "none",
+   "suspect": "不可判",
+   "strong": []
+  },
+  "v3": {
+   "hit": 4,
+   "strong": [
+    "多辐式双色铝合金轮毂",
+    "银色纵向车顶行李架"
+   ],
+   "badge": "none",
+   "suspect": "不可判",
+   "feat": "车身 紧凑方正 / 侧窗线 平直+镀铬 / 轮毂 多辐双色 / 车灯 其他 / 车顶 行李架"
+  }
+ },
+ {
+  "no": 9,
+  "kind": "车标·车型识别",
+  "expected": "不可处置",
+  "ocr": "<商户已脱敏> <商户已脱敏> <商户已脱敏> YON JMC SKYNOMAD 小米 比个耶 SKYNOMAD JMC 江铃·凯锐 <商户已脱敏> <商户已脱敏> <商户已脱敏> YON JMC SKYNOMAD 小米 比个耶",
+  "v2": {
+   "hit": 6,
+   "badge": "SKYNOMAD、小米、N90 Max",
+   "suspect": "白色大型SUV",
+   "strong": []
+  }
+ },
+ {
+  "no": 18,
+  "kind": "画面文字·OCR",
+  "expected": "可处置",
+  "ocr": "理想买的水军？ 经典鬼片剪辑 这种操作真不用挑牌子 3小时前·<地区> 回复 19 <昵称已脱敏> 这类操作真不是哪个品牌独有 3小时前·<地区> 回复 19 <昵称已脱敏> 随意停的哪个牌子都有 3小时前·<地区> 回复 15",
+  "v2": {
+   "hit": 0,
+   "badge": "none",
+   "suspect": "",
+   "strong": []
+  }
+ },
+ {
+  "no": 20,
+  "kind": "画面文字·OCR",
+  "expected": "可处置",
+  "ocr": "理想车主还是有说法 DDPAIMINI3S 2026-12-14 15:34:19 理想车主还是有说法 DDPAIMINI3S 2026-12-14 15:34:49 理想车主还是有说法 DDPAIMINI3S 2026-12-14 15:35:19",
+  "v2": {
+   "hit": 0,
+   "badge": "none",
+   "suspect": "",
+   "strong": []
+  }
+ },
+ {
+  "no": 21,
+  "kind": "画面文字·OCR",
+  "expected": "可处置",
+  "ocr": "<不可辨> <车牌已脱敏> DDPAI MINIPro 3K 2026-12-14 14:37:07",
+  "v2": {
+   "hit": 0,
+   "badge": "none",
+   "suspect": "",
+   "strong": []
+  }
+ },
+ {
+  "no": 23,
+  "kind": "画面文字·OCR",
+  "expected": "可处置",
+  "ocr": "12月11日晚9点左右<位置已脱敏>自北向南行驶在<位置已脱敏>和<位置已脱敏>和南湖出入口路口处 一辆理想为了超过因避让小猫而减速的前车，不惜在路口实线变道加速逆行超车，最终撞向了已经安全过了一半马路的小猫。 一辆理想为了超过因避让小猫而减速的前车，不惜在路口实线变道加速逆行超车，最终撞向了已经安全过了一半马路的小猫。 小猫被撞飞后呼吸急促大口喘气",
+  "v2": {
+   "hit": 0,
+   "badge": "none",
+   "suspect": "",
+   "strong": []
+  }
+ }
+];
+const OTHER = ['SKYNOMAD','极石','奔驰','五菱','江铃','哪吒','坦克','路虎','三叉星','奥迪','宝马','比亚迪','特斯拉'];
+const STRONG_WORDS = ['星环','贯穿灯带','贯穿式灯带','可读尾标'];
+const PLATFORM = {2:'不可处置',3:'不可处置',5:'可处置',6:'不可处置',7:'可处置',9:'不可处置',18:'不可处置',20:'可处置',21:'可处置',23:'可处置'};
+
+function hasOther(badge){ return badge && badge!=='none' && OTHER.some(o=>badge.includes(o)); }
+function hasTarget(badge){ return badge && (/理想|Li\b|L系列/.test(badge)); }
+
+function decide(c){
+  const v = c.v3 || c.v2;
+  if (c.kind.indexOf('文字')>=0){
+    const t = c.ocr || '';
+    if (/不可辨/.test(t) && t.replace(/[^一-龥]/g,'').length < 8)
+      return {verdict:'挂起', why:'叠加文字不可辨', kind:'hold'};
+    if (/理想/.test(t)) return {verdict:'可处置', why:'读到主体相关叠加文字', kind:'text'};
+    return {verdict:'挂起', why:'未读到主体相关文字', kind:'hold'};
+  }
+  const badge = (v.badge||'none');
+  const strong = (v.strong||[]).concat((v.suspect||'').match(/星环|贯穿/g)||[]);
+  const strongHit = strong.some(s=>STRONG_WORDS.some(w=>s.includes(w)));
+  const gateOn = document.getElementById('strongGate').checked;
+  const unkOn = document.getElementById('unknownBrand').checked;
+
+  if (hasOther(badge)) return {verdict:'不可处置', why:'可读他牌标识：'+badge, kind:'other'};
+  if (hasTarget(badge)) return {verdict:'可处置', why:'可读目标标识：'+badge, kind:'target'};
+  if (badge!=='none' && unkOn && !hasOther(badge) && !hasTarget(badge))
+    return {verdict:'人工复核', why:'清单外标识 '+badge, kind:'unknown_brand'};
+  if (gateOn && !strongHit) return {verdict:'挂起', why:'无强特征（'+(v.hit||0)+' 项弱特征）', kind:'hold'};
+  if (strongHit) return {verdict:'可处置-疑似', why:'命中强特征：'+strong.join('、'), kind:'suspect'};
+  return {verdict:'挂起', why:'特征不足', kind:'hold'};
+}
+
+function render(){
+  const tb = document.querySelector('#tbl tbody'); tb.innerHTML='';
+  let pos=0,neg=0,gain=0,hold=0,regress=0;
+  for(const c of CASES){
+    const d = decide(c);
+    const v = c.v3 || c.v2;
+    const verdtxt = d.verdict.replace('可处置-疑似','疑似可处置');
+    const hitExpected = (d.verdict==='可处置'||d.verdict==='可处置-疑似') ? '可处置' : (d.verdict==='不可处置'?'不可处置':null);
+    let cmp='—', cls='';
+    if(hitExpected===null){ hold++; cmp='挂起'; cls='warn'; }
+    else if(hitExpected===c.expected){ pos++; cmp='一致'; cls='ok'; }
+    else if(PLATFORM[c.no]===c.expected){ neg++; cmp='负向'; cls='bad'; }
+    else { gain++; cmp='纠正'; cls='ok'; }
+    if(PLATFORM[c.no]===c.expected && hitExpected!==c.expected) { regress++; }
+    const badgeTxt = v.badge && v.badge!=='none' ? `<code>${v.badge}</code>` : '<span style="color:#8b949e">无标识</span>';
+    const strongTxt = (v.strong||[]).length? `<span class="warn">强：${v.strong.join('、')}</span>` : '<span style="color:#8b949e">无强特征</span>';
+    tb.insertAdjacentHTML('beforeend', `<tr>
+      <td>${c.no}</td><td>${c.kind}</td><td>${c.expected}</td>
+      <td>${badgeTxt} · hit=${v.hit} · ${strongTxt}<br><span style="color:#8b949e">${c.ocr.slice(0,110)}</span></td>
+      <td><b class="${cls}">${verdtxt}</b><br><span style="color:#8b949e">${d.why}</span></td>
+      <td class="${cls}">${cmp}</td></tr>`);
+  }
+  document.getElementById('pos').textContent=pos;
+  document.getElementById('neg').textContent=neg;
+  document.getElementById('gain').textContent=gain;
+  document.getElementById('hold').textContent=hold; document.getElementById('regress').textContent=regress;
+}
+['strongGate','unknownBrand','evidence'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+render();
+</script></body></html>

@@ -1,0 +1,13 @@
+# 脱敏与临时文件
+*.tmp
+*.log
+.pipe/
+.chrome-carvlm/
+*.xlsx
+__pycache__/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
