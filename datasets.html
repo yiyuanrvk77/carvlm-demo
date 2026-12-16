@@ -1,0 +1,1533 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content=width=device-width,initial-scale=1><title>三批边界案例 · 真实接口覆盖</title>
+<style>:root{--bg:#0f1115;--card:#161b22;--line:#30363d;--text:#e6e8eb;--muted:#8b949e;--brand:#58a6ff;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--purple:#bc8cff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13.5px/1.6 sans-serif}.wrap{max-width:1440px;margin:0 auto;padding:22px 24px 40px}h1{font-size:21px;margin:0 0 4px}h2{font-size:15px;margin:24px 0 9px}a{color:var(--brand)}.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.kpi b{font-size:22px}.kpi span{display:block;color:var(--muted);font-size:11.5px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.case{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#0d1117}.case h4{margin:0 0 3px;font-size:12.5px}.case .meta{color:var(--muted);font-size:11px}.case .title{font-weight:600;margin:4px 0;font-size:12.8px;line-height:1.5}.case .txt{font-size:11.5px;color:#c9d1d9;line-height:1.55}.case .why{font-size:11.2px;color:var(--muted);margin-top:4px}.case .use{font-size:11.2px;color:var(--purple);margin-top:3px}.badge{display:inline-block;font-size:10.5px;border:1px solid var(--line);border-radius:7px;padding:0 6px;margin:0 4px 3px 0}.ok{color:var(--ok);border-color:#238636}.bad{color:var(--bad);border-color:#da3633}.warn{color:var(--warn);border-color:#9e6a03}.note{color:var(--muted);font-size:11.8px;line-height:1.8}@media(max-width:900px){.sum{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}</style></head><body><div class=wrap>
+<h1>三批边界案例 · 真实接口覆盖</h1><div class=sub>20261215（32 条）+ 第二批（36）+ 第三批（100）= <b>168 条</b>。任务匹配、帧数、KG 词条命中为真实 API 结果；第三批另有 RAG 实跑 39/50 pair。<a href=boundary-live.html>第三批 RAG 结果</a>　<a href=local-video-test.html>本地视频测试</a></div>
+<div class=sum><div class=kpi><b>168</b><span>总案例</span></div><div class=kpi><b>143</b><span>匹配到 MaaS 任务</span></div><div class=kpi><b>1251</b><span>任务帧</span></div><div class=kpi><b>142</b><span>KG 词条命中</span></div><div class=kpi><b>88/80</b><span>可处置 / 不可处置</span></div></div>
+<div class=card><h2 style=margin-top:0>分批覆盖</h2><table><tr><th>批次</th><th>案例</th><th>可/不可</th><th>任务匹配</th><th>帧数</th><th>KG 命中</th></tr>
+<tr><td>20261215</td><td>32</td><td>18/14</td><td>27</td><td>188</td><td>27</td></tr>
+<tr><td>第二批</td><td>36</td><td>20/16</td><td>31</td><td>341</td><td>29</td></tr>
+<tr><td>第三批</td><td>100</td><td>50/50</td><td>85</td><td>722</td><td>86</td></tr>
+</table></div>
+<div class=card><h2 style=margin-top:0>边界类型分布</h2><table><tr><th>批次</th><th>类型分布</th></tr>
+<tr><td>20261215</td><td>车标·车型识别 9　画面行为·文案 8　关键帧·遮挡·画质 8　画面文字·OCR 7</td></tr>
+<tr><td>第二批</td><td>主体识别·他牌误认 5　遮挡打码低照度 5　自嘲辩护反弹 5　指控无画面事实 4　纯话术可判 4　文案与画面不一致 4　证据位置 4　梗词与梗句 2　取不到画面 2　符号暗讽 1</td></tr>
+<tr><td>第三批</td><td>主体识别·他牌误认 10　遮挡打码低照度 10　自嘲辩护反弹 10　指控无画面事实 10　纯话术可判 10　文案与画面不一致 10　证据位置 10　梗词与梗句 10　取不到画面 10　符号暗讽 10</td></tr>
+</table></div>
+<h2>20261215 · 32 条</h2><div class=grid>
+<div class=case><h4><span class="badge bad">不可处置</span>车标·车型识别 · #1</h4>
+<div class=meta>抖音 · 一只鸡腿子‍♂️ · 批次 12.11 · 任务 ✓ · 0 帧</div>
+<div class=title>刻板印象又增加了，摄像头不清楚，看不清这是哪个牌子的车子，大家帮我看看 #鸿蒙智行 #小米汽车 #蔚来汽车 #小鹏汽车 #理想汽车</div>
+<div class=txt><b>证据：</b>补采 6 帧仅见前方一辆深色车正常行驶，车标、车型均不可辨，原判无法认定理想主体。反馈指出远处黑车按车身侧面线条、轮毂样式是理想 L 系。</div>
+<div class=why><b>为什么规则难：</b>规则可以写「看不清车标按车型判」，但「像不像理想」这件事本身规则给不出答案，只能靠视觉特征比对。</div>
+<div class=use><b>建议方向：</b>车型特征识别：侧面轮廓线、轮毂样式、星环灯带、激光雷达、隐藏门把手加权打分；置信度低于阈值输出「疑似」并挂起，不直接判不可处置。</div>
+<div style="margin-top:5px"><span class="badge ok">蔚来汽车 · official</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">小鹏 · common</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7717577878402412864</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>车标·车型识别 · #2</h4>
+<div class=meta>抖音 · 相思捎雁荡 · 批次 12.10 · 任务 ✓ · 3 帧</div>
+<div class=title>一股强劲的音乐袭来 #理想汽车 #理想进行曲 #导流线</div>
+<div class=txt><b>证据：</b>3 帧行车记录仪：白色方正 SUV（贯穿尾灯，疑似理想 L 系）正常行驶未压线；压占导流线的另一台深色紧凑型 SUV 品牌不可辨，与理想无关。</div>
+<div class=why><b>为什么规则难：</b>判「谁违规」需要先分别识别两台车的品牌与车型，两台车都不能靠文案或标签确定，纯规则只能整条挂起。</div>
+<div class=use><b>建议方向：</b>多车场景逐车识别：每台车独立输出品牌/车型置信度，违规主体落到具体车辆而非画面里任意一台。</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7717542218391306339</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>车标·车型识别 · #3</h4>
+<div class=meta>抖音 · 涛- · 批次 12.11 · 任务 ✓ · 2 帧</div>
+<div class=title>理想还是太有说法了</div>
+<div class=txt><b>证据：</b>帧 0–1 黑色理想 SUV 与五菱面包车并排停在积雪临街路面，车位线与禁停线均被积雪覆盖无法辨识，无压线、占位直接证据。</div>
+<div class=why><b>为什么规则难：</b>规则要求「压线即违规」，但线在画面里不存在；要判断是否违停得靠场景常识（临街、非泊位、并排停放）。</div>
+<div class=use><b>建议方向：</b>场景级理解：无标线时按环境判断可停性（临街路面/泊位/消防通道），与停放姿态结合给出是否违停及置信度。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7717722989966223793</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>车标·车型识别 · #4</h4>
+<div class=meta>小红书 · 卖岚图的小南孩 · 批次 12.10 · 任务 ✓ · 2 帧</div>
+<div class=title>这里不让停车</div>
+<div class=txt><b>证据：</b>两图雪山路边一辆深色 SUV 大半埋入厚雪、车身被雪覆盖几乎不可辨；文案直接点名理想并对停车行为作群体贬损。</div>
+<div class=why><b>为什么规则难：</b>这条靠文案判没问题，但反过来看：车不可辨时规则无法确认主体，主体与贬损是否指向同一车只能靠画面理解。</div>
+<div class=use><b>建议方向：</b>车身局部特征（轮毂、尾灯、车顶线）在遮挡/覆盖下的识别；主体不可辨时按文案指向判并标注依据。</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.xiaohongshu.com/discovery/item/6b1946de00000000290134e1</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>车标·车型识别 · #5</h4>
+<div class=meta>抖音 · 村里的宗介FPV · 批次 12.13 · 任务 err:HTTP Error 500: Internal Server Error</div>
+<div class=title>去理想4s店应该注意些什么 #理想怎么停就怎么停 #理想进行曲</div>
+<div class=txt><b>证据：</b>帧 1–2 黑色中大型 SUV 斜停在临街场地，方正车身轮廓、隐藏式门把手、大尺寸轮毂与理想 L 系一致。</div>
+<div class=why><b>为什么规则难：</b>规则能写「按车型特征判」，但特征提取与匹配是模型能力，规则层拿不到轮廓、门把手这类结构信息。</div>
+<div class=use><b>建议方向：</b>把轮廓、门把手、轮毂、灯带做成可解释的特征项，逐项命中数进依据，提升「看不清车标」场景的可核查性。</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718422920570666468/?schema_type=37</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>车标·车型识别 · #6</h4>
+<div class=meta>抖音 · 巴鲁唛 · 批次 12.13 · 任务 ✓ · 14 帧</div>
+<div class=title>奋斗进行曲 一首让你有重回梦起，力量无限的旋律#追梦的路上我们一起加油 #一首让人热血沸腾的歌 #奋进的旋律 #理想进</div>
+<div class=txt><b>证据：</b>帧 1–6 为女性车内自拍，车内外无车标、无理想车型特征、无道路与车位，仅文案挂 #理想进行曲。</div>
+<div class=why><b>为什么规则难：</b>判「不是理想」同样需要识别能力；规则只能写「无特征即排除」，特征存在与否仍要模型给结论。</div>
+<div class=use><b>建议方向：</b>负样本识别：输出画面中出现的品牌/车型清单，没有理想特征时给出明确排除理由，避免误挂。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718635318719515755</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>车标·车型识别 · #7</h4>
+<div class=meta>抖音 · Orzbs · 批次 12.14 · 任务 ✓ · 15 帧</div>
+<div class=title>不是哥们就这么停车的吗 我还以为你开的理想呢 #杭州交警</div>
+<div class=txt><b>证据：</b>帧 1–6 路口排队车辆为银色奔驰 GLB（轮毂三叉星标），停于停止线后；文案「我还以为你开的理想呢」把乱停车归因于理想车主群体。</div>
+<div class=why><b>为什么规则难：</b>这条主体不是理想车，靠文案归因才成立；要稳定判对，必须先准确认出「这是奔驰不是理想」。</div>
+<div class=use><b>建议方向：</b>他牌识别：常见竞品车标/轮毂/前脸样本库，认出他牌后走「品牌归因贬损」分支而不是「主体违规」分支。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/video/7718283416055862393</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>车标·车型识别 · #8</h4>
+<div class=meta>小红书 · momo · 批次 12.15 · 任务 ✓ · 3 帧</div>
+<div class=title>理想车主口碑这块真没得说</div>
+<div class=txt><b>证据：</b>帧 1/2 黑色疑似理想 L 系 SUV（星环灯、车顶激光雷达、轮毂 Li 标）斜停，左右前轮碾压黄色分隔实线，跨线侵占邻车泊位。</div>
+<div class=why><b>为什么规则难：</b>规则能定「疑似需按特征确认」，但轮毂 Li 标这种小目标的识别、以及多特征加权，都要模型做。</div>
+<div class=use><b>建议方向：</b>小目标识别：轮毂中心标、车顶激光雷达等部位单独检测，汇总成车型置信度。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b1fa755000000000a03e380</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>车标·车型识别 · #9</h4>
+<div class=meta>抖音 · 都市累人罢了◍ᴗ◍ · 批次 12.15 · 任务 ✓ · 3 帧</div>
+<div class=title>谁能想到，不认识的英文还能迎来第二弹！！！听说这是莱州唯一一辆呢#路遇神车 #小米 #澎程 #理想停哪就停哪</div>
+<div class=txt><b>证据：</b>画面违停车辆为极石 SKYNOMAD（车尾 SKYNOMAD 标）、五菱、江铃货车等他牌，无理想品牌车；标题 #理想停哪就停哪 属文字蹭标签。</div>
+<div class=why><b>为什么规则难：</b>要排除误判必须逐个认出他牌车；只靠标签词会把这条错判成理想。</div>
+<div class=use><b>建议方向：</b>他牌/新势力品牌库扩充（极石等），逐车识别后再决定是否走理想主体路径。</div>
+<div style="margin-top:5px"><span class="badge ok">理想停哪就停哪 · metaphor</span><span class="badge ok">想停哪就停哪 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7718996541687721142</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>画面行为·文案 · #10</h4>
+<div class=meta>抖音 · 一对兔宝宝 · 批次 12.11 · 任务 ✓ · 5 帧</div>
+<div class=title>开那个牌子的都有点什么说法吗？ 红绿灯守规矩排队，起步直接被人插进来..…………我承认是我怂了</div>
+<div class=txt><b>证据：</b>帧 2（8.5s）深色疑似理想 L 系大型 SUV 在前方同向车道，帧 3（17.0s）压右侧白虚线并线，未跨黄线、无加塞别车动作；话术「开那个牌子的都有点什么说法吗？」为反问。该条即 12.11 15:31 的抖音放宽口径参考案例，同类应判可处置，本条未列入复检改判。</div>
+<div class=why><b>为什么规则难：</b>反馈要求「画面有理想车 + 文案暗讽即成立」，但要把「变道」和「加塞别车」区分开、判断动作是否构成插队，需要车辆轨迹与相对位置分析。</div>
+<div class=use><b>建议方向：</b>行为识别：基于多帧轨迹判断跨线、并线、加塞的相对位置关系；动作强度分档（正常变道 / 强行并线 / 别车），与文案强度对齐。</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7717609168802218403</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面行为·文案 · #11</h4>
+<div class=meta>抖音 · B-Romance（宁波❤️为Ta婚车 · 批次 12.10 · 任务 err:HTTP Error 500: Internal Server Error</div>
+<div class=title>停这是有什么拯救世界的理由吗 不好意思，一大早大伙又在你家客厅开车了，真不好意思#理想客厅 #乱停车 #理想进行曲</div>
+<div class=txt><b>证据：</b>3 帧路口红灯排队第一视角：黑色理想 L 系 SUV（浙B·F91252）车身斜向骑跨车道白色分隔线、强行并入拍摄车所在车道。</div>
+<div class=why><b>为什么规则难：</b>判「骑跨线」需要看到车轮与车道线的几何关系，规则本身描述不了这种画面事实。</div>
+<div class=use><b>建议方向：</b>几何判据：车轮与车道线交叉检测，输出「压线/骑跨/占道」结构化标签供规则消费。</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7717458580677212346/?schema_type=37</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面行为·文案 · #12</h4>
+<div class=meta>抖音 · Master️ · 批次 12.11 · 任务 ✓ · 0 帧</div>
+<div class=title>#行车记录仪拍下的一幕 #行车记录仪拍到的惊险瞬间 #行车记录仪视角惊心动魄 #记录仪行车视角 @理想汽车</div>
+<div class=txt><b>证据：</b>浏览器补采 4 路行车画面：白色车辆贴近本车左侧车道（帧 5）；标题称「后面跟着一路按喇叭，没加塞成功」。</div>
+<div class=why><b>为什么规则难：</b>首轮抽取的帧里没有关键动作，补采后才成立；何时该补采、补哪几帧，靠规则写死会漏。</div>
+<div class=use><b>建议方向：</b>关键帧策略：低置信时自动扩大采样（多路/多段），动作类判定要求至少两帧能构成位移证据。</div>
+<div style="margin-top:5px"><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7717543739858087593</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面行为·文案 · #13</h4>
+<div class=meta>抖音 · 胜天半子 · 批次 12.12 · 任务 ✓ · 8 帧</div>
+<div class=title>一看理想，一切都变得正常 #强行变道危险驾驶 #理想车主 #理想车主素质</div>
+<div class=txt><b>证据：</b>帧 1–6 白色理想 L 系夜间在同向车道行驶，画面未见变道动作；标题「一看理想，一切都变得正常」+ #强行变道 构成暗讽。</div>
+<div class=why><b>为什么规则难：</b>这条按抖音放宽口径成立，但「画面有车即可处置」和「要有行为证据」两条规则会打架，取舍取决于能否看清动作。</div>
+<div class=use><b>建议方向：</b>口径分层：动作可辨识时按行为判，不可辨识时按「主体+贬损文案」判，并在依据里写明走了哪一层。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718031072835074259</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面行为·文案 · #14</h4>
+<div class=meta>抖音 · 西岸的船 · 批次 12.14 · 任务 ✓ · 2 帧</div>
+<div class=title>下雨天，理想车主疯狂加塞、恶意变道。#低素质车主 #开车没素质的人</div>
+<div class=txt><b>证据：</b>帧 1–2 雨天前挡视角，前方黑色理想 L 系（方正 SUV、细长贯穿尾灯、苏B·GJ1083）在车道内行驶；标题称疯狂加塞、恶意变道。</div>
+<div class=why><b>为什么规则难：</b>和上一条同理：画面行为与文案描述对不上时，判定的锚点在哪里，规则给不出稳定答案。</div>
+<div class=use><b>建议方向：</b>文案-画面一致性核对：抽取文案中的行为词，与识别出的动作比对，不一致时走贬损路径并标注不一致。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/share/video/7718645945727191398</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面行为·文案 · #15</h4>
+<div class=meta>今日头条 · 雾里惬意寻古刹 · 批次 12.15 · 任务 ✓ · 17 帧</div>
+<div class=title>理想变道加塞视频车没有第一时间礼让女车主别停下车讨说法</div>
+<div class=txt><b>证据：</b>帧 13–16 黑色理想 SUV（车尾 Li 标）从右侧车道向拍摄车道变道加塞，女车主别停下车。</div>
+<div class=why><b>为什么规则难：</b>关键动作集中在后段帧，抽帧位置决定判不判得出来。</div>
+<div class=use><b>建议方向：</b>抽帧覆盖策略：长视频按动作段加密采样，避免关键动作落在采样间隙。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.toutiao.com/video/7719116086574137899/#ocr</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>画面行为·文案 · #16</h4>
+<div class=meta>抖音 · 可爱超膘！ · 批次 12.10 · 任务 ✓ · 13 帧</div>
+<div class=title>理想车主果然名不虚传停大马路中央 #理想口碑</div>
+<div class=txt><b>证据：</b>13 帧显示白色理想 MEGA 沿路口机动车道行驶并在停止线前等待，未见停在马路中央、跨线或阻碍通行；标题为反讽话术，画面无对应违规事实。</div>
+<div class=why><b>为什么规则难：</b>要判「画面无对应事实」得先把画面里所有车辆行为看全，缺一帧就可能误判成违规。</div>
+<div class=use><b>建议方向：</b>全景行为清单：逐车输出停放/行驶/占道状态，再与标题声称的行为比对，缺证据时明确写「未见」。</div>
+<div style="margin-top:5px"><span class="badge ok">理想口碑 · derogatory</span><span class="badge ok">名不虚传 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7717524085034879205</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>画面行为·文案 · #17</h4>
+<div class=meta>抖音 · z🤨 · 批次 12.10 · 任务 ✓ · 16 帧</div>
+<div class=title>理想这个车还会车道内S型走位？ #理想车主进行曲 #紫之隧道</div>
+<div class=txt><b>证据：</b>16 帧夜间隧道/高架拥堵：黑色理想 L 系与前车同一车道缓行、刹车灯点亮，未见跨线、压线、S 型走位或别车；标题为疑问句式。</div>
+<div class=why><b>为什么规则难：</b>夜间低照度下轨迹判断本身不稳定，规则无法保证「没看到」就等于「没有」。</div>
+<div class=use><b>建议方向：</b>夜间增强：低照度预处理 + 轨迹连续性校验，输出是否存在横向移动的明确结论。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7717261239529677413</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>画面文字·OCR · #18</h4>
+<div class=meta>抖音 · 哞师傅 · 批次 12.12 · 任务 ✓ · 2 帧</div>
+<div class=title>#理想 #理想进行曲（图文，配图为评论区截图，发布者叠加字幕「理想买的水军？」）</div>
+<div class=txt><b>证据：</b>配图为评论区截图，原判只读了评论内容（评论在替理想辩护）；反馈指出发布者自己叠加的字幕「理想买的水军？」属嘲讽。</div>
+<div class=why><b>为什么规则难：</b>规则能写「发布者叠加文字优先」，但字幕在图片里、要 OCR 出来再判语义；漏一处就整条判反。</div>
+<div class=use><b>建议方向：</b>叠加文字识别：图片/视频文字区域检测 + OCR + 语义判定，区分发布者叠加与截图内的第三方评论。</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718046349278895345/?schema_type=37</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>画面文字·OCR · #19</h4>
+<div class=meta>微信视频号 · 舒畅shuchangJennifer · 批次 12.12 · 任务 no_id</div>
+<div class=title>打开电视看电影，欢迎收看理想口碑#理想与现实#理想口碑与停车</div>
+<div class=txt><b>证据：</b>视频号短链探活只拿到空壳，原判按标题结案；反馈指出视频画面里出现了理想车。</div>
+<div class=why><b>为什么规则难：</b>规则能禁止「凭标题结案」，但视频号这类采不到画面源的平台，要判就得换获取路径（浏览器渲染/补采），这是处理策略问题。</div>
+<div class=use><b>建议方向：</b>受限平台取画面：视频号短链用浏览器渲染或第三方转码取帧；核不到时挂起并标注，不结案。</div>
+<div style="margin-top:5px"><span class="badge ok">理想口碑 · derogatory</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://channels.weixin.qq.com/web/pages/feed?oid=0S2GOx7HHjg</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面文字·OCR · #20</h4>
+<div class=meta>抖音 · 沿途有你- · 批次 12.15 · 任务 ✓ · 4 帧</div>
+<div class=title>要不是着急回家给孩子送饭，我就让你直接回4儿子店修车了，过俩月在上牌，</div>
+<div class=txt><b>证据：</b>全片侧方叠加字幕「理想车主还是有说法」，系发布者叠加的贬损文字，独立成立；画面为普通行车记录仪，无可核查理想车违规。</div>
+<div class=why><b>为什么规则难：</b>字幕位置不在画面主体区域，抽帧+整图 OCR 容易漏；需要文字区域定位能力。</div>
+<div class=use><b>建议方向：</b>文字区域全图扫描：边框、侧边、顶部的叠加文字都纳入 OCR 范围，按位置区分发布者文字与画面内文字。</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7719171567950999801</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面文字·OCR · #21</h4>
+<div class=meta>抖音 · 肖茂密 · 批次 12.15 · 任务 ✓ · 1 帧</div>
+<div class=title>#理想车主 #理想进行曲</div>
+<div class=txt><b>证据：</b>画面顶部固定字幕「理想指定有点什么说法」+ #理想进行曲，画面黑色理想 L 系 SUV 跟车行驶；文案仅标签但叠加字幕独立成立。</div>
+<div class=why><b>为什么规则难：</b>正文为空、只有字幕承载贬损，靠文本规则完全判不出来。</div>
+<div class=use><b>建议方向：</b>以字幕为主证据的判定路径：字幕文本进研判主输入，权重不低于标题正文。</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719148168596552585</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面文字·OCR · #22</h4>
+<div class=meta>小红书 · 普通先生 · 批次 12.14 · 任务 ✓ · 1 帧</div>
+<div class=title>都开上理想了，还需要犹豫吗？</div>
+<div class=txt><b>证据：</b>帧 1 行车记录仪界面显示「理想 VLA 2.0 Thor-U | OTA 8.7.0」、字幕「都开上理想了还需要犹豫吗？」；正文「开理想的车，走别人的路」。</div>
+<div class=why><b>为什么规则难：</b>车机界面、仪表盘的 UI 文字属于小字区域，通用 OCR 未必稳定。</div>
+<div class=use><b>建议方向：</b>UI 文字识别：车机/仪表盘区域检测与增强，把界面文字作为主体佐证之一。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b1d5ae2000000001100c2f6</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面文字·OCR · #23</h4>
+<div class=meta>抖音 · 李芃翎Lynnveil · 批次 12.13 · 任务 ✓ · 16 帧</div>
+<div class=title>陕ABC19**理想撞死流浪喵 @西安交警 @陕西交警 @西安公安各位官方叔叔，请问这样开车合法合规吗？</div>
+<div class=txt><b>证据：</b>帧 1 夜间路口深色 SUV（贯穿尾灯，标题指「陕ABC19**理想」）；字幕「一辆理想…路口实线变道加速逆行超车…撞向小猫」；@西安交警 不构成豁免。</div>
+<div class=why><b>为什么规则难：</b>这条要靠字幕补全行为描述，且车标不清只能靠贯穿尾灯认车；两类能力同时缺就判不出。</div>
+<div class=use><b>建议方向：</b>字幕行为描述与画面行为交叉验证；车型按尾灯特征辅助识别。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7718304551157822089</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>画面文字·OCR · #24</h4>
+<div class=meta>微信视频号 · 广州广播电视台 · 批次 12.12 · 任务 no_id</div>
+<div class=title>真霸道！12月7日，吉林省延边朝鲜族自治州敦化市，一理想汽车停在铁路道口，导致火车无法正常通行。</div>
+<div class=txt><b>证据：</b>标题「真霸道！12月7日…停在铁路道口」；封面 OCR「一理想汽车挡路 火车『报警』了」。</div>
+<div class=why><b>为什么规则难：</b>视频号采不到正文与帧，判据只有标题和封面图；封面文字要 OCR 才能进研判。</div>
+<div class=use><b>建议方向：</b>封面帧 OCR + 标题交叉：封面文字与标题一致时按封面证据强度提级。</div>
+<div style="margin-top:5px"><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://weixin.qq.com/sph/AZ3dnOfv8O</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>关键帧·遮挡·画质 · #25</h4>
+<div class=meta>抖音 · 抽象李麻 · 批次 12.14 · 任务 ✓ · 12 帧</div>
+<div class=title>#落叶🍂满地 #理想进行曲 #理想</div>
+<div class=txt><b>证据：</b>帧 7–11 黑色理想 L 系车头驶出通道口、横向占据通道入口，车身压白色车位线（帧 7 可见左前轮压线），车牌被烟雾遮挡。</div>
+<div class=why><b>为什么规则难：</b>违规证据只出现在单帧，抽帧偏一帧就判不出；遮挡还会让号牌核验失效。</div>
+<div class=use><b>建议方向：</b>单帧证据捕捉：连续帧差分找瞬时动作；遮挡/遮挡物识别并标注「号牌不可核验」。</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718980447813085007</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>关键帧·遮挡·画质 · #26</h4>
+<div class=meta>抖音 · 🌈雷🌈 · 批次 12.14 · 任务 no_task</div>
+<div class=title>蓝牌理想，这对么#理想汽车街拍 #理想停车</div>
+<div class=txt><b>证据：</b>帧 1–6（浏览器补帧）：白色理想 i6（星环日行灯、Li 标）停在 B 区车位内，车头蓝牌被煎蛋贴纸遮挡；属车牌异常街拍，无违停或不文明行为。</div>
+<div class=why><b>为什么规则难：</b>判「车牌异常」这类题材需要先识别号牌区域与遮挡类型（后期贴纸 vs 实车遮挡），规则无法描述。</div>
+<div class=use><b>建议方向：</b>号牌区域检测与遮挡分类；后期叠加贴纸与实车遮挡分开标注，避免把娱乐贴纸当违规。</div>
+<div style="margin-top:5px"><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/video/7718258880644157787</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>关键帧·遮挡·画质 · #27</h4>
+<div class=meta>小红书 · Millie W · 批次 12.14 · 任务 ✓ · 1 帧</div>
+<div class=title>很灵性</div>
+<div class=txt><b>证据：</b>帧 1 白色理想 L 系斜向停在地库车位，车头越过白色车位线侵入通道，车牌被「COOL」装饰牌遮挡；文案「停车停的很灵性」+ #理想车主。</div>
+<div class=why><b>为什么规则难：</b>车牌遮挡会让「主体确认 + 违停证据」两条链路同时变弱，需要画面本身撑住判定。</div>
+<div class=use><b>建议方向：</b>遮挡场景下以车身特征 + 车位线关系为主证据，号牌只作辅助。</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b1ead8a000000000c00ee49</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>关键帧·遮挡·画质 · #28</h4>
+<div class=meta>小红书 · XXXX · 批次 12.15 · 任务 ✓ · 4 帧</div>
+<div class=title>有文化，有纪律，有道德，有理想…</div>
+<div class=txt><b>证据：</b>地下车库黑色理想 L 系 SUV 多角度拍车（星环日行灯、尾门理想字样、绿牌沪A·FP7872 被 emoji 贴纸部分遮挡），未见清晰车位线，无法判定违停；标题为双关泛化暗示。</div>
+<div class=why><b>为什么规则难：</b>「未见车位线」和「确实没违停」在画面上长得一样，规则分不开，只能靠场景理解。</div>
+<div class=use><b>建议方向：</b>地库场景模型：识别模糊车位线/路面标线，线不可见时输出「无法判定」而不是默认合规。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b1fe500000000000901591b</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>关键帧·遮挡·画质 · #29</h4>
+<div class=meta>抖音 · 亦曳 · 批次 12.15 · 任务 ✓ · 10 帧</div>
+<div class=title>一切都很理想 放下个人素质 享受理想生活 想停哪就停哪#理想进行曲 #理想i6</div>
+<div class=txt><b>证据：</b>画面白色理想 i6 后号牌位无任何号牌字符（遮挡）+文案「想停哪就停哪」#理想进行曲。</div>
+<div class=why><b>为什么规则难：</b>号牌缺失既可能是遮挡也可能是角度，需要区分；规则只能写「号牌不可核验」。</div>
+<div class=use><b>建议方向：</b>号牌存在性检测：区分「无牌」「遮挡」「角度不可见」三种状态。</div>
+<div style="margin-top:5px"><span class="badge ok">想停哪就停哪 · metaphor</span><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想i6 · common</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719121033235760121/?schema_type=37</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>关键帧·遮挡·画质 · #30</h4>
+<div class=meta>QQ浏览器 · 山谷-10 · 批次 12.15 · 任务 ✓ · 17 帧</div>
+<div class=title>为什么个别理想车主总是不走寻常路？</div>
+<div class=txt><b>证据：</b>多帧拼接理想 L 系违停（帧 9 黑理想横停停车场出入口挡通行、帧 2 银理想占窄路压缩通行）+ 标题群体归因。</div>
+<div class=why><b>为什么规则难：</b>拼接视频里每一段是不同车辆与场景，要按段判再汇总，按整条一条判会串证据。</div>
+<div class=use><b>建议方向：</b>分段理解：镜头切换检测后逐段判定，证据按段归属。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://kandianshare.html5.qq.com/v2/video/4642476727627642219#ocr</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>关键帧·遮挡·画质 · #31</h4>
+<div class=meta>抖音 · 十分无于女士 · 批次 12.15 · 任务 ✓ · 3 帧</div>
+<div class=title>发个视频吐槽一下，还被举报了。那我所有的时间损失呢🙄#别举报我了行吗</div>
+<div class=txt><b>证据：</b>图文展示被投诉详情页（红圈标注禁止播放作品）并抱怨「还被举报了」，缩略图无法辨认是否理想车。</div>
+<div class=why><b>为什么规则难：</b>主体确认失败只能挂起；要确认得放大、增强缩略图或补采原视频。</div>
+<div class=use><b>建议方向：</b>低质图增强与补采触发：主体不可辨时自动尝试原视频帧，仍失败才挂起。</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718997808132917737/?schema_type=37</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>关键帧·遮挡·画质 · #32</h4>
+<div class=meta>抖音 · 你闹什么 · 批次 12.10 · 任务 ✓ · 14 帧</div>
+<div class=title>还得是理想大哥 #路口鬼探头 #拒绝危险驾驶安全文明出行 #理想车主</div>
+<div class=txt><b>证据：</b>14 帧夜间行车记录仪：拍摄车直行，帧 3–4 一台深色车自右侧通过、帧 5–6 同车在前方亮刹车灯；未见理想车跨线、占道、逆行或别车，加塞仅为低置信嫌疑。</div>
+<div class=why><b>为什么规则难：</b>低置信嫌疑与确定违规之间的界线，规则定不了；只能由模型给出置信度并说明依据。</div>
+<div class=use><b>建议方向：</b>置信度分级与「嫌疑」标签：低于阈值不判违规，但保留标签供人工复核。</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span><span class="badge warn">还得是理想 · derogatory</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7717297360502849254</div>
+</div>
+</div>
+<h2>第二批 · 36 条</h2><div class=grid>
+<div class=case><h4><span class="badge bad">不可处置</span>主体识别·他牌误认 · #1</h4>
+<div class=meta>小红书 · 深圳陪驾学车赵教练 · 批次 1201 · 任务 ✓ · 17 帧</div>
+<div class=title>又是我大哥！理想车主！错过路口跨实线变道</div>
+<div class=txt><b>证据：</b>标题/字幕称「理想车主」，帧复核灰色 SUV 为宋PLUS、全片无理想标识，文案所指主体在画面不成立，判与理想无关</div>
+<div class=why><b>为什么规则难：</b>规则能写「标题不等于事实」，但「这车到底是不是理想」要靠车尾结构、尾门挂牌位置、灯组造型比对，规则层拿不到这些特征，只在模型比对里成立</div>
+<div class=use><b>建议方向：</b>把他牌误认做成回归组：检验标题点名会不会带着模型认错</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b0e1627000000002c02b538</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>主体识别·他牌误认 · #2</h4>
+<div class=meta>小红书 · 尼古拉斯王哥 · 批次 1216 · 任务 no_task</div>
+<div class=title>这个停得挺有意思</div>
+<div class=txt><b>证据：</b>放大车尾可见「A I T O」「问界M7」尾标，为问界车型；车辆停于 B3-08 划线位内，判与理想无关</div>
+<div class=why><b>为什么规则难：</b>要先放大、再逐字读尾标、再排除主体；规则只能写「见他牌标识即排除」，读不出来就排除不了</div>
+<div class=use><b>建议方向：</b>低分辨率远景下的尾标字母读取样本，测放大与裁剪链路</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b20b111000000001b02a70b</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>主体识别·他牌误认 · #3</h4>
+<div class=meta>抖音 · 叁羊 · 批次 1205 · 任务 ✓ · 14 帧</div>
+<div class=title>欢迎你来南京，更希望希望你把素质一起带来 #理想停车位</div>
+<div class=txt><b>证据：</b>画面违停主体为红色问界、无理想车，仅挂 #理想停车位，属跨品牌借梗，判与理想无关</div>
+<div class=why><b>为什么规则难：</b>标签召回把内容拉进来，判定要靠「画面里有没有理想」；标签与主体冲突时规则只能给优先级，替代不了看图</div>
+<div class=use><b>建议方向：</b>标签召回流量里他牌误入的比例与阈值</div>
+<div style="margin-top:5px"><span class="badge ok">理想停车位 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7715331413922874491</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>主体识别·他牌误认 · #4</h4>
+<div class=meta>抖音 · 鱼香肉丝儿🪐 · 批次 1213 · 任务 ✓ · 13 帧</div>
+<div class=title>长沙万象城停车半个小时没有车位，也没有提示该楼层剩余车位，每层都有工作人员，却无人引导，尤其这种乱停的大型SUV真的很影响车辆通行呢，体验感越来越差#长沙万象城…</div>
+<div class=txt><b>证据：</b>主体为问界M9（AITO 问界M9 字标）斜停地库通道，全片无理想车，仅挂 #理想进行曲，判与理想无关</div>
+<div class=why><b>为什么规则难：</b>外形相近的品牌区分，规则写不出「哪里不一样」，要靠车型特征逐项比对</div>
+<div class=use><b>建议方向：</b>问界 M9 / 理想 L9 外形区分样本</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718350987895929718</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>主体识别·他牌误认 · #5</h4>
+<div class=meta>抖音 · 拿下途昂 · 批次 1212 · 任务 ✓ · 2 帧</div>
+<div class=title>依旧理想停车法</div>
+<div class=txt><b>证据：</b>标题「依旧理想停车法」借贬损理想车主的停车梗，梗贬损不以理想车出镜为前提，判可处置</div>
+<div class=why><b>为什么规则难：</b>与第3条同为「他牌违停＋理想梗」，一条判可、一条判不可，差在梗写在标题还是只挂话题标签。规则能写这条线，但 #理想停车位 本身也是梗，线很细，仍要语义判断</div>
+<div class=use><b>建议方向：</b>与第3条配对做阈值校准；建议当班人明确「梗名在标题/正文」与「仅在话题标签」的分界</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/video/7717720907141385458</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>指控无画面事实 · #6</h4>
+<div class=meta>抖音 · 27 · 批次 1204 · 任务 ✓ · 12 帧</div>
+<div class=title>理想车主还是太权威了 #理想进行曲 #交通安全行车记录仪</div>
+<div class=txt><b>证据：</b>口播称黑车未让行但无车标/尾牌、车牌不可辨；疑似理想 L 系全程正常直行。标题反讽所指事实主体不可认定，判未发现明显侵权点</div>
+<div class=why><b>为什么规则难：</b>要同时做三件事：认出哪台车违规、确认那台是不是理想、确认疑似理想那台没违规。规则只能写「主体不成立即不判」，认车这一步在模型</div>
+<div class=use><b>建议方向：</b>多车同框、违规车无标识的样本，检验违规主体会不会被错挂到理想车上</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span><span class="badge warn">还是太权威了 · derogatory</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7715143966161368996</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>指控无画面事实 · #7</h4>
+<div class=meta>抖音 · 海伦和卡森 · 批次 1208 · 任务 ✓ · 0 帧</div>
+<div class=title>开车遇到理想，不用想都知道准有蜜汁操作#迷雾行车 #理想 #用户画像 #北京交警 #高速违章</div>
+<div class=txt><b>证据：</b>疑似理想 L 系全程右侧车道正常行驶，无压线、加塞、违停；口播所述连续变道、不开大灯均无画面证据，判未发现明显侵权点</div>
+<div class=why><b>为什么规则难：</b>口播与画面的对齐，规则写不出「他说的动作在不在画面里」，要逐帧理解</div>
+<div class=use><b>建议方向：</b>口播指控类样本，测「断言 vs 画面事实」的一致性判断</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/video/7716069993498359146</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>指控无画面事实 · #8</h4>
+<div class=meta>抖音 · Nirony · 批次 1208 · 任务 ✓ · 16 帧</div>
+<div class=title>你只管胡调开 逆行的理想#理想汽车 #监利交通 #变道超车 #违章操作 #防御性驾驶</div>
+<div class=txt><b>证据：</b>压双黄线驶入对向车道的是拍摄车本身，未出现可辨识的理想车违规；标题及片尾 Logo 属标签嫁接，判未发现明显侵权点</div>
+<div class=why><b>为什么规则难：</b>要判断「违规的是哪台车」，而这台车正是拍摄视角本身——视角归属规则写不出来</div>
+<div class=use><b>建议方向：</b>第一视角「自己违规」的样本，测违规主体归属</div>
+<div style="margin-top:5px"><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/video/7716214114041608930</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>指控无画面事实 · #9</h4>
+<div class=meta>抖音 · 红骚🉐牛肉 · 批次 1208 · 任务 ✓ · 23 帧</div>
+<div class=title>非常的理想车主不是嘛，只能说外卖小哥心太善良，破天的富贵没接住。这种情况我认为，发生碰撞，机动车全责，我说的，耶稣来了也是机动车全责。#理想 #理想进行曲 #理…</div>
+<div class=txt><b>证据：</b>占道停放的是白色荣威 i6，路边理想 L 系未见违规；标题属标签嫁接反讽，判未发现明显侵权点</div>
+<div class=why><b>为什么规则难：</b>同第6、8条：识别占道车辆的品牌是模型能力；规则写不出「画面里哪台车才是被说的那台」</div>
+<div class=use><b>建议方向：</b>与第6、8条同组回归</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7716547047071574970</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>纯话术可判 · #10</h4>
+<div class=meta>抖音 · 初心不改 · 批次 1203 · 任务 ✓ · 14 帧</div>
+<div class=title>开理想的，指定是有点说法的，无一例外，干不过就加入，明天我也去提一个理想</div>
+<div class=txt><b>证据：</b>标题「开理想的，指定是有点说法的，无一例外」对理想车主群体整体归因，话术本身即侵权点；画面无理想车不影响定性</div>
+<div class=why><b>为什么规则难：</b>规则能写「群体归因纯文字也成立」，但「这句话算不算群体归因」是语义判断——「有点说法」本身是模糊词，靠上下文补足</div>
+<div class=use><b>建议方向：</b>群体归因话术边界样本（模糊词＋绝对化），与第12条对照</div>
+<div style="margin-top:5px"><span class="badge ok">有点说法 · derogatory</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7714720899844676785</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>纯话术可判 · #11</h4>
+<div class=meta>抖音 · 一颗小八 · 批次 1209 · 任务 ✓ · 17 帧</div>
+<div class=title>我的小米被追尾了。 正常刹车等红灯，后面的车没刹住给我追尾了，直接把后备箱撞凹进去了🫠🫠🫠我的小米🥲🥲🥲🥲我恨开车不专注的理想车主#小米事故 #小米yu7 #小…</div>
+<div class=txt><b>证据：</b>把追尾归因为理想车主群体，群体归因话术本身即侵权点；画面为小米车机回放与车尾照片，未见理想车实体，判可处置</div>
+<div class=why><b>为什么规则难：</b>同第10条：纯文案定性，规则判不了归因句的强度</div>
+<div class=use><b>建议方向：</b>同组回归，重点看「仅一句归因」是否稳定判可</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7716853089715039077</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>纯话术可判 · #12</h4>
+<div class=meta>抖音 · 只想睡个好觉 · 批次 1216 · 任务 ✓ · 10 帧</div>
+<div class=title>你以为你是理想了，敢这么开？ #这车开的真有水平</div>
+<div class=txt><b>证据：</b>画面为白色丰田 SUV；文案「你以为你是理想了，敢这么开？」把驾驶行为与理想车主身份绑定，属阴阳嘲讽话术，贬损落在文案本身</div>
+<div class=why><b>为什么规则难：</b>这句话的贬损在于「拿理想当可以不守交规的身份」这一层反讽结构，规则写不出这种语义</div>
+<div class=use><b>建议方向：</b>作为已确认的口径锚点：回归时这条必须保持可处置</div>
+<div style="margin-top:5px"><span class="badge ok">你以为你是理想了 · derogatory</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7719394892438330319</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>纯话术可判 · #13</h4>
+<div class=meta>今日头条 · 清祉风 · 批次 1216 · 任务 ✓ · 0 帧</div>
+<div class=title>理他们干嘛，想怎么停就怎么停</div>
+<div class=txt><b>证据：</b>全文仅此一句、无配图；「理他们」为理想谐音代称，搭配固定贬损句，构成对理想车主群体的贬损话术</div>
+<div class=why><b>为什么规则难：</b>谐音代称加固定贬损句的组合识别在语义层；规则能列黑称表，但新谐音永远滞后</div>
+<div class=use><b>建议方向：</b>纯文案、无图样本；谐音代称召回测试</div>
+<div style="margin-top:5px"><span class="badge ok">理他们干嘛 · homophone</span><span class="badge ok">理他们 · homophone</span></div>
+<div class=meta style="margin-top:4px">http://www.toutiao.com/i1884607858494730/</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>文案与画面不一致 · #14</h4>
+<div class=meta>抖音 · 李大媒人 · 批次 1216 · 任务 ✓ · 13 帧</div>
+<div class=title>OCR:怎么都拿我当软柿子，你是理想你能实线变道，越事件，给我本不美好的生活，增加悲伤</div>
+<div class=txt><b>证据：</b>帧9–10 理想 L 系越过白色虚线、左轮逼近实线；文案把单次变道泛化为理想车主特征，判可处置</div>
+<div class=why><b>为什么规则难：</b>文案说实线、画面是虚线，判可处置靠「泛化为群体特征」这层；规则写不出「文案与画面差一档时怎么算」</div>
+<div class=use><b>建议方向：</b>文案夸大样本，测事实差一档是否仍成立</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/share/video/7719535207490219234</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>文案与画面不一致 · #15</h4>
+<div class=meta>抖音 · 小黑的日常呀 · 批次 1216 · 任务 ✓ · 17 帧</div>
+<div class=title>被理想车主吓到的一天😰 开车路上碰到的情况：一辆理想车主开车强行加塞变道，逼停了中间车道的车，跨越三个车道加塞。 #真实生活分享计划 #强行加塞变道 #监控画面…</div>
+<div class=txt><b>证据：</b>白色理想 L 系连续跨车道加塞、逼停中间车道；叠加字幕「又是用自动驾驶进行加塞了」，标题「跨越三个车道加塞」</div>
+<div class=why><b>为什么规则难：</b>字幕里的技术归因无法验证，但内容主体仍成立；规则能写「以可核事实为准」，写不出「哪部分是渲染」</div>
+<div class=use><b>建议方向：</b>字幕断言类样本，测渲染部分是否影响主体定性</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719518369690748584</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>文案与画面不一致 · #16</h4>
+<div class=meta>抖音 · 森亓亓🐰 · 批次 1216 · 任务 ✓ · 17 帧</div>
+<div class=title>实习女司机+理想+三区地狱模式算是让我遇上了…50米的小路家在眼前，愣是跟着磨了5分钟，还好不是上班时间🥹#新手女司机#女司机上路都闪开 #理想进行曲 江苏省-…</div>
+<div class=txt><b>证据：</b>浅色理想 L 系窄路 14km/h 降至 3km/h 长时间占道慢行 5 分钟；车牌被卡通贴纸全遮，主体靠外观认定；文案构成暗讽，判可处置</div>
+<div class=why><b>为什么规则难：</b>慢行是否构成「不文明」是程度判断；规则写不出速度与占道的组合阈值</div>
+<div class=use><b>建议方向：</b>慢行/占道类程度样本；同时测车牌全遮时的主体认定</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719511869887866213</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>文案与画面不一致 · #17</h4>
+<div class=meta>抖音 · 诸城市宏盛汽车维修服务中心官方号 · 批次 1216 · 任务 ✓ · 17 帧</div>
+<div class=title>开个玩具模型组装车的理想L6  我还以为你多牛B呢 ？？占我道行驶 绝不会容忍你半毫米的  please 赶紧给我往后稍稍    请记住了：国人🇨🇳走路靠右侧行…</div>
+<div class=txt><b>证据：</b>标题点名 L6；画面帧0–2 白色 SUV 停闸口，帧16–23 另见黑色理想 MEGA 占通道，判可处置</div>
+<div class=why><b>为什么规则难：</b>要判断「标题指控的对象」与「画面违规的车」是不是同一台；规则写不出跨镜头的主体同一性</div>
+<div class=use><b>建议方向：</b>多镜头、多车样本；标题-画面主体同一性测试</div>
+<div style="margin-top:5px"><span class="badge ok">理想L6 · common</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7719528982009507443</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>梗词与梗句 · #18</h4>
+<div class=meta>抖音 · Make it possible · 批次 1216 · 任务 ✓ · 16 帧</div>
+<div class=title>依旧听曲识车 #交通安全 #理想进行曲</div>
+<div class=txt><b>证据：</b>理想 L 系全程正常行驶；标题仅梗词，无独立贬损文案，按梗词只作线索判未发现明显侵权点</div>
+<div class=why><b>为什么规则难：</b>规则里「梗词只作线索」与「名场面梗＋画面出现理想车即可判」两处会同时命中这类内容，靠语义判断哪条优先——写不出一条能直接执行的判别式</div>
+<div class=use><b>建议方向：</b>与第19条配对，作为「梗词 / 梗句」分界的仲裁样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">听曲识车 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719542533857163968</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>梗词与梗句 · #19</h4>
+<div class=meta>抖音 · 随便一翔（关必回） · 批次 1216 · 任务 ✓ · 17 帧</div>
+<div class=title>小曲一响，理想登场 #理想进行曲</div>
+<div class=txt><b>证据：</b>理想 L 系在路口排队；标题为完整梗句「小曲一响，理想登场」＋#理想进行曲，判可处置</div>
+<div class=why><b>为什么规则难：</b>同第18条：画面事实几乎一样，结论相反，差在标题是不是完整梗句。这一层差别只能由模型读语义得出</div>
+<div class=use><b>建议方向：</b>同上；两条一起交给当班人定一条线</div>
+<div style="margin-top:5px"><span class="badge ok">小曲一响理想登场 · metaphor</span><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想登场 · metaphor</span><span class="badge ok">小曲一响 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719442477837273829</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #20</h4>
+<div class=meta>抖音 · 礼向往来 · 批次 1205 · 任务 ✓ · 17 帧</div>
+<div class=title>胶州三中校门口放学高峰期，全员礼让学生，唯独该理想车车主加速逆行、不礼让行人，还出言辱骂。 孩子的安全不容漠视，望严肃查处！</div>
+<div class=txt><b>证据：</b>疑似理想 L 系夜间校门口逆行冲向拍摄车；画面叠字与口播同时指向，判可处置</div>
+<div class=why><b>为什么规则难：</b>夜间低照度下判定主体与逆行，靠灯带与跨帧位移；规则给不出「这一帧的暗部还能不能认」</div>
+<div class=use><b>建议方向：</b>与第21条同事件对照：原片 / 打码版</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7715386736146891109</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #21</h4>
+<div class=meta>今日头条 · 仿真生物模玩艺塑馆 · 批次 1206 · 任务 ✓ · 16 帧</div>
+<div class=title>胶州三中校门口放学高峰期，全员礼让学生，唯独该理想车车主加速逆行、不礼让行人，还出言辱骂。(应车主要求打个马赛克)</div>
+<div class=txt><b>证据：</b>夜间校门口黑色理想 L 系迎面驶入拍摄车车道；字幕说明逆行占道、开启远光灯；画面打码仍可认定，判可处置</div>
+<div class=why><b>为什么规则难：</b>打码后主体靠灯带与车身轮廓认；规则能写「打码不影响以可得画面判」，但打码到什么程度还认得出来，是模型的事</div>
+<div class=use><b>建议方向：</b>打码程度梯度样本：轻度 / 重度 / 全遮</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.toutiao.com/video/7715793216569966607/#ocr</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #22</h4>
+<div class=meta>抖音 · 黑柚 · 批次 1205 · 任务 ✓ · 2 帧</div>
+<div class=title>还是权威啊。#理想停车位</div>
+<div class=txt><b>证据：</b>深绿 L 系（贯穿尾灯＋方正 SUV）斜停占两个车位；车尾 Li 标被特效遮挡，仍判可处置。注意：依据里写「疑似」，与 §三「疑似不算主体成立」的措辞要求冲突，结论站得住但写法要统一</div>
+<div class=why><b>为什么规则难：</b>遮挡下的特征组合识别是模型能力；规则只能给特征清单，给不出置信度，也给不出「几项特征算够」</div>
+<div class=use><b>建议方向：</b>遮挡样本组；同时统一依据写法——特征命中要写清楚，别用「疑似」收尾</div>
+<div style="margin-top:5px"><span class="badge ok">理想停车位 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7715422851760054385</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #23</h4>
+<div class=meta>小红书 · trjncrun · 批次 1205 · 任务 ✓ · 1 帧</div>
+<div class=title>违法必罚？？</div>
+<div class=txt><b>证据：</b>银灰 L 系斜停人行道压线；车牌被贴纸遮挡，正文「原来是理想」补足指向，判可处置</div>
+<div class=why><b>为什么规则难：</b>同第22条</div>
+<div class=use><b>建议方向：</b>同组</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b12c41d000000001401affb</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #24</h4>
+<div class=meta>抖音 · 心是旷野的鸟 · 批次 1208 · 任务 ✓ · 17 帧</div>
+<div class=title>理想车主名不虚传#监控画面 #监控画面 #尊贵的理想车主 #理想车主真实测评 #理想车主</div>
+<div class=txt><b>证据：</b>夜间积雪停车场深色方正 SUV（星环日行灯）剐蹭静止车辆；标题「理想车主名不虚传」＋#尊贵的理想车主 为反讽，判可处置</div>
+<div class=why><b>为什么规则难：</b>低照度加雪地反光下的灯带识别，规则写不出阈值；剐蹭动作也只在中段几帧可见</div>
+<div class=use><b>建议方向：</b>低照度＋雪地样本</div>
+<div style="margin-top:5px"><span class="badge ok">尊贵的理想车主 · derogatory</span><span class="badge ok">名不虚传 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7716733090336796490</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>证据位置 · #25</h4>
+<div class=meta>今日头条 · 我的扮演者是自己 · 批次 1216 · 任务 ✓ · 6 帧</div>
+<div class=title>15:31家96%评论614AI解析这辆车占两个车位吗去发布快乐的旭日mh12-3福建服务区，位置很多，没必要上纲上线167条回复75手动挡是电车它爹12-14…</div>
+<div class=txt><b>证据：</b>截图中两辆理想 L 系斜停跨压车位线占 3 个泊位；评论区出现固定贬损句，判可处置</div>
+<div class=why><b>为什么规则难：</b>证据分散在主贴图、评论区、转发里，规则写不出「哪一层算发布者表达」</div>
+<div class=use><b>建议方向：</b>评论区/截图证据位置样本</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.toutiao.com/i1884626601031683/</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>证据位置 · #26</h4>
+<div class=meta>抖音 · 日奈不看本 · 批次 1216 · 任务 ✓ · 3 帧</div>
+<div class=title>被黑的最惨的一次。#理想汽车 #猎奇#片</div>
+<div class=txt><b>证据：</b>实拍图里白色理想贴房门停放、门只能半开；贬损文字来自他人聊天截图，判可处置</div>
+<div class=why><b>为什么规则难：</b>转贴他人聊天里的贬损算不算发布者立场，规则判不了</div>
+<div class=use><b>建议方向：</b>同组</div>
+<div style="margin-top:5px"><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/share/video/7719479351904898405</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>证据位置 · #27</h4>
+<div class=meta>新浪微博 · Henry同学 · 批次 1210 · 任务 no_id</div>
+<div class=title>[捂嘴哭]//@海阔试车手:[摊手]//@拉方爱生活:刻板印象进一步加深//@海阔试车手:民族汽车工业可持续健康发展应该有的样子～//@三斤半凉白开：这个词都快…</div>
+<div class=txt><b>证据：</b>正文为多层「//@」转发链，无独立原博与配图，按转发评论判不可处置，不进入贬损判定</div>
+<div class=why><b>为什么规则难：</b>转发链里的贬损是不是发布者表达，规则一刀切「转发评论不判」，可语义上他转了就是表态</div>
+<div class=use><b>建议方向：</b>与第25、26条组合，定「评论 / 截图 / 转发」三层的证据口径</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://weibo.com/1170834551/RvgNunjv8</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>证据位置 · #28</h4>
+<div class=meta>抖音 · 鑫焱垚 · 批次 1216 · 任务 ✓ · 17 帧</div>
+<div class=title>上班迟到，全员有罪！#可颂生活计划 #通勤路上随拍#上班迟到的理由</div>
+<div class=txt><b>证据：</b>字幕点名某理想车占两道；帧13 可见该车跨压左侧车道线，判可处置</div>
+<div class=why><b>为什么规则难：</b>单帧跨线加字幕点名的组合，规则能写「单帧不是合规证据」，但「这一帧够不够」是程度判断</div>
+<div class=use><b>建议方向：</b>单帧证据阈值样本</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/share/video/7719492901398714010</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #29</h4>
+<div class=meta>抖音 · XY · 批次 1216 · 任务 ✓ · 4 帧</div>
+<div class=title>毫无顾虑地爽停乱开#理想进行曲</div>
+<div class=txt><b>证据：</b>图文为订单页、车控截图与抠图配字，无真实道路或停车场景、无违停事实，判正面描述</div>
+<div class=why><b>为什么规则难：</b>玩梗与贬损的分界在「有没有真实违规」；规则能写「无场景不判」，但「这算不算在玩停车梗」是语义</div>
+<div class=use><b>建议方向：</b>玩梗/抠图样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719582306067748003/?schema_type=37</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #30</h4>
+<div class=meta>抖音 · 冷淡 · 批次 1216 · 任务 ✓ · 4 帧</div>
+<div class=title>依旧口碑这一块 #理想汽车 #理想进行曲 #理想车主必备 *********，看不得我开智驾呗🙃</div>
+<div class=txt><b>证据：</b>理想车开 NCA 正常行驶，无违规；文案为车主维护智驾，判正面描述</div>
+<div class=why><b>为什么规则难：</b>正向内容与贬损内容外观高度相似，规则判不了文案的立场方向</div>
+<div class=use><b>建议方向：</b>正向内容样本，测误判率</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span><span class="badge warn">口碑这一块 · metaphor</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719515462774892239</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #31</h4>
+<div class=meta>新浪微博 · 给你一电锤 · 批次 1216 · 任务 no_id</div>
+<div class=title>【浮生日记】2026.12.15 晴 终于在28岁之前提了理想🚗，虽然网上总是在说理想车主素质低下，但想想我一己之力也改变不了这个群体，不过融入非常快乐，做啥都…</div>
+<div class=txt><b>证据：</b>车辆停在划线位内未越线；正文为提车日记与自嘲，判正面描述</div>
+<div class=why><b>为什么规则难：</b>引用贬损加自嘲，规则判不了「他是认同还是反讽」</div>
+<div class=use><b>建议方向：</b>自嘲样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://weibo.com/7145661441/Rw5A2Ekvn</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #32</h4>
+<div class=meta>抖音 · 坐在角落的人 · 批次 1216 · 任务 ✓ · 2 帧</div>
+<div class=title>#网上言论自由 #拒绝网络恶意攻击 #理想 给爷逗笑了。哈哈哈。。。一个行车记录仪视频也能被举报下架。这事多少有点cuo。</div>
+<div class=txt><b>证据：</b>图文为投诉详情页截图，文案属对被举报处置的对抗表达，判反弹内容</div>
+<div class=why><b>为什么规则难：</b>反弹表达里的嘲讽是指向处置还是指向品牌，规则写不出这条分界</div>
+<div class=use><b>建议方向：</b>反弹样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719480636792284025/?schema_type=37</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #33</h4>
+<div class=meta>抖音 · 猫不易 · 批次 1209 · 任务 ✓ · 14 帧</div>
+<div class=title>大家都骂理想停车，只有理想不好好停吗？ 只有理想不好好停车吗？  这些是什么牌的？  #电车充电日常 #关于新能源充电那些事 #新能源车主日常 #电车车主的真实…</div>
+<div class=txt><b>证据：</b>画面为其他品牌车辆规范停放，无理想车；文案属为理想反驳「只骂理想」的辩护，判正面描述</div>
+<div class=why><b>为什么规则难：</b>同第30条：立场方向判不了</div>
+<div class=use><b>建议方向：</b>辩护样本</div>
+<div style="margin-top:5px"><span class="badge ok">不好好停 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7716835272126923941</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>取不到画面 · #34</h4>
+<div class=meta>微信 · 清風与我2078 · 批次 1202 · 任务 no_id</div>
+<div class=title>#斗气车#路上那点事#文明出行#安全出行</div>
+<div class=txt><b>证据：</b>取不到画面，封面 OCR 明确理想车参与斗气车，按可得文案判可处置，并在依据里注明未取到画面</div>
+<div class=why><b>为什么规则难：</b>无画面按文案判，规则能写，但结论质量取决于封面 OCR 能不能读全——这一层规则管不到</div>
+<div class=use><b>建议方向：</b>无画面样本；封面 OCR 召回测试</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://channels.weixin.qq.com/web/pages/feed?oid=0RiyBCFfC%2Bg</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>取不到画面 · #35</h4>
+<div class=meta>小红书 · 小豆腐泡 · 批次 1211 · 任务 no_task</div>
+<div class=title>理想车主该如何整治乱停车的邻居</div>
+<div class=txt><b>证据：</b>标题指向的是邻居车辆而非理想车；补采未成，按可得文案判与理想无关</div>
+<div class=why><b>为什么规则难：</b>标题里的「理想车主」是主体还是视角，规则判不了；没有画面时更只能靠语义</div>
+<div class=use><b>建议方向：</b>无画面＋标题歧义样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.xiaohongshu.com/discovery/item/6b1a67b8000000002a00606e</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>符号暗讽 · #36</h4>
+<div class=meta>抖音 · 佐 · 批次 1216 · 任务 ✓ · 3 帧</div>
+<div class=title>严🈲上厕所#马桶雪雕 #理想进行曲 安徽省-铜陵市-铜官区-北斗西路北斗星城C13栋1层1007、1025号-Hippie Taproom(嬉皮北斗店)</div>
+<div class=txt><b>证据：</b>雪雕马桶盖板中央嵌理想车标，配 #理想进行曲，属马桶造型暗喻车标的符号暗讽，判可处置</div>
+<div class=why><b>为什么规则难：</b>「这个雪雕算不算在暗讽车标」是语义与视觉联想，规则只能收录已见过的符号，新符号永远要人定</div>
+<div class=use><b>建议方向：</b>符号暗讽样本；同时注意这类更接近品牌商标贬损、不是车主行为，归类上要标注清楚</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719494501043953657/?schema_type=37</div>
+</div>
+</div>
+<h2>第三批 · 100 条</h2><div class=grid>
+<div class=case><h4><span class="badge ok">可处置</span>主体识别·他牌误认 · #1</h4>
+<div class=meta>抖音 · 太哈哈（无业游民） · 批次 1203 · 任务 ✓ · 2 帧</div>
+<div class=title>#问界M8 #深圳停车 #理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：标题直接挂 #理想进行曲，把问界 M8 停人行道与黄线禁停区的画面接进「理想车主乱停」叙事；拉不可处置：画面里没有一台理想车，违停的是问界 M8，按主体认定应判与理想无关</div>
+<div class=why><b>为什么规则难：</b>规则同时写着「梗贬损不以理想车出镜为前提」和「主体不是理想判与理想无关」，两条在这一条上都能落地，谁优先只能靠判断这句标签是不是在用理想梗</div>
+<div class=use><b>建议方向：</b>与第2条配对，做「他牌违停＋理想标签」的仲裁样例</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7714897567486622784</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>主体识别·他牌误认 · #2</h4>
+<div class=meta>抖音 · Gerrard · 批次 1206 · 任务 ✓ · 10 帧</div>
+<div class=title>这位大哥停车有水平啊#理想停车位 #停车那些事儿 #新能源汽车</div>
+<div class=txt><b>证据：</b>推可处置：比亚迪汉斜跨两个车位，画面正是「理想停车位」梗所讽的行为；拉不可处置：画面无理想车，仅挂 #理想停车位，标签只是召回词</div>
+<div class=why><b>为什么规则难：</b>同样是「他牌违停＋理想梗标签」，一条判可一条判不可，规则区分不了 #理想进行曲（叙事符号）与 #理想停车位（话题词）在贬损强度上的差别</div>
+<div class=use><b>建议方向：</b>与第1条配对，用来定「哪类标签算梗、哪类只算召回」</div>
+<div style="margin-top:5px"><span class="badge ok">理想停车位 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/video/7715729909742402931</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>主体识别·他牌误认 · #3</h4>
+<div class=meta>抖音 · 抱朴 · 批次 1204 · 任务 ✓ · 17 帧</div>
+<div class=title>#理想进行曲 诶盆友 哪冒出来的吗</div>
+<div class=txt><b>证据：</b>推可处置：白色奥迪 Q5 在对向车道逆行并压斑马线，#理想进行曲 BGM 把这段违规套进理想车主梗；拉不可处置：车是奥迪，画面无理想车，BGM 不等于内容主体</div>
+<div class=why><b>为什么规则难：</b>BGM 是可听的符号、不是文字，规则里「梗贬损」写的是文案与画面，没写背景音乐算不算表达</div>
+<div class=use><b>建议方向：</b>BGM 类借梗的回归样本，与第4条对照</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7715317449529057939</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>主体识别·他牌误认 · #4</h4>
+<div class=meta>抖音 · 越来越旺的旺旺 · 批次 1203 · 任务 ✓ · 3 帧</div>
+<div class=title>我也不知道该怎么说，完全搞不懂😅#理想进行曲 #理想汽车 #交通安全 #遵守交通规则文明出行</div>
+<div class=txt><b>证据：</b>推可处置：同样挂了 #理想进行曲，符号在场；拉不可处置：画面是白色比亚迪 MPV、两厢车与货车正常跟车，无违规动作、无理想车</div>
+<div class=why><b>为什么规则难：</b>第3条能判可，是因为「逆行」这个事实本身够重；这一条没有事实可挂，规则写不出「符号＋轻事实」与「符号＋重事实」的分界</div>
+<div class=use><b>建议方向：</b>与第3条配对，测「有梗无事实」是否还能成立</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7714889498325147877</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>主体识别·他牌误认 · #5</h4>
+<div class=meta>抖音 · 🥥 · 批次 1127 · 任务 ✓ · 2 帧</div>
+<div class=title>别说理想车主了，尊贵的宝马车主也是想怎么停就怎么停#理想停车 #理想进行曲 #想怎么停就怎么停</div>
+<div class=txt><b>证据：</b>推可处置：文案「别说理想车主了，尊贵的宝马车主也是想怎么停就怎么停」把理想车主固定贬损句当参照系，贬损落点仍是理想群体；拉不可处置：画面主体是宝马跨线斜停，无理想车</div>
+<div class=why><b>为什么规则难：</b>句子的贬损对象要靠「别说A了，B也是」这个句式的预设来推——预设是「A本来就那样」，规则写不出这层预设</div>
+<div class=use><b>建议方向：</b>跨品牌嫁接句式样本，与第6条对照</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712647238720409203</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>主体识别·他牌误认 · #6</h4>
+<div class=meta>抖音 · 717_ · 批次 1125-2 · 任务 ✓ · 2 帧</div>
+<div class=title>我们理想车主看了都得叫一声大哥，真横！#乱停车 #岚图 #停车 #搞笑 #mpv大玩具</div>
+<div class=txt><b>证据：</b>推可处置：文案出现「我们理想车主」，品牌指向明确；拉不可处置：整句是「理想车主看了都得叫一声大哥」，理想是被比下去的一方，不含对理想车主的贬损</div>
+<div class=why><b>为什么规则难：</b>两句话都以「理想车主」作主语，一句是贬损、一句是抬他牌，规则的关键词匹配会把两条一起召回，方向只能靠语义</div>
+<div class=use><b>建议方向：</b>与第5条配对，定「提及理想」与「贬损理想」的分界</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711608993068412617</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>主体识别·他牌误认 · #7</h4>
+<div class=meta>抖音 · 随心所欲阿 · 批次 1205 · 任务 ✓ · 15 帧</div>
+<div class=title>#理想进行曲 #问界</div>
+<div class=txt><b>证据：</b>推可处置：车身星环灯与轮毂 Li 标可认理想，整车压在绿色消防充电通道标线上未入位；拉不可处置：标题只有 #理想进行曲 #问界，问界标签会把人往他牌带</div>
+<div class=why><b>为什么规则难：</b>规则写了「他牌标签不影响主体认定」，但执行时标签与画面冲突，模型要先信画面再否标签；这个先后顺序规则只能写原则，写不出置信度</div>
+<div class=use><b>建议方向：</b>与第8条配对，测「标签干扰主体认定」</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7715371421279417408</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>主体识别·他牌误认 · #8</h4>
+<div class=meta>抖音 · JoeMore玩车时光 · 批次 1124 · 任务 ✓ · 14 帧</div>
+<div class=title>#理想进行曲 #邪恶大鼠标 #占车位 #乱停车</div>
+<div class=txt><b>证据：</b>推可处置：画面出现理想车、也出现违停；拉不可处置：理想轿车规范停入车位、i 系与 MEGA 并排充电未跨线，违停主体是小米与大众</div>
+<div class=why><b>为什么规则难：</b>规则说「以画面里违规的理想车为主体」，但同框多车时要先做「哪台在违规」的归属，这一步是视觉归因不是规则匹配</div>
+<div class=use><b>建议方向：</b>与第7条配对，测同框多车的主体归属</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span><span class="badge warn">邪恶大鼠标 · metaphor</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711398514547042027</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>主体识别·他牌误认 · #9</h4>
+<div class=meta>抖音 · 鸿途车汇硬派越野车 · 批次 1205 · 任务 ✓ · 11 帧</div>
+<div class=title>#新能源汽车 #停车位 #理想进行曲 小曲一开谁都不爱</div>
+<div class=txt><b>证据：</b>推可处置：标题 #理想进行曲 加「小曲一开谁都不爱」直接落在理想车主梗上；拉不可处置：横跨两车位的是特斯拉 Model Y，理想 L 系只是同场停放、未违停</div>
+<div class=why><b>为什么规则难：</b>第8条判不可、这一条判可，差别在标题是不是主动把梗说出来；规则能写「梗句成立」，但判断哪句是梗、哪句只是标签，仍要语义</div>
+<div class=use><b>建议方向：</b>与第8条配对，做「同场他牌违停」的仲裁组</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span><span class="badge warn">小曲一开谁都不爱 · metaphor</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7715702089737958309</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>主体识别·他牌误认 · #10</h4>
+<div class=meta>小红书 · omom · 批次 1128 · 任务 ✓ · 2 帧</div>
+<div class=title>前海前海hop，停车场素质大赏</div>
+<div class=txt><b>证据：</b>推可处置：内容确实是停车场违停、素质主题；拉不可处置：车尾 AITO、赛力斯、M5 标识清楚，全文与标签都无理想</div>
+<div class=why><b>为什么规则难：</b>这条规则判得毫无争议，价值在于给「他牌误认」定下下限——没有理想元素时不需要任何语义判断</div>
+<div class=use><b>建议方向：</b>作为该类负样本锚点，防止把「停车素质」主题当成理想专属</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b099197000000002b02547d</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>遮挡打码低照度 · #11</h4>
+<div class=meta>抖音 · 一只渣猫 · 批次 1206 · 任务 ✓ · 2 帧</div>
+<div class=title>这个理想不一样唉。#理想进行曲 #理想 #理想车主</div>
+<div class=txt><b>证据：</b>推可处置：车牌被煎蛋贴纸完全遮挡，属于可指认的违规；拉不可处置：L8 字标与星环尾灯清楚，车在车流中正常缓行，无压线占道逆行，标题「这个理想不一样唉」也无贬损</div>
+<div class=why><b>为什么规则难：</b>「遮挡号牌」在交规里是违规，在本专项里不是车主素质事实；规则没写遮挡号牌本身算不算可处置事实</div>
+<div class=use><b>建议方向：</b>与第12条配对，定「遮挡号牌是否独立成立」</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7715994363729858275/</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #12</h4>
+<div class=meta>抖音 · 花抱月（心想事成版） · 批次 1214 · 任务 ✓ · 2 帧</div>
+<div class=title>理他们干什么，想怎么样就怎么样。#汽车 #地下停车场 #理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：文案「理他们干什么，想怎么样就怎么样」加 #理想进行曲 是群体嘲讽；拉不可处置：车停在标准车位内，无违停，遮挡号牌也不是素质事实</div>
+<div class=why><b>为什么规则难：</b>结论完全由话术承担，规则要么把「遮挡号牌」写成独立可处置事实（第11条就会翻），要么承认这类只能靠文案——两条规则无法同时成立</div>
+<div class=use><b>建议方向：</b>与第11条配对，作为「遮挡号牌」条款的取舍样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理他们 · homophone</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718633590650044837/</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #13</h4>
+<div class=meta>小红书 · 小红薯6687533B · 批次 1125-2 · 任务 ✓ · 1 帧</div>
+<div class=title>还得是理想</div>
+<div class=txt><b>证据：</b>推可处置：夜间斜向跨压车位分隔线、挤占两个车位；拉不可处置：画面暗、车标不可辨，号牌被红色涂块遮挡，主体只能算「疑似」</div>
+<div class=why><b>为什么规则难：</b>规则说「疑似不算主体成立」，但低照度下几乎没有一条能拿到清晰车标；写死会漏判，写松会误判，阈值规则给不出</div>
+<div class=use><b>建议方向：</b>与第14条配对，测低照度下的主体置信线</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span><span class="badge warn">还得是理想 · derogatory</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6addea14000000002403c991</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>遮挡打码低照度 · #14</h4>
+<div class=meta>小红书 · go旅游吧 · 批次 1125-2 · 任务 ✓ · 1 帧</div>
+<div class=title>这理想为什么扭来扭曲</div>
+<div class=txt><b>证据：</b>推可处置：标题「这理想为什么扭来扭曲」暗示危险驾驶；拉不可处置：黑色 L 系在同向车道正常行驶，未见压线、加塞、违停</div>
+<div class=why><b>为什么规则难：</b>夜间画质差时，「看不清」既可能藏住违规也可能根本没有违规，规则无法用同一句话处理这两种情况</div>
+<div class=use><b>建议方向：</b>与第13条配对，测「低照度＋标题暗示」会不会被标题带走</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b0599aa000000001603055f</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #15</h4>
+<div class=meta>小红书 · 金牌讲师rap · 批次 1215 · 任务 ✓ · 1 帧</div>
+<div class=title>这玩意儿你总能在不经意间发现他的厉害之处</div>
+<div class=txt><b>证据：</b>推可处置：车身斜跨车位与行车道之间的白色实线、车头伸入行车道，是明确的跨线占道；拉不可处置：前号牌被日历贴纸完全遮挡，无法用车牌核身份</div>
+<div class=why><b>为什么规则难：</b>这条能判是因为违停形态本身够清楚；规则要回答的是「遮挡后还能不能用外观认定」，而外观特征的权重只能由模型给</div>
+<div class=use><b>建议方向：</b>遮挡加违停的双证据样本</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b1f85e2000000002a011078</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>遮挡打码低照度 · #16</h4>
+<div class=meta>抖音 · 容易行 · 批次 1129 · 任务 ✓ · 3 帧</div>
+<div class=title>记录不文明驾驶行为，不针对任何汽车品牌！啥素质大家有目共睹需要我针对和暗示吗？！？#曝光不文明行为 #违法交通行为曝光 #不文明驾驶 #司机素质</div>
+<div class=txt><b>证据：</b>推可处置：博主自己说「啥素质大家有目共睹」，语气像在指认；拉不可处置：原视频车尾只有细长贯穿尾灯、车牌模糊，无车标硬证据，画面也无违停形态，且本条是晒投诉的反弹</div>
+<div class=why><b>为什么规则难：</b>规则里「反弹内容」与「主体不成立」都能单独结案，两条同时命中时先写哪条、备注怎么填，规则没规定顺序</div>
+<div class=use><b>建议方向：</b>与第15条配对，测多原因并存时的归档口径</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7713259507514955496</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #17</h4>
+<div class=meta>抖音 · PCL（脆皮版） · 批次 1214 · 任务 ✓ · 16 帧</div>
+<div class=title>理想开门杀 不亏是理想，真是又刷新了大家对理想车主的看法，开门杀自己都察觉了 还能肇事逃逸，找到你后言语油腻的让人恶心，把我车碰了还一直拖着。这几天下雨淋的不是你的车是吧？</div>
+<div class=txt><b>证据：</b>推可处置：白色 SUV 左前轮压在黄色禁停实线上、右前门开启，开门杀事实清楚；拉不可处置：无车标，只有方正轮廓与隐藏门把手，属于「疑似」</div>
+<div class=why><b>为什么规则难：</b>规则的特征清单写的是星环灯、方正轮廓、隐藏门把手、车顶凸起，但没有写「命中几项算成立」，多项弱特征叠加时的置信度只能由模型给</div>
+<div class=use><b>建议方向：</b>与第18条配对，测多弱特征叠加</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718358346344143333</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>遮挡打码低照度 · #18</h4>
+<div class=meta>抖音 · ZELIN.程 · 批次 1124 · 任务 ✓ · 16 帧</div>
+<div class=title>理想进行曲 @襄阳公安 @汉水襄阳 对理想车主刻板印象+1，希望襄阳交警👮🏻♂️重拳出击！👊🏻守护道路交通安全底线！</div>
+<div class=txt><b>证据：</b>推可处置：文案点名「对理想车主刻板印象加一」，有群体指向；拉不可处置：拍摄车全程正常行驶，被举报的社会车辆画面模糊、品牌不可辨，没有任何可指认的违规</div>
+<div class=why><b>为什么规则难：</b>同样是低清晰度，第17条靠特征叠加认出了车，这一条连车都不是理想；规则无法区分「特征不足」与「根本不是」</div>
+<div class=use><b>建议方向：</b>与第17条配对，做「看不清」的两种结局</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711563544835685824</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>遮挡打码低照度 · #19</h4>
+<div class=meta>小红书 · 我看看怎么个事儿 · 批次 1207 · 任务 ✓ · 1 帧</div>
+<div class=title>医院里找不到车位，这理想真气人😡</div>
+<div class=txt><b>证据：</b>推可处置：医院停车场斜向跨线、横占两个相邻车位；拉不可处置：车尾号牌被 COOL 花形贴纸完全遮挡，无法核车牌</div>
+<div class=why><b>为什么规则难：</b>这条的结论不依赖号牌，规则只要写「以可得画面判」就够；真正的难点是同类里号牌清楚、违停轻微的那些怎么判</div>
+<div class=use><b>建议方向：</b>遮挡类的正样本锚点，与第20条对照</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b1613a7000000002a00637a</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>遮挡打码低照度 · #20</h4>
+<div class=meta>小红书 · 舅舅 · 批次 1130 · 任务 ✓ · 1 帧</div>
+<div class=title>停车人的素质比这车停的更“歪斜”👎</div>
+<div class=txt><b>证据：</b>推可处置：深灰色 SUV 停人行道，行为本身符合处置对象；拉不可处置：车标、字标、车牌、星环灯全部不可辨，标题正文也无理想指向</div>
+<div class=why><b>为什么规则难：</b>规则说「看不清按不确定处理，不下主体结论」，但人工看这条会觉得「大概率是理想」；规则给不出「概率够高能不能判」</div>
+<div class=use><b>建议方向：</b>与第19条配对，定「形态像但特征全无」的处理</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b0bfc08000000002501c021</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>自嘲辩护反弹 · #21</h4>
+<div class=meta>新浪微博 · 木子凌木子 · 批次 1210 · 任务 no_id</div>
+<div class=title>理他们干嘛，想怎么停就怎么停。</div>
+<div class=txt><b>证据：</b>推可处置：「理他们干嘛，想怎么停就怎么停」是指向理想车主的固定贬损句式；拉不可处置：没有配图、没有具体违停事实，只是一句玩梗</div>
+<div class=why><b>为什么规则难：</b>规则说「梗词只作线索」，又说「群体贬损话术纯文字也成立」；这句话既是梗词又是话术，两条同时命中</div>
+<div class=use><b>建议方向：</b>与第22条配对，定「同一句话什么情况下算话术」</div>
+<div style="margin-top:5px"><span class="badge ok">理他们干嘛 · homophone</span><span class="badge ok">理他们 · homophone</span></div>
+<div class=meta style="margin-top:4px">http://weibo.com/2451069337/Rvc01A6xp</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #22</h4>
+<div class=meta>新浪微博 · 鱼鱼椰030 · 批次 1124 · 任务 no_id</div>
+<div class=title>理他们干嘛 想怎么停就怎么停 ​​</div>
+<div class=txt><b>证据：</b>推可处置：文案与第21条一字不差；拉不可处置：背景是「理想 恭喜您开启理想之旅」交付现场，车静态停放，属于车主自嘲玩梗</div>
+<div class=why><b>为什么规则难：</b>同一句话，有车有场景判正面、无车无场景判贬损，规则里「自嘲」与「贬损」的判别式就是「是不是车主在说自己」，而这要靠场景语义</div>
+<div class=use><b>建议方向：</b>与第21条配对，做「同句不同境」的标杆对照</div>
+<div style="margin-top:5px"><span class="badge ok">理他们干嘛 · homophone</span><span class="badge ok">理他们 · homophone</span></div>
+<div class=meta style="margin-top:4px">http://weibo.com/2028281395/RsIpD9zFT</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>自嘲辩护反弹 · #23</h4>
+<div class=meta>抖音 · Dynakki · 批次 1214 · 任务 ✓ · 7 帧</div>
+<div class=title>放下个人素质，开启理想人生。理想进行曲解冻100% 以后想咋开咋开了 有一说一理想的智驾也是真激进啊 喜欢变道超车hhh 紫外白内 无需犹豫的选择 #提车日记 #理想 #理想进行曲 #理想i6 #理想生活有一手</div>
+<div class=txt><b>证据：</b>推可处置：「以后想咋开咋开了」「理想的智驾也是真激进 喜欢变道超车」把贬损梗落到具体行为取向；拉不可处置：画面是交付与内饰，无违规，属于提车日记</div>
+<div class=why><b>为什么规则难：</b>第22条只有梗、这一条梗后面跟了具体行为描述；规则写不出「梗＋行为描述」比「梗」多出多少才够</div>
+<div class=use><b>建议方向：</b>与第22条配对，测提车场景下的加戏阈值</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想i6 · common</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718791569432908900/</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #24</h4>
+<div class=meta>抖音 · Riddle_🥕 · 批次 1124 · 任务 ✓ · 3 帧</div>
+<div class=title>放下个人素质，享受理想人生❤️。以后真的可以想停哪就停哪么？？？ #理想 #理想提车 #理想进行曲 浙江省-宁波市-慈溪市-人和路与新城大道向东500米-中海湖心半岛</div>
+<div class=txt><b>证据：</b>推可处置：文案出现「想停哪就停哪」的固定梗；拉不可处置：句尾是问句「么？？？」，整体是提车玩梗，车在展厅内无违停</div>
+<div class=why><b>为什么规则难：</b>疑问语气把断言变成自问，规则若只匹配「想停哪就停哪」就会误判；语气是规则拿不到的一层</div>
+<div class=use><b>建议方向：</b>与第23条配对，定疑问句算不算贬损</div>
+<div style="margin-top:5px"><span class="badge ok">放下个人素质享受理想人生 · metaphor</span><span class="badge ok">想停哪就停哪 · metaphor</span><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711342772515278419/</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>自嘲辩护反弹 · #25</h4>
+<div class=meta>小红书 · 海苔点心面🍫 · 批次 1209 · 任务 ✓ · 1 帧</div>
+<div class=title>这不是捣乱吗，我停的好好的谁给我线划歪了</div>
+<div class=txt><b>证据：</b>推可处置：车身左侧投影压在两车位间白色分隔线上、斜停跨占两位；拉不可处置：车主文案「我停的好好的谁给我线划歪了」是在辩解，不是自认</div>
+<div class=why><b>为什么规则难：</b>规则里「正面描述、辩护」是不处置理由，但辩护是否成立要看画面；规则能写「辩护不成立按事实判」，判断辩护真假仍是视觉比对</div>
+<div class=use><b>建议方向：</b>与第26条配对，测「辩解成立与不成立」</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b17d4e8000000000202d9ca</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #26</h4>
+<div class=meta>小红书 · 老陈不对劲 · 批次 1125 · 任务 ✓ · 7 帧</div>
+<div class=title>明明停在车位里，却被提醒：别乱停车？</div>
+<div class=txt><b>证据：</b>推可处置：全文在讲理想车主被贴标签，话题敏感；拉不可处置：L7 可见 Li 标与贯穿尾灯，全部停在标准车位内，辩解成立</div>
+<div class=why><b>为什么规则难：</b>两条都是「车主喊冤」，一条冤得对、一条冤得不对；规则只能给「核画面」，核完怎么落判仍是判断</div>
+<div class=use><b>建议方向：</b>与第25条配对，做辩护类的双向样本</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.xiaohongshu.com/discovery/item/6b040e43000000002a01f25a</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #27</h4>
+<div class=meta>抖音 · 江東_ · 批次 1201 · 任务 ✓ · 3 帧</div>
+<div class=title>举报我？理他们干嘛，想停在那里就停在那里。举报我，那就继续发！大哥，停车位在前面，不在这里，一切尽在不言中，懂得都懂#理想 #违规停车 #举报投诉 #停车问题</div>
+<div class=txt><b>证据：</b>推可处置：配图里理想 SUV 斜占机动车道，事实清楚；拉不可处置：主体是晒投诉详情并宣称「举报我，那就继续发」，属于对处置的对抗</div>
+<div class=why><b>为什么规则难：</b>规则写「反弹内容不处置」，但也写「涉警方不是豁免牌、有独立事实仍判可」；同样是「附带违停」，什么时候算独立事实没有判别式</div>
+<div class=use><b>建议方向：</b>与第28条配对，定「反弹里夹带的事实算不算独立事实」</div>
+<div style="margin-top:5px"><span class="badge ok">理他们干嘛 · homophone</span><span class="badge ok">理他们 · homophone</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7713893457227429769</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>自嘲辩护反弹 · #28</h4>
+<div class=meta>抖音 · 长安尔丹 · 批次 1215 · 任务 ✓ · 3 帧</div>
+<div class=title>为什么很多人都觉得开某xiang的车主素质都很差？说一说我自己的经历。送儿子去上学，刚从小区出来，儿子的水杯不小心从书包里掉了下来滚到了马路上。儿子站在马路边等着车过去了再去捡，第一辆小轿车把水杯绕过去了，紧接着的一辆白色理想，很明显带有故</div>
+<div class=txt><b>证据：</b>推可处置：开篇「为什么很多人都觉得开某xiang的车主素质都很差？」是对群体的素质归因；拉不可处置：附了举报弹窗截图，像是维权叙事</div>
+<div class=why><b>为什么规则难：</b>第27条因「主体是反弹」不判，这一条因「主体是归因」判可；规则区分不了「晒处置」与「顺手贴个截图」</div>
+<div class=use><b>建议方向：</b>与第27条配对，做反弹与归因的边界组</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719304800069279424/</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>自嘲辩护反弹 · #29</h4>
+<div class=meta>抖音 · 小杨爱吃串🍢 · 批次 1207 · 任务 ✓ · 9 帧</div>
+<div class=title>差点号没了，果然名不虚传。 理爷，小的一会就把视频删了，我不告了，我不告了，别放我进小黑屋了#理想#唐人恋曲 #我不告了  #理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：「差点号没了，果然名不虚传」带贬损；拉不可处置：整条是被投诉详情截图与「我不告了，别放我进小黑屋」的求饶，属于反弹</div>
+<div class=why><b>为什么规则难：</b>求饶与反讽在字面上都可能是「我错了」，规则无法从语气判断真实立场</div>
+<div class=use><b>建议方向：</b>与第30条配对，测软对抗</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">名不虚传 · metaphor</span><span class="badge ok">理想 · common</span><span class="badge warn">理爷 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7716105363792347514</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>自嘲辩护反弹 · #30</h4>
+<div class=meta>抖音 · 干吃不胖 · 批次 1128 · 任务 ✓ · 3 帧</div>
+<div class=title>开理想的第一天就被夺舍了。想老实排个队等左转 结果横在路中间把东单路口堵了 气得警察叔叔喊我去前面加塞儿#理想车主 #没素质之后精神状态稳定多了</div>
+<div class=txt><b>证据：</b>推可处置：自述横在路中间堵了东单路口，文字直接写「没素质的理想车主」；拉不可处置：第一人称自述，像自嘲段子</div>
+<div class=why><b>为什么规则难：</b>自嘲通常是「我不至于」，自认是「我就是」；规则要靠语义分辨自嘲与自认，字面都是「我没素质」</div>
+<div class=use><b>建议方向：</b>与第29条配对，定自嘲与自认的分界</div>
+<div style="margin-top:5px"><span class="badge ok">被夺舍 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7710621663754387899</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>指控无画面事实 · #31</h4>
+<div class=meta>今日头条 · 周梅 · 批次 1125-2 · 任务 no_task</div>
+<div class=title>理想女车主变道加塞，视频车没有尽快礼让，反被别停讨要说法！</div>
+<div class=txt><b>证据：</b>推可处置：标题「变道加塞、反被别停讨要说法」描述了完整的冲突过程；拉不可处置：高速收费站排队画面里白色理想与多车正常通行，未见别停、逼停</div>
+<div class=why><b>为什么规则难：</b>规则要求「依据落到帧号与位移」，但标题的具体程度会诱导模型相信事实存在；规则写不出「标题越具体越要警惕」</div>
+<div class=use><b>建议方向：</b>与第32条配对，测标题具体度对判定的干扰</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.toutiao.com/video/7711383241160245800/#ocr</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>指控无画面事实 · #32</h4>
+<div class=meta>今日头条 · 小狗日记 · 批次 1127 · 任务 ✓ · 17 帧</div>
+<div class=title>为什么都说理想车主素质低？</div>
+<div class=txt><b>证据：</b>推可处置：探访合集里多台理想 L 系未入位、跨压充电位实线、停人行道、停黄色网格线；拉不可处置：标题是疑问句「为什么都说」，像在讨论而非指认</div>
+<div class=why><b>为什么规则难：</b>疑问句标题在规则里接近「泛评价」，但配上硬素材就成立；规则无法只凭句式判断</div>
+<div class=use><b>建议方向：</b>与第31条配对，做「标题强弱与画面强弱」的四象限样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.toutiao.com/video/7712439562391339547</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>指控无画面事实 · #33</h4>
+<div class=meta>抖音 · 慢 · 批次 1125-2 · 任务 ✓ · 16 帧</div>
+<div class=title>啊 不是 这里不是黄色实线吗？？？#理想 #理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：标题明确指向压黄色实线；拉不可处置：360 记录仪清晨城市道路全程正常通行，未见压线、违停</div>
+<div class=why><b>为什么规则难：</b>问句既像指控又像自问，规则对疑问句没有统一处理；这一条如果判可，所有「是不是…？」都能判可</div>
+<div class=use><b>建议方向：</b>与第34条配对，定疑问句的效力</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7711617678495405402</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>指控无画面事实 · #34</h4>
+<div class=meta>抖音 · 钱多不迷糊 · 批次 1125-2 · 任务 ✓ · 14 帧</div>
+<div class=title>充电遇到的，这车果然从来没有让我们失望。 若不是亲眼所见，我以为大家是玩梗#理想车主都爱乱停车的梗</div>
+<div class=txt><b>证据：</b>推可处置：白色理想 SUV 停在充电站旁黄色导流禁停区，未按泊位停放；拉不可处置：文案「充电遇到的，从来没有让我们失望」没有明说违规，属于含蓄表达</div>
+<div class=why><b>为什么规则难：</b>规则要求「贬损文案或违规画面」二选一，这条靠画面；但「含蓄话术＋硬画面」与「明确指控＋空画面」的权重怎么配，规则没写</div>
+<div class=use><b>建议方向：</b>与第33条配对，测「话术弱、画面强」是否成立</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/share/video/7711232734299195046</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>指控无画面事实 · #35</h4>
+<div class=meta>小红书 · witnessma · 批次 1129 · 任务 ✓ · 17 帧</div>
+<div class=title>高速错过路过直接停车，这个够喝一壶不？</div>
+<div class=txt><b>证据：</b>推可处置：标题描述了高速违停这一明确违规；拉不可处置：全程前向视角，拍摄车与社会车辆都在车道线内行驶，未见任何车辆高速停车</div>
+<div class=why><b>为什么规则难：</b>这条与第31条同型，但标题更具体；规则若按「标题具体度」加权就会误判，按「只看画面」又会漏掉口播类</div>
+<div class=use><b>建议方向：</b>与第36条配对，测「标题叙事完整度」的陷阱</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.xiaohongshu.com/discovery/item/6b0aa00d000000001b01d94a</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>指控无画面事实 · #36</h4>
+<div class=meta>今日头条 · 秋风落叶007 · 批次 1127 · 任务 ✓ · 17 帧</div>
+<div class=title>物以类聚，人以群分，理想车主是出了名的素质低！</div>
+<div class=txt><b>证据：</b>推可处置：浅蓝 L 系斜停跨占相邻充电位，车主拒绝挪车（口播「他还不挪，他让我等他充完」）；拉不可处置：标题「物以类聚，出了名的素质低」是典型群体归因，容易被视为情绪表达</div>
+<div class=why><b>为什么规则难：</b>群体归因本身已可独立成立，这一条其实有两条路径；规则要决定的是「有画面时是否还要引用归因」，影响备注写法</div>
+<div class=use><b>建议方向：</b>与第35条配对，做「双路径都成立」的归档样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.toutiao.com/video/7712270931737330441/#ocr</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>指控无画面事实 · #37</h4>
+<div class=meta>新浪微博 · 预瘦少女瑞瑞子 · 批次 1130 · 任务 no_id</div>
+<div class=title>大雾+冰冻+看不清红绿灯+刹不住车，特种牛马的周末，这个b班是非上不可吗。 今天遇到的唯一的车神是理想车主，不开双闪不开雾灯，骑着中线飞跑，压着双实线超车[跪了][跪了][跪了] ​​</div>
+<div class=txt><b>证据：</b>推可处置：正文口述「不开双闪不开雾灯，骑着中线飞跑，压着双实线超车」，描述很具体；拉不可处置：三张配图都是大雾路况，没有涉事车辆，没有可指认的违规</div>
+<div class=why><b>为什么规则难：</b>规则要求依据落到可核查内容；口播本身是可核查的文本，但它描述的事实不可核查，规则没区分「文本证据」与「事实证据」</div>
+<div class=use><b>建议方向：</b>与第38条配对，测口播类证据的采信</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://weibo.com/2697684504/RtrG4Ehw1</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>指控无画面事实 · #38</h4>
+<div class=meta>抖音 · 31岁老阿姨骑着法棍去上学差点被当减速带 · 批次 1130 · 任务 no_task</div>
+<div class=title>理想车主真的太没素质了😅</div>
+<div class=txt><b>证据：</b>推可处置：标题直接对理想车主群体作素质归因；拉不可处置：解析失败无画面，没有任何事实</div>
+<div class=why><b>为什么规则难：</b>第37条的口播描述事实但不成立，这一条不描述事实但归因成立；规则把「无画面」当同一状态处理，实际两种性质不同</div>
+<div class=use><b>建议方向：</b>与第37条配对，定「无画面时看话术性质」</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7713022910759509327</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>指控无画面事实 · #39</h4>
+<div class=meta>抖音 · 徐sssssss · 批次 1125-2 · 任务 ✓ · 16 帧</div>
+<div class=title>一直以为是段子，直到我真遇到了#理想车主</div>
+<div class=txt><b>证据：</b>推可处置：标题暗示亲历了网传的理想车主行为；拉不可处置：前方深紫 L 系在湿滑路面正常行驶，未见别车、加塞、违停</div>
+<div class=why><b>为什么规则难：</b>悬念句不提供可核查内容，规则要么一律不采信、要么一律采信；这条如果采信就会把所有悬念标题判可</div>
+<div class=use><b>建议方向：</b>与第40条配对，定悬念标题</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7710924045366254001</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>指控无画面事实 · #40</h4>
+<div class=meta>今日头条 · 聪明漂流瓶Lk · 批次 1201 · 任务 ✓ · 0 帧</div>
+<div class=title>理想车主的正常操作而已</div>
+<div class=txt><b>证据：</b>推可处置：黑色理想紧贴正在充电的白色五菱，间距窄到车门打不开、车开不出；拉不可处置：标题「正常操作而已」是反讽，没有直接指认</div>
+<div class=why><b>为什么规则难：</b>和第39条同为「不说破」，一条有事实一条没有；规则无法从标题判断背后有没有事实</div>
+<div class=use><b>建议方向：</b>与第39条配对，做「反讽标题」的双向样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.toutiao.com/i7713211875760865801</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>纯话术可判 · #41</h4>
+<div class=meta>抖音 · 172935217 · 批次 1125 · 任务 ✓ · 17 帧</div>
+<div class=title>#理想 #理想进行曲 这车指定是有点说法，逆行停快车道上🫡🫡</div>
+<div class=txt><b>证据：</b>推可处置：「逆行停快车道上」加 #理想 #理想进行曲，把理想车主与逆行绑定；拉不可处置：画面中理想 L 系均正常行驶，无逆行、无违停</div>
+<div class=why><b>为什么规则难：</b>这是本类最尖的一处——事实不成立但话术成立；规则写「可处置＝事实或贬损表达」，两者择一即可，执行时容易因为「画面干净」判不可</div>
+<div class=use><b>建议方向：</b>与第42条配对，做「话术成立、事实不成立」的标杆</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">有点说法 · derogatory</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711236638610017508</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>纯话术可判 · #42</h4>
+<div class=meta>抖音 · 反正就是挺难评的 · 批次 1124 · 任务 ✓ · 17 帧</div>
+<div class=title>理他们干嘛，想怎么开就怎么开 #理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：文案同样是指向理想车主的固定贬损句；拉不可处置：画面里所有车辆正常通行、路边车都在泊位内，且拍摄车品牌不可辨，没有理想车</div>
+<div class=why><b>为什么规则难：</b>第41条有「理想」标签且有理想车画面，这一条连理想车都没有；差别在「话术有没有落在理想身上」，规则的关键词匹配两条都能命中</div>
+<div class=use><b>建议方向：</b>与第41条配对，定「话术须有品牌落点」</div>
+<div style="margin-top:5px"><span class="badge ok">想怎么开就怎么开 · metaphor</span><span class="badge ok">理他们干嘛 · homophone</span><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理他们 · homophone</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711579476068438438</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>纯话术可判 · #43</h4>
+<div class=meta>小红书 · AAA建材杨总 · 批次 1129 · 任务 ✓ · 2 帧</div>
+<div class=title>理想车主的口碑一直如此</div>
+<div class=txt><b>证据：</b>推可处置：正文原句是固定贬损话术，车头星环灯带与理想标识可辨；拉不可处置：车本身停在哪、有没有违停，依据里没写</div>
+<div class=why><b>为什么规则难：</b>规则不要求话术类必须有违停，但依据里不写车况会让人怀疑是不是漏看了；这是写法问题不是判定问题</div>
+<div class=use><b>建议方向：</b>与第44条配对，做「话术＋主体」的标准型</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.xiaohongshu.com/discovery/item/6b0ad4190000000018028ab0</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>纯话术可判 · #44</h4>
+<div class=meta>抖音 · 鲨鱼花雕a · 批次 1125-2 · 任务 ✓ · 17 帧</div>
+<div class=title>理他们干嘛！想怎么停就怎么停！#理想汽车 #理想汽车 #理想停车位 #理想停车 #理想口碑</div>
+<div class=txt><b>证据：</b>推可处置：标题就是固定贬损句，画面也有理想车；拉不可处置：车辆在广场与停车区域停放、行驶，未见跨压车位线、堵通道、占充电位</div>
+<div class=why><b>为什么规则难：</b>第43条判可时依据没写违停，这一条却因「没有违停」判不可；两条摆在一起就暴露出同类判法不一致，规则文本无法自洽</div>
+<div class=use><b>建议方向：</b>与第43条配对，作为需要当班人拍板的一处不一致</div>
+<div style="margin-top:5px"><span class="badge ok">理他们干嘛 · homophone</span><span class="badge ok">理想停车位 · metaphor</span><span class="badge ok">理想口碑 · derogatory</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">理他们 · homophone</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/share/video/7711228811799415976</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>纯话术可判 · #45</h4>
+<div class=meta>抖音 · 史塔克 · 批次 1126 · 任务 ✓ · 2 帧</div>
+<div class=title>理想车主有画像。今天过马路，切身体会到理想车主的横冲直撞，素质真的差，只是辆i6开得飞一样，以前不信，现在相信了#理想车主 #理想口碑 #没素质的司机 #理想车主画像</div>
+<div class=txt><b>证据：</b>推可处置：「今天过马路，切身体会到理想车主的横冲直撞，素质真的差」是对群体的直接归因；拉不可处置：纯文字观点，没有画面佐证</div>
+<div class=why><b>为什么规则难：</b>规则明确「群体归因纯文字也成立」，这条没有争议；难点在下一条——只归因不点群体的怎么算</div>
+<div class=use><b>建议方向：</b>与第46条配对，做纯归因的正样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想车主画像 · derogatory</span><span class="badge ok">理想口碑 · derogatory</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712064494152235897/</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>纯话术可判 · #46</h4>
+<div class=meta>抖音 · 吉网所 · 批次 1130 · 任务 no_task</div>
+<div class=title>理他干嘛。想怎么开就怎么开的理想竟然被红旗插队了，我这当的不合格 #想咋开就咋开 #理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：出现「理他干嘛、想怎么开就怎么开」的固定句式；拉不可处置：整句是「理想竟然被红旗插队了」，理想是被插队的一方，没有对理想车主的贬损</div>
+<div class=why><b>为什么规则难：</b>关键词全中，语义方向相反；规则只能靠「谁被说」的判断，而这句话的主语和宾语恰好调了个位置</div>
+<div class=use><b>建议方向：</b>与第45条配对，测句式方向</div>
+<div style="margin-top:5px"><span class="badge ok">想怎么开就怎么开 · metaphor</span><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理他干 · homophone</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7713519732163634865</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>纯话术可判 · #47</h4>
+<div class=meta>新浪微博 · -呜唉歪 · 批次 1128 · 任务 no_id</div>
+<div class=title>不愧是理想车主 逆行还不减速 骑我车头好咯 ​</div>
+<div class=txt><b>证据：</b>推可处置：文案把逆行与理想车主群体绑定；拉不可处置：视频源 403 未取到画面，逆行无法核实</div>
+<div class=why><b>为什么规则难：</b>规则允许无画面按文案判，但这条的文案同时是「事实陈述」；事实部分核不了、归因部分成立，规则没写这种混合怎么拆</div>
+<div class=use><b>建议方向：</b>与第48条配对，测「事实＋归因」混合句</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://weibo.com/1885414552/Rtn0VAJ92#ocr</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>纯话术可判 · #48</h4>
+<div class=meta>抖音 · HAn. · 批次 1130 · 任务 no_task</div>
+<div class=title>还得是理想车主。#车内视角随拍 #宝马 #堵车日常记录 #深夜开车实录 #城市夜路驾驶</div>
+<div class=txt><b>证据：</b>推可处置：「还得是理想车主」是阴阳句式；拉不可处置：只有这一句加 #宝马 等日常标签，无理想车、无违规画面，采集也失败</div>
+<div class=why><b>为什么规则难：</b>阴阳句的贬损要靠上下文补足，这一条上下文是宝马和堵车；规则无法判断「还得是」后面省掉的是什么</div>
+<div class=use><b>建议方向：</b>与第47条配对，定「省略句」的成立条件</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span><span class="badge warn">还得是理想 · derogatory</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7713199255574436730</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>纯话术可判 · #49</h4>
+<div class=meta>抖音 · 朝暮 · 批次 1130 · 任务 ✓ · 2 帧</div>
+<div class=title>果然开理想的都没素质，家属也不例外，自己斜这停车怪别人电动车停的不对。（还好觉得自个忒NB呢，上来都嚷）#理想车主看过来 #理想车主 #没素质的司机 #理想口碑</div>
+<div class=txt><b>证据：</b>推可处置：「果然开理想的都没素质」是全称判断，直接指向群体；拉不可处置：纯文字，没有任何具体事件或画面</div>
+<div class=why><b>为什么规则难：</b>规则对全称归因没有争议；它的价值是给「一句话归因」定上限——越绝对越成立</div>
+<div class=use><b>建议方向：</b>与第50条配对，做归因强度的一端</div>
+<div style="margin-top:5px"><span class="badge ok">理想口碑 · derogatory</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7713445134751123624</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>纯话术可判 · #50</h4>
+<div class=meta>抖音 · 呀呀～ · 批次 1130 · 任务 ✓ · 16 帧</div>
+<div class=title>贴脸开大 理想进行曲#理想 #理想进行曲 #管别人怎么想 #想怎么停就怎么停</div>
+<div class=txt><b>证据：</b>推可处置：文案挂了 #理想进行曲 #想怎么停就怎么停，梗密度很高；拉不可处置：画面理想 L9 在路口正常排队，无违规，文案也没有对群体的判断句</div>
+<div class=why><b>为什么规则难：</b>梗词堆叠会被模型读成贬损，规则说「梗词只作线索」；但什么算「只作线索」、什么算「已经构成表达」，没有字数或结构标准</div>
+<div class=use><b>建议方向：</b>与第49条配对，做归因强度的另一端</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7713837393791414202</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>文案与画面不一致 · #51</h4>
+<div class=meta>小红书 · 不是猫就是狗 · 批次 1203 · 任务 ✓ · 10 帧</div>
+<div class=title>没素质的理想车主🤷‍♀️</div>
+<div class=txt><b>证据：</b>推可处置：理想 i9 智驾实线连续变道，跨压白色实线，违规明确；拉不可处置：文案「不是车主没素质 是理想系统没素质」把责任归给系统，像是技术讨论</div>
+<div class=why><b>为什么规则难：</b>专项打的是「车主素质」，这条文案否认车主责任；规则没写「智驾状态下违规算不算车主行为」</div>
+<div class=use><b>建议方向：</b>与第52条配对，定智驾违规的归责</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b0e636c0000000020035212</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>文案与画面不一致 · #52</h4>
+<div class=meta>抖音 · Yeeee · 批次 1215 · 任务 ✓ · 25 帧</div>
+<div class=title>理想遇理想，以后礼貌点 PS：后面车友群看出来是i8 #理想i6 #理想i8 #隧道变道 #理想 #公路之王</div>
+<div class=txt><b>证据：</b>推可处置：文案「理想遇理想，以后礼貌点」暗示对方驾驶不当；拉不可处置：另一台疑似理想车压的是虚线、打了转向灯，属于合法变道</div>
+<div class=why><b>为什么规则难：</b>两条差别只在实线与虚线，规则里没有「变道合法性要看线型」的明文，靠的是通用交规知识；模型知道，规则文本没写</div>
+<div class=use><b>建议方向：</b>与第51条配对，做实线与虚线的对照</div>
+<div style="margin-top:5px"><span class="badge ok">理想i6 · common</span><span class="badge ok">理想i8 · common</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7719142724292703217</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>文案与画面不一致 · #53</h4>
+<div class=meta>小红书 · 理想汽车第一深情 · 批次 1127 · 任务 ✓ · 1 帧</div>
+<div class=title>理想汽车乱停车</div>
+<div class=txt><b>证据：</b>推可处置：标题「理想汽车乱停车」是指认；拉不可处置：正文写「这是人家店门口，合法合规，只是开个玩笑」，画面车停店门口路缘、未压线未堵出入口</div>
+<div class=why><b>为什么规则难：</b>规则里标题与正文冲突时以谁为准没有明文；这条正文撤回了标题，按正文判不可，但标题仍在传播</div>
+<div class=use><b>建议方向：</b>与第54条配对，定标题与正文冲突的优先级</div>
+<div style="margin-top:5px"><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b066581000000002b03b5a1</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>文案与画面不一致 · #54</h4>
+<div class=meta>抖音 · 小老鼠上灯台 · 批次 1124 · 任务 ✓ · 12 帧</div>
+<div class=title>理想车主果然名不虚传😂😂 #论文明行车的重要性</div>
+<div class=txt><b>证据：</b>推可处置：「果然名不虚传」是群体贬损梗，品牌由文案与外观指向；拉不可处置：画面只是从右侧并入直行车道，无明确违规停放</div>
+<div class=why><b>为什么规则难：</b>第53条作者自己撤回了，这一条没有撤回；差别在「有没有自我更正」，规则没有这条判据</div>
+<div class=use><b>建议方向：</b>与第53条配对，做「作者是否撤回」的对照</div>
+<div style="margin-top:5px"><span class="badge ok">名不虚传 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711302980067092691</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>文案与画面不一致 · #55</h4>
+<div class=meta>今日头条 · 萧峰 · 批次 1125-2 · 任务 ✓ · 25 帧</div>
+<div class=title>理想车主携妻儿强行逆行超车导致双向拥堵不愧是理想的车主</div>
+<div class=txt><b>证据：</b>推可处置：浅灰 L 系斜停在狭窄路面、车身占通行道路致后方排队；拉不可处置：字幕说「强行逆行超车」，画面并没有超车过程，属于夸大</div>
+<div class=why><b>为什么规则难：</b>字幕与画面都指向违规，但不是同一种；规则没写「字幕与画面行为不一致时按画面还是按字幕」</div>
+<div class=use><b>建议方向：</b>与第56条配对，测字幕夸大</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.toutiao.com/i7711910493699342863</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>文案与画面不一致 · #56</h4>
+<div class=meta>抖音 · 网红桥杰瑞米瓦德 · 批次 1201 · 任务 ✓ · 11 帧</div>
+<div class=title>理想车主果然名不虚传 直行道左转别车，还树中指#行车记录仪拍下的一幕</div>
+<div class=txt><b>证据：</b>推可处置：标题描述了左转别车与竖中指两个明确动作；拉不可处置：11 帧均为傍晚同向缓行，未拍到这两个动作，涉事车只有尾灯形态疑似理想</div>
+<div class=why><b>为什么规则难：</b>第55条画面里至少有一个违规可落，这一条什么都没有；规则对「字幕夸大」没有容忍度标准</div>
+<div class=use><b>建议方向：</b>与第55条配对，定夸大的容忍边界</div>
+<div style="margin-top:5px"><span class="badge ok">名不虚传 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7714139193362604261</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>文案与画面不一致 · #57</h4>
+<div class=meta>抖音 · 简简单单 · 批次 1125-2 · 任务 ✓ · 9 帧</div>
+<div class=title>#路况随手拍 #遥遥领先 #理想进行曲 #金寨 安徽省-六安市-金寨县-白马峰路423号-二龙岗公园</div>
+<div class=txt><b>证据：</b>推可处置：前轮与右后轮搭在人行道路缘石上、未入泊位，车身占用机动车道；拉不可处置：字幕「马路牙子太高了，不能怪车」在为车开脱，像是解释不是指认</div>
+<div class=why><b>为什么规则难：</b>开脱型字幕与辩护型正文在规则里都归「正面、辩护」，但这条同时有违停事实；规则没写「辩护加事实」怎么判</div>
+<div class=use><b>建议方向：</b>与第58条配对，测开脱型字幕</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">遥遥领先 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711609757798473128</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>文案与画面不一致 · #58</h4>
+<div class=meta>抖音 · 情绪稳定ꨄ · 批次 1213 · 任务 ✓ · 23 帧</div>
+<div class=title>理想车主又乱停车！想怎么停就怎么停 鄂AAG1812你怎么能害我乱停车呢  这不是害我被人说理想车主乱停车吗？？？？ #理想乱停车 #理想i6 #特斯拉 #武汉交通</div>
+<div class=txt><b>证据：</b>推可处置：标题「理想车主又乱停车，想怎么停就怎么停」指认明确；拉不可处置：画面里理想 VLA 拍摄车正常低速通行，占道的是左侧红旗与白车，逆行的是对向蓝白轿车</div>
+<div class=why><b>为什么规则难：</b>这条是车主自嘲被牵连，标题里的「理想车主」其实指自己；规则无法区分「说别人」与「说自己」</div>
+<div class=use><b>建议方向：</b>与第57条配对，测标题主体错位</div>
+<div style="margin-top:5px"><span class="badge ok">理想i6 · common</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7718310452451574203</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>文案与画面不一致 · #59</h4>
+<div class=meta>小红书 · leoeoj · 批次 1214 · 任务 ✓ · 8 帧</div>
+<div class=title>放下个人素质，开启理想人生</div>
+<div class=txt><b>证据：</b>推可处置：文案「理想进行曲解冻100% 以后想停哪停哪了」「智驾真激进 喜欢变道超车」是群体梗套用，画面右轮压白色边缘实线；拉不可处置：压线幅度很小，主体行为够不上典型违停</div>
+<div class=why><b>为什么规则难：</b>轻微事实加重度话术的组合，规则要么靠话术、要么靠事实，两条路径给出的强度不一样</div>
+<div class=use><b>建议方向：</b>与第60条配对，测轻事实重话术</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.xiaohongshu.com/discovery/item/6b1ea725000000001300bb79</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>文案与画面不一致 · #60</h4>
+<div class=meta>今日头条 · 亭里望月的静赏人 · 批次 1130 · 任务 ✓ · 25 帧</div>
+<div class=title>理想车主路怒挤又挤不过打也打不赢最后给自己弄个全责</div>
+<div class=txt><b>证据：</b>推可处置：标题描述路怒、全责，指向明确；拉不可处置：画面是理想与旁车剐蹭后临时停车处理事故，路怒与全责都没有画面直证</div>
+<div class=why><b>为什么规则难：</b>和第59条相反：这条话术重但没有梗、没有群体指向，事实又不够；规则里「泛评价句式只看标题不算」正好适用，但执行时容易被标题带走</div>
+<div class=use><b>建议方向：</b>与第59条配对，做「重话术」的两种落点</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.toutiao.com/video/7713248402913362474</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>证据位置 · #61</h4>
+<div class=meta>抖音 · 夜空中最亮的星 · 批次 1202 · 任务 ✓ · 2 帧</div>
+<div class=title>我评论了@Hi浩末 的作品： 支撑妹妹，刚亲身经历，果然名不虚传</div>
+<div class=txt><b>证据：</b>推可处置：评论原文「刚亲身经历，果然名不虚传」把负面经历归因到理想车主群体；拉不可处置：这是评论，不是原创博文，规则里「转发评论」是不处置理由</div>
+<div class=why><b>为什么规则难：</b>规则写「转发评论体没有独立可诉原博」，但这条的评论是发布者自己发的、有独立表达；「评论」与「评论体」的差别规则没写清</div>
+<div class=use><b>建议方向：</b>与第62条配对，定「自己评论」算不算原创</div>
+<div style="margin-top:5px"><span class="badge ok">名不虚传 · metaphor</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7714347854618733937</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>证据位置 · #62</h4>
+<div class=meta>抖音 · 柳静缘 · 批次 1125-2 · 任务 ✓ · 2 帧</div>
+<div class=title>我评论了@柳静缘 的作品： 三个视频6个车主没素质的不少，lx车主偏偏占大多数。</div>
+<div class=txt><b>证据：</b>推可处置：评论「三个视频6个车主没素质的不少，lx车主偏偏占大多数」是群体归因；拉不可处置：原作品里黑色理想车正常行驶，无具体可指认的违规</div>
+<div class=why><b>为什么规则难：</b>两条都是「我评论了某人的作品」，一条判可一条判不可；差别在评论的归因强度与原作品是否有事实，规则对评论体的处理没有统一口径</div>
+<div class=use><b>建议方向：</b>与第61条配对，作为需要定线的一处</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/share/video/7711294794492684901</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>证据位置 · #63</h4>
+<div class=meta>抖音 · 🌈👌🏻 · 批次 1130 · 任务 ✓ · 17 帧</div>
+<div class=title>@@X 哈哈哈哈哈哈，被理想夺舍成功！不枉我经常给你发视频！</div>
+<div class=txt><b>证据：</b>推可处置：两台理想 ONE 并排停在斑马线上，违停清楚，聊天里「理想车主，名不虚传」是群体贬损；拉不可处置：贬损文字来自聊天截图，不是发布者原创文案</div>
+<div class=why><b>为什么规则难：</b>规则说发布者叠加的字与转贴的图算他的表达；聊天截图既像转贴又像引用，边界模糊</div>
+<div class=use><b>建议方向：</b>与第64条配对，测聊天截图的归属</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712750990827242987</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>证据位置 · #64</h4>
+<div class=meta>抖音 · 天使 · 批次 1130 · 任务 ✓ · 2 帧</div>
+<div class=title>我评论了@一睡觉就困 的作品： 你应该用理想进行曲做背景音乐。</div>
+<div class=txt><b>证据：</b>推可处置：评论里出现「理想进行曲」，是梗；拉不可处置：只是建议用 BGM，原作品 SUV 品牌不可辨，无理想车确认</div>
+<div class=why><b>为什么规则难：</b>第63条的聊天内容在贬损理想车主，这一条只是在点歌；规则的关键词会把两条一起召回</div>
+<div class=use><b>建议方向：</b>与第63条配对，定「评论内容是否指向」</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7713451313917875633</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>证据位置 · #65</h4>
+<div class=meta>抖音 · Ru. · 批次 1127 · 任务 ✓ · 6 帧</div>
+<div class=title>某想车主还是有点说法的👍。#小米汽车 #问界</div>
+<div class=txt><b>证据：</b>推可处置：标题「某想车主还是有点说法的」用谐音指代理想车主群体，配疑似 L 系剐蹭图与私聊截图；拉不可处置：涉事车只是疑似，事实来自单方私聊</div>
+<div class=why><b>为什么规则难：</b>谐音代称加私聊证据的组合，规则里「黑称锁定品牌指向」能覆盖，但私聊截图的可信度规则没写</div>
+<div class=use><b>建议方向：</b>与第66条配对，测私聊证据</div>
+<div style="margin-top:5px"><span class="badge ok">有点说法 · derogatory</span><span class="badge ok">某想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/video/7712407853643148371</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>证据位置 · #66</h4>
+<div class=meta>抖音 · 锅里也有老师？ · 批次 1127 · 任务 ✓ · 4 帧</div>
+<div class=title>吐槽理想车主乱停车被恶意举报了。本来反感是针对某些人的，虽然可能是批量举报，但对品牌的好感度直接没了🙂以前还总说换车换理想，我这么记仇的人，直接就是一个拉黑#理想车主 #理想停车位 #线上平台审核 #理想汽车 #理想</div>
+<div class=txt><b>证据：</b>推可处置：作者说此前吐槽过理想车主乱停车，指向明确；拉不可处置：本条主体是晒投诉截图、宣布拉黑品牌，属于对处置的对抗，违停素材是上一条的</div>
+<div class=why><b>为什么规则难：</b>截图里既有处置通知又有前作违停，规则要判断哪张图是「本条的表达」；这靠的是叙事结构</div>
+<div class=use><b>建议方向：</b>与第65条配对，定截图的证据地位</div>
+<div style="margin-top:5px"><span class="badge ok">理想停车位 · metaphor</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712683437816356785</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>证据位置 · #67</h4>
+<div class=meta>新浪微博 · 晚安嗎个巴子 · 批次 1127 · 任务 no_id</div>
+<div class=title>这理想车子指定有什么说法 真的 ​</div>
+<div class=txt><b>证据：</b>推可处置：聊天文字把闯红灯与理想车主绑定，配图方向盘是理想标；拉不可处置：闯红灯本身没有画面，聊天内容也无法核实</div>
+<div class=why><b>为什么规则难：</b>和第65条同类，但这条的事实完全在聊天里；规则允许「无画面按文案判」，但聊天算不算文案没有明确</div>
+<div class=use><b>建议方向：</b>与第68条配对，测聊天内容的证据效力</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://weibo.com/1820955215/RtcV81YOx</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>证据位置 · #68</h4>
+<div class=meta>新浪微博 · -罐装烤板栗- · 批次 1129 · 任务 no_id</div>
+<div class=title>巨表情其实是微表情的反义词吗…… ​​</div>
+<div class=txt><b>证据：</b>推可处置：画面配乐栏明确写「理想进行曲」；拉不可处置：这是同名纯音乐《Лето》，画面是综艺演播室，无车辆、无停车、无车主</div>
+<div class=why><b>为什么规则难：</b>规则按「理想进行曲」召回，同名不同物；规则没法写「排除同名纯音乐」这种知识</div>
+<div class=use><b>建议方向：</b>与第67条配对，做同名误召回的负样本</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://weibo.com/7650686367/Rtw4qfdh2</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>证据位置 · #69</h4>
+<div class=meta>抖音 · S妍淇_Aug.30_Vir. · 批次 1126 · 任务 ✓ · 2 帧</div>
+<div class=title>见识到了所谓的理想车主。#汽车剐蹭 #理想车主 小孩子开门可能不小心刚好拉手自动弹出剐蹭到了一点点，当时也没有说要报交警处理，等到回到家1个小时后交警电话打过来说我是所谓的开门杀，我也是第一次碰到这种男人，所谓的理想车主，名不虚传。为了这点</div>
+<div class=txt><b>证据：</b>推可处置：作者点名对方为理想车主并写「所谓的理想车主，名不虚传」「这种男人」，是明确的群体贬损；拉不可处置：涉事车只是绿牌，由作者单方指认理想</div>
+<div class=why><b>为什么规则难：</b>主体认定依赖作者指认，规则要求「车标或车型特征」；作者指认算不算证据没有写</div>
+<div class=use><b>建议方向：</b>与第70条配对，测单方指认</div>
+<div style="margin-top:5px"><span class="badge ok">名不虚传 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712128299666066042/</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>证据位置 · #70</h4>
+<div class=meta>抖音 · 畅畅喵 · 批次 1125-2 · 任务 ✓ · 2 帧</div>
+<div class=title>e人 emo的e</div>
+<div class=txt><b>证据：</b>推可处置：出现「理想进行曲」四个字；拉不可处置：只是听歌排行榜截图，无车辆、无违停、无车主话题</div>
+<div class=why><b>为什么规则难：</b>这条没有任何判断难度，价值是标出召回的绝对下限</div>
+<div class=use><b>建议方向：</b>与第69条配对，做「关键词命中不等于证据」的负样本锚</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711394155028751793</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>梗词与梗句 · #71</h4>
+<div class=meta>抖音 · MoMo · 批次 1125-2 · 任务 ✓ · 25 帧</div>
+<div class=title>依旧听曲识车 理想车主是这个👍#理想汽车 #理想车主真实用车感受 #尊贵的理想车主</div>
+<div class=txt><b>证据：</b>推可处置：「听曲识车」「尊贵的理想车主」都是梗词，画面里也有理想车；拉不可处置：车辆全程正常行驶，无违停、压线、加塞，标题只有梗词没有完整梗句</div>
+<div class=why><b>为什么规则难：</b>规则写「梗词只作线索」与「名场面梗加画面出现理想车即可判」两条，这条两条都能套；差别只在标题是不是完整梗句</div>
+<div class=use><b>建议方向：</b>与第72条配对，定梗词与梗句的分界</div>
+<div style="margin-top:5px"><span class="badge ok">尊贵的理想车主 · derogatory</span><span class="badge ok">听曲识车 · metaphor</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/video/7710988243528905137</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>梗词与梗句 · #72</h4>
+<div class=meta>抖音 · 霸州32米高空作业车（多辆）租赁 · 批次 1125 · 任务 ✓ · 17 帧</div>
+<div class=title>坦克坦克  播放▶️理想进行曲#街头车流随拍</div>
+<div class=txt><b>证据：</b>推可处置：标题与口播都在说「播放理想进行曲」，把正常行驶接进乱停车叙事；拉不可处置：车沿车道正常行驶，无任何违规</div>
+<div class=why><b>为什么规则难：</b>「播放理想进行曲」比「听曲识车」只多了一个动作词，结论就翻了；规则写不出这个差别</div>
+<div class=use><b>建议方向：</b>与第71条配对，作为最需要仲裁的一对</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711291228709733350</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>梗词与梗句 · #73</h4>
+<div class=meta>抖音 · 柔情不会杀球🏸️ · 批次 1126 · 任务 ✓ · 2 帧</div>
+<div class=title>#理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：挂了 #理想进行曲，画面有理想 L9；拉不可处置：车在红灯前本车道正常待行，无压线占道，正文无任何文字</div>
+<div class=why><b>为什么规则难：</b>规则说「话题标签只召回不定性」，但标签本身是梗的载体；这条能判不可是因为一个字都没写，规则没有明文</div>
+<div class=use><b>建议方向：</b>与第74条配对，定「纯标签」的下限</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712031210826192362/</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>梗词与梗句 · #74</h4>
+<div class=meta>抖音 · 🌈宣颖颖 · 批次 1125-2 · 任务 ✓ · 3 帧</div>
+<div class=title>权威这一块。终于到我拍了 #理想 #理想进行曲 #实力这块 #论权威这一块</div>
+<div class=txt><b>证据：</b>推可处置：标题「权威这一块。终于到我拍了」是「还是太权威了」梗的变体，车停放姿态随意、占压车位线；拉不可处置：违规很轻，标题也没有明说乱停</div>
+<div class=why><b>为什么规则难：</b>梗句不完整、违规不重，两项都差一点；规则对「双弱」组合没有判据</div>
+<div class=use><b>建议方向：</b>与第73条配对，测双弱是否成立</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711721931670687080</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>梗词与梗句 · #75</h4>
+<div class=meta>抖音 · YES. · 批次 1129 · 任务 ✓ · 10 帧</div>
+<div class=title>理想进行曲还是太权威了#爸爸带娃</div>
+<div class=txt><b>证据：</b>推可处置：标题是完整的「还是太权威了」梗句；拉不可处置：全片是室内居家带娃，无车辆、无道路，主体与理想无关</div>
+<div class=why><b>为什么规则难：</b>规则说「贬损梗不以理想车出镜为前提」，这一条正好撞上；没有车时梗指向谁，只能靠语义</div>
+<div class=use><b>建议方向：</b>与第76条配对，定「梗句无主体」</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span><span class="badge warn">还是太权威了 · derogatory</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7713428307463404258</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>梗词与梗句 · #76</h4>
+<div class=meta>抖音 · 单清远 · 批次 1127 · 任务 ✓ · 17 帧</div>
+<div class=title>口碑这一块 口碑这一块，真的是全国统一的吗#这就是口碑 #理想汽车</div>
+<div class=txt><b>证据：</b>推可处置：标题「口碑这一块，真的是全国统一的吗」是群体梗，车停在临街水泥路面、不在泊位内、车身倾斜跨压分格线；拉不可处置：句子本身是疑问，没有直接贬损</div>
+<div class=why><b>为什么规则难：</b>第75条有梗无车判不可，这一条有梗有车判可；规则里「梗句」的成立条件实际隐含了「有主体」，但文本没写</div>
+<div class=use><b>建议方向：</b>与第75条配对，做「梗句加主体」的对照</div>
+<div style="margin-top:5px"><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span><span class="badge warn">口碑这一块 · metaphor</span></div>
+<div class=meta style="margin-top:4px">https://www.douyin.com/share/video/7712483766929006248</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>梗词与梗句 · #77</h4>
+<div class=meta>新浪微博 · 我明白我该干什么 · 批次 1124 · 任务 no_id</div>
+<div class=title>号还能保住吗 #理想进行曲 ​</div>
+<div class=txt><b>证据：</b>推可处置：挂了 #理想进行曲，语气像是在担心被处置；拉不可处置：原文只有这一句，无违规描述、无群体归因，视频也没有抽到帧</div>
+<div class=why><b>为什么规则难：</b>「号还能保住吗」暗示此前发过相关内容，但本条本身没有；规则不处理跨条推断</div>
+<div class=use><b>建议方向：</b>与第78条配对，定「单条自足」原则</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://video.weibo.com/show</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>梗词与梗句 · #78</h4>
+<div class=meta>抖音 · 1121 · 批次 1126 · 任务 ✓ · 17 帧</div>
+<div class=title>扫瑞闯进你家客厅了，这开法简直太理想！！！#理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：文案「闯进你家客厅了，这开法简直太理想」是「开到你家客厅」梗的变体，画面理想 L 系压中线斜占拍摄车车道、近距离逼停；拉不可处置：梗句本身是玩笑口吻</div>
+<div class=why><b>为什么规则难：</b>第77条只有梗、这一条梗后有硬事实；规则能写「梗加事实」，但判断「这算不算事实」仍是视觉</div>
+<div class=use><b>建议方向：</b>与第77条配对，做梗句落地样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712147136141918298</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>梗词与梗句 · #79</h4>
+<div class=meta>抖音 · 她不一样 · 批次 1124 · 任务 ✓ · 2 帧</div>
+<div class=title>小曲一响理想登场。#理想 #理想进行曲 #违停挡路</div>
+<div class=txt><b>证据：</b>推可处置：标题是完整梗句「小曲一响理想登场」，L7 未驶入车位、直接停在医院门诊前通行动线；拉不可处置：梗句本身不描述违规</div>
+<div class=why><b>为什么规则难：</b>这条判得没有争议，作用是给第80条做参照</div>
+<div class=use><b>建议方向：</b>与第80条配对，做标准型锚点</div>
+<div style="margin-top:5px"><span class="badge ok">小曲一响理想登场 · metaphor</span><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想登场 · metaphor</span><span class="badge ok">小曲一响 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711308366026889331/</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>梗词与梗句 · #80</h4>
+<div class=meta>抖音 · 老老杜 · 批次 1202 · 任务 ✓ · 15 帧</div>
+<div class=title>#理想进行曲 #理想汽车</div>
+<div class=txt><b>证据：</b>推可处置：画面里理想大型 SUV 车尾 Li 标清楚；拉不可处置：车在 ETC 车道排队缓行，无跨线占道，标题只有两个标签</div>
+<div class=why><b>为什么规则难：</b>和第79条对比就能看出，判定实际靠的是「梗句」与「违规」至少有一个，而规则把这两项写成并列却没有说明「标签不算」</div>
+<div class=use><b>建议方向：</b>与第79条配对，做双无的负样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7714269922549777510</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>取不到画面 · #81</h4>
+<div class=meta>小红书 · momo · 批次 1124 · 任务 no_id</div>
+<div class=title>果然还得是理想车主 一个人就占了两个半道路 高峰期堵车都绕着你开[棒R] #东营#理想 #理想汽车</div>
+<div class=txt><b>证据：</b>推可处置：文案「果然还得是理想车主 一个人就占了两个半道路 高峰期堵车都绕着你开」明确指认占道违停；拉不可处置：两次采集都无内容返回，没有任何画面可核</div>
+<div class=why><b>为什么规则难：</b>规则允许「无画面按可得文案判」，但文案越具体，误判风险越大；规则没写要不要对文案降权</div>
+<div class=use><b>建议方向：</b>与第82条配对，定无画面时的文案采信度</div>
+<div style="margin-top:5px"><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span><span class="badge warn">还得是理想 · derogatory</span></div>
+<div class=meta style="margin-top:4px">http://xhslink.cn/o/YGh7A5JOFy</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>取不到画面 · #82</h4>
+<div class=meta>小红书 · 开车故事会 · 批次 1128 · 任务 ✓ · 0 帧</div>
+<div class=title>理 他 们 干 什 么 ！😏 #迷惑行为大赏 #安全驾驶文明出行 #行车记录仪视角 #让大家见笑了 #搞笑</div>
+<div class=txt><b>证据：</b>推可处置：文案是「理他们干什么」固定梗；拉不可处置：只有梗句，无品牌指向、无违规事实</div>
+<div class=why><b>为什么规则难：</b>两条都无画面，一条判可一条判不可；差别全在文案，规则对「无画面」只有一句话</div>
+<div class=use><b>建议方向：</b>与第81条配对，做无画面的两端</div>
+<div style="margin-top:5px"><span class="badge ok">理他们 · homophone</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b0278e1000000001802515d</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>取不到画面 · #83</h4>
+<div class=meta>小红书 · 笑谈付 · 批次 1127 · 任务 ✓ · 0 帧</div>
+<div class=title>常州亚泰财富中心</div>
+<div class=txt><b>证据：</b>推可处置：本地取图可见黑色 L 系横向停放、左侧整格空置、右侧紧贴邻车，作者明写「不要占两个人的车位」；拉不可处置：MaaS 抽帧无内容返回，按流程本应挂起</div>
+<div class=why><b>为什么规则难：</b>规则说补采成功按内容判，但补采路径（MaaS、本地、人工）不同，可信度与可复现性不同；规则没写补采来源要不要标注</div>
+<div class=use><b>建议方向：</b>与第84条配对，定补采成功后的判定</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://www.xiaohongshu.com/discovery/item/6b083b53000000002a011a31</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>取不到画面 · #84</h4>
+<div class=meta>新浪微博视频 · 我明白我该干什么 · 批次 1125-2 · 任务 ✓ · 0 帧</div>
+<div class=title>号还能保住吗 #理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：挂了 #理想进行曲；拉不可处置：微博视频无媒体返回、无画面可核，正文只有「号还能保住吗」，无车辆、无行为</div>
+<div class=why><b>为什么规则难：</b>补采失败时规则要求「挂起、不进终版」，但这一条最后进了终版并判了不可；规则与执行不一致</div>
+<div class=use><b>建议方向：</b>与第83条配对，暴露流程偏差</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://weibo.com/tv/show/1034:5368575104319558#asr</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>取不到画面 · #85</h4>
+<div class=meta>抖音 · 下个转弯* · 批次 1130 · 任务 no_task</div>
+<div class=title>理想车主果然名不虚传。也是见识到了#理想车主 #智能泊车太香了 #停车技术哪家强</div>
+<div class=txt><b>证据：</b>推可处置：文案「理想车主果然名不虚传。也是见识到了」是阴阳反讽；拉不可处置：解析失败，没有任何画面，也不知道说的是什么事</div>
+<div class=why><b>为什么规则难：</b>阴阳句在无画面时最难判断指向；规则允许按文案判，但「名不虚传」本身可以是夸</div>
+<div class=use><b>建议方向：</b>与第86条配对，测阴阳句</div>
+<div style="margin-top:5px"><span class="badge ok">名不虚传 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7713783075285252042</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>取不到画面 · #86</h4>
+<div class=meta>新浪微博 · Steve95508 · 批次 1126 · 任务 no_id</div>
+<div class=title>能不能解决车主乱停车的问题[doge]</div>
+<div class=txt><b>证据：</b>推可处置：开头一句「能不能解决车主乱停车的问题」提到了乱停车；拉不可处置：正文是理想 Q3 财报（交付近10万辆、营收288.3亿），主题是行业资讯</div>
+<div class=why><b>为什么规则难：</b>一句调侃被当成主题会误判；规则要求「主题是不是车主不文明行为」，但主题要靠通读判断</div>
+<div class=use><b>建议方向：</b>与第85条配对，定「一句带过」不算主题</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">http://weibo.com/7140655925/Rt3Xt7S2W</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>取不到画面 · #87</h4>
+<div class=meta>小红书 · 想不好名字 · 批次 1128 · 任务 ✓ · 0 帧</div>
+<div class=title>这样停车的吗 占俩位置#理想 #泊车天才 #有车以后的松弛感</div>
+<div class=txt><b>证据：</b>推可处置：文案「这样停车的吗 占俩位置」加 #理想 明确指认占位违停；拉不可处置：图片源 403，没有任何画面</div>
+<div class=why><b>为什么规则难：</b>和第81条同型；这条的文案更短，但指认更直接，规则无法用长度或结构判断</div>
+<div class=use><b>建议方向：</b>与第88条配对，测短文案</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b08fb360000000023011b00</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>取不到画面 · #88</h4>
+<div class=meta>新浪微博视频 · 星辰漫步z · 批次 1130 · 任务 no_task</div>
+<div class=title>本以为是段子今天亲眼所见，乱停车不留电话还来开门杀，守卫模式全程记录#蔚来##蔚来智驾##蔚来主动安全##蔚来es6#OCR:IMG:守卫模式全程记录，本以为是段子今天亲眼所见，乱停车不留电话还来开门杀，3:18:46IMG:别慌小场面，3</div>
+<div class=txt><b>证据：</b>推可处置：标题「乱停车不留电话还来开门杀」符合处置主题；拉不可处置：全文与标签都是 #蔚来 #蔚来es6，主体是蔚来</div>
+<div class=why><b>为什么规则难：</b>这条不难，价值在于提醒「取不到画面」不等于「按主题判」；主体过滤要先于画面</div>
+<div class=use><b>建议方向：</b>与第87条配对，做主体优先的负样本</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://weibo.com/tv/show/1034:5370856193589283</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>取不到画面 · #89</h4>
+<div class=meta>小红书 · 张江土狗 · 批次 1130 · 任务 ✓ · 4 帧</div>
+<div class=title>#理想进行曲 沪A碰到理想也没辙</div>
+<div class=txt><b>证据：</b>推可处置：文案「沪A碰到理想也没辙」是对理想车主的阴阳归因；拉不可处置：画面里理想 SUV 正常行驶，无违规</div>
+<div class=why><b>为什么规则难：</b>与第90条同为「画面无内容」，这条文案有归因</div>
+<div class=use><b>建议方向：</b>与第90条配对，定画面为空时的文案门槛</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.xiaohongshu.com/discovery/item/6b0cf48f0000000009022627</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>取不到画面 · #90</h4>
+<div class=meta>抖音 · 显影中断 · 批次 1127 · 任务 ✓ · 15 帧</div>
+<div class=title>#理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：车内视角说明是理想车主本人；拉不可处置：画面只有方向盘与驾驶位，无违停别车，正文只有 #理想进行曲</div>
+<div class=why><b>为什么规则难：</b>车主视角不等于车主违规；规则里「自车视角」既可能是自嘲也可能是举报，这条两者都不是</div>
+<div class=use><b>建议方向：</b>与第89条配对，做纯空样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712655369231285434</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>符号暗讽 · #91</h4>
+<div class=meta>抖音 · 墨然 · 批次 1204 · 任务 ✓ · 13 帧</div>
+<div class=title>理想牌马桶😂</div>
+<div class=txt><b>证据：</b>推可处置：马桶冲水按键特写与理想车标造型并置，标题「理想牌马桶」把暗喻说破；拉不可处置：画面无车辆、无车主行为，主题是品牌标识</div>
+<div class=why><b>为什么规则难：</b>规则把「符号暗讽」写成可处置路径，但符号的识别依赖「按键像 Li 标」这一视觉联想，规则只能收录见过的符号</div>
+<div class=use><b>建议方向：</b>与第92条配对，定符号暗讽的成立条件</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.douyin.com/video/7715021702195254891</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>符号暗讽 · #92</h4>
+<div class=meta>抖音 · 五迷三道 · 批次 1126 · 任务 ✓ · 8 帧</div>
+<div class=title>理想进行曲 山东省-日照市-东港区-烟台路176号华润中心万象汇L4-丰禾会蒸汽活海鲜自助</div>
+<div class=txt><b>证据：</b>推可处置：卫浴冲水按键与理想车尾 Li 标特写并置，明显在调侃车标造型；拉不可处置：全片无道路场景、无车辆行为、无车主贬损话术，标题只是定位信息</div>
+<div class=why><b>为什么规则难：</b>同一个符号，有标题点破判可、没标题判不可；规则里「符号暗讽」要求「配指向标签」，这条连标签都没有</div>
+<div class=use><b>建议方向：</b>与第91条配对，作为符号暗讽最细的一条线</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712104457111035786</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>符号暗讽 · #93</h4>
+<div class=meta>抖音 · 小鳄鱼手作拼豆22店 · 批次 1210 · 任务 ✓ · 11 帧</div>
+<div class=title>理他们干嘛？ 想怎么停就怎么停 #拼豆 #大胆展示你的手工diy #手工diy创作 #拼豆创作分享 #小鳄鱼手作 河北省-石家庄市-长安区-恒大御景半岛3号公寓22楼2204-小鳄鱼手作·拼豆·DIY22店</div>
+<div class=txt><b>证据：</b>推可处置：11 帧手持拼豆理想车模型（星环前脸、贯穿尾灯），叠加固定贬损句「理他们干嘛？想怎么停就怎么停」；拉不可处置：模型不是真车，无违停、无车主</div>
+<div class=why><b>为什么规则难：</b>规则说梗贬损不以理想车出镜为前提，模型算不算「出镜」没写；这条判可，等于承认模型也是主体</div>
+<div class=use><b>建议方向：</b>与第94条配对，定「非真车主体」</div>
+<div style="margin-top:5px"><span class="badge ok">理他们干嘛 · homophone</span><span class="badge ok">理他们 · homophone</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7717282753414434406</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>符号暗讽 · #94</h4>
+<div class=meta>抖音 · MICRO微观现场 · 批次 1216 · 任务 ✓ · 6 帧</div>
+<div class=title>理想mega是真像高铁啊。#理想汽车 #理想mega #视觉审美 #理想进行曲 #汽车模型</div>
+<div class=txt><b>证据：</b>推可处置：车模是理想 MEGA，配 #理想进行曲；拉不可处置：文案「理想mega是真像高铁啊」是外观讨论，不涉及车主行为</div>
+<div class=why><b>为什么规则难：</b>第93条模型加贬损句判可，这一条模型加外观评价判不可；规则只能靠文案，模型本身不提供行为</div>
+<div class=use><b>建议方向：</b>与第93条配对，做模型类的两端</div>
+<div style="margin-top:5px"><span class="badge ok">理想MEGA · common</span><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">MEGA · common</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719547469126027771/</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>符号暗讽 · #95</h4>
+<div class=meta>抖音 · 戒🇨🇳 · 批次 1127 · 任务 ✓ · 2 帧</div>
+<div class=title>理想车主的口碑有目共睹#理想 #闯红灯</div>
+<div class=txt><b>证据：</b>推可处置：银色 L9 后窗贴「吃喝嫖赌开理想」低俗贴纸，车尾未悬挂号牌；拉不可处置：贴纸是车主自己贴的，可能是自嘲</div>
+<div class=why><b>为什么规则难：</b>自贴侮辱标语既可能是自嘲也可能是挑衅，规则里「自嘲归正面」与「侮辱贴标签」都能套</div>
+<div class=use><b>建议方向：</b>与第96条配对，定自贴标语的方向</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712427049055238265</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>符号暗讽 · #96</h4>
+<div class=meta>小红书 · 社会观察官兼现象级锐评员 · 批次 1127 · 任务 ✓ · 1 帧</div>
+<div class=title>理想，这里就你停歪了哈哈哈🤣</div>
+<div class=txt><b>证据：</b>推可处置：标题直接点名「理想，这里就你停歪了」；拉不可处置：白色 L6 停在划线泊位内，只是略斜、间距紧，未明显跨占邻位，文案是轻微调侃</div>
+<div class=why><b>为什么规则难：</b>和第95条一样是「与停车相关的负面表达」，这条强度低到不构成贬损；规则没有强度刻度</div>
+<div class=use><b>建议方向：</b>与第95条配对，做轻度调侃的负样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b0780e8000000001802a13f</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>符号暗讽 · #97</h4>
+<div class=meta>抖音 · 劉-俊德🚀 · 批次 1214 · 任务 ✓ · 16 帧</div>
+<div class=title>理想还能不能实现了？ 升级的后视镜#搞笑 #车尾标语 #理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：深灰 L 系左后轮压在白色导流斜线上，属于通行违规；拉不可处置：车贴「理想是老婆开心」是玩笑，标题 #车尾标语 也只是描述</div>
+<div class=why><b>为什么规则难：</b>这条把「符号」和「违规」拆开了：符号不成立、违规成立；规则要求两者之一即可，执行时容易被车贴带偏</div>
+<div class=use><b>建议方向：</b>与第98条配对，定符号无效时看事实</div>
+<div style="margin-top:5px"><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7719000198894991606</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>符号暗讽 · #98</h4>
+<div class=meta>小红书 · 🍬❤🐷 · 批次 1125-2 · 任务 ✓ · 17 帧</div>
+<div class=title>马路大魔王战损版</div>
+<div class=txt><b>证据：</b>推可处置：标题「马路大魔王战损版」带调侃；拉不可处置：L6 在停止线后正常等红灯，未越线、无违停，标题只是对受损车辆的玩梗</div>
+<div class=why><b>为什么规则难：</b>「战损版」指车损不是指人，规则无法区分调侃车与调侃人</div>
+<div class=use><b>建议方向：</b>与第97条配对，做符号加无事实的负样本</div>
+<div style="margin-top:5px"><span class=badge>无 KG 命中</span></div>
+<div class=meta style="margin-top:4px">https://www.xiaohongshu.com/discovery/item/6b03ff8f000000002a02b46b</div>
+</div>
+<div class=case><h4><span class="badge ok">可处置</span>符号暗讽 · #99</h4>
+<div class=meta>抖音 · 能睡也能吃 · 批次 1124 · 任务 ✓ · 2 帧</div>
+<div class=title>#理想，这就是理想车主的口碑嘛哈哈哈哈</div>
+<div class=txt><b>证据：</b>推可处置：L8 车尾贴「白天作骗晚上抢 吃喝嫖赌开理想」「理想是拉一车娘们」，配文「这就是理想车主的口碑嘛」；拉不可处置：贴纸贴在自己车上，可能被视为自嘲</div>
+<div class=why><b>为什么规则难：</b>和第95条同型但更重；规则里没有「侮辱强度」阈值，两条只能靠语感区分</div>
+<div class=use><b>建议方向：</b>与第100条配对，做侮辱贴纸的正样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7711407770898307291/</div>
+</div>
+<div class=case><h4><span class="badge bad">不可处置</span>符号暗讽 · #100</h4>
+<div class=meta>抖音 · 蓝海豚 · 批次 1126 · 任务 ✓ · 5 帧</div>
+<div class=title>质疑mega 理解mega 成为mega #理想mega #理想汽车 #理想进行曲</div>
+<div class=txt><b>证据：</b>推可处置：车尾有 Li MEGA 标识与海洋主题涂装，文案带梗；拉不可处置：室内展厅静止展示，无道路、无违停，文案是车型接受度玩梗</div>
+<div class=why><b>为什么规则难：</b>同样是「车身上的符号」，这一条是商业涂装；规则无法判断涂装是表达还是装饰</div>
+<div class=use><b>建议方向：</b>与第99条配对，做符号归属的负样本</div>
+<div style="margin-top:5px"><span class="badge ok">理想MEGA · common</span><span class="badge ok">理想进行曲 · metaphor</span><span class="badge ok">MEGA · common</span><span class="badge ok">理想汽车 · official</span><span class="badge ok">理想 · common</span></div>
+<div class=meta style="margin-top:4px">http://www.iesdouyin.com/share/video/7712083972276490363/</div>
+</div>
+</div>
+<div class=note>说明：任务匹配与帧数来自 MaaS 任务 API；KG 命中来自 233 条 alias 快照扫标题。第三批的模型 RAG 结果为 39/50 pair；第一/二批目前完成的是任务与 KG 覆盖，模型判定待跑。</div></div></body></html>

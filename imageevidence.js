@@ -147,3 +147,29 @@ export function fetchImageRecognition({ base = '', token = '', taskId = '', fetc
     return normalizeImageRecognition(j.data || {}, { task_id: taskId, fetched_at });
   });
 }
+
+// 数字员工 / 内容 id 入口：按 news_uuid 查一条内容的所有内嵌图识别结果。
+// 平台接口：GET /api/v1/image-recognition/results?news_uuid=...
+// 历史任务若未开启 image_recognition，返回 total=0，不报错，前端标 empty。
+export function fetchImageRecognitionByContent({ base = '', token = '', contentId = '', fetched_at = '' } = {}) {
+  if (!contentId) return Promise.reject(new Error('缺少 content_id'));
+  return fetch(base.replace(/\/$/, '') + '/api/v1/image-recognition/results?news_uuid=' + encodeURIComponent(contentId), {
+    headers: token ? { Authorization: 'Bearer ' + token } : {},
+  }).then(async r => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (j.code !== 0) throw new Error(j.message || '接口返回 code=' + j.code);
+    const data = j.data || {};
+    const rawItems = Array.isArray(data) ? data : (data.items || data.results || []);
+    const items = [];
+    for (const it of rawItems) {
+      if (Array.isArray(it.images)) items.push(...it.images);
+      else items.push(it);
+    }
+    return normalizeImageRecognition({
+      task_id: contentId,
+      image_recognition_enabled: true,
+      items,
+    }, { task_id: contentId, fetched_at });
+  });
+}

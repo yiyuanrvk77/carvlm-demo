@@ -12,7 +12,7 @@ h1{font-size:19px;margin:0 0 3px}
 a{color:var(--brand)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px}
 .card h3{margin:0 0 8px;font-size:14px}
-.bar{display:grid;grid-template-columns:1.2fr 1fr 1.4fr auto auto;gap:8px;align-items:end}
+.bar{display:grid;grid-template-columns:1.1fr .9fr .7fr 1.3fr auto auto;gap:8px;align-items:end}
 .field label{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}
 .field input{width:100%;background:#0d1117;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:6px 9px;font-size:12.5px}
 .btn{border:1px solid var(--line);background:#21262d;color:var(--text);border-radius:6px;padding:7px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}
@@ -49,13 +49,14 @@ pre{margin:6px 0 0;background:#0d1117;border:1px solid var(--line);border-radius
 @media(max-width:980px){.grid{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr}.img{grid-template-columns:110px 1fr}.thumb{width:110px;height:86px}}
 </style></head><body><div class="wrap">
 <h1>图文帖内嵌图识别 · 证据链</h1>
-<div class="sub">真实接口：<span class="mono">GET /api/v1/tasks/{task_id}/image-recognition</span>。这一页只做证据，不直接替代判定。<a href="index.html">← 规则演示页</a>　<a href="admin-detail.html">任务详情</a></div>
+<div class="sub">任务模式：<span class="mono">GET /api/v1/tasks/{task_id}/image-recognition</span>；内容模式：<span class="mono">image_recognition_query(content_id)</span> / <span class="mono">GET /api/v1/image-recognition/results?news_uuid=…</span>。这一页只做证据，不直接替代判定。<a href="index.html">← 规则演示页</a>　<a href="admin-detail.html">任务详情</a></div>
 
 <div class="card">
   <div class="bar">
     <div class="field"><label>Base URL（本机代理或平台地址）</label><input id="base" value="http://127.0.0.1:8100"></div>
     <div class="field"><label>API Key（只存本机 localStorage）</label><input id="ak" type="password" placeholder="ak_..."></div>
-    <div class="field"><label>Task ID 或帖子 URL</label><input id="q" placeholder="任务 UUID，或 https://www.xiaohongshu.com/..."></div>
+    <div class="field"><label>查询方式</label><select id="mode" style="width:100%;background:#0d1117;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:6px 9px;font-size:12.5px"><option value="task">Task ID / 帖子 URL</option><option value="content">内容 ID / news_uuid</option></select></div>
+    <div class="field"><label>ID / URL</label><input id="q" placeholder="任务 UUID、news_uuid，或帖子 URL"></div>
     <button class="btn primary" id="pull">拉取识别结果</button>
     <button class="btn ghost" id="sample">载入样例</button>
   </div>
@@ -93,7 +94,7 @@ pre{margin:6px 0 0;background:#0d1117;border:1px solid var(--line);border-radius
 </div>
 <script type="module">
 import { SAMPLE } from './image-fixture.js';
-import { normalizeImageRecognition, toEvidence, judgeImageEvidence, fetchImageRecognition } from './imageevidence.js';
+import { normalizeImageRecognition, toEvidence, judgeImageEvidence, fetchImageRecognition, fetchImageRecognitionByContent } from './imageevidence.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -201,12 +202,22 @@ function render(rec, meta = {}) {
 async function pull() {
   setBusy(true);
   try {
-    setStatus('解析 Task ID…');
-    const taskId = await resolveTaskId($('q').value);
-    setStatus('拉取识别结果：' + taskId);
-    const n = await fetchImageRecognition({ base: $('base').value.trim(), token: $('ak').value.trim(), taskId });
-    render(n, { task_id: taskId, at: new Date().toISOString() });
-    setStatus('OK：' + taskId + '，' + n.results.length + ' 张图', 'ok');
+    const mode = $('mode').value;
+    if (mode === 'content') {
+      const cid = String($('q').value || '').trim();
+      if (!cid) throw new Error('请填内容 ID / news_uuid');
+      setStatus('按内容 ID 查询：' + cid);
+      const n = await fetchImageRecognitionByContent({ base: $('base').value.trim(), token: $('ak').value.trim(), contentId: cid });
+      render(n, { content_id: cid, mode: 'content', at: new Date().toISOString() });
+      setStatus('OK：内容 ID ' + cid + '，' + n.results.length + ' 张图', 'ok');
+    } else {
+      setStatus('解析 Task ID…');
+      const taskId = await resolveTaskId($('q').value);
+      setStatus('拉取识别结果：' + taskId);
+      const n = await fetchImageRecognition({ base: $('base').value.trim(), token: $('ak').value.trim(), taskId });
+      render(n, { task_id: taskId, mode: 'task', at: new Date().toISOString() });
+      setStatus('OK：' + taskId + '，' + n.results.length + ' 张图', 'ok');
+    }
     if (tick) clearInterval(tick);
     tick = setInterval(() => { if (current) render(current.n, current.meta); }, 30000);
   } catch (err) {
@@ -225,6 +236,7 @@ $('sample').onclick = () => {
 };
 const qp = new URLSearchParams(location.search);
 if (qp.get('task_id')) $('q').value = qp.get('task_id');
+if (qp.get('news_uuid') || qp.get('content_id')) { $('mode').value = 'content'; $('q').value = qp.get('news_uuid') || qp.get('content_id'); }
 if (qp.get('base')) $('base').value = qp.get('base');
 if (qp.get('sample') !== '0') $('sample').click();
 else if ($('q').value && $('ak').value) pull();

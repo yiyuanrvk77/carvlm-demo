@@ -11,6 +11,7 @@
 - `text-rules.html`：四条文本边界线（梗词/梗句、标签/标题、评论/转发链、无画面）
 - `local-video-test.html`：**8 条差样本本地新策略**——真实视频拉到本地、运动峰值抽帧、5/8 正确、tokens p50 13.5k、耗时 p50 22.7s
 - `boundary-live.html`：**第三批 100 条 API 实跑结果**——83/100 匹配 MaaS 任务、545 帧 OCR/VLM、KG 233 条 alias；成对对照 31/50 pair、63/100 case；RAG 检索增强 39/50 pair、89/100 case（更接近生产）
+- `datasets.html`：**三批 168 条边界案例总览**——20261215/第二批/第三批，任务匹配 143/168，任务帧 1,251，KG 命中 142/168
 - `boundary.html`：**第三批 100 条边界案例成对回归**——10 类 × 5 组正反对照，含 7 处待定线、建议落线和逐组双侧证据（静态页，可直接看）
 - `image-evidence.html`：**图文帖内嵌图识别 → 证据**（可填 Base/AK/Task ID 直连 `/tasks/{id}/image-recognition`；带 `image_kind`、`text_source`、`subject_guess`、1 小时临时链接倒计时、去重和状态机；无 AK 时可载入样例）
 
