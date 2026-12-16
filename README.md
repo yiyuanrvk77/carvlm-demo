@@ -9,6 +9,7 @@
 - `admin-mock.html`：**平台侧落地原型**——照任务管理后台的「导入任务 → 分析策略 → 任务列表 → 详情抽屉」走一遍，策略 v2.0 / v2.2 可切换，带 rule v21 闸门（官方媒体 / 图文来源分层 / L0 事实硬门 / 图内识别）与 A/B 基线条
 - `behavior.html`：**行为通道校核 + 动作段深扫**——直接采信 / 规则校核 / 运动峰值深扫三列（过判 2 → 0，漏判 2 → 0；8 条 7/8 一致）
 - `text-rules.html`：四条文本边界线（梗词/梗句、标签/标题、评论/转发链、无画面）
+- `boundary.html`：**第三批 100 条边界案例成对回归**——10 类 × 5 组正反对照，含 7 处待定线、建议落线和逐组双侧证据（静态页，可直接看）
 - `image-evidence.html`：**图文帖内嵌图识别 → 证据**（可填 Base/AK/Task ID 直连 `/tasks/{id}/image-recognition`；带 `image_kind`、`text_source`、`subject_guess`、1 小时临时链接倒计时、去重和状态机；无 AK 时可载入样例）
 
 ![演示截图](assets/demo.png)
