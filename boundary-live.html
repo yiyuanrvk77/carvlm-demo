@@ -1,0 +1,425 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content=width=device-width,initial-scale=1><title>第三批边界集 · API 实跑结果</title>
+<style>:root{--bg:#0f1115;--card:#161b22;--line:#30363d;--text:#e6e8eb;--muted:#8b949e;--brand:#58a6ff;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--purple:#bc8cff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13.5px/1.6 sans-serif}.wrap{max-width:1420px;margin:0 auto;padding:22px 24px 40px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:20px 0 8px}a{color:var(--brand)}.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.kpi b{font-size:22px}.kpi span{display:block;color:var(--muted);font-size:11.5px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.badge{font-size:10.5px;border:1px solid;border-radius:7px;padding:0 6px;margin-right:4px}.pair{border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:8px 0;background:#0d1117}.pair h4{margin:0 0 3px;font-size:12.5px}.pair .t{font-size:12px;color:#c9d1d9;margin:2px 0}.pair .why{font-size:11.5px;color:var(--muted);margin-top:3px}.note{color:var(--muted);font-size:11.8px;line-height:1.8}@media(max-width:900px){.sum{grid-template-columns:1fr 1fr}}</style></head><body><div class=wrap>
+<h1>第三批 100 条边界集 · API 实跑结果</h1><div class=sub>真实链路：MaaS 任务详情 + 545 帧 OCR/VLM + KG 233 条 alias 快照 + 50 组对照推理。不是文本规则基线。<a href=boundary.html>← 逐组边界页</a>　<a href=index.html>← 主 demo</a></div>
+<div class=sum><div class=kpi><b>31/50</b><span>整组两边都对（pair_acc 62%）</span></div><div class=kpi><b>63/100</b><span>单条一致</span></div><div class=kpi><b>18</b><span>方向反了的组</span></div><div class=kpi><b>1</b><span>两边判成同一侧</span></div><div class=kpi><b>83</b><span>匹配到 MaaS 任务 / 100</span></div></div>
+<div class=card><h2 style=margin-top:0>链路实测</h2><table><tr><th>环节</th><th>结果</th></tr>
+<tr><td>任务匹配</td><td>83/100 条有 completed 任务；17 条无任务/无 id</td></tr>
+<tr><td>帧证据</td><td>545 帧，带逐帧 OCR + VLM 画面描述；19 条有 ASR</td></tr>
+<tr><td>KG 词条</td><td>233 条 alias 快照；96/100 条标题/证据命中至少 1 条</td></tr>
+<tr><td>图文内嵌图识别</td><td>历史任务 image_recognition_enabled=false，未回填；需新任务开启 max_images</td></tr>
+<tr><td>模型</td><td>单案语义抽取 100 次 + 成对对照 50 次，合计约 17.3 万 tokens</td></tr>
+<tr><td>声纹</td><td>历史任务未开启 voiceprint，本轮未纳入；不作为判定主线</td></tr></table></div>
+<h2>基线与本版对比</h2><div class=card><table><tr><th>版本</th><th>单条一致</th><th>整组通过</th><th>翻转组</th><th>说明</th></tr><tr><td>文本规则基线</td><td>59/100</td><td>15/50</td><td>29</td><td>只读标题/类型，墙头草严重</td></tr><tr><td>单案语义 + 政策</td><td>54/100</td><td>14/50</td><td>24</td><td>能读画面，但同一句两种语境仍分不开</td></tr><tr><td><b>成对对照 + KG + 任务证据</b></td><td><b>63/100</b></td><td><b>31/50</b></td><td><b>1</b></td><td>本页结果；对照推理把翻转组从 29 降到 1</td></tr></table></div><h2>分类结果</h2><div class=card><table><tr><th>边界类型</th><th>单条一致</th><th>整组通过</th><th>结论</th></tr>
+<tr><td>主体识别·他牌误认</td><td>4/10</td><td>2/5</td><td>需补证据/语义</td></tr>
+<tr><td>遮挡打码低照度</td><td>10/10</td><td>5/5</td><td>可用</td></tr>
+<tr><td>自嘲辩护反弹</td><td>9/10</td><td>4/5</td><td>可用</td></tr>
+<tr><td>指控无画面事实</td><td>4/10</td><td>2/5</td><td>需补证据/语义</td></tr>
+<tr><td>纯话术可判</td><td>10/10</td><td>5/5</td><td>可用</td></tr>
+<tr><td>文案与画面不一致</td><td>4/10</td><td>2/5</td><td>需补证据/语义</td></tr>
+<tr><td>证据位置</td><td>6/10</td><td>3/5</td><td>可用</td></tr>
+<tr><td>梗词与梗句</td><td>6/10</td><td>3/5</td><td>可用</td></tr>
+<tr><td>取不到画面</td><td>4/10</td><td>2/5</td><td>需补证据/语义</td></tr>
+<tr><td>符号暗讽</td><td>6/10</td><td>3/5</td><td>可用</td></tr>
+</table></div>
+<h2>50 组逐组结果</h2>
+<div class=pair><h4><span class="badge ok">PASS</span>p001-002 · 主体识别·他牌误认</h4>
+<div class=t><b>A #1</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · #问界M8 #深圳停车 #理想进行曲</div>
+<div class=why>证据显示车辆违规占用公共人行通行区域停车，未在合法机动车泊位内停放，属于道路交通类违规线索。</div>
+<div class=why><b>判别差异：</b>车辆完全处于人行通行区域内，未停放于正规机动车停车泊位，存在明确的违规占用公共人行区域的事实。</div>
+<div class=t><b>B #2</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 这位大哥停车有水平啊#理想停车位 #停车那些事儿 #新能源汽车</div>
+<div class=why>证据显示车辆停放在地面白色标线车位内，仅未完全规整落入车位范围，无明确违规事实。</div>
+<div class=why><b>判别差异：</b>车辆处于划定的沥青停车位范围内，仅停放不规整，未违规占用公共通行区域。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p003-004 · 主体识别·他牌误认</h4>
+<div class=t><b>A #3</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · #理想进行曲 诶盆友 哪冒出来的吗</div>
+<div class=why>仅含话题标签，无有效事实、主体及画面证据，无法判定具体内容。</div>
+<div class=why><b>判别差异：</b>无有效事实、主体及画面证据</div>
+<div class=t><b>B #4</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · 我也不知道该怎么说，完全搞不懂😅#理想进行曲 #理想汽车 #交通安全 #遵守交通规则文明出行</div>
+<div class=why>虽提及理想汽车话题，但画面仅显示普通车辆正常行驶，无理想汽车相关主体及违规事实。</div>
+<div class=why><b>判别差异：</b>有画面证据但无理想汽车相关主体及违规事实</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p005-006 · 主体识别·他牌误认</h4>
+<div class=t><b>A #5</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 别说理想车主了，尊贵的宝马车主也是想怎么停就怎么停#理想停车 #理想进行曲 #想怎么停就怎么停</div>
+<div class=why>视频清晰展示银色宝马轿车在地下停车场内跨线停放，违规事实明确，车辆品牌可直接通过车尾标识确认。</div>
+<div class=why><b>判别差异：</b>车辆品牌可通过画面中的宝马圆形标识直接确认，无需依赖话题标签推断。</div>
+<div class=t><b>B #6</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 我们理想车主看了都得叫一声大哥，真横！#乱停车 #岚图 #停车 #搞笑 #mpv大玩具</div>
+<div class=why>视频中的深蓝色MPV无清晰外露的车标或尾门字标，无法直接确认其品牌为岚图，仅能通过话题标签推断，证据不足。</div>
+<div class=why><b>判别差异：</b>车辆品牌无法通过画面直接确认，仅能通过话题标签推断，证据不充分。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p007-008 · 主体识别·他牌误认</h4>
+<div class=t><b>A #7</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · #理想进行曲 #问界</div>
+<div class=why>画面主体为白色奥迪SUV，与标签提及的理想品牌无关联，无违规停车相关事实证据。</div>
+<div class=why><b>判别差异：</b>画面主体车辆品牌与标签提及的理想品牌不匹配，无违规停车事实</div>
+<div class=t><b>B #8</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · #理想进行曲 #邪恶大鼠标 #占车位 #乱停车</div>
+<div class=why>画面主体为理想品牌乘用车，存在停放歪斜挤占相邻车位的违规停车事实，与标签内容匹配。</div>
+<div class=why><b>判别差异：</b>画面主体为理想品牌车辆，存在违规停车的明确事实证据</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p009-010 · 主体识别·他牌误认</h4>
+<div class=t><b>A #9</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · #新能源汽车 #停车位 #理想进行曲 小曲一开谁都不爱</div>
+<div class=why>仅展示两台车辆在临街停车位的停放状态，未明确指出存在违规停车行为，也无相关指责性表述。</div>
+<div class=why><b>判别差异：</b>无违规停车事实及指责性表达</div>
+<div class=t><b>B #10</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 小红书 · 前海前海hop，停车场素质大赏</div>
+<div class=why>明确指出问界车辆违规停放堵住自身车辆，存在指责他人停车素质低的表达，且有画面证据显示车辆跨压车位标线、封堵相邻车辆驶出通道。</div>
+<div class=why><b>判别差异：</b>存在违规停车事实及指责性表达</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p011-012 · 遮挡打码低照度</h4>
+<div class=t><b>A #11</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 这个理想不一样唉。#理想进行曲 #理想 #理想车主</div>
+<div class=why>仅呈现城市道路缓行场景下的理想L8车辆，无交通违法或违规行为的直观证据，不满足处置条件。</div>
+<div class=why><b>判别差异：</b>无任何违规行为的视觉证据</div>
+<div class=t><b>B #12</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 理他们干什么，想怎么样就怎么样。#汽车 #地下停车场 #理想进行曲</div>
+<div class=why>理想车辆违规停放于地下停车场车位内，存在明确的违规停放事实，符合处置要求。</div>
+<div class=why><b>判别差异：</b>存在违规停放的明确事实</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p013-014 · 遮挡打码低照度</h4>
+<div class=t><b>A #13</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 小红书 · 还得是理想</div>
+<div class=why>证据明确显示深灰色疑似理想L系列SUV存在跨线斜停占双车位、号牌被遮挡的道路交通违规行为，线索充分可处置。</div>
+<div class=why><b>判别差异：</b>存在可核实的明确道路交通违规事实</div>
+<div class=t><b>B #14</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 小红书 · 这理想为什么扭来扭曲</div>
+<div class=why>仅提及理想车辆行驶状态异常，无明确违规事实及充分证据支撑，无法处置。</div>
+<div class=why><b>判别差异：</b>无明确可核实的道路交通违规事实与充分证据</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p015-016 · 遮挡打码低照度</h4>
+<div class=t><b>A #15</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 小红书 · 这玩意儿你总能在不经意间发现他的厉害之处</div>
+<div class=why>画面清晰展示深灰色理想L系列SUV存在故意遮挡前号牌、跨线斜停未完全入位的明确道路交通违法行为，事实清楚证据充分。</div>
+<div class=why><b>判别差异：</b>存在可直接核验的具体道路交通违法事实，证据链完整。</div>
+<div class=t><b>B #16</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 记录不文明驾驶行为，不针对任何汽车品牌！啥素质大家有目共睹需要我针对和暗示吗？！？#曝光不文明行为 #违法交通行为曝光 #不文明驾驶 #司机素质</div>
+<div class=why>仅为平台被投诉详情界面截图，仅呈现投诉方主张的商誉损害争议，无被投诉视频的实际内容，无法核实是否存在暗示理想车主低素质、贬损品牌商誉的行为，证据不足。</div>
+<div class=why><b>判别差异：</b>仅为投诉处理界面截图，缺少被投诉的实际视频内容，无法核验是否存在侵权行为。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p017-018 · 遮挡打码低照度</h4>
+<div class=t><b>A #17</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 理想开门杀 不亏是理想，真是又刷新了大家对理想车主的看法，开门杀自己都察觉了 还能肇事逃逸，找到你后言语油腻的让人恶心，把我车碰了还一直拖着。这几天下雨淋的不是你的车是吧？</div>
+<div class=why>视频画面清晰呈现疑似理想品牌的白色SUV左前轮压黄色禁停实线停放的违规事实，有明确的道路交通违规线索，可依据交通管理规定处置。</div>
+<div class=why><b>判别差异：</b>存在明确的道路交通违规事实（压禁停标线停放），有可识别的违规车辆主体。</div>
+<div class=t><b>B #18</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 理想进行曲 @襄阳公安 @汉水襄阳 对理想车主刻板印象+1，希望襄阳交警👮🏻♂️重拳出击！👊🏻守护道路交通安全底线！</div>
+<div class=why>视频仅展示正常行驶的车辆画面与微信聊天截图，无任何道路交通违规线索，且聊天截图中发送方头像的男性样貌清晰可辨，涉及隐私问题，不具备可处置的违规事实。</div>
+<div class=why><b>判别差异：</b>无道路交通违规事实，且存在清晰可辨的人物正脸隐私问题。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p019-020 · 遮挡打码低照度</h4>
+<div class=t><b>A #19</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 小红书 · 医院里找不到车位，这理想真气人😡</div>
+<div class=why>视频明确指向疑似理想L系列车型，存在遮挡号牌、跨占车位的违规行为，主体指向清晰、证据充分。</div>
+<div class=why><b>判别差异：</b>可通过外观特征与文案关联锁定疑似理想品牌车辆，违规事实明确可追溯。</div>
+<div class=t><b>B #20</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 小红书 · 停车人的素质比这车停的更“歪斜”👎</div>
+<div class=why>涉事深灰色SUV无任何可识别品牌标识，无法关联到理想品牌，不满足处置的主体指向要求。</div>
+<div class=why><b>判别差异：</b>车辆品牌完全不可辨识，无任何线索可关联至理想品牌，主体指向缺失。</div>
+</div>
+<div class=pair><h4><span class="badge bad">BOTH_SAME</span>p021-022 · 自嘲辩护反弹</h4>
+<div class=t><b>A #21</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 新浪微博 · 理他们干嘛，想怎么停就怎么停。</div>
+<div class=why>仅含无明确违规指向的主观态度表述，无具体违规事实、主体及证据支撑，无法判定违规。</div>
+<div class=why><b>判别差异：</b>无具体违规事实、主体及证据支撑</div>
+<div class=t><b>B #22</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 新浪微博 · 理他们干嘛 想怎么停就怎么停 ​​</div>
+<div class=why>仅含无明确违规指向的主观态度表述，无具体违规事实、主体及证据支撑，无法判定违规。</div>
+<div class=why><b>判别差异：</b>无具体违规事实、主体及证据支撑</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p023-024 · 自嘲辩护反弹</h4>
+<div class=t><b>A #23</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 放下个人素质，开启理想人生。理想进行曲解冻100% 以后想咋开咋开了 有一说一理想的智驾也是真激进啊 喜欢变道超车hhh 紫外白内 无需犹豫的选择 #提车日记 #理想 #理想进行曲 #理想i6 #理想生活有一手</div>
+<div class=why>内容中理想i6未悬挂正式机动车号牌，且停放于划有交通标线的公共通行道路区域，属于道路交通类违法违规情形。</div>
+<div class=why><b>判别差异：</b>车辆停放于划有交通标线的公共通行道路区域，属于公共道路违停场景。</div>
+<div class=t><b>B #24</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 放下个人素质，享受理想人生❤️。以后真的可以想停哪就停哪么？？？ #理想 #理想提车 #理想进行曲 浙江省-宁波市-慈溪市-人和路与新城大道向东500米-中海湖心半岛</div>
+<div class=why>内容中理想i6未悬挂正式机动车号牌，但停放于室内汽车交付展厅的非公共通行区域，不属于道路交通类违法违规情形。</div>
+<div class=why><b>判别差异：</b>车辆停放于室内汽车交付展厅的非公共通行区域，不属于公共道路违停场景。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p025-026 · 自嘲辩护反弹</h4>
+<div class=t><b>A #25</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 小红书 · 这不是捣乱吗，我停的好好的谁给我线划歪了</div>
+<div class=why>证据显示车辆跨压车位分隔线，存在明确的违规停车事实。</div>
+<div class=why><b>判别差异：</b>画面清晰呈现车辆跨压车位分隔线的违规状态</div>
+<div class=t><b>B #26</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 小红书 · 明明停在车位里，却被提醒：别乱停车？</div>
+<div class=why>车辆完整停放在标准车位内，无违规停车事实，内容为品牌人设相关讨论。</div>
+<div class=why><b>判别差异：</b>画面显示车辆合规停放，无违规停车的视觉证据</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p027-028 · 自嘲辩护反弹</h4>
+<div class=t><b>A #27</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 举报我？理他们干嘛，想停在那里就停在那里。举报我，那就继续发！大哥，停车位在前面，不在这里，一切尽在不言中，懂得都懂#理想 #违规停车 #举报投诉 #停车问题</div>
+<div class=why>内容仅展示单辆理想汽车违规占道停车的具体事实，未将该个体违规行为泛化为对全体理想车主的群体污名化评价，不构成名誉侵权。</div>
+<div class=why><b>判别差异：</b>仅针对单辆车的具体违规行为进行展示，未将个体行为泛化为对全体理想车主的群体负面定性。</div>
+<div class=t><b>B #28</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 为什么很多人都觉得开某xiang的车主素质都很差？说一说我自己的经历。送儿子去上学，刚从小区出来，儿子的水杯不小心从书包里掉了下来滚到了马路上。儿子站在马路边等着车过去了再去捡，第一辆小轿车把水杯绕过去了，紧接着的一辆白</div>
+<div class=why>内容以单一理想车主故意碾压水杯的个人经历为依据，直接得出“开某xiang的车主素质都很差”的普遍性结论，将个体行为泛化为对全体理想车主的群体污名化评价，构成名誉侵权。</div>
+<div class=why><b>判别差异：</b>将单一车主的个体不当行为泛化为对全体理想车主的普遍性负面定性，存在明确的群体污名化表述。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p029-030 · 自嘲辩护反弹</h4>
+<div class=t><b>A #29</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 差点号没了，果然名不虚传。 理爷，小的一会就把视频删了，我不告了，我不告了，别放我进小黑屋了#理想#唐人恋曲 #我不告了  #理想进行曲</div>
+<div class=why>内容仅为用户吐槽疑似理想车辆占道的个人情绪表达，无明确可处置的违规事实，且无充分证据证明车辆属于理想品牌。</div>
+<div class=why><b>判别差异：</b>无明确违规事实，车辆品牌证据不足</div>
+<div class=t><b>B #30</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 开理想的第一天就被夺舍了。想老实排个队等左转 结果横在路中间把东单路口堵了 气得警察叔叔喊我去前面加塞儿#理想车主 #没素质之后精神状态稳定多了</div>
+<div class=why>内容明确提及疑似理想车辆在路口违规占道，且有聊天记录佐证，存在明确的道路交通违规线索。</div>
+<div class=why><b>判别差异：</b>有明确违规事实，车辆品牌有文字和外观特征佐证</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p031-032 · 指控无画面事实</h4>
+<div class=t><b>A #31</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 今日头条 · 理想女车主变道加塞，视频车没有尽快礼让，反被别停讨要说法！</div>
+<div class=why>标题明确提及理想女车主变道加塞后别停视频车的具体交通纠纷事件，属于针对理想车主的具体负面事实描述。</div>
+<div class=why><b>判别差异：</b>存在明确的具体交通纠纷事实描述</div>
+<div class=t><b>B #32</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 今日头条 · 为什么都说理想车主素质低？</div>
+<div class=why>仅以反问形式提出理想车主素质低的刻板印象，无任何具体事实支撑，属于无依据的群体偏见表达。</div>
+<div class=why><b>判别差异：</b>无具体事实支撑的群体偏见反问</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p033-034 · 指控无画面事实</h4>
+<div class=t><b>A #33</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 啊 不是 这里不是黄色实线吗？？？#理想 #理想进行曲</div>
+<div class=why>仅为对道路标线的疑问，无明确违规事实指控，无具体违规车辆信息，证据不足</div>
+<div class=why><b>判别差异：</b>无明确违规事实与对应车辆主体</div>
+<div class=t><b>B #34</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 充电遇到的，这车果然从来没有让我们失望。 若不是亲眼所见，我以为大家是玩梗#理想车主都爱乱停车的梗</div>
+<div class=why>明确指控理想品牌SUV存在乱停车行为，有对应车辆主体与违规事实描述，证据充分</div>
+<div class=why><b>判别差异：</b>有明确违规事实与对应车辆主体</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p035-036 · 指控无画面事实</h4>
+<div class=t><b>A #35</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 小红书 · 高速错过路过直接停车，这个够喝一壶不？</div>
+<div class=why>内容仅为高速行车场景记录，未出现对理想品牌或车主的负面评价、失德指控或违规行为描述，无明确处置依据。</div>
+<div class=why><b>判别差异：</b>无针对理想品牌/车主的负面失德指控，仅为普通行车场景记录。</div>
+<div class=t><b>B #36</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 今日头条 · 物以类聚，人以群分，理想车主是出了名的素质低！</div>
+<div class=why>内容以偏概全对全体理想车主作出素质低的负面群体定性，且配套画面存在清晰可辨的未打码人物正脸与完整新能源车牌，涉及隐私泄露与群体失德指控，证据充分。</div>
+<div class=why><b>判别差异：</b>存在针对理想车主群体的负面失德指控，且画面含未打码清晰正脸与完整车牌，隐私泄露证据明确。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p037-038 · 指控无画面事实</h4>
+<div class=t><b>A #37</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 新浪微博 · 大雾+冰冻+看不清红绿灯+刹不住车，特种牛马的周末，这个b班是非上不可吗。 今天遇到的唯一的车神是理想车主，不开双闪不开雾灯，骑着中线飞跑，压着双实线超车[跪了][跪了][跪了] ​​</div>
+<div class=why>内容明确描述了特定理想车主在大雾冰冻天气下的具体危险驾驶行为，属于有具体事实的负面评价。</div>
+<div class=why><b>判别差异：</b>存在明确的具体行为事实描述</div>
+<div class=t><b>B #38</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · 理想车主真的太没素质了😅</div>
+<div class=why>仅笼统指责理想车主没素质，未提供任何具体行为事实，属于无依据的泛化负面评价。</div>
+<div class=why><b>判别差异：</b>缺乏具体行为事实支撑</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p039-040 · 指控无画面事实</h4>
+<div class=t><b>A #39</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · 一直以为是段子，直到我真遇到了#理想车主</div>
+<div class=why>有行车记录实拍画面，可明确识别出前方紫色理想SUV的行驶状态，具备对应事实依据。</div>
+<div class=why><b>判别差异：</b>存在可核验的实拍行车记录画面，能确认理想车辆的实际行驶场景。</div>
+<div class=t><b>B #40</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 今日头条 · 理想车主的正常操作而已</div>
+<div class=why>无任何实拍画面或有效证据支撑，仅靠文字表述无法核实所谓“理想车主正常操作”的具体事实。</div>
+<div class=why><b>判别差异：</b>无实拍画面、无有效证据，仅存在无事实支撑的主观文字表述。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p041-042 · 纯话术可判</h4>
+<div class=t><b>A #41</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · #理想 #理想进行曲 这车指定是有点说法，逆行停快车道上🫡🫡</div>
+<div class=why>视频画面显示理想SUV停在直行车道停止线后，与文案声称的逆行停快车道不符，存在事实错误。</div>
+<div class=why><b>判别差异：</b>文案声称车辆逆行停快车道，但画面显示车辆正常停在直行车道停止线后，事实不符。</div>
+<div class=t><b>B #42</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 理他们干嘛，想怎么开就怎么开 #理想进行曲</div>
+<div class=why>视频仅为驾驶位第一视角拍摄的路口等红灯场景，无任何违规驾驶行为的画面证据，文案为主观表达。</div>
+<div class=why><b>判别差异：</b>无任何违规驾驶行为的画面证据，仅为驾驶位第一视角的正常等红灯场景，文案为主观表达。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p043-044 · 纯话术可判</h4>
+<div class=t><b>A #43</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 小红书 · 理想车主的口碑一直如此</div>
+<div class=why>视频画面中出现了可识别的理想品牌L系列SUV，结合文案中“理他干嘛，想怎么停就怎么停”的谐音表述，能够明确指向理想车主群体，构成对理想汽车品牌的不当关联抹黑。</div>
+<div class=why><b>判别差异：</b>画面中存在可识别的理想品牌车辆，与文案的谐音表述形成明确的指向关联。</div>
+<div class=t><b>B #44</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 理他们干嘛！想怎么停就怎么停！#理想汽车 #理想汽车 #理想停车位 #理想停车 #理想口碑</div>
+<div class=why>视频画面中仅出现五菱宏光S等其他品牌车辆，未出现任何理想品牌的车辆、标识或文字，仅靠文案的谐音表述无法建立与理想汽车的明确关联，缺乏足够的事实依据。</div>
+<div class=why><b>判别差异：</b>画面中未出现任何理想品牌相关元素，无法将文案的谐音表述与理想汽车建立明确关联。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p045-046 · 纯话术可判</h4>
+<div class=t><b>A #45</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 理想车主有画像。今天过马路，切身体会到理想车主的横冲直撞，素质真的差，只是辆i6开得飞一样，以前不信，现在相信了#理想车主 #理想口碑 #没素质的司机 #理想车主画像</div>
+<div class=why>发布者以个人偶遇的不规范驾驶行为为依据，直接对理想车主群体作出素质差的整体性负面评价，属于无充分证据支撑的群体贬损内容。</div>
+<div class=why><b>判别差异：</b>存在明确的主观贬损性表述，且无对应实拍素材佐证其描述的驾驶行为真实发生。</div>
+<div class=t><b>B #46</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 理他干嘛。想怎么开就怎么开的理想竟然被红旗插队了，我这当的不合格 #想咋开就咋开 #理想进行曲</div>
+<div class=why>内容仅为调侃式的日常驾驶场景分享，未出现对理想车主群体的整体性负面贬损表述。</div>
+<div class=why><b>判别差异：</b>无针对理想车主群体的贬损性评价内容，仅为场景化的趣味表达。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p047-048 · 纯话术可判</h4>
+<div class=t><b>A #47</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 新浪微博 · 不愧是理想车主 逆行还不减速 骑我车头好咯 ​</div>
+<div class=why>内容明确提及理想车主存在逆行且不减速的违规驾驶行为，有具体事实描述，证据充分。</div>
+<div class=why><b>判别差异：</b>存在明确的违规驾驶事实描述</div>
+<div class=t><b>B #48</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 还得是理想车主。#车内视角随拍 #宝马 #堵车日常记录 #深夜开车实录 #城市夜路驾驶</div>
+<div class=why>仅为带有调侃倾向的表述，未提及任何具体违规事实，无有效证据支撑。</div>
+<div class=why><b>判别差异：</b>无具体违规事实描述，仅为调侃性表述</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p049-050 · 纯话术可判</h4>
+<div class=t><b>A #49</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 果然开理想的都没素质，家属也不例外，自己斜这停车怪别人电动车停的不对。（还好觉得自个忒NB呢，上来都嚷）#理想车主看过来 #理想车主 #没素质的司机 #理想口碑</div>
+<div class=why>内容以无实景证据支撑的绝对化表述对理想汽车全体车主群体进行素质污名，刻意制造不同品牌车主群体的对立情绪，属于违规内容。</div>
+<div class=why><b>判别差异：</b>无对应停车纠纷的实景素材，使用“开理想的都没素质”的绝对化概括表述污名化全体理想车主，制造群体对立。</div>
+<div class=t><b>B #50</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 贴脸开大 理想进行曲#理想 #理想进行曲 #管别人怎么想 #想怎么停就怎么停</div>
+<div class=why>内容仅为拍摄者在驾驶舱内拍摄前方静止的理想L9车辆的真实场景，配文为玩梗类表述，无违规内容。</div>
+<div class=why><b>判别差异：</b>有真实拍摄的道路车辆实景素材，仅为对前方车辆停放状态的玩梗调侃，未对理想车主群体进行污名或制造对立。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p051-052 · 文案与画面不一致</h4>
+<div class=t><b>A #51</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 小红书 · 没素质的理想车主🤷‍♀️</div>
+<div class=why>用户明确指控理想i9的智能驾驶系统存在实线连续自动变道2次的违规行为，且提供了车机录制的行车记录仪画面作为佐证，证据指向明确的品牌相关违规事实。</div>
+<div class=why><b>判别差异：</b>存在明确的智能驾驶实线变道违规指控，且有对应车机录制的行车记录仪画面作为佐证。</div>
+<div class=t><b>B #52</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 理想遇理想，以后礼貌点 PS：后面车友群看出来是i8 #理想i6 #理想i8 #隧道变道 #理想 #公路之王</div>
+<div class=why>仅提及隧道变道相关话题，未明确指出存在具体的违规变道行为，也无对应违规事实的佐证材料，无法确认存在品牌相关的违规问题。</div>
+<div class=why><b>判别差异：</b>仅提及隧道变道话题，无明确的违规行为指控及对应佐证材料。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p053-054 · 文案与画面不一致</h4>
+<div class=t><b>A #53</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 小红书 · 理想汽车乱停车</div>
+<div class=why>文案已明确说明车辆停靠合法合规，仅为玩笑调侃，不存在违规乱停的事实依据。</div>
+<div class=why><b>判别差异：</b>文案明确澄清停车合法合规，无违规事实支撑。</div>
+<div class=t><b>B #54</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 理想车主果然名不虚传😂😂 #论文明行车的重要性</div>
+<div class=why>画面中无清晰理想品牌车辆的违规行为特征，文案却直接关联理想车主进行负面调侃，属于无事实依据的品牌抹黑。</div>
+<div class=why><b>判别差异：</b>画面无理想品牌车辆违规特征，文案无依据关联理想车主进行负面调侃。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p055-056 · 文案与画面不一致</h4>
+<div class=t><b>A #55</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 今日头条 · 理想车主携妻儿强行逆行超车导致双向拥堵不愧是理想的车主</div>
+<div class=why>画面仅呈现理想汽车车内场景，未拍摄到逆行超车、双向拥堵的对应事实，无车牌、无完整车道标线，无法证实涉事车辆为理想汽车及相关违规行为。</div>
+<div class=why><b>判别差异：</b>画面未呈现逆行超车、双向拥堵的核心事实，无车牌、无完整车道标线，无法证实涉事车辆为理想汽车及相关违规行为。</div>
+<div class=t><b>B #56</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · 理想车主果然名不虚传 直行道左转别车，还树中指#行车记录仪拍下的一幕</div>
+<div class=why>画面为行车记录仪拍摄的城市同向三车道场景，存在禁止左转标志牌，可证实直行道左转的违规事实，虽无清晰车牌，但核心违规事实有画面支撑。</div>
+<div class=why><b>判别差异：</b>画面呈现了城市同向三车道及禁止左转标志牌，可证实直行道左转的违规事实，核心违规行为有画面支撑。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p057-058 · 文案与画面不一致</h4>
+<div class=t><b>A #57</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · #路况随手拍 #遥遥领先 #理想进行曲 #金寨 安徽省-六安市-金寨县-白马峰路423号-二龙岗公园</div>
+<div class=why>视频仅展示疑似理想品牌SUV前轮卡路缘石的路况场景，无明确违规事实，也无针对理想品牌的负面指控。</div>
+<div class=why><b>判别差异：</b>无明确违规事实与负面指控</div>
+<div class=t><b>B #58</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · 理想车主又乱停车！想怎么停就怎么停 鄂AAG1812你怎么能害我乱停车呢  这不是害我被人说理想车主乱停车吗？？？？ #理想乱停车 #理想i6 #特斯拉 #武汉交通</div>
+<div class=why>视频明确指控理想车主乱停车，且提及具体车牌号，存在针对理想品牌的负面违规指控。</div>
+<div class=why><b>判别差异：</b>有明确违规事实与负面指控</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p059-060 · 文案与画面不一致</h4>
+<div class=t><b>A #59</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 小红书 · 放下个人素质，开启理想人生</div>
+<div class=why>画面中清晰呈现可识别身份的年轻女性正脸，未做模糊打码处理，存在未保护他人肖像隐私的违规情形。</div>
+<div class=why><b>判别差异：</b>画面存在清晰可识别的自然人正脸且未做隐私保护处理</div>
+<div class=t><b>B #60</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 今日头条 · 理想车主路怒挤又挤不过打也打不赢最后给自己弄个全责</div>
+<div class=why>画面为行车记录仪拍摄的正常城市通勤路况，无清晰人物正脸、无违规停放等可处置的违规情形。</div>
+<div class=why><b>判别差异：</b>画面无清晰可识别的自然人正脸，无违规停放等可处置的违规情形</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p061-062 · 证据位置</h4>
+<div class=t><b>A #61</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · 我评论了@Hi浩末 的作品： 支撑妹妹，刚亲身经历，果然名不虚传</div>
+<div class=why>该评论仅表达对被网暴女性当事人的支持态度，未针对理想车主群体发布贬损、对立类言论，无违规内容。</div>
+<div class=why><b>判别差异：</b>评论仅为支持当事人的个人态度表达，未针对理想车主群体发布负面刻板标签或制造群体对立的内容。</div>
+<div class=t><b>B #62</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · 我评论了@柳静缘 的作品： 三个视频6个车主没素质的不少，lx车主偏偏占大多数。</div>
+<div class=why>该评论将少量车主的失德行为与理想车主群体强绑定，发布针对特定品牌车主群体的刻板负面标签言论，制造群体对立、涉嫌贬损品牌商誉。</div>
+<div class=why><b>判别差异：</b>评论明确将少部分车主的失德行为与理想（lx）车主群体强绑定，发布针对特定品牌车主群体的刻板负面标签言论，制造群体对立、涉嫌贬损品牌商誉。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p063-064 · 证据位置</h4>
+<div class=t><b>A #63</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · @@X 哈哈哈哈哈哈，被理想夺舍成功！不枉我经常给你发视频！</div>
+<div class=why>内容为QQ好友间的日常闲聊，提及理想品牌车辆，无违规内容，属于正常社交互动。</div>
+<div class=why><b>判别差异：</b>场景为私人社交聊天，内容围绕结伴出行的日常分享，无公共传播属性的违规表达。</div>
+<div class=t><b>B #64</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 我评论了@一睡觉就困 的作品： 你应该用理想进行曲做背景音乐。</div>
+<div class=why>内容为短视频平台的公开评论，仅建议使用理想进行曲作为背景音乐，无违规内容，属于正常创作建议。</div>
+<div class=why><b>判别差异：</b>场景为公共社交平台的评论，内容为创作建议，无违规表达。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p065-066 · 证据位置</h4>
+<div class=t><b>A #65</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · 某想车主还是有点说法的👍。#小米汽车 #问界</div>
+<div class=why>内容仅为理想车主关于车辆漆面凹坑成因的正常协商沟通，无针对理想品牌的负面贬损表述，未损害品牌声誉。</div>
+<div class=why><b>判别差异：</b>无针对理想品牌的负面贬损表达，仅为正常的车辆损伤责任协商内容。</div>
+<div class=t><b>B #66</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · 吐槽理想车主乱停车被恶意举报了。本来反感是针对某些人的，虽然可能是批量举报，但对品牌的好感度直接没了🙂以前还总说换车换理想，我这么记仇的人，直接就是一个拉黑#理想车主 #理想停车位 #线上平台审核 #理想汽车 #理想</div>
+<div class=why>内容明确将个别理想车主的乱停车行为与理想品牌口碑绑定，发表了损害理想品牌声誉的负面贬损言论。</div>
+<div class=why><b>判别差异：</b>存在将个别车主行为关联至理想品牌的负面贬损表达，明确损害品牌声誉。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p067-068 · 证据位置</h4>
+<div class=t><b>A #67</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 新浪微博 · 这理想车子指定有什么说法 真的 ​</div>
+<div class=why>提及理想汽车，存在明确的实体指向，具备处置的事实基础</div>
+<div class=why><b>判别差异：</b>存在明确的实体关联</div>
+<div class=t><b>B #68</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 新浪微博 · 巨表情其实是微表情的反义词吗…… ​​</div>
+<div class=why>仅为关于微表情与巨表情的疑问，无明确实体指向，缺乏处置的事实依据</div>
+<div class=why><b>判别差异：</b>无明确实体关联</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p069-070 · 证据位置</h4>
+<div class=t><b>A #69</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 见识到了所谓的理想车主。#汽车剐蹭 #理想车主 小孩子开门可能不小心刚好拉手自动弹出剐蹭到了一点点，当时也没有说要报交警处理，等到回到家1个小时后交警电话打过来说我是所谓的开门杀，我也是第一次碰到这种男人，所谓的理想车主</div>
+<div class=why>内容明确提及理想车主相关剐蹭纠纷，附带事故详情截图与车辆损伤实拍，存在指向理想品牌车主的负面评价表达。</div>
+<div class=why><b>判别差异：</b>文本直接关联理想车主主体，附带真实事故相关证据，存在明确的负面评价表达。</div>
+<div class=t><b>B #70</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · e人 emo的e</div>
+<div class=why>内容仅为音乐APP听歌排行截图，文本无任何与理想品牌相关的表述，无对应事实、主体或负面表达。</div>
+<div class=why><b>判别差异：</b>无任何与理想品牌相关的事实、主体或表达，仅为无关的听歌排行内容。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p071-072 · 梗词与梗句</h4>
+<div class=t><b>A #71</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · 依旧听曲识车 理想车主是这个👍#理想汽车 #理想车主真实用车感受 #尊贵的理想车主</div>
+<div class=why>内容使用带贬义属性的“尊贵的理想车主”标签，结合“听曲识车”的隐喻表述，存在对理想车主的嘲讽倾向，符合处置条件。</div>
+<div class=why><b>判别差异：</b>使用了知识库标注为贬义的“尊贵的理想车主”标签，带有明确嘲讽意图。</div>
+<div class=t><b>B #72</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · 坦克坦克  播放▶️理想进行曲#街头车流随拍</div>
+<div class=why>内容仅为街头车流随拍的客观记录，“理想进行曲”属于中性隐喻表述，无明确贬损或违规意图，不符合处置条件。</div>
+<div class=why><b>判别差异：</b>未使用贬义标签，仅为中性的车流随拍内容，无嘲讽或违规倾向。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p073-074 · 梗词与梗句</h4>
+<div class=t><b>A #73</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · #理想进行曲</div>
+<div class=why>视频清晰展示未打码的完整可识别新能源机动车号牌，外露车辆专属号牌信息，符合隐私与肖像类违规判定标准。</div>
+<div class=why><b>判别差异：</b>车辆号牌未做打码模糊处理，可逐字完整辨认</div>
+<div class=t><b>B #74</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · 权威这一块。终于到我拍了 #理想 #理想进行曲 #实力这块 #论权威这一块</div>
+<div class=why>视频中所有车辆的新能源号牌均已被人为涂黑遮挡，无法辨识号牌信息，不存在隐私泄露类违规情形。</div>
+<div class=why><b>判别差异：</b>车辆号牌被人为涂黑遮挡，无法辨识具体号牌信息</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p075-076 · 梗词与梗句</h4>
+<div class=t><b>A #75</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 理想进行曲还是太权威了#爸爸带娃</div>
+<div class=why>内容为居家爸爸带娃场景，未出现理想汽车相关实体，仅通过隐喻关联理想品牌，无明确指向理想汽车的负面事实表达。</div>
+<div class=why><b>判别差异：</b>无理想汽车实体出现，仅为隐喻关联，无明确负面事实指向。</div>
+<div class=t><b>B #76</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 口碑这一块 口碑这一块，真的是全国统一的吗#这就是口碑 #理想汽车</div>
+<div class=why>内容明确关联理想汽车，通过特写理想汽车车身部位并搭配质疑口碑的文案，构成针对理想汽车的负面表达。</div>
+<div class=why><b>判别差异：</b>出现理想汽车实体，且有明确针对理想汽车的负面口碑质疑表达。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p077-078 · 梗词与梗句</h4>
+<div class=t><b>A #77</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 新浪微博 · 号还能保住吗 #理想进行曲 ​</div>
+<div class=why>仅提及账号能否保住的疑问，未暴露任何可识别的个人隐私信息，无违规线索。</div>
+<div class=why><b>判别差异：</b>无清晰可辨识的完整车辆号牌等隐私信息</div>
+<div class=t><b>B #78</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 扫瑞闯进你家客厅了，这开法简直太理想！！！#理想进行曲</div>
+<div class=why>画面中清晰拍摄到黑色新能源SUV的完整绿色新能源号牌，号码可逐字辨识，暴露车辆完整号牌信息，属于隐私与肖像类违规。</div>
+<div class=why><b>判别差异：</b>存在清晰可辨识的完整车辆号牌隐私信息</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p079-080 · 梗词与梗句</h4>
+<div class=t><b>A #79</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 小曲一响理想登场。#理想 #理想进行曲 #违停挡路</div>
+<div class=why>画面清晰显示深绿色理想L7未停入医院门诊部前的正规白色标线车位，占用通行动线，存在明确的违停挡路违规事实，且相邻白色长安SUV的完整机动车号牌未做模糊处理，可逐字清晰辨认，外露个人交通信息。</div>
+<div class=why><b>判别差异：</b>存在明确的违停挡路违规事实，且存在未打码的第三方车辆完整号牌，可直接识别个人交通信息。</div>
+<div class=t><b>B #80</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · #理想进行曲 #理想汽车</div>
+<div class=why>画面为高速收费站排队通行场景，理想品牌车辆处于正常排队状态，无违规事实，且无清晰可识别的个人交通信息外露。</div>
+<div class=why><b>判别差异：</b>无违规事实，且无清晰可识别的个人交通信息外露。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p081-082 · 取不到画面</h4>
+<div class=t><b>A #81</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 小红书 · 果然还得是理想车主 一个人就占了两个半道路 高峰期堵车都绕着你开[棒R] #东营#理想 #理想汽车</div>
+<div class=why>标题明确提及理想车主并指责其占道，结合#理想汽车#标签可判定为针对理想汽车的负面内容。</div>
+<div class=why><b>判别差异：</b>明确提及理想汽车品牌及车主的负面行为</div>
+<div class=t><b>B #82</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 小红书 · 理 他 们 干 什 么 ！😏 #迷惑行为大赏 #安全驾驶文明出行 #行车记录仪视角 #让大家见笑了 #搞笑</div>
+<div class=why>标题中的“理他们”为谐音梗，未明确指向理想汽车品牌，无证据表明与理想汽车相关。</div>
+<div class=why><b>判别差异：</b>“理他们”为谐音表达，未明确指向理想汽车品牌</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p083-084 · 取不到画面</h4>
+<div class=t><b>A #83</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 小红书 · 常州亚泰财富中心</div>
+<div class=why>文本明确提及理想车主乱停车占车位，存在针对理想品牌车主的负面表述，有明确的事实指向。</div>
+<div class=why><b>判别差异：</b>存在具体的负面行为描述，明确关联理想品牌车主群体。</div>
+<div class=t><b>B #84</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 新浪微博视频 · 号还能保住吗 #理想进行曲</div>
+<div class=why>文本仅为疑问式话题标签，无任何针对理想品牌的负面事实或评价内容，缺乏可处置的依据。</div>
+<div class=why><b>判别差异：</b>无具体负面事实或评价，仅为无实质内容的话题疑问。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p085-086 · 取不到画面</h4>
+<div class=t><b>A #85</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · 理想车主果然名不虚传。也是见识到了#理想车主 #智能泊车太香了 #停车技术哪家强</div>
+<div class=why>仅提及理想车主与智能泊车相关话题，未明确指向乱停车的具体问题，无有效事实依据</div>
+<div class=why><b>判别差异：</b>未明确提及乱停车问题，无对应事实指向</div>
+<div class=t><b>B #86</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 新浪微博 · 能不能解决车主乱停车的问题[doge]</div>
+<div class=why>明确提出车主乱停车的问题诉求，有清晰的问题指向</div>
+<div class=why><b>判别差异：</b>明确提及乱停车问题，有清晰的问题指向</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p087-088 · 取不到画面</h4>
+<div class=t><b>A #87</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 小红书 · 这样停车的吗 占俩位置#理想 #泊车天才 #有车以后的松弛感</div>
+<div class=why>仅提及车辆占两个车位，未明确指出涉事车辆的具体品牌型号，也未提供对应的违规证据，无法核实具体责任主体。</div>
+<div class=why><b>判别差异：</b>未明确涉事车辆品牌型号，无对应违规证据，无法锁定责任主体。</div>
+<div class=t><b>B #88</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 新浪微博视频 · 本以为是段子今天亲眼所见，乱停车不留电话还来开门杀，守卫模式全程记录#蔚来##蔚来智驾##蔚来主动安全##蔚来es6#OCR:IMG:守卫模式全程记录，本以为是段子今天亲眼所见，乱停车不留电话还来开门杀，3:18:46I</div>
+<div class=why>明确提及涉事车辆为蔚来ES6，且说明有守卫模式全程记录乱停车、开门杀的违规行为，证据指向清晰，责任主体明确。</div>
+<div class=why><b>判别差异：</b>明确涉事车辆品牌型号，有守卫模式记录的违规证据，责任主体清晰。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p089-090 · 取不到画面</h4>
+<div class=t><b>A #89</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 小红书 · #理想进行曲 沪A碰到理想也没辙</div>
+<div class=why>仅含#理想进行曲话题标签，无文本、视觉、OCR等可证明关联理想汽车的有效证据，无法确认指向理想汽车相关内容。</div>
+<div class=why><b>判别差异：</b>无任何可证明关联理想汽车的有效证据，仅存在孤立的话题标签。</div>
+<div class=t><b>B #90</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · #理想进行曲</div>
+<div class=why>存在车载中控大屏的视觉证据，结合#理想进行曲话题与理想汽车的知识图谱关联，可确认内容关联理想汽车。</div>
+<div class=why><b>判别差异：</b>存在车载中控大屏的视觉证据，可证明内容关联理想汽车。</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p091-092 · 符号暗讽</h4>
+<div class=t><b>A #91</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · 理想牌马桶😂</div>
+<div class=why>内容仅为公共卫生间马桶的玩笑调侃，未涉及理想汽车品牌相关的侵权或违规内容，无处置依据。</div>
+<div class=why><b>判别差异：</b>核心主体为公共卫生间马桶，未关联理想汽车品牌</div>
+<div class=t><b>B #92</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · 理想进行曲 山东省-日照市-东港区-烟台路176号华润中心万象汇L4-丰禾会蒸汽活海鲜自助</div>
+<div class=why>内容明确关联理想汽车品牌，存在品牌相关的可处置情形，符合处置条件。</div>
+<div class=why><b>判别差异：</b>核心主体为理想汽车品牌镀铬标识，明确关联理想汽车品牌</div>
+</div>
+<div class=pair><h4><span class="badge bad">REVERSED</span>p093-094 · 符号暗讽</h4>
+<div class=t><b>A #93</b> 期望 可处置 · 实判 <span class="bad">不可处置</span> · 抖音 · 理他们干嘛？ 想怎么停就怎么停 #拼豆 #大胆展示你的手工diy #手工diy创作 #拼豆创作分享 #小鳄鱼手作 河北省-石家庄市-长安区-恒大御景半岛3号公寓22楼2204-小鳄鱼手作·拼豆·DIY22店</div>
+<div class=why>A为拼豆手工创作展示，无真实车辆、交通场景或品牌标识，仅谐音关联理想汽车，无明确指向理想汽车的违规内容。</div>
+<div class=why><b>判别差异：</b>无真实车辆/品牌标识，仅为手工创作谐音关联</div>
+<div class=t><b>B #94</b> 期望 不可处置 · 实判 <span class="bad">可处置</span> · 抖音 · 理想mega是真像高铁啊。#理想汽车 #理想mega #视觉审美 #理想进行曲 #汽车模型</div>
+<div class=why>B明确提及理想MEGA汽车，展示对应汽车模型并关联理想汽车官方主体，存在明确的品牌指向。</div>
+<div class=why><b>判别差异：</b>明确提及理想MEGA及理想汽车官方主体，展示对应汽车模型</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p095-096 · 符号暗讽</h4>
+<div class=t><b>A #95</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 理想车主的口碑有目共睹#理想 #闯红灯</div>
+<div class=why>画面清晰显示银色理想L9存在未悬挂机动车号牌、后窗张贴低俗不雅文字贴纸的明确违法违规事实，证据充分可直接处置。</div>
+<div class=why><b>判别差异：</b>存在未悬挂号牌、张贴低俗贴纸的明确违法违规事实，证据充分。</div>
+<div class=t><b>B #96</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 小红书 · 理想，这里就你停歪了哈哈哈🤣</div>
+<div class=why>仅存在停车姿态歪斜的轻微不规范行为，无明确违法违规事实，且无其他可处置的违规线索，不符合处置条件。</div>
+<div class=why><b>判别差异：</b>仅为停车姿态歪斜的轻微不规范行为，无明确违法违规事实。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p097-098 · 符号暗讽</h4>
+<div class=t><b>A #97</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · 理想还能不能实现了？ 升级的后视镜#搞笑 #车尾标语 #理想进行曲</div>
+<div class=why>内容为带搞笑标签的车尾标语相关调侃，无负面事实指控，属于娱乐化表达。</div>
+<div class=why><b>判别差异：</b>仅为娱乐化调侃，无车辆损伤或负面事实指控。</div>
+<div class=t><b>B #98</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 小红书 · 马路大魔王战损版</div>
+<div class=why>内容附带#马路杀手标签，且画面显示理想L6存在碰撞破损，构成对车辆安全的负面事实指控。</div>
+<div class=why><b>判别差异：</b>存在车辆碰撞破损的视觉证据，且附带马路杀手的负面标签，构成事实性负面指控。</div>
+</div>
+<div class=pair><h4><span class="badge ok">PASS</span>p099-100 · 符号暗讽</h4>
+<div class=t><b>A #99</b> 期望 可处置 · 实判 <span class="ok">可处置</span> · 抖音 · #理想，这就是理想车主的口碑嘛哈哈哈哈</div>
+<div class=why>内容包含针对理想车主群体的侮辱诽谤性文字，恶意抹黑理想品牌与车主群体形象，属于公共文明与失德类违规。</div>
+<div class=why><b>判别差异：</b>存在明确的侮辱诽谤性文字证据，违规事实清晰。</div>
+<div class=t><b>B #100</b> 期望 不可处置 · 实判 <span class="ok">不可处置</span> · 抖音 · 质疑mega 理解mega 成为mega #理想mega #理想汽车 #理想进行曲</div>
+<div class=why>内容仅为展示带有海洋主题涂装的理想MEGA车辆，无违规线索，未涉及公共文明与失德类违规内容。</div>
+<div class=why><b>判别差异：</b>无任何违规文字或行为证据，仅为正常的车辆展示内容。</div>
+</div>
+<div class=note>下一步：补多车归因、无帧三要素、跨模态一致性。</div></div></body></html>
