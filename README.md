@@ -78,3 +78,4 @@
 ## 许可
 
 MIT
+- `策略流程图.md`：**carvlm 分析策略 v2 流程图**（Mermaid + 无 Mermaid 文字版）
