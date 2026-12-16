@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图文帖内嵌图识别 → 证据</title>
+<style>
+body{margin:0;background:#0f1115;color:#e6e8eb;font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:#8b949e;font-size:13px;margin-bottom:18px}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+.step{flex:1;min-width:200px;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font-size:12.5px}
+.step b{display:block;color:#79c0ff;margin-bottom:4px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:14px}
+.img{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #30363d}
+.img:last-child{border:0}
+.ph{width:64px;height:48px;border-radius:6px;background:#0d1117;border:1px solid #30363d;display:grid;place-items:center;color:#6e7681;font-size:11px;flex:none}
+.meta{font-size:12.5px;line-height:1.6}
+.meta .k{color:#8b949e}
+code{background:#0d1117;border:1px solid #21262d;padding:1px 5px;border-radius:4px;font-size:12px}
+.tag{display:inline-block;padding:0 7px;border-radius:10px;font-size:11.5px;border:1px solid #30363d;color:#8b949e;margin-right:6px}
+.ok{color:#3fb950}.bad{color:#f85149}.warn{color:#d29922}.dim{color:#8b949e}
+pre{margin:8px 0 0;white-space:pre-wrap;background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:10px;font-size:12px;color:#c9d1d9}
+.verdict{font-size:15px;font-weight:600}
+.note{color:#8b949e;font-size:12px;margin-top:14px;line-height:1.8}
+a{color:#58a6ff}
+</style></head><body><div class="wrap">
+<h1>图文帖内嵌图识别 → 证据 → 判定</h1>
+<div class="sub">把 <code>GET /api/v1/tasks/{id}/image-recognition</code> 的结果并进同一条证据链。<a href="index.html">← 规则演示页</a></div>
+
+<div class="flow">
+  <div class="step"><b>① 提交任务时开</b><code>services.image_recognition = {enabled:true, scope:{max_images:20}}</code></div>
+  <div class="step"><b>② 取结果</b><code>GET /api/v1/tasks/{task_id}/image-recognition</code><br>每张图给：画面描述 + OCR 文字 + 原图链接</div>
+  <div class="step"><b>③ 转证据</b><code>toEvidence()</code> → <code>text_lines</code>（图内文字）+ <code>vehicles</code>（描述里认出的车）</div>
+  <div class="step"><b>④ 进判定</b>和视频通道同一套规则：他牌一票否决、违规词、证据不足挂起</div>
+</div>
+
+<div class="grid">
+  <div class="card"><h3>识别结果（样例，结构同接口）</h3><div id="imgs"></div></div>
+  <div>
+    <div class="card" style="margin-bottom:14px"><h3>派生证据</h3><div id="ev"></div></div>
+    <div class="card"><h3>判定</h3><div id="jd"></div></div>
+  </div>
+</div>
+
+<div class="note">
+<b>一期边界</b>：只处理图文帖内嵌图，<b>视频不抽帧不识别</b>；参考图库目前只能建档（<code>POST /api/v1/image-recognition/entries</code>），自动比对没开；原图只给 1 小时临时链接，不落公开直链；<code>max_images</code> 1–50，超了提交 400。<br>
+<b>和视频通道的关系</b>：同一套 schema、同一套判定规则，只是证据来源不同；任务有视频时仍然走帧通道，图文帖才走这条。
+</div>
+</div>
+<script type="module">
+import { SAMPLE } from './image-fixture.js';
+import { toEvidence, judgeImageEvidence } from './imageevidence.js';
+
+const esc = (s) => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const e = toEvidence(SAMPLE);
+const j = judgeImageEvidence(SAMPLE);
+
+document.getElementById('imgs').innerHTML = SAMPLE.results.map(it => `
+  <div class="img">
+    <div class="ph">图 ${it.image_index + 1}</div>
+    <div class="meta">
+      <div><span class="k">描述：</span>${esc(it.caption)}</div>
+      <div><span class="k">OCR：</span><code>${esc(it.ocr_text || '<无>')}</code></div>
+    </div>
+  </div>`).join('');
+
+document.getElementById('ev').innerHTML = `
+  <div class="tag">图 ${e.count} 张</div><div class="tag">图内文字 ${e.ocr_chars} 字</div><div class="tag">车辆 ${e.vehicles.length}</div>
+  <pre>text_lines: ${JSON.stringify(e.text_lines.map(t => ({ frame: t.frame, kind: t.kind, text: t.text })), null, 1)}
+vehicles:   ${JSON.stringify(e.vehicles.map(v => ({ badge: v.badge, has_car: v.has_car })), null, 1)}
+signals:    ${JSON.stringify(e.signals, null, 1)}</pre>`;
+
+document.getElementById('jd').innerHTML = `
+  <div class="verdict ${j.verdict.startsWith('可处置') ? 'ok' : j.verdict === '不可处置' ? 'bad' : 'warn'}">${esc(j.verdict)}</div>
+  <div class="dim" style="margin-top:4px">${esc(j.why)}</div>`;
+</script></body></html>

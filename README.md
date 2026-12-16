@@ -9,6 +9,7 @@
 - `admin-mock.html`：**平台侧落地原型**——照任务管理后台的「导入任务 → 分析策略 → 任务列表 → 详情抽屉」走一遍，策略 v2.0 / v2.1 可切换，带 A/B 基线条
 - `behavior.html`：**行为通道校核**——同一批 L2 输出，左边直接采信、右边按事实校核（过判 2 → 0）
 - `text-rules.html`：四条文本边界线（梗词/梗句、标签/标题、评论/转发链、无画面）
+- `image-evidence.html`：**图文帖内嵌图识别 → 证据**（`/tasks/{id}/image-recognition` 的结果并进同一条证据链）
 
 ![演示截图](assets/demo.png)
 
@@ -23,6 +24,7 @@
 | `admin-mock.html` | 平台后台原型：分析策略下拉、参数开关、任务列表、判定抽屉、v2.0/v2.1 对照 |
 | `behaviorrules.js` | 行为校核：停止线上下文、跨线帧数、相对位置变化、单帧只到嫌疑 |
 | `textrules.js` | 文本口径：梗词/梗句、标签/标题、评论/转发链、无画面兜底 |
+| `imageevidence.js` | 图文识别结果 → `text_lines` + `vehicles` + 判定提示（一期只覆盖图文帖内嵌图） |
 
 ## 它演示什么
 
