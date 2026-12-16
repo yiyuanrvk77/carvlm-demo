@@ -1,78 +1,232 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>图文帖内嵌图识别 → 证据</title>
+<title>图文帖内嵌图识别 · 证据链</title>
 <style>
-body{margin:0;background:#0f1115;color:#e6e8eb;font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:28px}
-h1{font-size:20px;margin:0 0 4px}
-.sub{color:#8b949e;font-size:13px;margin-bottom:18px}
-.flow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
-.step{flex:1;min-width:200px;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font-size:12.5px}
-.step b{display:block;color:#79c0ff;margin-bottom:4px;font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px 14px}
+:root{--bg:#0f1115;--card:#161b22;--line:#30363d;--text:#e6e8eb;--muted:#8b949e;--brand:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13.5px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 24px 34px}
+h1{font-size:19px;margin:0 0 3px}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+a{color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px}
 .card h3{margin:0 0 8px;font-size:14px}
-.img{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #30363d}
-.img:last-child{border:0}
-.ph{width:64px;height:48px;border-radius:6px;background:#0d1117;border:1px solid #30363d;display:grid;place-items:center;color:#6e7681;font-size:11px;flex:none}
-.meta{font-size:12.5px;line-height:1.6}
-.meta .k{color:#8b949e}
-code{background:#0d1117;border:1px solid #21262d;padding:1px 5px;border-radius:4px;font-size:12px}
-.tag{display:inline-block;padding:0 7px;border-radius:10px;font-size:11.5px;border:1px solid #30363d;color:#8b949e;margin-right:6px}
-.ok{color:#3fb950}.bad{color:#f85149}.warn{color:#d29922}.dim{color:#8b949e}
-pre{margin:8px 0 0;white-space:pre-wrap;background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:10px;font-size:12px;color:#c9d1d9}
-.verdict{font-size:15px;font-weight:600}
-.note{color:#8b949e;font-size:12px;margin-top:14px;line-height:1.8}
-a{color:#58a6ff}
+.bar{display:grid;grid-template-columns:1.2fr 1fr 1.4fr auto auto;gap:8px;align-items:end}
+.field label{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}
+.field input{width:100%;background:#0d1117;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:6px 9px;font-size:12.5px}
+.btn{border:1px solid var(--line);background:#21262d;color:var(--text);border-radius:6px;padding:7px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.btn.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:12.5px;color:var(--muted);margin-top:8px;min-height:18px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11.5px;color:var(--muted);background:#0d1117}
+.pill.ok{color:var(--ok);border-color:#238636}
+.pill.warn{color:var(--warn);border-color:#9e6a03}
+.pill.bad{color:var(--bad);border-color:#da3633}
+.grid{display:grid;grid-template-columns:1fr 380px;gap:12px}
+.imgs{display:grid;grid-template-columns:1fr;gap:10px}
+.img{display:grid;grid-template-columns:150px 1fr;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px;background:#0d1117}
+.thumb{width:150px;height:106px;object-fit:cover;border-radius:6px;background:#21262d;display:grid;place-items:center;color:#6e7681;font-size:11px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.meta{font-size:12px;color:#c9d1d9;min-width:0}
+.meta .row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.meta .cap{color:var(--text);line-height:1.55;margin:4px 0}
+.meta .ocr{color:var(--muted);font-size:11.5px;line-height:1.55;word-break:break-all}
+.kind{display:inline-block;font-size:10.5px;border:1px solid var(--line);border-radius:8px;padding:0 6px;color:var(--muted)}
+.kind.photo{color:var(--ok);border-color:#238636}
+.kind.third{color:var(--bad);border-color:#da3633}
+.kind.target{color:var(--brand);border-color:#1f6feb}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.muted{color:var(--muted)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:11.5px}
+pre{margin:6px 0 0;background:#0d1117;border:1px solid var(--line);border-radius:7px;padding:8px;font-size:11.5px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.gates{display:grid;grid-template-columns:20px 1fr;gap:5px 8px;font-size:12px}
+.gates .i{font-weight:700}
+.decision{font-size:15px;font-weight:600;margin:3px 0 2px}
+.note{color:var(--muted);font-size:11.8px;line-height:1.8;margin-top:10px}
+.divider{height:1px;background:var(--line);margin:10px 0}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr}.img{grid-template-columns:110px 1fr}.thumb{width:110px;height:86px}}
 </style></head><body><div class="wrap">
-<h1>图文帖内嵌图识别 → 证据 → 判定</h1>
-<div class="sub">把 <code>GET /api/v1/tasks/{id}/image-recognition</code> 的结果并进同一条证据链。<a href="index.html">← 规则演示页</a></div>
+<h1>图文帖内嵌图识别 · 证据链</h1>
+<div class="sub">真实接口：<span class="mono">GET /api/v1/tasks/{task_id}/image-recognition</span>。这一页只做证据，不直接替代判定。<a href="index.html">← 规则演示页</a>　<a href="admin-detail.html">任务详情</a></div>
 
-<div class="flow">
-  <div class="step"><b>① 提交任务时开</b><code>services.image_recognition = {enabled:true, scope:{max_images:20}}</code></div>
-  <div class="step"><b>② 取结果</b><code>GET /api/v1/tasks/{task_id}/image-recognition</code><br>每张图给：画面描述 + OCR 文字 + 原图链接</div>
-  <div class="step"><b>③ 转证据</b><code>toEvidence()</code> → <code>text_lines</code>（图内文字）+ <code>vehicles</code>（描述里认出的车）</div>
-  <div class="step"><b>④ 进判定</b>和视频通道同一套规则：他牌一票否决、违规词、证据不足挂起</div>
+<div class="card">
+  <div class="bar">
+    <div class="field"><label>Base URL（本机代理或平台地址）</label><input id="base" value="http://127.0.0.1:8100"></div>
+    <div class="field"><label>API Key（只存本机 localStorage）</label><input id="ak" type="password" placeholder="ak_..."></div>
+    <div class="field"><label>Task ID 或帖子 URL</label><input id="q" placeholder="任务 UUID，或 https://www.xiaohongshu.com/..."></div>
+    <button class="btn primary" id="pull">拉取识别结果</button>
+    <button class="btn ghost" id="sample">载入样例</button>
+  </div>
+  <div class="status" id="status">填 Task ID 后拉取；平台不带 CORS，本地请先运行 node tools/proxy.mjs 8100，Base 填 http://127.0.0.1:8100。</div>
+  <div class="sum" id="sum"></div>
 </div>
 
 <div class="grid">
-  <div class="card"><h3>识别结果（样例，结构同接口）</h3><div id="imgs"></div></div>
-  <div>
-    <div class="card" style="margin-bottom:14px"><h3>派生证据</h3><div id="ev"></div></div>
-    <div class="card"><h3>判定</h3><div id="jd"></div></div>
+  <div class="card">
+    <h3>识别结果 <span class="muted" id="imgCount"></span></h3>
+    <div class="imgs" id="imgs"><div class="muted">还没有数据。可先点「载入样例」看结构。</div></div>
+    <div class="note">
+      一期边界：只处理图文帖内嵌图，<b>视频不抽帧不识别</b>；原图链接只有 1 小时有效；评论/聊天截图里的文字标为 <span class="bad">third_party</span>，不算发布者表达；参考图库只建档，不做自动比对。
+    </div>
   </div>
-</div>
 
-<div class="note">
-<b>一期边界</b>：只处理图文帖内嵌图，<b>视频不抽帧不识别</b>；参考图库目前只能建档（<code>POST /api/v1/image-recognition/entries</code>），自动比对没开；原图只给 1 小时临时链接，不落公开直链；<code>max_images</code> 1–50，超了提交 400。<br>
-<b>和视频通道的关系</b>：同一套 schema、同一套判定规则，只是证据来源不同；任务有视频时仍然走帧通道，图文帖才走这条。
+  <div>
+    <div class="card">
+      <h3>判定与闸门</h3>
+      <div class="decision" id="decision">—</div>
+      <div class="muted" id="why" style="font-size:12px"></div>
+      <div class="divider"></div>
+      <div class="gates" id="gates"></div>
+    </div>
+    <div class="card">
+      <h3>派生证据</h3>
+      <pre id="evidence">—</pre>
+    </div>
+    <div class="card">
+      <h3>接口/状态</h3>
+      <pre id="raw">—</pre>
+    </div>
+  </div>
 </div>
 </div>
 <script type="module">
 import { SAMPLE } from './image-fixture.js';
-import { toEvidence, judgeImageEvidence } from './imageevidence.js';
+import { normalizeImageRecognition, toEvidence, judgeImageEvidence, fetchImageRecognition } from './imageevidence.js';
 
-const esc = (s) => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-const e = toEvidence(SAMPLE);
-const j = judgeImageEvidence(SAMPLE);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const LS = 'carvlm_image_demo';
+let current = null;
+let tick = null;
 
-document.getElementById('imgs').innerHTML = SAMPLE.results.map(it => `
-  <div class="img">
-    <div class="ph">图 ${it.image_index + 1}</div>
-    <div class="meta">
-      <div><span class="k">描述：</span>${esc(it.caption)}</div>
-      <div><span class="k">OCR：</span><code>${esc(it.ocr_text || '<无>')}</code></div>
-    </div>
-  </div>`).join('');
+$('base').value = localStorage.getItem(LS + '_base') || 'http://127.0.0.1:8100';
+$('ak').value = localStorage.getItem(LS + '_ak') || '';
+$('base').addEventListener('change', () => localStorage.setItem(LS + '_base', $('base').value.trim()));
+$('ak').addEventListener('change', () => localStorage.setItem(LS + '_ak', $('ak').value.trim()));
 
-document.getElementById('ev').innerHTML = `
-  <div class="tag">图 ${e.count} 张</div><div class="tag">图内文字 ${e.ocr_chars} 字</div><div class="tag">车辆 ${e.vehicles.length}</div>
-  <pre>text_lines: ${JSON.stringify(e.text_lines.map(t => ({ frame: t.frame, kind: t.kind, text: t.text })), null, 1)}
-vehicles:   ${JSON.stringify(e.vehicles.map(v => ({ badge: v.badge, has_car: v.has_car })), null, 1)}
-signals:    ${JSON.stringify(e.signals, null, 1)}</pre>`;
+function setStatus(text, cls = 'muted') { $('status').innerHTML = `<span class="${cls}">${esc(text)}</span>`; }
+function setBusy(b) { $('pull').disabled = b; $('pull').textContent = b ? '拉取中…' : '拉取识别结果'; }
+function countdown(iso) {
+  const ms = Date.parse(iso) - Date.now();
+  if (!Number.isFinite(ms)) return '—';
+  if (ms <= 0) return '已过期';
+  return Math.floor(ms / 60000) + ' 分 ' + Math.floor((ms % 60000) / 1000) + ' 秒';
+}
 
-document.getElementById('jd').innerHTML = `
-  <div class="verdict ${j.verdict.startsWith('可处置') ? 'ok' : j.verdict === '不可处置' ? 'bad' : 'warn'}">${esc(j.verdict)}</div>
-  <div class="dim" style="margin-top:4px">${esc(j.why)}</div>`;
+async function fetchJson(path) {
+  const base = $('base').value.trim().replace(/\/$/, '');
+  const ak = $('ak').value.trim();
+  const r = await fetch(base + path, { headers: ak ? { Authorization: 'Bearer ' + ak } : {} });
+  if (!r.ok) throw new Error('HTTP ' + r.status + (r.status === 401 ? '（检查 AK / token）' : ''));
+  const j = await r.json();
+  if (!j || j.code !== 0) throw new Error((j && j.message) || '接口返回异常');
+  return j.data || {};
+}
+
+async function resolveTaskId(q) {
+  const s = String(q || '').trim();
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s)) return s;
+  const id = (s.match(/(\d{15,20})/) || [])[1];
+  if (!id) throw new Error('无法识别 Task ID / 帖子 URL（找不到 15–20 位内容 id）');
+  const j = await fetchJson('/api/v1/tasks?page=1&size=10&url=' + encodeURIComponent(id));
+  const items = (j.items || []).filter(t => t.status === 'completed');
+  if (!items.length) throw new Error('按 URL 没找到 completed 任务');
+  items.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+  return items[0].task_id;
+}
+
+function render(rec, meta = {}) {
+  const n = rec && rec.status ? rec : normalizeImageRecognition(rec || {}, meta);
+  const e = toEvidence(n);
+  const j = judgeImageEvidence(n);
+  current = { n, e, j, meta };
+  $('imgCount').textContent = n.results.length ? `· ${n.results.length} 张` : '';
+  $('sum').innerHTML = [
+    `<span class="pill ${n.status === 'ok' ? 'ok' : n.status === 'disabled' ? 'bad' : 'warn'}">image_status=${esc(n.status)}</span>`,
+    `<span class="pill">enabled=${n.enabled}</span>`,
+    `<span class="pill">图 ${n.counts.total}</span>`,
+    `<span class="pill ${n.counts.usable ? 'ok' : 'warn'}">可用 ${n.counts.usable}</span>`,
+    `<span class="pill ${n.counts.third_party ? 'bad' : ''}">第三方 ${n.counts.third_party}</span>`,
+    `<span class="pill">目标 ${n.counts.target} / 他牌 ${n.counts.other}</span>`,
+    `<span class="pill">临时链接 ${esc(n.results[0] ? countdown(n.results[0].expires_at) : '—')}</span>`,
+  ].join('');
+
+  $('imgs').innerHTML = n.results.length ? n.results.map((r, i) => {
+    const thumb = r.image_url && !/example\.invalid/.test(r.image_url)
+      ? `<img src="${esc(r.image_url)}" alt="图${i + 1}" loading="lazy" onerror="this.parentNode.textContent='图片加载失败/已过期'">`
+      : '示例图';
+    const sourceClass = r.text_source === 'third_party' ? 'third' : (r.subject_guess === 'target' ? 'target' : '');
+    return `<div class="img">
+      <div class="thumb">${thumb}</div>
+      <div class="meta">
+        <div class="row">
+          <span class="kind">#${esc(r.image_index)}</span>
+          <span class="kind ${r.image_kind === 'photo' ? 'photo' : ''}">${esc(r.image_kind)}</span>
+          <span class="kind ${sourceClass}">${esc(r.text_source)}</span>
+          <span class="kind">${esc(r.subject_guess)}</span>
+          <span class="kind ${r.usable ? 'photo' : 'third'}">${r.usable ? '可用' : '不入判定'}</span>
+        </div>
+        <div class="cap">${esc(r.caption || '（无画面描述）')}</div>
+        <div class="ocr">OCR：${esc(r.ocr_text || '（无文字）')}</div>
+        ${r.reason_if_not ? `<div class="bad" style="font-size:11.5px">${esc(r.reason_if_not)}</div>` : ''}
+        ${r.content_hash ? `<div class="mono muted">hash ${esc(r.content_hash.slice(0, 18))}…</div>` : ''}
+      </div>
+    </div>`;
+  }).join('') : '<div class="muted">没有可识别的内嵌图（image_status=' + esc(n.status) + '）。</div>';
+
+  $('decision').innerHTML = `<span class="${j.verdict.startsWith('可处置') ? 'ok' : j.verdict === '不可处置' ? 'bad' : 'warn'}">${esc(j.verdict)}</span>`;
+  $('why').textContent = j.why;
+  const gate = (ok, text) => `<span class="i ${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span><span>${text}</span>`;
+  $('gates').innerHTML = [
+    gate(n.status === 'ok', `图内识别状态（${n.status}）`),
+    gate(n.counts.usable > 0, `有发布者来源的可用图（${n.counts.usable}）`),
+    gate(n.counts.third_party === 0 || n.counts.usable > 0, `评论/聊天截图不算发布者表达（third_party=${n.counts.third_party}）`),
+    gate(n.counts.target > 0, `图内识别到目标主体（target=${n.counts.target}）`),
+    gate(!(e.signals.other && !e.signals.target), `他牌主体是否一票否决（other=${e.signals.other || '—'}）`),
+    gate(e.signals.violation.length > 0 || n.counts.usable === 0, `是否含事实词（${e.signals.violation.join('、') || '无'}）`),
+    gate(n.results.every(r => r.image_index !== undefined), '每条证据是否带图号'),
+  ].join('');
+  $('evidence').textContent = JSON.stringify({
+    image_status: e.status,
+    counts: e.counts,
+    signals: e.signals,
+    text_lines: e.text_lines.map(t => ({ frame: t.frame, text: t.text, kind: t.kind, text_source: t.text_source, usable: t.usable })),
+    vehicles: e.vehicles.map(v => ({ index: v.index, badge: v.badge, image_kind: v.image_kind, usable: v.usable })),
+  }, null, 1);
+  $('raw').textContent = JSON.stringify({ meta, normalized: n }, null, 1);
+}
+
+async function pull() {
+  setBusy(true);
+  try {
+    setStatus('解析 Task ID…');
+    const taskId = await resolveTaskId($('q').value);
+    setStatus('拉取识别结果：' + taskId);
+    const n = await fetchImageRecognition({ base: $('base').value.trim(), token: $('ak').value.trim(), taskId });
+    render(n, { task_id: taskId, at: new Date().toISOString() });
+    setStatus('OK：' + taskId + '，' + n.results.length + ' 张图', 'ok');
+    if (tick) clearInterval(tick);
+    tick = setInterval(() => { if (current) render(current.n, current.meta); }, 30000);
+  } catch (err) {
+    setStatus('失败：' + err.message, 'bad');
+    $('sum').innerHTML = '<span class="pill bad">请求失败</span>';
+    $('imgs').innerHTML = '<div class="bad">' + esc(err.message) + '</div>';
+  } finally { setBusy(false); }
+}
+
+$('pull').onclick = pull;
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') pull(); });
+$('sample').onclick = () => {
+  render(SAMPLE, { sample: true, at: new Date().toISOString() });
+  setStatus('样例模式：结构同真实接口，但没有真实图片。', 'warn');
+  $('sum').innerHTML += '<span class="pill warn">sample</span>';
+};
+const qp = new URLSearchParams(location.search);
+if (qp.get('task_id')) $('q').value = qp.get('task_id');
+if (qp.get('base')) $('base').value = qp.get('base');
+if (qp.get('sample') !== '0') $('sample').click();
+else if ($('q').value && $('ak').value) pull();
+
 </script></body></html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>carvlm 判定演示 · 策略 v2.1</title>
+<title>carvlm 判定演示 · 策略 v2.2</title>
 <style>
 body{font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#0f1115;color:#e6e8eb;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:28px}
@@ -28,9 +28,9 @@ code{background:#161b22;padding:1px 5px;border-radius:4px;font-size:12px}
 .t-na{color:#8b949e}
 details summary{cursor:pointer;color:#8b949e}
 </style></head><body><div class="wrap">
-<h1>carvlm 判定演示 · 策略 v2.1</h1>
-<div class="sub">模型只出证据（特征 / 候选动作 / OCR），判定由确定性规则算。<b>28 条</b>样本来自 2026-12-16 批跑，已脱敏；规则可现场开关。
-　→ <a href="admin-mock.html" style="color:#58a6ff">平台侧落地原型（任务管理 · 分析策略 v2.1）</a></div>
+<h1>carvlm 判定演示 · 策略 v2.2</h1>
+<div class="sub">模型只出证据（特征 / 候选动作 / OCR），判定由确定性规则算；行为 10/15 已接入动作段深扫。<b>28 条</b>样本来自 2026-12-16 批跑，已脱敏；规则可现场开关。
+　→ <a href="admin-mock.html" style="color:#58a6ff">平台侧落地原型（任务管理 · 分析策略 v2.2 / rule v21）</a>　<a href="image-evidence.html" style="color:#58a6ff">图文帖图内证据</a>　<a href="behavior.html" style="color:#58a6ff">行为深扫</a></div>
 
 <div class="sum">
   <div><b id="s-ok" class="ok">0</b>一致</div>
@@ -70,9 +70,20 @@ details summary{cursor:pointer;color:#8b949e}
 </div>
 <script type="module">
 import { decide, compare, score, verifyEvidence } from './rules.js';
+import { judgeBehavior, judgeDeep } from './behaviorrules.js';
 import { CASES } from './data.js';
 
 const $ = (id) => document.getElementById(id);
+
+function decideCase(c, o) {
+  if (String(c.kind || '').includes('画面行为')) {
+    const windows = [{ confidence: 0.8, behaviors: (c.behaviors || []).map(b => ({ behavior: b.candidate, frame: b.frame, what: b.what })) }];
+    if (c.deep) return judgeDeep(c.deep, windows);
+    return judgeBehavior(windows);
+  }
+  return decide(c, o);
+}
+
 let filter = 'all';
 
 // 支持用链接预置开关，便于分享某一种口径：?gate=0&brand=0&ev=0&vp=0&k=车标
@@ -126,7 +137,7 @@ function render() {
   tb.innerHTML = '';
   let ok = 0, neg = 0, gain = 0, hold = 0, na = 0;
   for (const c of CASES) {
-    const d = decide(c, o);
+    const d = decideCase(c, o);
     const cmp = compare(c, d);
     if (cmp === '一致') ok++; else if (cmp === '负向') neg++; else if (cmp === '仍错') gain++;
     else if (cmp === '未覆盖') na++; else hold++;

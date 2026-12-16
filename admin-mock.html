@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>任务管理 · 分析策略 v2.1（原型）</title>
+<title>任务管理 · 分析策略 v2.2（原型）</title>
 <style>
 :root{--bg:#f5f7fa;--card:#fff;--line:#e5e8ef;--text:#1f2329;--muted:#8a919f;--brand:#1677ff;--ok:#00a870;--warn:#d97706;--bad:#d93026}
 *{box-sizing:border-box}
@@ -82,28 +82,33 @@ textarea.field{min-height:56px;resize:vertical;color:var(--muted)}
     <div class="lbl">分析策略 <span class="chip info" style="margin-left:4px">本次优化点</span></div>
     <select class="field" id="strategy">
       <option value="v20">汽车行业分析 v2.0（现行）</option>
-      <option value="v21" selected>汽车行业分析 v2.1（证据 + 规则）</option>
+      <option value="v22" selected>汽车行业分析 v2.2（证据 + 规则 · 平台口径 v21）</option>
     </select>
 
-    <div class="lbl">策略参数（v2.1）</div>
+    <div class="lbl">策略参数（v2.2 · rule v21）</div>
     <label class="opt"><input type="checkbox" id="p-strong" checked> 强特征门槛 <small>无强特征不判疑似</small></label>
     <label class="opt"><input type="checkbox" id="p-brand" checked> unknown_brand 转人工</label>
     <label class="opt"><input type="checkbox" id="p-ev" checked> 证据可核验 <small>帧号 + 实体词</small></label>
     <label class="opt"><input type="checkbox" id="p-vp" checked> 手持/航拍置信上限 0.5</label>
     <label class="opt"><input type="checkbox" id="p-roi"> ROI 裁剪 + 限倍率放大 <small>A/B 档位 0 变化，默认关</small></label>
+    <label class="opt"><input type="checkbox" id="p-official" checked> 官方媒体闸门 <small>建联媒体后先判官媒</small></label>
+    <label class="opt"><input type="checkbox" id="p-source" checked> 图文来源分层 <small>评论/聊天截图不算发布者</small></label>
+    <label class="opt"><input type="checkbox" id="p-l0" checked> L0 事实硬门 <small>事实词不得判不可处置</small></label>
+    <label class="opt"><input type="checkbox" id="p-image"> 图内识别（仅图文帖） <small>max_images=20</small></label>
 
     <div class="lbl">采集选项</div>
     <label class="opt"><input type="checkbox"> 采集评论（旁路）</label>
+    <label class="opt"><input type="checkbox"> 图内识别（仅 mixed/image/article）</label>
     <label class="opt"><input type="checkbox"> 声纹 / BGM 识别</label>
     <label class="opt"><input type="checkbox"> 截图取证</label>
     <label class="opt"><input type="checkbox"> 采集互动（清博二期）</label>
 
-    <div class="row"><button class="btn primary" onclick="toast('原型：POST /api/v1/tasks（strategy=v2.1）')">导入并分析</button><button class="btn ghost" onclick="toast('原型：下载标准模板')">模板</button></div>
+    <div class="row"><button class="btn primary" onclick="toast('原型：POST /api/v1/tasks（strategy=v2.2）')">导入并分析</button><button class="btn ghost" onclick="toast('原型：下载标准模板')">模板</button></div>
   </aside>
 
   <section class="list card">
     <div class="strip">
-      <div class="col"><span>策略</span><b class="big" id="s-name">v2.1</b></div>
+      <div class="col"><span>策略</span><b class="big" id="s-name">v2.2</b></div>
       <div class="col"><span>一致</span><b class="big" id="s-ok" style="color:var(--ok)">—</b></div>
       <div class="col"><span>负向</span><b class="big" id="s-neg" style="color:var(--bad)">—</b></div>
       <div class="col"><span>仍错</span><b class="big" id="s-miss" style="color:var(--warn)">—</b></div>
@@ -143,7 +148,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': 
 const verdictOf = (d) => d.verdict === '不可测' ? '未覆盖' : (d.verdict.startsWith('可处置') ? '可处置' : d.verdict);
 
 function opts() {
-  const v21 = $('strategy').value === 'v21';
+  const v21 = $('strategy').value !== 'v20';
   return {
     strongGate: v21 && $('p-strong').checked,
     unknownBrand: v21 && $('p-brand').checked,
@@ -161,7 +166,7 @@ function chipCls(cmp) { return cmp === '一致' ? 'ok' : cmp === '负向' ? 'bad
 
 function render() {
   const o = opts(), t = tally(o);
-  $('s-name').textContent = o.v21 ? 'v2.1' : 'v2.0';
+  $('s-name').textContent = o.v21 ? 'v2.2' : 'v2.0';
   $('s-ok').textContent = t['一致']; $('s-neg').textContent = t['负向']; $('s-miss').textContent = t['仍错'];
   $('s-hold').textContent = t['挂起']; $('s-na').textContent = t['未覆盖'];
   const withFrames = CASES.filter(c => c.frames).length;
@@ -169,7 +174,7 @@ function render() {
   const base = tally({ strongGate: false, unknownBrand: false, evidence: false, viewpointCap: false });
   const d = (k) => { const n = t[k] - base[k]; return n === 0 ? '±0' : (n > 0 ? '+' + n : String(n)); };
   $('ab').innerHTML = o.v21
-    ? `v2.0 基线：一致 ${base['一致']} · 负向 ${base['负向']} · 挂起 ${base['挂起']}　→　v2.1 变化：一致 <b>${d('一致')}</b> · 负向 <b>${d('负向')}</b> · 挂起 <b>${d('挂起')}</b>　<span style="color:#a06a00">代价：5/7/14 三条从「疑似」转「挂起」，换来 99（手持）不再误判</span>`
+    ? `v2.0 基线：一致 ${base['一致']} · 负向 ${base['负向']} · 挂起 ${base['挂起']}　→　v2.2 变化：一致 <b>${d('一致')}</b> · 负向 <b>${d('负向')}</b> · 挂起 <b>${d('挂起')}</b>　<span style="color:#a06a00">代价：4/21 两条保守降级，换来负样本 0 过判</span>`
     : `当前为 v2.0：所有门槛关闭，形态凑够分就出「疑似」——一致更多，但误判也会进来`;
   $('rows').innerHTML = CASES.map(c => {
     const d = decide(c, o), cmp = compare(c, d), v = verdictOf(d);
@@ -197,7 +202,7 @@ function open(no) {
   for (const el of document.querySelectorAll('.task')) el.classList.toggle('sel', Number(el.dataset.no) === no);
   $('d-title').textContent = `#${c.no} ${c.label || c.kind}`;
   $('d-body').innerHTML = `
-  <div class="sec"><h5>判定（策略 ${o.v21 ? 'v2.1' : 'v2.0'}）</h5>
+  <div class="sec"><h5>判定（策略 ${o.v21 ? 'v2.2' : 'v2.0'}）</h5>
     <div class="kv">
       <dt>结论</dt><dd><b>${esc(d.verdict)}</b>${d.tier !== 'hold' ? ' · tier=' + d.tier : ''}</dd>
       <dt>与复核</dt><dd><span class="chip ${chipCls(cmp)}">${cmp}</span></dd>
@@ -234,6 +239,6 @@ function open(no) {
 window.closeDrawer = () => $('drawer').classList.remove('open');
 window.toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800); };
 
-for (const id of ['strategy', 'p-strong', 'p-brand', 'p-ev', 'p-vp', 'p-roi']) $(id).addEventListener('change', render);
+for (const id of ['strategy', 'p-strong', 'p-brand', 'p-ev', 'p-vp', 'p-roi', 'p-official', 'p-source', 'p-l0', 'p-image']) $(id).addEventListener('change', render);
 render();
 </script></body></html>

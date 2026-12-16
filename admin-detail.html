@@ -104,7 +104,7 @@ function render() {
   TABS = [
     ['progress', '处理进度'], ['summary', '内容摘要'], ['asr', 'ASR(' + ((r.asr_segments || []).length) + '段)'],
     ['media', '媒体(' + ((r.media || []).length) + ')'], ['frames', '抽帧(' + frames.length + ')'],
-    ['ocr', 'OCR 文本'], ['judge', 'AI 研判（v2.1）'], ['comments', '评论采集'],
+    ['ocr', 'OCR 文本'], ['image', '图内识别'], ['judge', 'AI 研判（v2.2）'], ['comments', '评论采集'],
   ];
   $('tabs').innerHTML = TABS.map(([k, n]) => k === CUR ? `<b>${esc(n)}</b>` : `<span data-k="${k}">${esc(n)}</span>`).join('');
   for (const s of document.querySelectorAll('.tabs span')) s.onclick = () => { CUR = s.dataset.k; render(); };
@@ -113,6 +113,7 @@ function render() {
 
 function pane(k, r, frames) {
   if (k === 'frames') return framesPane(frames);
+  if (k === 'image') return `<div class="sec"><h5>图文帖内嵌图识别</h5><div class="rule">这条任务的图内证据走独立页面：<a href="image-evidence.html?task_id=${encodeURIComponent(TASK.task_id)}&sample=0" target="_blank">打开图内识别证据链 →</a><br>一期只处理 mixed / image / article 的内嵌图；视频任务仍走抽帧 Tab。</div></div>`;
   if (k === 'judge') return judgePane(r, frames);
   if (k === 'ocr') return `<div class="sec"><h5>逐帧 OCR（${frames.length} 帧）</h5><pre style="white-space:pre-wrap;font-size:12.5px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:420px;overflow:auto">${esc(frames.map(f => '[' + f.frame_index + '] ' + (f.ocr_text || '<无>')).join('\n\n'))}</pre></div>`;
   if (k === 'media') return `<div class="dim">媒体（${(r.media || []).length}）：${esc((r.media || []).map(m => m.type || m.url || '').join(', ').slice(0, 200))}</div>`;

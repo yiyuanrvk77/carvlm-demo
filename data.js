@@ -89,6 +89,54 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": {
+   "windows": [
+    {
+     "peak_s": 19.5,
+     "result": {
+      "viewpoint": "记录仪",
+      "observations": [
+       {
+        "frame": 1,
+        "what": "左上画面：黑色SUV位于本车右前方，车身贴近本车所在车道的右侧车道线，后轮处于车道线附近；右上画面：白色车辆的车头局部，前方为水泥隔离带；左下画面：本车左后方视角，可见路面白色车道线与本车左侧红色尾灯局部；右下画面：本车前方道路，白色厢式货车在本车正前方车道，右侧车道有灰色轿车，左侧车道有摩托车。"
+       },
+       {
+        "frame": 2,
+        "what": "左上画面：黑色SUV向前行驶，后轮仍贴近本车所在车道的右侧车道线，车尾红色尾灯亮起；右上画面：白色车辆车头局部，前方水泥隔离带；左下画面：本车左后方视角，路面白色车道线；右下画面：白色厢式货车在本车正前方车道，摩托车向本车方向靠近，右侧灰色轿车位置不变。"
+       },
+       {
+        "frame": 3,
+        "what": "左上画面：黑色SUV继续向前，后轮压在本车所在车道的右侧车道线上，车尾贯穿式尾灯亮起；右上画面：白色车辆车头局部，前方水泥隔离带；左下画面：本车左后方视角，路面白色车道线；右下画面：白色厢式货车在本车正前方车道，摩托车行驶至本车左前方车道，右侧灰色轿车位置不变。"
+       },
+       {
+        "frame": 4,
+        "what": "左上画面：黑色SUV向前行驶，后轮完全压在本车所在车道的右侧车道线上，车尾贯穿式尾灯亮起；右上画面：白色车辆车头局部，前方水泥隔离带；左下画面：本车左后方视角，路面白色导向箭头；右下画面：白色厢式货车在本车正前方车道，摩托车行驶至本车左前方车道靠近本车位置，右侧灰色轿车位置不变。"
+       },
+       {
+        "frame": 5,
+        "what": "左上画面：黑色SUV向前行驶，后轮压在本车所在车道的右侧车道线上，车尾贯穿式尾灯亮起；右上画面：白色车辆车头局部，前方水泥隔离带；左下画面：本车左后方视角，路面白色导向箭头；右下画面：白色厢式货车在本车正前方车道，摩托车行驶至本车左前方车道，右侧灰色轿车位置不变。"
+       },
+       {
+        "frame": 6,
+        "what": "左上画面：黑色SUV向前行驶，后轮压在本车所在车道的右侧车道线上，车尾贯穿式尾灯亮起；右上画面：白色车辆车头局部，前方水泥隔离带；左下画面：本车左后方视角，路面白色导向箭头；右下画面：白色厢式货车在本车正前方车道，摩托车行驶至本车左前方车道，右侧灰色轿车位置不变。"
+       }
+      ],
+      "candidate": "压线",
+      "level": "不适用",
+      "start_frame": 1,
+      "end_frame": 6,
+      "lane_relation": "黑色SUV从本车右前方贴近本车所在车道的右侧车道线，逐步向前行驶，后轮持续压在该车道线上。",
+      "person_actions": [],
+      "confidence": 0.9
+     }
+    }
+   ],
+   "kpi": {
+    "calls": 1,
+    "tokens": 8928,
+    "ms": 7910
+   }
+  },
   "kpi": {
    "tokens": 29191,
    "model_s": 0
@@ -170,6 +218,7 @@ export const CASES = [
     "confidence": 0.85
    }
   ],
+  "deep": null,
   "kpi": {
    "tokens": 21229,
    "model_s": 0
@@ -260,6 +309,7 @@ export const CASES = [
     "confidence": 0.85
    }
   ],
+  "deep": null,
   "kpi": {
    "tokens": 33141,
    "model_s": 0
@@ -334,6 +384,7 @@ export const CASES = [
     "confidence": 0.85
    }
   ],
+  "deep": null,
   "kpi": {
    "tokens": 14144,
    "model_s": 0
@@ -440,6 +491,127 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": {
+   "windows": [
+    {
+     "peak_s": 28,
+     "result": {
+      "viewpoint": "记录仪",
+      "observations": [
+       {
+        "frame": 1,
+        "what": "黑色理想SUV（鲁A·FW6282）停在ETC专用收费车道内，车尾朝向本车，车身静止；一名身着深色长款外套的女性从本车前方区域向画面左侧行走，一名穿荧光黄绿色反光执勤服的人员站在黑色理想SUV左侧的车道分隔带旁，左侧相邻车道有一辆黑色轿车正在向前行驶，车道两侧摆放有红白相间的交通锥。"
+       },
+       {
+        "frame": 2,
+        "what": "黑色理想SUV保持静止停在ETC专用收费车道内，深色外套女性移动至画面左侧边缘位置，执勤人员仍站在车道分隔带旁，左侧相邻车道的黑色轿车向前行驶一段距离。"
+       },
+       {
+        "frame": 3,
+        "what": "黑色理想SUV保持静止停在ETC专用收费车道内，深色外套女性向画面左侧后方移动，执勤人员仍站在车道分隔带旁，左侧相邻车道的黑色轿车继续向前行驶。"
+       },
+       {
+        "frame": 4,
+        "what": "黑色理想SUV保持静止停在ETC专用收费车道内，深色外套女性移动至画面左侧边缘位置，执勤人员仍站在车道分隔带旁，左侧相邻车道的黑色轿车继续向前行驶。"
+       },
+       {
+        "frame": 5,
+        "what": "黑色理想SUV保持静止停在ETC专用收费车道内，深色外套女性向画面左侧后方移动，执勤人员仍站在车道分隔带旁，左侧相邻车道的黑色轿车继续向前行驶。"
+       },
+       {
+        "frame": 6,
+        "what": "黑色理想SUV保持静止停在ETC专用收费车道内，深色外套女性向画面左侧后方移动，执勤人员仍站在车道分隔带旁，左侧相邻车道的黑色轿车继续向前行驶。"
+       }
+      ],
+      "candidate": "停驶",
+      "level": "不适用",
+      "start_frame": 1,
+      "end_frame": 6,
+      "lane_relation": "黑色理想SUV全程静止停在ETC专用收费车道内，未发生横向或纵向的位置偏移，本车处于静止等待状态。",
+      "person_actions": [
+       {
+        "frame": 1,
+        "who": "身着深色长款外套的女性",
+        "action": "人车交互",
+        "detail": "从本车前方区域向画面左侧行走，经过本车车头前方。"
+       },
+       {
+        "frame": 1,
+        "who": "身着荧光黄绿色反光执勤服的人员",
+        "action": "其他",
+        "detail": "站在黑色理想SUV左侧的车道分隔带旁，面向本车方向站立。"
+       },
+       {
+        "frame": 2,
+        "who": "身着深色长款外套的女性",
+        "action": "人车交互",
+        "detail": "移动至画面左侧边缘位置。"
+       },
+       {
+        "frame": 2,
+        "who": "身着荧光黄绿色反光执勤服的人员",
+        "action": "其他",
+        "detail": "站在黑色理想SUV左侧的车道分隔带旁，面向本车方向站立。"
+       },
+       {
+        "frame": 3,
+        "who": "身着深色长款外套的女性",
+        "action": "人车交互",
+        "detail": "向画面左侧后方移动。"
+       },
+       {
+        "frame": 3,
+        "who": "身着荧光黄绿色反光执勤服的人员",
+        "action": "其他",
+        "detail": "站在黑色理想SUV左侧的车道分隔带旁，面向本车方向站立。"
+       },
+       {
+        "frame": 4,
+        "who": "身着深色长款外套的女性",
+        "action": "人车交互",
+        "detail": "移动至画面左侧边缘位置。"
+       },
+       {
+        "frame": 4,
+        "who": "身着荧光黄绿色反光执勤服的人员",
+        "action": "其他",
+        "detail": "站在黑色理想SUV左侧的车道分隔带旁，面向本车方向站立。"
+       },
+       {
+        "frame": 5,
+        "who": "身着深色长款外套的女性",
+        "action": "人车交互",
+        "detail": "向画面左侧后方移动。"
+       },
+       {
+        "frame": 5,
+        "who": "身着荧光黄绿色反光执勤服的人员",
+        "action": "其他",
+        "detail": "站在黑色理想SUV左侧的车道分隔带旁，面向本车方向站立。"
+       },
+       {
+        "frame": 6,
+        "who": "身着深色长款外套的女性",
+        "action": "人车交互",
+        "detail": "向画面左侧后方移动。"
+       },
+       {
+        "frame": 6,
+        "who": "身着荧光黄绿色反光执勤服的人员",
+        "action": "其他",
+        "detail": "站在黑色理想SUV左侧的车道分隔带旁，面向本车方向站立。"
+       }
+      ],
+      "confidence": 0.95
+     }
+    }
+   ],
+   "kpi": {
+    "calls": 1,
+    "tokens": 9266,
+    "ms": 9355
+   }
+  },
   "kpi": {
    "tokens": 45601,
    "model_s": 0
@@ -531,6 +703,7 @@ export const CASES = [
     "confidence": 0.9
    }
   ],
+  "deep": null,
   "kpi": {
    "tokens": 39959,
    "model_s": 0
@@ -596,6 +769,50 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": {
+   "windows": [
+    {
+     "peak_s": 39,
+     "result": {
+      "viewpoint": "记录仪",
+      "observations": [
+       {
+        "frame": 1,
+        "what": "夜间城市多车道道路，本车前方中间车道有黑色SUV，左侧车道有白色MPV、红色新能源SUV，右侧车道有银色新能源旅行车、白色微型车，所有车辆尾灯亮起，处于缓行状态。"
+       },
+       {
+        "frame": 2,
+        "what": "本车向前行驶，左侧白色MPV仍在左侧车道，与本车横向距离较近，前方各车道车辆尾灯保持亮起。"
+       },
+       {
+        "frame": 3,
+        "what": "本车继续向前，左侧白色MPV的车身可见部分减少，前方各车道车辆位置基本不变。"
+       },
+       {
+        "frame": 4,
+        "what": "本车继续向前，左侧白色MPV仅剩余车头部分在画面左侧边缘，前方各车道车辆尾灯保持亮起。"
+       },
+       {
+        "frame": 5,
+        "what": "本车继续向前，左侧白色MPV完全驶出画面，前方各车道车辆尾灯保持亮起。"
+       }
+      ],
+      "candidate": "无",
+      "level": "不适用",
+      "start_frame": 1,
+      "end_frame": 5,
+      "lane_relation": "本车沿中间车道向前缓行，左侧白色MPV从画面左侧完整可见到逐渐驶出画面，本车与前方各车道车辆始终保持安全车距，未发生变道、加塞、别车等违规行为。",
+      "person_actions": [],
+      "confidence": 0.95
+     }
+    }
+   ],
+   "kpi": {
+    "calls": 1,
+    "tokens": 8577,
+    "ms": 8349
+   }
+  },
   "kpi": {
    "tokens": 44092,
    "model_s": 0
@@ -657,6 +874,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 14418,
    "model_s": 0
@@ -780,6 +998,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 27275,
    "model_s": 0
@@ -830,6 +1049,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 7925,
    "model_s": 0
@@ -890,6 +1110,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 7898,
    "model_s": 0
@@ -965,6 +1186,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 43979,
    "model_s": 0
@@ -1036,6 +1258,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 38212,
    "model_s": 0
@@ -1096,6 +1319,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 7750,
    "model_s": 0
@@ -1159,6 +1383,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 26957,
    "model_s": 0
@@ -1228,6 +1453,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 35178,
    "model_s": 0
@@ -1290,6 +1516,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 20730,
    "model_s": 0
@@ -1366,6 +1593,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 45216,
    "model_s": 0
@@ -1413,6 +1641,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 20906,
    "model_s": 0
@@ -1486,6 +1715,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 41453,
    "model_s": 0
@@ -1547,6 +1777,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 14207,
    "model_s": 0
@@ -1608,6 +1839,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 14190,
    "model_s": 0
@@ -1669,6 +1901,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 14204,
    "model_s": 0
@@ -1742,6 +1975,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 41095,
    "model_s": 0
@@ -1816,6 +2050,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 42579,
    "model_s": 0
@@ -1878,6 +2113,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 20695,
    "model_s": 0
@@ -1940,6 +2176,7 @@ export const CASES = [
    ]
   },
   "behaviors": [],
+  "deep": null,
   "kpi": {
    "tokens": 21128,
    "model_s": 0
