@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文本口径：四条边界线</title>
+<style>
+body{margin:0;background:#0f1115;color:#e6e8eb;font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:#8b949e;font-size:13px;margin-bottom:20px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:15px}
+.rule{color:#8b949e;font-size:12.5px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid #21262d;text-align:left;vertical-align:top}
+th{color:#8b949e;font-weight:500}
+.ok{color:#3fb950}.bad{color:#f85149}.warn{color:#d29922}.dim{color:#8b949e}
+code{background:#0d1117;border:1px solid #21262d;padding:1px 5px;border-radius:4px;font-size:12px}
+a{color:#58a6ff}
+</style></head><body><div class="wrap">
+<h1>文本口径：四条边界线落成代码</h1>
+<div class="sub">AILU 指出的四处「规则落不到这么细」，这里各给一条可执行判据 + 正反例。<a href="index.html">← 规则演示页</a></div>
+<div id="app"></div>
+<script type="module">
+import { decideWithRules, memeStrength, commentSource } from './textrules.js';
+
+const GROUPS = [
+  {
+    name: '① 梗词 / 梗句',
+    rule: '只出现梗词（听曲识车、理想进行曲）→ 线索，不判；标题是完整梗句（主语+场景）→ 归因成立。',
+    pos: { no: 19, title: '小曲一响，理想登场 #理想进行曲', tags: ['理想进行曲'], frames: 17, expect: '可处置' },
+    neg: { no: 18, title: '依旧听曲识车 #交通安全 #理想进行曲', tags: ['理想进行曲'], frames: 16, expect: '不可处置' },
+  },
+  {
+    name: '② 话题标签 / 标题',
+    rule: '只挂 #理想停车位、标题没主体 → 不成立；标题把主体写进事件（理想停车法）→ 成立。标签不算标题。',
+    pos: { no: 5, title: '依旧理想停车法', tags: [], frames: 2, expect: '可处置' },
+    neg: { no: 3, title: '欢迎你来南京，更希望希望你把素质一起带来 #理想停车位', tags: ['理想停车位'], frames: 12, expect: '不可处置' },
+  },
+  {
+    name: '③ 评论 / 截图 / 转发',
+    rule: '发布者自己的话（含谐音「理他们」）算表达；转贴的截图算（是发布者放的）；纯 //@ 转发链不算。',
+    pos: { no: 13, title: '理他们干嘛，想怎么停就怎么停', body: '理他们干嘛，想怎么停就怎么停', frames: 0, expect: '可处置' },
+    neg: { no: 27, title: '//@海阔试车手:刻板印象进一步加深//@拉方爱生活:这个词都快被…', body: '//@海阔试车手:刻板印象进一步加深//@拉方爱生活:这个词都快被…', frames: 0, expect: '不可处置' },
+  },
+  {
+    name: '④ 没有画面时',
+    rule: '视频号：封面 OCR 读到「主体+事件」→ 可处置（cover_only，需人工确认）；小红书无 token：文案是求助/讨论 → 不成立。',
+    pos: { no: 34, title: '#斗气车#路上那点事#文明出行', tags: ['斗气车'], frames: 0, coverOcr: '行车记录仪拍下…理想挑战比亚迪 比亚迪紧急迎战', expect: '可处置' },
+    neg: { no: 35, title: '理想车主该如何整治乱停车的邻居', frames: 0, expect: '不可处置' },
+  },
+];
+
+const say = (d) => d.verdict === '可处置' ? 'ok' : d.verdict === '不可处置' ? 'bad' : 'warn';
+const esc = (s) => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+document.getElementById('app').innerHTML = GROUPS.map(g => {
+  const p = decideWithRules(g.pos, null), n = decideWithRules(g.neg, null);
+  const row = (c, d, label) => `<tr>
+    <td>${label} #${c.no}</td><td>${esc(c.title)}</td>
+    <td><b class="${say(d)}">${d.verdict}</b><br><span class="dim">${esc(d.why)}</span></td>
+    <td>${c.expect === d.verdict ? '<span class="ok">✓ 与现行一致</span>' : '<span class="bad">✗ 与现行不一致</span>'}</td></tr>`;
+  return `<div class="card"><h3>${g.name}</h3><div class="rule">${g.rule}</div>
+    <table><thead><tr><th style="width:90px">样本</th><th>标题 / 输入</th><th style="width:250px">规则结论</th><th style="width:130px">对照</th></tr></thead>
+    <tbody>${row(g.pos, p, '正例')}${row(g.neg, n, '反例')}</tbody></table></div>`;
+}).join('');
+</script></div></body></html>

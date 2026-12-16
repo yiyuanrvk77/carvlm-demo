@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务详情 · 抽帧与研判</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--line:#e5e8ef;--text:#1f2329;--muted:#8a919f;--brand:#1677ff;--ok:#00a870;--warn:#d97706;--bad:#d93026}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+header{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 20px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600}
+.logo i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#1677ff,#69b1ff)}
+nav{display:flex;gap:20px;color:#5a6273;font-size:13px}
+nav b{color:var(--brand)}
+.who{margin-left:auto;color:#5a6273;font-size:13px}
+main{max-width:1500px;margin:0 auto;padding:14px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.back{color:var(--muted);font-size:13px;margin-bottom:10px;display:inline-block;text-decoration:none}
+.hd{padding:14px 18px 0}
+.hd h2{margin:0 0 4px;font-size:16px}
+.hd .u{color:var(--muted);font-size:12px;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px;padding:14px 18px;font-size:13px}
+.grid div span{color:var(--muted);display:inline-block;min-width:78px}
+.tabs{display:flex;gap:22px;padding:0 18px;border-bottom:1px solid var(--line);font-size:13px;color:#5a6273;overflow:auto}
+.tabs b{padding:10px 0;color:var(--brand);border-bottom:2px solid var(--brand);white-space:nowrap}
+.tabs span{padding:10px 0;white-space:nowrap}
+.body{padding:16px 18px}
+.sec{margin-bottom:16px}
+.sec h5{margin:0 0 8px;font-size:13px;color:#5a6273}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.f{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.f img{width:100%;height:118px;object-fit:cover;background:#eef1f6;display:block}
+.f .m{padding:7px 9px;font-size:12px;color:#3d4452}
+.f .idx{display:inline-block;background:#e8eefb;color:#3a5ea8;border-radius:4px;padding:0 6px;font-size:11px;margin-right:6px}
+.f .ocr{color:var(--muted);margin-top:4px;line-height:1.5;max-height:52px;overflow:hidden}
+.two{display:grid;grid-template-columns:1fr 360px;gap:16px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:#5a6273;background:#fafbfc}
+.chip.ok{color:var(--ok);border-color:#b7ebd5;background:#f0fbf6}
+.chip.bad{color:var(--bad);border-color:#f7c9c4;background:#fff5f4}
+.chip.warn{color:var(--warn);border-color:#f5dfa8;background:#fffaf0}
+.chip.info{color:var(--brand);border-color:#bcd9ff;background:#f3f8ff}
+.rule{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.9}
+.check{display:grid;grid-template-columns:18px 1fr;gap:5px 8px;font-size:12.5px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.dim{color:var(--muted)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.only-demo{display:none}
+</style></head><body>
+<header>
+  <div class="logo"><i></i>智锐创想</div>
+  <nav><span>概览</span><span>任务管理</span><b>任务详情</b><span>AI 研判</span><span>事件分析</span></nav>
+  <div class="who">金鑫在用</div>
+</header>
+<main>
+  <a class="back" href="admin-live.html">← 返回列表</a>
+  <div class="card">
+    <div class="hd"><h2 id="title">加载中…</h2><div class="u" id="url"></div></div>
+    <div class="grid" id="meta"></div>
+  </div>
+  <div class="card">
+    <div class="tabs" id="tabs"></div>
+    <div class="body" id="pane"></div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LS = 'carvlm_ak';
+let TASK = null, RESULT = {}, TABS = [], CUR = 'frames';
+
+function toast(m){ const t=document.createElement('div'); t.textContent=m; Object.assign(t.style,{position:'fixed',left:'50%',bottom:'26px',transform:'translateX(-50%)',background:'#1f2329',color:'#fff',padding:'9px 16px',borderRadius:'8px',fontSize:'13px',zIndex:50}); document.body.appendChild(t); setTimeout(()=>t.remove(),1800); }
+
+async function load() {
+  const id = q.get('id');
+  const ak = localStorage.getItem(LS) || q.get('ak') || '';
+  const base = q.get('base') || localStorage.getItem('carvlm_base') || 'http://127.0.0.1:8100';
+  if (id) {
+    try {
+      const r = await fetch(base + '/api/v1/tasks/' + id, { headers: { Authorization: 'Bearer ' + ak } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      TASK = j.data; RESULT = TASK.result || {};
+    } catch (e) { toast('详情拉取失败，改用示例数据：' + e.message); }
+  }
+  if (!TASK) { const m = await import('./mock-detail.js'); TASK = m.TASK; RESULT = TASK.result || {}; document.body.classList.add('demo'); }
+  render();
+}
+
+function render() {
+  const t = TASK, r = RESULT, frames = r.frames || [];
+  $('title').textContent = r.title || t.title || '(无标题)';
+  $('url').innerHTML = esc(t.url || '') + '　<span class="chip ' + (t.status === 'completed' ? 'ok' : 'warn') + '">' + esc(t.status || '') + '</span>';
+  const meta = [
+    ['原始链接', (t.url || '').slice(0, 60)], ['采集落地页', (r.url || '').slice(0, 60)],
+    ['状态', t.status], ['平台', t.platform_name || r.platform_name],
+    ['内容类型', t.unit_type], ['截图取证', '未请求'],
+    ['解析服务', r.parse_service || '—'], ['分析策略', t.strategy_id || 'collect'],
+    ['第三方任务 ID', (t.news_uuid || t.task_id || '').slice(0, 18)], ['下载状态', frames.length ? '有媒体帧' : '无媒体文件'],
+    ['当前内容状态', r.post_status || '正常'], ['IP 属地', t.ip_location || '—'],
+    ['任务创建时间', t.created_at || ''], ['采集时间', t.collected_at || r.collected_at || ''],
+    ['分析完成时间', t.analysed_at || ''], ['总耗时', frames.length ? '—' : '—'],
+  ];
+  $('meta').innerHTML = meta.map(([k, v]) => `<div><span>${esc(k)}</span>${esc(v || '—')}</div>`).join('');
+
+  TABS = [
+    ['progress', '处理进度'], ['summary', '内容摘要'], ['asr', 'ASR(' + ((r.asr_segments || []).length) + '段)'],
+    ['media', '媒体(' + ((r.media || []).length) + ')'], ['frames', '抽帧(' + frames.length + ')'],
+    ['ocr', 'OCR 文本'], ['judge', 'AI 研判（v2.1）'], ['comments', '评论采集'],
+  ];
+  $('tabs').innerHTML = TABS.map(([k, n]) => k === CUR ? `<b>${esc(n)}</b>` : `<span data-k="${k}">${esc(n)}</span>`).join('');
+  for (const s of document.querySelectorAll('.tabs span')) s.onclick = () => { CUR = s.dataset.k; render(); };
+  $('pane').innerHTML = pane(CUR, r, frames);
+}
+
+function pane(k, r, frames) {
+  if (k === 'frames') return framesPane(frames);
+  if (k === 'judge') return judgePane(r, frames);
+  if (k === 'ocr') return `<div class="sec"><h5>逐帧 OCR（${frames.length} 帧）</h5><pre style="white-space:pre-wrap;font-size:12.5px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:420px;overflow:auto">${esc(frames.map(f => '[' + f.frame_index + '] ' + (f.ocr_text || '<无>')).join('\n\n'))}</pre></div>`;
+  if (k === 'media') return `<div class="dim">媒体（${(r.media || []).length}）：${esc((r.media || []).map(m => m.type || m.url || '').join(', ').slice(0, 200))}</div>`;
+  if (k === 'asr') return `<div class="dim">ASR 分段：${(r.asr_segments || []).length} 段${(r.asr_segments || []).length ? '' : '（平台不区分“没说话”与“ASR 失败”）'}</div>`;
+  if (k === 'summary') return `<div class="sec"><h5>摘要</h5><div class="rule">${esc(r.digest || r.body || '—').slice(0, 600)}</div></div>`;
+  if (k === 'progress') return `<div class="sec"><h5>阶段</h5><div class="rule">${esc(JSON.stringify(r.stages || {}, null, 1))}</div></div>`;
+  return '<div class="dim">评论采集（旁路任务）</div>';
+}
+
+function framesPane(frames) {
+  if (!frames.length) return `<div class="dim">没有抽到帧：这条任务的 frame_coverage 应为 <b>none</b>，v2.1 会直接挂起，不做画面结论。</div>
+    <div class="rule" style="margin-top:10px">缺 <b>frames_source / fail_reason</b>，所以现在无法判断是「源没给视频」「下载失败」还是「内容已删除」——这正是 P0-1 要补的归因。</div>`;
+  return `<div class="two">
+    <div>
+      <div class="sec"><h5>抽帧（${frames.length}）</h5></div>
+      <div class="frames">${frames.map(f => `<div class="f">
+        <img src="${esc(f.url)}" loading="lazy" alt="f${esc(f.frame_index)}">
+        <div class="m"><span class="idx">#${esc(f.frame_index)}</span>${esc(f.vlm_text ? String(f.vlm_text).slice(0, 22) : '')}
+          <div class="ocr">${esc(String(f.ocr_text || '<无文字>').slice(0, 90))}</div></div></div>`).join('')}</div>
+    </div>
+    <div>${judgePane(RESULT, frames)}</div></div>`;
+}
+
+function judgePane(r, frames) {
+  const f0 = frames[0] || {};
+  const hasTs = frames.some(f => f.ts_ms != null || f.timestamp_ms != null);
+  const dirty = frames.filter(f => /帧\s*\d+\s*[：:]|画面中|该帧/.test(f.ocr_text || '')).length;
+  const hasVeh = !!(r.vehicles || r.vehicle_features);
+  const hasBeh = !!r.behaviors;
+  const row = (ok, label) => `<div class="check"><span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span><span>${label}</span></div>`;
+  return `<div class="sec"><h5>v2.1 研判</h5>
+    <div class="rule">
+      ${frames.length === 0 ? '<b class="bad">挂起</b>：无帧（frame_coverage=none），不做任何画面结论。'
+        : (!hasVeh && !hasBeh) ? '只能出 <b>画面文字证据</b>；车标、行为两个通道缺结构化字段，判定<b class="warn">仍要人复核</b>。'
+        : '字段齐，可走完整判定。'}
+    </div></div>
+    <div class="sec"><h5>字段体检</h5>
+      ${row(frames.length > 0, '真实帧 ' + frames.length)}
+      ${row(hasTs, '帧时间戳 ts（' + (hasTs ? '有' : '缺，只有 frame_index') + '）')}
+      ${row(!!f0.ocr_text, '逐帧 OCR 文本')}
+      ${row(!!f0.vlm_text, '逐帧 VLM 描述')}
+      ${row(!dirty, 'ocr_text 未串味' + (dirty ? '（' + dirty + ' 帧可疑）' : ''))}
+      ${row(hasVeh, '结构化 vehicles[]')}
+      ${row(hasBeh, '结构化 behaviors[]')}
+      ${row(!!(r.asr_segments && r.asr_segments.length), 'ASR 分段')}
+    </div>
+    <div class="sec"><h5>下一步（原型动作）</h5>
+      <div class="rule" style="font-size:12px">
+        · 重新采集 → <span class="mono">POST /api/v1/tasks/{id}/retry</span><br>
+        · 标记不可采集 → 写 <span class="mono">fail_reason</span><br>
+        · 转人工复核 → 判定队列
+      </div>
+    </div>`;
+}
+load();
+</script></body></html>

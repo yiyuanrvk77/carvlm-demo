@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务管理 · 接真实接口（只读验证）</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--line:#e5e8ef;--text:#1f2329;--muted:#8a919f;--brand:#1677ff;--ok:#00a870;--warn:#d97706;--bad:#d93026}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+header{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 20px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600}
+.logo i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#1677ff,#69b1ff);display:inline-block}
+nav{display:flex;gap:20px;color:#5a6273;font-size:13px}
+nav b{color:var(--brand)}
+.who{margin-left:auto;color:#5a6273;font-size:13px}
+main{display:grid;grid-template-columns:300px 1fr;gap:14px;padding:14px 18px 60px;max-width:1560px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.side{padding:14px;align-self:start;position:sticky;top:14px}
+.side h4{margin:0 0 10px;font-size:14px}
+.lbl{font-size:12px;color:#5a6273;margin:10px 0 4px}
+.field{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:13px}
+.row{display:flex;gap:8px;margin-top:10px}
+.row>*{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--text)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.strip{display:flex;gap:18px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:13px}
+.strip b{font-size:16px}
+.task{display:grid;grid-template-columns:1fr 240px;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.task:hover{background:#fafcff}
+.task.sel{background:#f3f8ff;box-shadow:inset 3px 0 0 var(--brand)}
+.t-title{font-size:14.5px;font-weight:500;margin-bottom:3px}
+.t-sub{color:var(--muted);font-size:12px;margin-bottom:5px;word-break:break-all}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:#5a6273;background:#fafbfc;margin-right:6px}
+.chip.ok{color:var(--ok);border-color:#b7ebd5;background:#f0fbf6}
+.chip.warn{color:var(--warn);border-color:#f5dfa8;background:#fffaf0}
+.chip.bad{color:var(--bad);border-color:#f7c9c4;background:#fff5f4}
+.chip.info{color:var(--brand);border-color:#bcd9ff;background:#f3f8ff}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:600px;background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(15,30,60,.08);transform:translateX(100%);transition:.22s;z-index:30;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.d-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.d-head h3{margin:0;font-size:15px;flex:1;line-height:1.5}
+.d-body{padding:16px 18px;overflow:auto;flex:1}
+.sec{margin-bottom:18px}
+.sec h5{margin:0 0 8px;font-size:13px;color:#5a6273}
+.check{display:grid;grid-template-columns:18px 150px 1fr;gap:6px 10px;font-size:13px;align-items:start}
+.check .ic{font-weight:700}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.dim{color:var(--muted)}
+.rule{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.9}
+img.thumb{width:120px;border-radius:6px;border:1px solid var(--line)}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;font-size:12px;color:#3d4452;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-height:150px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#1f2329;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:40}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+</style></head><body>
+<header>
+  <div class="logo"><i></i>智锐创想</div>
+  <nav><span>概览</span><b>任务管理（只读联调）</b><span>AI 研判</span><span>事件分析</span></nav>
+  <div class="who">金鑫在用</div>
+</header>
+
+<main>
+  <aside class="side card">
+    <h4>接口</h4>
+    <div class="lbl">Base URL</div>
+    <input class="field" id="base" value="https://maas.zhiruicx.com">
+    <div class="lbl">API Key（只存在本机 localStorage，不入库）</div>
+    <input class="field" id="ak" type="password" placeholder="ak_…">
+    <div class="lbl">数量</div>
+    <select class="field" id="size"><option>10</option><option selected>20</option><option>50</option></select>
+    <div class="row"><button class="btn primary" id="load">拉取任务</button><button class="btn" id="forget">清除Key</button></div>
+    <div style="margin-top:12px;font-size:12px;color:var(--muted);line-height:1.8">
+      只调两个只读接口：<br><span class="mono">GET /api/v1/tasks</span><br><span class="mono">GET /api/v1/tasks/{id}</span>
+    </div>
+    <div style="margin-top:10px"><a href="admin-mock.html" style="color:var(--brand);font-size:12px">← 策略原型（假数据）</a></div>
+  </aside>
+
+  <section class="list card">
+    <div class="strip" id="strip"><span class="dim">还没有数据，填 Key 后点「拉取任务」</span></div>
+    <div id="rows"></div>
+    <div style="padding:10px 16px;color:var(--muted);font-size:12px">只读联调页：只在浏览器里请求，不写库、不改任务状态。</div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer">
+  <div class="d-head"><h3 id="d-title">—</h3><button class="btn" onclick="closeDrawer()">关闭</button></div>
+  <div class="d-body" id="d-body"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LS = 'carvlm_ak';
+$('ak').value = localStorage.getItem(LS) || '';
+$('ak').addEventListener('change', () => localStorage.setItem(LS, $('ak').value.trim()));
+$('forget').onclick = () => { localStorage.removeItem(LS); $('ak').value = ''; toast('已清除本机 Key'); };
+let TASKS = [], SEL = null;
+
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800); }
+async function api(path) {
+  const ak = $('ak').value.trim();
+  if (!ak) throw new Error('先填 API Key');
+  const r = await fetch($('base').value.replace(/\/$/, '') + path, { headers: { Authorization: 'Bearer ' + ak } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+const esc = (s) => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+async function load() {
+  $('strip').innerHTML = '<span class="dim">拉取中…</span>';
+  try {
+    const j = await api(`/api/v1/tasks?page=1&size=${$('size').value}`);
+    TASKS = (j.data && j.data.items) || [];
+    const agg = {};
+    for (const t of TASKS) agg[t.status] = (agg[t.status] || 0) + 1;
+    $('strip').innerHTML = `<span>共 <b>${TASKS.length}</b> 条</span>` +
+      Object.entries(agg).map(([k, v]) => `<span class="chip ${k === 'completed' ? 'ok' : k === 'failed' ? 'bad' : 'warn'}">${esc(k)} ${v}</span>`).join('') +
+      `<span class="dim">unit_type：${[...new Set(TASKS.map(t => t.unit_type))].map(esc).join(' / ')}</span>`;
+    render();
+    toast('已拉取 ' + TASKS.length + ' 条');
+  } catch (e) { $('strip').innerHTML = `<span class="bad">拉取失败：${esc(e.message)}</span>`; }
+}
+function render() {
+  $('rows').innerHTML = TASKS.map(t => `<div class="task" data-id="${esc(t.task_id)}">
+    <div>
+      <div class="t-title">${esc(t.title || '(无标题)')}</div>
+      <div class="t-sub">${esc(t.platform_name || '')} · ${esc(t.unit_type || '')} · ${esc(t.task_id.slice(0, 8))} · ${esc(t.created_at || '')}</div>
+      <div><span class="chip ${t.status === 'completed' ? 'ok' : 'warn'}">${esc(t.status)}</span>
+        <span class="chip ${t.analysed ? 'info' : ''}">${t.analysed ? '已分析' : '未分析'}</span>
+        <span class="chip">${esc(t.author || '')}</span></div>
+    </div>
+    <div style="text-align:right;color:var(--muted);font-size:12px">
+      ${esc((t.url || '').slice(0, 46))}<br><span class="mono">${esc(t.task_id.slice(0, 8))}</span>
+    </div></div>`).join('') || '<div style="padding:40px;text-align:center;color:var(--muted)">空</div>';
+  for (const el of document.querySelectorAll('.task')) el.addEventListener('click', () => {
+    localStorage.setItem('carvlm_base', $('base').value.replace(/\/$/, ''));
+    location.href = 'admin-detail.html?id=' + encodeURIComponent(el.dataset.id);
+  });
+}
+
+async function open(id) {
+  document.querySelectorAll('.task').forEach(e => e.classList.toggle('sel', e.dataset.id === id));
+  $('d-title').textContent = id;
+  $('d-body').innerHTML = '<div class="dim">加载详情…</div>';
+  $('drawer').classList.add('open');
+  let d;
+  try { d = (await api('/api/v1/tasks/' + id)).data; } catch (e) { $('d-body').innerHTML = `<div class="bad">详情失败：${esc(e.message)}</div>`; return; }
+  const r = d.result || {};
+  const frames = r.frames || [];
+  const f0 = frames[0] || {};
+  const src = !frames.length ? 'none' : (/\/frames\//.test(f0.url || '') ? 'mediakit' : (/\/media\/raw\//.test(f0.url || '') ? 'ffmpeg(原视频截帧)' : 'unknown'));
+  const hasTs = frames.some(f => f.ts_ms != null || f.timestamp_ms != null);
+  const ocrDirty = frames.filter(f => /帧\s*\d+\s*[：:]|画面中|该帧/.test(f.ocr_text || '')).length;
+  const asr = r.asr_segments || r.asr || null;
+  const hasVeh = !!r.vehicles || !!r.vehicle_features;
+  const hasBeh = !!r.behaviors;
+
+  const row = (ok, label, detail) => `<div class="check"><span class="ic ${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span><span>${label}</span><span class="dim">${detail || ''}</span></div>`;
+
+  $('d-body').innerHTML = `
+  <div class="sec"><h5>任务</h5>
+    <div class="t-title">${esc(r.title || d.title || '')}</div>
+    <div class="t-sub">${esc(r.platform_name || '')} · ${esc(r.unit_type || '')} · ${esc(d.status || '')} · ${esc(d.created_at || '')}</div>
+    <div class="t-sub"><a href="${esc(d.url || '')}" target="_blank" rel="noreferrer">${esc((d.url || '').slice(0, 80))}</a></div>
+  </div>
+
+  <div class="sec"><h5>取帧</h5>
+    ${frames.length ? `<img class="thumb" src="${esc(f0.url)}" alt="frame0">` : '<span class="dim">没有帧</span>'}
+    <div class="rule" style="margin-top:8px">
+      帧数 <b>${frames.length}</b> · frame_count <b>${r.frame_count ?? '—'}</b> · 来源推断 <b>${esc(src)}</b><br>
+      frames_source 字段：<b class="bad">平台未提供</b>（这是 P0-1 要补的）<br>
+      ts 字段：<b class="${hasTs ? 'ok' : 'bad'}">${hasTs ? '有' : '没有'}</b>（帧里只有 frame_index，没有 ts_ms）
+    </div>
+  </div>
+
+  <div class="sec"><h5>字段体检（v2.1 需要什么 / 平台有什么）</h5>
+    <div class="check">
+      ${row(frames.length > 0, '真实帧', frames.length + ' 帧')}
+      ${row(hasTs, '帧时间戳 ts_ms', '缺 → 动作段定位与证据锚定做不了')}
+      ${row(!!(f0.ocr_text), '逐帧 OCR 文本', f0.ocr_text ? '有，示例：' + esc(String(f0.ocr_text).slice(0, 40)) : '无')}
+      ${row(!!(f0.vlm_text), '逐帧 VLM 描述', f0.vlm_text ? '有' : '无')}
+      ${row(!ocrDirty, 'ocr_text 未串味', ocrDirty ? ocrDirty + '/' + frames.length + ' 帧疑似写入了描述' : '未发现串味')}
+      ${row(hasVeh, '结构化车辆特征 vehicles[]', '缺 → 车标类判定只能靠二次模型或人工')}
+      ${row(hasBeh, '结构化行为 behaviors[]', '缺 → 行为类判定没有候选动作可校核')}
+      ${row(!!asr, 'ASR 分段 asr_segments', asr ? '有' : '无（也不区分“没说话/ASR失败”）')}
+    </div>
+  </div>
+
+  <div class="sec"><h5>v2.1 在这条任务上能做什么</h5>
+    <div class="rule">
+      ${frames.length === 0
+        ? '取不到帧 → <b class="bad">挂起</b>（frame_coverage=none），不做任何画面结论。'
+        : `能跑：<b>OCR 通道</b>（逐帧文本 + 来源分层）。<br>
+           不能跑：<b>车标通道</b>（无 vehicles[]）、<b>行为通道</b>（无 behaviors[] 与逐帧位置序列）。<br>
+           所以这条只能出「画面文字证据」，判定仍要人复核——这正是 P0 要补的两块。`}
+    </div>
+  </div>
+
+  <div class="sec"><h5>OCR 示例（前 3 帧）</h5>
+    <pre>${esc(frames.slice(0, 3).map(f => '[' + f.frame_index + '] ' + (f.ocr_text || '<无>')).join('\n'))}</pre>
+  </div>`;
+}
+window.closeDrawer = () => { $('drawer').classList.remove('open'); $('d-body').innerHTML = ''; };
+window.openTask = open;
+window.getTasks = () => TASKS;
+$('load').onclick = load;
+$('ak').addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
+</script></body></html>
