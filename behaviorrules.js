@@ -62,6 +62,47 @@ export function judgeBehavior(windows = [], opts = {}) {
   return { verdict: '挂起', behavior: '不可判', why: '观测不足以定性', frames: obs.map(o => o.frame) };
 }
 
+// 深扫结果（动作段加密 8 帧）单独校核：候选词可以错，但逐帧观测与 person_actions 是事实。
+const PERSON = /(下车|拦车|拍窗|堵车头|站在.*(车头|车前|本车)|走到.*(车头|车前|本车)|人车交互|争执)/;
+const STRONG_LINE = /(压过|越过|跨过|压线|跨线|骑跨|车轮.*线|后轮.*线|前轮.*线)/;
+const NEG_LINE = /(未|没有|无).{0,4}(压线|越过|跨线|骑跨)/;
+const LANE_SHIFT = /((左|右|相邻|另一)侧?.{0,8}车道|进入.{0,8}车道|驶入.{0,8}车道|向.{0,6}偏移|靠拢|切入|并入)/;
+
+export function judgeDeep(deep, fallbackWindows = []) {
+  const w = (deep && deep.windows && deep.windows[0] && deep.windows[0].result) || null;
+  if (!w || !Array.isArray(w.observations) || !w.observations.length) return judgeBehavior(fallbackWindows);
+
+  const obs = w.observations;
+  const person = (w.person_actions || []).filter(a => PERSON.test(String(a.action || '') + ' ' + String(a.detail || '')));
+  const personFrames = [...new Set(person.map(a => String(a.frame)))];
+  if (personFrames.length >= 1 && (personFrames.length >= 2 || /停驶|占道/.test(String(w.candidate || '')))) {
+    const acts = [...new Set(person.map(a => a.action))].filter(Boolean);
+    return { verdict: '可处置-疑似', behavior: '人车交互',
+      why: `人车交互 ${personFrames.length} 帧：` + acts.join('、'),
+      frames: personFrames };
+  }
+
+  const lineFrames = obs.filter(o => STRONG_LINE.test(String(o.what || '')) && !NEG_LINE.test(String(o.what || '')));
+  const shiftFrames = obs.filter(o => LANE_SHIFT.test(String(o.what || '')));
+  if (!lineFrames.length && !person.length && /正常行驶|无/.test(String(w.candidate || ''))) {
+    return { verdict: '不可处置', behavior: '正常行驶', why: '深扫未见越线/人车交互，按正常行驶', frames: obs.map(o => String(o.frame)) };
+  }
+  if (lineFrames.length >= 1 && shiftFrames.length >= 2) {
+    return { verdict: '可处置-疑似', behavior: '变道/压线',
+      why: `逐帧观测含 ${lineFrames.length} 帧越线 + ${shiftFrames.length} 帧相对车道变化`,
+      frames: [...new Set([...lineFrames, ...shiftFrames].map(o => String(o.frame)))] };
+  }
+  if (lineFrames.length >= 2) {
+    return { verdict: '可处置-疑似', behavior: '压线/跨线', why: `逐帧观测连续 ${lineFrames.length} 帧压线`, frames: lineFrames.map(o => String(o.frame)) };
+  }
+
+  const normal = obs.filter(o => NORMAL.test(String(o.what || '')));
+  if (!lineFrames.length && !shiftFrames.length && (normal.length >= Math.max(2, obs.length - 1))) {
+    return { verdict: '不可处置', behavior: '正常行驶', why: '深扫逐帧均未见越线或相对车道变化', frames: normal.map(o => String(o.frame)) };
+  }
+  return { verdict: '挂起', behavior: '不可判', why: '深扫观测不足以定性', frames: obs.map(o => String(o.frame)) };
+}
+
 // 对照组：不做校核，模型给什么就是什么（v2.0 的做法）
 export function naiveBehavior(windows = []) {
   const obs = flatten(windows).filter(o => o.candidate && !['正常行驶', '无'].includes(o.candidate));

@@ -20,7 +20,7 @@ code{background:#161b22;padding:1px 5px;border-radius:4px;font-size:12px}
 a{color:#58a6ff}
 </style></head><body><div class="wrap">
 <h1>行为通道：模型给候选词，规则按事实校核</h1>
-<div class="sub">第一批 8 条行为类样本（已脱敏）。左：v2.0 直接采信候选词；右：加了校核规则。<a href="index.html">← 规则演示页</a></div>
+<div class="sub">第一批 8 条行为类样本（已脱敏）。左：v2.0 直接采信候选词；中：规则校核；右：对未报动作的样本再做运动峰值深扫。<a href="index.html">← 规则演示页</a></div>
 <div class="sum" id="sum"></div>
 <div id="tbl"></div>
 <div class="card"><h3>校核规则</h3><div class="rule">
@@ -28,37 +28,42 @@ a{color:#58a6ff}
 ② <b>跨线/压线要 ≥2 帧</b>可核验；只有 1 帧 → 挂起，不单独定性（32 号）<br>
 ③ <b>加塞</b>必须有相对位置连续变化（≥2 帧「向本车道/靠拢/切入」），只压线不改相对位置不算<br>
 ④ 静止占道但缺「后方绕行」等旁证 → 挂起转人工，不硬判<br>
-⑤ 逐帧都是「车道内 / 未压线」→ 正常行驶，不可处置
+⑤ 逐帧都是「车道内 / 未压线」→ 正常行驶，不可处置<br>
+⑥ <b>深扫</b>：只对「没报动作」的样本，按运动峰值定位动作段、0.5s 连续抽 6 帧；有越线+相对车道变化或 person_actions → 可处置-疑似
 </div></div>
 <script type="module">
-import { judgeBehavior, naiveBehavior } from './behaviorrules.js';
+import { judgeBehavior, naiveBehavior, judgeDeep } from './behaviorrules.js';
 import { BEHAVIOR_CASES } from './behavior-cases.js';
 
 const map = (v) => v === '可处置' || v === '可处置-疑似' ? '可处置' : v === '不可处置' ? '不可处置' : '挂起';
 const cls = (v, exp) => v === exp ? 'ok' : v === '挂起' ? 'warn' : 'bad';
 
-let hitNaive = 0, hitFixed = 0, overNaive = 0, overFixed = 0, hold = 0;
+let hitNaive = 0, hitFixed = 0, hitDeep = 0, overNaive = 0, overFixed = 0, overDeep = 0, hold = 0;
 const rows = BEHAVIOR_CASES.map(c => {
   const naive = naiveBehavior(c.windows), fixed = judgeBehavior(c.windows);
-  const vn = map(naive.verdict), vf = map(fixed.verdict);
+  const deep = c.deep ? judgeDeep(c.deep, c.windows) : fixed;
+  const vn = map(naive.verdict), vf = map(fixed.verdict), vd = map(deep.verdict);
   if (vn === c.expected) hitNaive++; else if (vn === '可处置' && c.expected === '不可处置') overNaive++;
   if (vf === c.expected) hitFixed++; else if (vf === '可处置' && c.expected === '不可处置') overFixed++; else if (vf === '挂起') hold++;
+  if (vd === c.expected) hitDeep++; else if (vd === '可处置' && c.expected === '不可处置') overDeep++;
   return `<tr>
     <td>${c.no}<br><span class="dim">${c.label}</span></td>
     <td>${c.expected}</td>
     <td><b class="${cls(vn, c.expected)}">${vn}</b><br><span class="dim">${naive.why}</span></td>
     <td><b class="${cls(vf, c.expected)}">${vf}</b><br><span class="dim">${fixed.why}</span></td>
+    <td><b class="${cls(vd, c.expected)}">${vd}</b><br><span class="dim">${deep.why}</span></td>
   </tr>`;
 }).join('');
 
 document.getElementById('sum').innerHTML = `
-  <div><b class="ok">${hitFixed}/8</b>校核后与期望一致</div>
-  <div><b style="color:#8b949e">${hitNaive}/8</b>直接采信时一致</div>
-  <div><b class="bad">${overNaive} → ${overFixed}</b>过判（16、32 被校核拦下）</div>
-  <div><b class="warn">${hold}</b>改判挂起</div>`;
+  <div><b class="ok">${hitDeep}/8</b>深扫后与期望一致</div>
+  <div><b style="color:#8b949e">${hitFixed}/8</b>仅规则校核</div>
+  <div><b style="color:#8b949e">${hitNaive}/8</b>直接采信</div>
+  <div><b class="bad">${overNaive} → ${overDeep}</b>过判</div>
+  <div><b class="warn">${hold}</b>规则校核后挂起（32）</div>`;
 
 document.getElementById('tbl').innerHTML = `<table><thead><tr>
   <th style="width:120px">案例</th><th style="width:80px">期望</th>
-  <th style="width:300px">v2.0 直接采信</th><th style="width:300px">校核后</th>
+  <th style="width:240px">v2.0 直接采信</th><th style="width:240px">规则校核</th><th style="width:240px">动作段深扫后</th>
 </tr></thead><tbody>${rows}</tbody></table>`;
 </script></div></body></html>
