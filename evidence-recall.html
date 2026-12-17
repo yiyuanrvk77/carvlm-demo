@@ -1,0 +1,16 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content=width=device-width,initial-scale=1><title>证据召回评测 · 第一版</title><style>body{margin:0;background:#0f1115;color:#e6e8eb;font:13.5px/1.7 sans-serif}.wrap{max-width:1100px;margin:0 auto;padding:22px 24px 40px}h1{font-size:22px}h2{font-size:16px;margin-top:24px}h3{font-size:14px}a{color:#58a6ff}table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}th,td{border-bottom:1px solid #30363d;padding:6px 7px;text-align:left}th{color:#8b949e;font-weight:500}blockquote{border-left:3px solid #58a6ff;margin:8px 0;padding:4px 12px;color:#8b949e}code{background:#161b22;padding:1px 4px;border-radius:4px}p,li{color:#c9d1d9}</style></head><body><div class=wrap><div><a href=all-tests.html>← 三批真实测试</a> · <a href=index.html>主 demo</a></div>
+<h1>证据召回评测 · 第一版（2026-12-16）</h1>
+<p>目的：不测端到端结论，只回答证据有没有被抽出来。</p>
+<p>数据：第三批 100 条边界样本，任务全量帧，不再截 12 帧。</p>
+<p>口径：主体/违规标签由人工判定依据摘要规则辅助初标，仍需人工复核；本报告是证据层基线，不是生产准确率。</p>
+<h2>一、取帧覆盖</h2>
+<ul><li>100 条中有帧：78 条</li><li>无帧/无任务：22 条</li><li>全量帧数：701 帧</li><li>有帧且超过 12 帧：28 条</li><li>三批任务中超过 12 帧：55/143</li></ul>
+<p>结论：旧报告每案最多 12 帧，确实截掉了 28 条第三批样本的帧；取帧口径需要先修。</p>
+<h2>二、证据召回</h2>
+<ul><li>主体应识别：79 条（target/other）</li><li>主体命中：54/79，68%</li><li>违规应识别：27 条</li><li>违规命中：17/27，63%</li><li>有帧可核验：78/100</li></ul>
+<p>这里的命中指任务帧 VLM/OCR/ASR 文本出现对应主体/违规关键词，不等于模型已稳定引用到正确帧；帧级可引用性仍需人工标注。</p>
+<h2>三、分类结果</h2>
+<table><thead><tr><th>边界类型</th><th>有帧</th><th>超过12帧</th><th>主体命中</th><th>违规命中</th></tr></thead><tbody><tr><td>主体识别·他牌误认</td><td>9/10</td><td>2</td><td>3/9</td><td>1/2</td></tr><tr><td>遮挡打码低照度</td><td>10/10</td><td>2</td><td>5/7</td><td>0/1</td></tr><tr><td>自嘲辩护反弹</td><td>8/10</td><td>0</td><td>6/6</td><td>3/4</td></tr><tr><td>指控无画面事实</td><td>6/10</td><td>6</td><td>5/8</td><td>2/4</td></tr><tr><td>纯话术可判</td><td>7/10</td><td>4</td><td>6/10</td><td>1/3</td></tr><tr><td>文案与画面不一致</td><td>10/10</td><td>4</td><td>10/10</td><td>6/6</td></tr><tr><td>证据位置</td><td>8/10</td><td>1</td><td>3/5</td><td>2/2</td></tr><tr><td>梗词与梗句</td><td>9/10</td><td>5</td><td>8/10</td><td>1/1</td></tr><tr><td>取不到画面</td><td>1/10</td><td>1</td><td>1/6</td><td>0/3</td></tr><tr><td>符号暗讽</td><td>10/10</td><td>3</td><td>7/8</td><td>1/1</td></tr></tbody></table>
+<h2>四、结论</h2>
+<ol><li>主体召回 68%、违规召回 63%，证据层确实有断点，不能把端到端 89/100 当成多模态能力。</li><li>取不到画面 1/10 有帧，这一类的零过判主要是没证据，不是识别准。</li><li>旧评测最多 12 帧，28 条第三批样本被截断，必须先改为全量帧、长视频切片、事件密集抽帧。</li><li>下一步先人工复核 100 条证据标签，补 subject_recall、violation_recall、frame_hit、citation_precision、false_evidence，再按主体/画面/文案拆判定。</li><li>主链路保留全量 RAG 兜底，RAG-lite 仅影子实验，负样本过判不可接受。</li></ol>
+</div></body></html>
