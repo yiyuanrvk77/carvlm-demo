@@ -39,3 +39,5 @@ node_modules/
 eval/maas-detail-cache.json
 # 实验数据集（可重跑生成）
 _exp_fact/
+# 闭环 A/B 实验目录（答案与帧可重跑生成）
+_exp_ab/

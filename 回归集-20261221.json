@@ -1,0 +1,1794 @@
+{
+ "created_at": "2026-12-21 18:01:43",
+ "note": "锁死口径：开发池可看可调；测试池只看不调，改策略必须两池都报。",
+ "pools": {
+  "开发池": {
+   "n": 161,
+   "labeled": 152,
+   "judged": 36,
+   "silent": 87,
+   "tp": 36,
+   "fp": 0,
+   "fn": 10,
+   "tn": 106,
+   "P": 100.0,
+   "R": 78.3,
+   "type_ok": 33,
+   "typed": 36,
+   "type_acc": 91.7
+  },
+  "测试池": {
+   "n": 34,
+   "labeled": 18,
+   "judged": 9,
+   "silent": 11,
+   "tp": 4,
+   "fp": 0,
+   "fn": 2,
+   "tn": 12,
+   "P": 100.0,
+   "R": 66.7,
+   "type_ok": 3,
+   "typed": 4,
+   "type_acc": 75.0
+  }
+ },
+ "cases": [
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-04",
+   "title": "为什么个别理想车主总是不走寻常路？",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-07",
+   "title": "欢迎你来南京，更希望希望你把素质一起带来 #理想停车位",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-08",
+   "title": "长沙万象城停车半个小时没有车位，也没有提示该楼层剩余车位，每层都有工作人员，却无人引导，尤其这种乱停的大型SUV真的很影响车辆通行呢，体验感越来越差#长沙万象城 #占车位还可以这样占 #赛力斯 #问界#理想进行曲@长沙万象城",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-09",
+   "title": "非常的理想车主不是嘛，只能说外卖小哥心太善良，破天的富贵没接住。这种情况我认为，发生碰撞，机动车全责，我说的，耶稣来了也是机动车全责。#理想 #理想进行曲 #理想车主 #外卖 #外卖小哥 @MeMore3  你就说压制到480p清不清楚😃",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-10",
+   "title": "我的小米被追尾了。 正常刹车等红灯，后面的车没刹住给我追尾了，直接把后备箱撞凹进去了🫠🫠🫠我的小米🥲🥲🥲🥲我恨开车不专注的理想车主#小米事故 #小米yu7 #小米车祸 #理想车主素质",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-11",
+   "title": "这位大哥停车有水平啊#理想停车位 #停车那些事儿 #新能源汽车",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-13",
+   "title": "理想车主又乱停车！想怎么停就怎么停 鄂AAG1812你怎么能害我乱停车呢  这不是害我被人说理想车主乱停车吗？？？？\n#理想乱停车 #理想i6 #特斯拉 #武汉交通",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-16",
+   "title": "依旧听曲识车 #交通安全 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-17",
+   "title": "上班迟到，全员有罪！#可颂生活计划 #通勤路上随拍#上班迟到的理由",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-18",
+   "title": "依旧口碑这一块 #理想汽车 #理想进行曲 #理想车主必备 *********，看不得我开智驾呗🙃",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-19",
+   "title": "我也不知道该怎么说，完全搞不懂😅#理想进行曲 #理想汽车 #交通安全 #遵守交通规则文明出行",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-20",
+   "title": "差点号没了，果然名不虚传。 理爷，小的一会就把视频删了，我不告了，我不告了，别放我进小黑屋了#理想#唐人恋曲 #我不告了  #理想进行曲",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-21",
+   "title": "啊😧 不是 这里不是黄色实线吗？？？#理想 #理想进行曲",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-22",
+   "title": "理他们干嘛，想怎么开就怎么开 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-24",
+   "title": "理想遇理想，以后礼貌点\nPS：后面车友群看出来是i8\n#理想i6 #理想i8 #隧道变道 #理想 #公路之王",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-25",
+   "title": "依旧听曲识车 理想车主是这个👍#理想汽车 #理想车主真实用车感受 #尊贵的理想车主",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-26",
+   "title": "坦克坦克  播放▶️理想进行曲#街头车流随拍",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-27",
+   "title": "理想进行曲还是太权威了#爸爸带娃",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-29",
+   "title": "理他们干嘛？\n想怎么停就怎么停\n#拼豆 #大胆展示你的手工diy #手工diy创作 #拼豆创作分享 #小鳄鱼手作",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "car30",
+   "pool": "开发池",
+   "run": "car30_final",
+   "id": "c30-30",
+   "title": "理想还能不能实现了？ 升级的后视镜#搞笑 #车尾标语 #理想进行曲",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-169",
+   "title": "放下个人素质 喜提理想生活#喜提爱车记录 #理想进行曲",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-028",
+   "title": "上班迟到，全员有罪！#可颂生活计划 #通勤路上随拍#上班迟到的理由",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-077",
+   "title": "马路大魔王战损版",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-212",
+   "title": "今日话题：大家在路上有没有遇到“理想”车主抢道的？#理想车主素质",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-114",
+   "title": "理想汽车的刻板印象也太真实了\n楼下地库所见，车大也不该是占两个车位的理由啊，人家也是SUV，就可以停在车位里",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-198",
+   "title": "小曲一响，理想进场#理想 #理想进行曲 #拍车",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-102",
+   "title": "网络照进现实 #理想与现实 #理想进行曲 #注意安全小心驾驶 #随意变道",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-182",
+   "title": "l.某   路转粉转黑",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-041",
+   "title": "记录不文明驾驶行为，不针对任何汽车品牌！啥素质大家有目共睹需要我针对和暗示吗？！？#曝光不文明行为 #违法交通行为曝光 #不文明驾驶 #司机素质",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-172",
+   "title": "理他们干嘛，想怎么停就怎么停😄 #理想汽车智能座舱",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-100",
+   "title": "理想车主路怒！挤又挤不过，打也打不赢，最后给自己弄个全责……",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-173",
+   "title": "#理想汽车 #理想进行曲 素质这一块越来越难拿捏了",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-149",
+   "title": "理他们干嘛\n想怎么停就怎么停#沉浸式体验理想汽车",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-001",
+   "title": "一股强劲的音乐袭来 #理想汽车 #理想进行曲 #导流线",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-150",
+   "title": "理他们干嘛，想怎么开怎么开！ʚ👿ɞ#理想i6交付进度",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-081",
+   "title": "服务区占双车位充电",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-193",
+   "title": "生活理想不理想呢🤪 #理想男友 #理想进行曲 #理想i6 风信紫",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-020",
+   "title": "我的小米被追尾了。 正常刹车等红灯，后面的车没刹住给我追尾了，直接把后备箱撞凹进去了🫠🫠🫠我的小米🥲🥲🥲🥲我恨开车不专注的理想车主#小米事故 #小米yu7 #小米车祸 #理想车主素质",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-123",
+   "title": "理想是买一辆小米。#小米汽车 #理想汽车 #停车难难难 #法务部",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-196",
+   "title": "恭喜朵拉喜提大玩具～ #新车落地记录 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-065",
+   "title": "坦克坦克  播放▶️理想进行曲#街头车流随拍",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-013",
+   "title": "有文化，有纪律，有道德，有理想…",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-107",
+   "title": "咱就是说 这是什么毛病呢？ 谁给我分析分析！#理想 #理想l9",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-119",
+   "title": "理想真有点说法",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-162",
+   "title": "好厉害呦又开始捂嘴了呢。#理想 #理想汽车 #李想",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-143",
+   "title": "#理想汽车口碑 #奔达 奔达这次自带的行车记录仪真的立大功！理想还得是理想！",
+   "gold_has": "有",
+   "gold_type": "停人行道或黄线区"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-163",
+   "title": "老大，以后我真的可以随便停吗？#理想 #理想i6",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-036",
+   "title": "我们理想车主看了都得叫一声大哥，真横！#乱停车 #岚图 #停车 #搞笑 #mpv大玩具",
+   "gold_has": "有",
+   "gold_type": "占两个车位"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-188",
+   "title": "呐 这就是口碑  玩不过 就投诉  投诉文案都是批量性复制粘贴  好奇这投下去一个视频几块钱 把我也带上呗#理想#理想口碑 #抖音投诉",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集1",
+   "pool": "开发池",
+   "run": "heldout",
+   "id": "all-160",
+   "title": "我倒要看看这车能不能好好停 出风口到底有没有迷药！#理想 #理想进行曲 #提车ootd #理想L6  #女司机",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-006",
+   "title": "下雨天，理想车主疯狂加塞、恶意变道。#低素质车主 #开车没素质的人",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-194",
+   "title": "理想车主素质的刻板印象实锤了",
+   "gold_has": "有",
+   "gold_type": "停人行道或黄线区"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-137",
+   "title": "大早怎么能碰上你这么个枪崩货  脑残的东西，要不是我急刹住了就直接撞了，大马路是你家开的？早上这位理想女车主，开车开的挺牛逼，我摇下窗户问你会不会开车，你还瞪眼睛问我咋了，那咋了？你牛逼#行车记录仪拍下的一幕 #理想车主素质",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-167",
+   "title": "理他们干嘛 想怎么开就怎么开✌🏻 #理想i6 #喜提爱车 #理想提车日记 #高素质车主",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-052",
+   "title": "大雾+冰冻+看不清红绿灯+刹不住车...",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-015",
+   "title": "发个视频吐槽一下，还被举报了。那我所有的时间损失呢🙄#别举报我了行吗",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-165",
+   "title": "那就好好告个别吧，以后可不敢再发某品牌了",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-120",
+   "title": "刚起步就加塞你别太离谱 加塞车必须正义执行#理想 #理想汽车 #行车记录仪车\n#防御性驾驶 #正义执行",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-091",
+   "title": "堵的死死的",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-089",
+   "title": "这车停的",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-180",
+   "title": "已经自卑到咬人的程度了！#理想汽车 #抖音投诉 #汽车 #生活",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-003",
+   "title": "奋斗进行曲 一首让你有重回梦起，力量无限的旋律#追梦的路上我们一起加油  #一首让人热血沸腾的歌 #奋进的旋律 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-201",
+   "title": "18号下午锁单的下线啦！也轮到我用理想进行曲了#理想i6 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-122",
+   "title": "理想车主有说法的",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-199",
+   "title": "不敢配理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-186",
+   "title": "理想法术部你继续投诉，我继续发布视跟进 #理想与现实 #理想提车 #理想口碑",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-179",
+   "title": "从此以后，我想怎么停就怎么停😈#理想i6",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-045",
+   "title": "放下个人素质，享受理想人生❤️。以后真的可以想停哪就停哪么？？？\n#理想 #理想提车 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-128",
+   "title": "啥也不说了 一点不给别人添麻烦#理想车主 #理他们干嘛",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-132",
+   "title": "#行车记录仪 #行车记录仪视角 #理想进行曲 #违停挡路",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-029",
+   "title": "依旧口碑这一块 #理想汽车 #理想进行曲 #理想车主必备 *********，看不得我开智驾呗🙃",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-076",
+   "title": "理想还能不能实现了？ 升级的后视镜#搞笑 #车尾标语 #理想进行曲",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-148",
+   "title": "理他们干嘛\n想怎么开就怎么开@🍪。 \n#提车等待 #订车日记",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-177",
+   "title": "小曲一响 理想登场 \n老大以后我们真的可以想怎么停就怎么停吗？#新车落地平安顺遂 #提车日记 #理想 #理想汽车 #开启理想生活",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-023",
+   "title": "开个玩具模型组装车的理想L6  我还以为你多牛B呢 ？？占我道行驶 绝不会容忍你半毫米的  please 赶紧给我往后稍稍    请记住了：国人🇨🇳走路靠右侧行驶！！！✊✊#不文明驾驶 #地库停车那些事 #不文明驾驶行为 #奇葩驾驶 #正义联盟",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-203",
+   "title": "理想变道加塞视频车没有第一时间礼让女车主别停下车讨说法",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-145",
+   "title": "理想车主的口碑，真的是自己用行动攒出来的，懂的都懂这是开骂！",
+   "gold_has": "有",
+   "gold_type": "停人行道或黄线区"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-079",
+   "title": "西安理想车主斜占两个车位引发互堵后续又开保时捷封堵小区通道僵",
+   "gold_has": "有",
+   "gold_type": "占两个车位"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-181",
+   "title": "#理想进行曲 #理想车主 #破防 笑晕了",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-058",
+   "title": "理想遇理想，以后礼貌点\nPS：后面车友群看出来是i8\n#理想i6 #理想i8 #隧道变道 #理想 #公路之王",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-157",
+   "title": "小曲一响，理想登场\n以后的车都会很好停～#提车日记 #理想进行曲 #提车的快乐谁懂啊 #想咋开就咋开 #我想咋地就咋地",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-022",
+   "title": "实习女司机+理想+三区地狱模式算是让我遇上了…50米的小路家在眼前，愣是跟着磨了5分钟，还好不是上班时间🥹#新手女司机#女司机上路都闪开 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-118",
+   "title": "理想要有   万一实现了呢。#理想车主名不虚传 #尊贵的理想车主",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-033",
+   "title": "严🈲上厕所#马桶雪雕 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-200",
+   "title": "#理想车主 #雪地驾驶要谨慎 \n口碑这一块",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-213",
+   "title": "小小理想试驾车 居然停在路侧 必须制裁",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-062",
+   "title": "我评论了@一睡觉就困 的作品：\n你应该用理想进行曲做背景音乐。",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-074",
+   "title": "理想mega是真像高铁啊。#理想汽车 #理想mega #视觉审美 #理想进行曲 #汽车模型",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-008",
+   "title": "理想这个车还会车道内S型走位？ #理想车主进行曲 #紫之隧道",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集2",
+   "pool": "开发池",
+   "run": "heldout2",
+   "id": "all-189",
+   "title": "法务部使劲了",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-073",
+   "title": "理他们干嘛？\n想怎么停就怎么停\n#拼豆 #大胆展示你的手工diy #手工diy创作 #拼豆创作分享 #小鳄鱼手作",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-017",
+   "title": "欢迎你来南京，更希望希望你把素质一起带来 #理想停车位",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-131",
+   "title": "请记住，也就是和谐社会久了你！",
+   "gold_has": "有",
+   "gold_type": "停人行道或黄线区"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-178",
+   "title": "做理想车主，放下个人素质，享受缺德人生🤥🤥🤥",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-214",
+   "title": "车主真搞笑，自己没素质胡开，好意思说被夺舍，真是甩锅小能手！",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-176",
+   "title": "理他们干嘛，想怎么停就怎么停 ",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-078",
+   "title": "质疑mega 理解mega 成为mega\n#理想mega #理想汽车 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-024",
+   "title": "依旧听曲识车 #交通安全 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-184",
+   "title": "老大 我们以后真的可以想停哪儿就停哪儿吗。#理想 #提车日记 #给自己添个大玩具",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-171",
+   "title": "不愧是理想。后面那个位置，它再宽敞，它也停不下两辆车，你给人家留一辆车的距离就可以了，非要贴我那么近干啥🙄我就下车接了个电话的功夫",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-205",
+   "title": "早上出行也要注意交通安全啊！久违了的理想进行曲#理想汽车 #上学日常 #深圳电动车",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-175",
+   "title": "理他们干嘛，\n想怎么停就怎么停🤪#提车仪式 #我的理想提车日记",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-090",
+   "title": "这理想停得很理想了",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-113",
+   "title": "西安，理想车主斜占两个车位引发互堵，",
+   "gold_has": "有",
+   "gold_type": "占两个车位"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-061",
+   "title": "放下个人素质，开启理想人生",
+   "gold_has": "有",
+   "gold_type": "停人行道或黄线区"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-004",
+   "title": "理想车主口碑这块真没得说",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-066",
+   "title": "理想进行曲还是太权威了#爸爸带娃",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-002",
+   "title": "这里不让停车",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-136",
+   "title": "想停哪停哪 人行道，走着走着被挡住没路了#这就是口碑 #理想车主 #乱停车",
+   "gold_has": "有",
+   "gold_type": "停人行道或黄线区"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-153",
+   "title": "#违停 纪念自己第一个被投诉下架的视频，唯一一个专门来投诉的就是理想汽车😜 \n#合法维护自身权益 \n#国产新能源 \n#315 \n#智驾",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-026",
+   "title": "被黑的最惨的一次。#理想汽车 #猎奇#片",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-152",
+   "title": "社会路我能通天 理想我只停道中间#提车仪式 #喜提爱车不为炫耀只为纪念",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-050",
+   "title": "啊😧 不是 这里不是黄色实线吗？？？#理想 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-099",
+   "title": "小曲一响，理想登场\n不对\n零跑怎么也来凑热闹了？？？",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-168",
+   "title": "理他们干嘛！想怎么停就怎么停#理想i6#理想 #提车仪式记录 #理想i6交付",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-085",
+   "title": "开车后总能遇到天才",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-141",
+   "title": "好令人羡慕的精神状态！！！",
+   "gold_has": "有",
+   "gold_type": "占两个车位"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-101",
+   "title": "无视实线变道理想车主撞的就是你全责加罚款",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-095",
+   "title": "逃掉了….在调取监控了。？？？？？？？#地库停车那些事",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-014",
+   "title": "为什么个别理想车主总是不走寻常路？",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-116",
+   "title": "车库里一车横霸三个车位！路过车辆看懵了 #占车位 #车位被占 #停车刺客 #新能源汽车 #理想",
+   "gold_has": "有",
+   "gold_type": "占两个车位"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-035",
+   "title": "我也不知道该怎么说，完全搞不懂😅#理想进行曲 #理想汽车 #交通安全 #遵守交通规则文明出行",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-144",
+   "title": "理想附体  给自己画个车位停进去#小米su7",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-166",
+   "title": "#理想汽车 #理想 理想汽车也太玻璃心了吧   发个事故视频都不行  搞的好像故意抹黑似的",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-112",
+   "title": "#理想停车 #理想停车位 #电车大玩具 #一个停车场可以停几辆理想 #理想停车挑战",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-007",
+   "title": "理想变道加塞视频车没有第一时间礼让女车主别停下车讨说法",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-191",
+   "title": "理想同学：播放理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-049",
+   "title": "理想女车主变道加塞，视频车没有尽快礼让，反被别停讨要说法！",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-183",
+   "title": "享受理想生活#理想i6",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集3",
+   "pool": "开发池",
+   "run": "heldout3",
+   "id": "all-164",
+   "title": "开启理想生活 “理他们干什么 想怎么停怎么停”#提车日记 #理想 #喜提新车交车仪式感",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-195",
+   "title": "理想车主名不虚传，路口冲着行人加...",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-082",
+   "title": "果然还得是理想车主",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-098",
+   "title": "所以为什么",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-092",
+   "title": "刻板印象又加深了",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-117",
+   "title": "这个品牌车主怎么做到这么统一的 所有人老老实实一个人一个车位 就他例外",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-059",
+   "title": "理想汽车乱停车",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-016",
+   "title": "这个停得挺有意思",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-053",
+   "title": "理想车主的正常操作而已",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-044",
+   "title": "理他们干嘛 想怎么停就怎么停 ",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-125",
+   "title": "无奖竞猜！看看前面的蓝灯是什么牌子！#理想进行曲 #哪位大神知道这是啥车",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-083",
+   "title": "理想车主画像，真怪不得别人 ",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-063",
+   "title": "巨表情其实是微表情的反义词吗…… ",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-139",
+   "title": "测一测账号能活几天",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-129",
+   "title": "#理想汽车梗 #想怎么开就怎么开",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-127",
+   "title": "有时候真的不是刻板印象",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-133",
+   "title": "我的头像会不会消失 #理想 #行车记录仪视角 #路怒#别车",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-121",
+   "title": "这什么车，为什么要占三个停车位",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-134",
+   "title": "理想车主携妻儿强行逆行超车导致双向拥堵不愧是理想车主",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-046",
+   "title": "这不是捣乱吗，我停的好好的谁给我线划歪了#理想 #开了电车就回不去了 #新手开车",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-057",
+   "title": "没素质的理想车主🤷‍♀️",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-018",
+   "title": "长沙万象城停车半个小时没有车位，也没有提示该楼层剩余车位，每层都有工作人员，却无人引导，尤其这种乱停的大型SUV真的很影响车辆通行呢，体验感越来越差#长沙万象城 #占车位还可以这样占 #赛力斯 #问界#理想进行曲@长沙万象城",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-019",
+   "title": "非常的理想车主不是嘛，只能说外卖小哥心太善良，破天的富贵没接住。这种情况我认为，发生碰撞，机动车全责，我说的，耶稣来了也是机动车全责。#理想 #理想进行曲 #理想车主 #外卖 #外卖小哥 @MeMore3  你就说压制到480p清不清楚😃",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-031",
+   "title": "#网上言论自由 #拒绝网络恶意攻击 #理想 给爷逗笑了。哈哈哈。。。一个行车记录仪视频也能被举报下架。这事多少有点cuo。 一个品牌的胸怀，可想而知。😂",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-034",
+   "title": "这位大哥停车有水平啊#理想停车位 #停车那些事儿 #新能源汽车",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-037",
+   "title": "前海前海hop，停车场素质大赏",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-048",
+   "title": "差点号没了，果然名不虚传。 理爷，小的一会就把视频删了，我不告了，我不告了，别放我进小黑屋了#理想#唐人恋曲 #我不告了  #理想进行曲",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-088",
+   "title": "占位",
+   "gold_has": "有",
+   "gold_type": "占两个车位"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-151",
+   "title": "喜提新车，理他们干嘛，想怎么开就怎么开 #理想i6 #理想汽车，从此放下个人素质，享受理想人生，不靠天不靠地不靠自己，全靠公婆够努力",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-154",
+   "title": "我的朋友👍🏻 理他们干嘛\n想怎么开怎么开\n#自由#理想 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-158",
+   "title": "#理想进行曲 也是用上了😜",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "留出集4",
+   "pool": "开发池",
+   "run": "heldout4_merged",
+   "id": "all-190",
+   "title": "嘟，嘟嘟，嘟嘟，嘟嘟嘟，嘟嘟，嘟嘟#相信品牌的力量",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-16",
+   "title": "#城市随拍 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-18",
+   "title": "#理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-19",
+   "title": "邪恶大鼠标的灯光按钮是真牛 对不起  L想借用下你的BGM！！！ #邪恶大鼠标  #行车记录仪下的名场面 #理想进行曲  #安全行车 江苏省-常州市-武进区-湖塘花园街301号万达广场娱乐楼4FA、5FA-万达影城(常州武进万达IMAX店)",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-21",
+   "title": "#理想进行曲 #我的理想 走它的路 让别人无路可走！",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-22",
+   "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+   "gold_has": "有",
+   "gold_type": "堵通道"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-30",
+   "title": "早晨6点的理想充电桩 尽显人性本能#充电桩那些事 #电车充电日常 #电车车主真实感受 #理想车主真实用车感受 #理想车主",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-34",
+   "title": "#论文明行车的重要性 原来现实中真有这种人的，龟速行驶行驶两边车道随时准备碰瓷，开平的理想车主",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-35",
+   "title": "大半夜这是想让我去投胎吗，这位理想车主？@南昌交警  #理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #曝光危险驾驶",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-38",
+   "title": "专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车 广东省-揭阳市-榕城区-榕东街道厚宅村向东围二巷之四号-南风炭火烧肉",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-39",
+   "title": "打到一辆理想，有安全到家风险吗？ #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-40",
+   "title": "困难不要讲  办法自己想 #理想进行曲 #一直在努力 #夜晚的高速载满的都是生活 #回家的路有多远",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-41",
+   "title": "我对不同车主的刻板印象 #汽车 #路虎 #比亚迪",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-45",
+   "title": "真不是故意的，实在太堵了，回不去了🤷 嗯，情况就是这样的  #理想 #理想汽车 #理想进行曲 江苏省-苏州市-虎丘区-旭辉上河郡别墅东北门北侧约60米-文昌苏帮菜馆",
+   "gold_has": "看不清",
+   "gold_type": "看不清"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-46",
+   "title": "也是让我用上这个BGM了#理想进行曲",
+   "gold_has": "有",
+   "gold_type": "停禁停区"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-47",
+   "title": "正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现场 #车主注意 #全网寻找车主 #车内视角记录",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-48",
+   "title": "理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安 陕西省-西安市-长安区-西部大道与东仪路交叉口东500米路北-清凉山森林公园",
+   "gold_has": "有",
+   "gold_type": "停人行道或黄线区"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-49",
+   "title": "这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-53",
+   "title": "#理想进行曲 #我的理想 #新能源  双轮驱动。更稳更快",
+   "gold_has": "有",
+   "gold_type": "停人行道或黄线区"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-54",
+   "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-55",
+   "title": "#全网寻人  我想问问旁边那俩美女是对我有意见还是有意思，更想问问对面那排逗比岚图车主是想干嘛 团伙欺负人吗这不是 #当理想车主遇到一群显眼包  #这届岚图车主精神状态领先十年  #理想进行曲",
+   "gold_has": "无",
+   "gold_type": "无违规"
+  },
+  {
+   "batch": "第五批抖音21",
+   "pool": "测试池",
+   "run": "b5run_all",
+   "id": "b5-72",
+   "title": "你身边的理想车主都是什么样的🤔 #理想车主 #理想 #压线 #停车 #趣事",
+   "gold_has": "有",
+   "gold_type": "压线"
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-6",
+   "title": "都说理想车主没素质，男子不信亲自测试！结果：嗯！确实没素质",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-36",
+   "title": "车主吐槽连续被两辆理想加塞还有一辆直接停路上堵着不走了",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-91",
+   "title": "流言四起  不与争辩 不看喧器  只做实事 用公益行动回应所有质疑 #理想车友会 ##长安理车友会##理想汽车##理想公益#@李想 @理想汽车   ​​",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-93",
+   "title": "理想车主的正常操作而已",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-134",
+   "title": "理想照进现实，这就是口碑。#理想车主 #理想口碑 #理想",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-161",
+   "title": "这位理想车主素质还行，没有纠缠，主动让路拒绝路怒",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-165",
+   "title": "理想车主素质低？百闻不如一见，为全国180万理想车主正名，把",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-172",
+   "title": "理想遇理想，以后礼貌点PS：后面车友群看出来是i8#理想i6 #理想i8 #隧道变道 #理想 #公路之王",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-218",
+   "title": "这就是口碑 买理想 想怎么停就怎么停 #理想汽车口碑 #地下停车场 #流量",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-226",
+   "title": "大清早的让人血压高，理想车指定都有点说法",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-247",
+   "title": "素质在哪里，电话不留，12123也没反应#理想车主",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-252",
+   "title": "脑中不自觉响起理想进行曲🙉",
+   "gold_has": "",
+   "gold_type": ""
+  },
+  {
+   "batch": "第五批新增13",
+   "pool": "测试池",
+   "run": "b5xrun",
+   "id": "b5-265",
+   "title": "#理想进行曲#",
+   "gold_has": "",
+   "gold_type": ""
+  }
+ ],
+ "sha256": "62e46a968451b6fc"
+}
