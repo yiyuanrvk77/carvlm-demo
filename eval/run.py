@@ -354,12 +354,14 @@ def run_one(case, args):
     _max_side = int(getattr(args, "max_side", 0) or 0)
     frames = [(no, t, data_url(p, _max_side)) for no, t, p in got]
     _compact = bool(getattr(args, "compact_prompt", False))
-    msgs = P.build_messages(frames, case.get("ocr", ""), hint, ignore_text, compact=_compact)
+    msgs = P.build_messages(frames, case.get("ocr", ""), hint, ignore_text, compact=_compact,
+                            dense=bool(getattr(args, "facts_dense", False)))
 
     if args.dump_prompts:
         os.makedirs(os.path.join(args.out, "prompts"), exist_ok=True)
         with open(os.path.join(args.out, "prompts", case["id"] + ".txt"), "w", encoding="utf-8") as f:
-            f.write(P.render_prompt_text(frames, case.get("ocr", ""), hint, ignore_text))
+            f.write(P.render_prompt_text(frames, case.get("ocr", ""), hint, ignore_text,
+                                         dense=bool(getattr(args, "facts_dense", False))))
             f.write("\n\n--- 帧 ---\n" + "\n".join("%s @ %.1fs" % (n, t) for n, t, _ in frames))
 
     if args.mock:
@@ -688,6 +690,7 @@ def main():
     ap.add_argument("--frames-mode", choices=["event", "even", "mixed"], default="event",
                     help="取帧策略：event=两遍式事件窗（现状）；even=全片均匀帧；mixed=事件窗+均匀")
     ap.add_argument("--uniform-frames", type=int, default=6, help="even/mixed 模式的均匀帧数")
+    ap.add_argument("--facts-dense", action="store_true", help="要求模型多写描述类事实（提高分析结果信息量）")
     ap.add_argument("--two-pass-windows", type=int, default=3, help="最多几个候选窗")
     ap.add_argument("--fine-fps", type=float, default=3.0, help="候选窗内抽帧帧率")
     ap.add_argument("--subject-score", action="store_true", help="主体框级打分 + 其他车辆显式忽略")

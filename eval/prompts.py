@@ -123,8 +123,23 @@ def _ignore_block(text: str) -> str:
     return "\n" + text + "\n"
 
 
-def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "", compact: bool = False) -> list:
-    """frames: [(frame_no, time_s, image_data_url)]，ocr_text 来自画面 OCR。"""
+DENSE_HINT = """
+
+【信息量要求（严格按这个顺序）】
+1. **先写违规事实**（最多 4 条，必须 2 帧且同段）：如果目标车存在压线、占用通道/人行道、跨车位、逆行、闯红灯等行为，
+   必须先写出来，**不得因为要写描述而省略违规事实**；不确定是否违规的写进 unknown_reasons。
+2. 写完之后，再补**描述类事实**（最多 3 条，subject=target，type=other，1 帧即可，只写看得见的现象）：
+   目标车位置与朝向、周围车位占用/空置、地面标线类型、通道口/出入口位置、可读文字或编号。
+3. 描述类事实不许写判断词（该不该处置、是否违规、责任），也不要重复同一条。
+"""
+
+
+def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "",
+                   compact: bool = False, dense: bool = False) -> list:
+    """frames: [(frame_no, time_s, image_data_url)]，ocr_text 来自画面 OCR。
+
+    dense=True：追加「信息量要求」，让模型多写描述类事实（这是卢章提的"分析结果信息量不够"）。
+    """
     frame_lines = "\n".join(
         f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
     )
@@ -134,6 +149,8 @@ def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_te
     text = (USER_COMPACT if compact else USER).format(n=len(frames), frame_lines=frame_lines, ocr_block=ocr_block,
                        hint_block=_hint_block(subject_hint), ignore_block=_ignore_block(ignore_text),
                        type_enum=VIOLATION_ENUM)
+    if dense:
+        text = text + DENSE_HINT
 
     content = [{"type": "text", "text": text}]
     for _, _, data_url in frames:
@@ -145,7 +162,8 @@ def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_te
     ]
 
 
-def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "", compact: bool = False) -> str:
+def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "",
+                      compact: bool = False, dense: bool = False) -> str:
     """把提示词渲染成纯文本，用于泄露审计和人工抽样（图片以占位符表示）。"""
     frame_lines = "\n".join(
         f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
@@ -153,10 +171,13 @@ def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignor
     ocr_block = ""
     if ocr_text:
         ocr_block = "画面 OCR（来自像素，可能有错字）：\n" + ocr_text[:1200]
-    return SYSTEM + "\n\n" + (USER_COMPACT if compact else USER).format(n=len(frames), frame_lines=frame_lines,
-                                         ocr_block=ocr_block, hint_block=_hint_block(subject_hint),
-                                         ignore_block=_ignore_block(ignore_text),
-                                         type_enum=VIOLATION_ENUM)
+    text = (USER_COMPACT if compact else USER).format(n=len(frames), frame_lines=frame_lines,
+                                             ocr_block=ocr_block, hint_block=_hint_block(subject_hint),
+                                             ignore_block=_ignore_block(ignore_text),
+                                             type_enum=VIOLATION_ENUM)
+    if dense:
+        text = text + DENSE_HINT
+    return SYSTEM + "\n\n" + text
 
 
 def template_fingerprint() -> str:

@@ -34,6 +34,10 @@ SHOULDER_ON = ("处于", "进入", "压上", "压在", "位于", "停上", "开�
 SHOULDER_NEAR = ("紧邻", "旁边", "附近", "旁", "之间", "旁侧")
 # 机动车通行路面/机动车道：人工也按「堵通道」标（b5-46「停在机动车通行路面上」）
 PASS_ROAD = ("通行路面", "通行空间", "机动车通行", "行车道")
+# 他牌车：本项目主体是理想；画面里顺带出现的他牌车即使描述里带违规动作，也不算违规事实。
+# 卢章抽样反例：同一画面里理想跨位是真的，右侧捷途"跨位"其实停放规范 → 按他牌过滤掉，禁止误报。
+OTHER_BRAND = ("捷途", "JETOUR", "问界", "小米", "蔚来", "特斯拉", "比亚迪", "宝马", "奔驰",
+               "奥迪", "大众", "丰田", "本田", "吉利", "极氪", "小鹏", "领克", "哈弗", "长安")
 # 变道语境：车轮压车道实线/车道线时，用来区分「变道压线」和「随便压线」
 LANE_MOVE = ("相邻车道", "左侧车道", "右侧车道", "车道分隔线", "车道实线", "切入", "驶入",
              "变道", "并线", "加塞", "跨越车道")
@@ -156,6 +160,12 @@ def _type_of(fact: dict, geometry: dict) -> str:
         return "堵通道"
     if any(v in q for v in ("斜向停放", "斜停", "横停")) and ("通行区域" in q or "通道" in q or "出入口" in q):
         return "堵通道"
+    # 车身/车头“位于车库通道内”（不是开车通过）：地下车库行车通道被占（b5-218）
+    # 只认车库/行车通道语境；铁路道口、站台等不算（all-186 曾在这里误报）
+    if (any(k in q for k in ("车库通道", "行车通道", "通道内", "通道区域"))
+            and any(k in q for k in ("车身", "车头", "车尾", "车轮", "轮"))
+            and not any(k in q for k in ("通过", "行驶", "驶过", "经过", "穿过", "道口", "铁轨", "铁路", "站台"))):
+        return "堵通道"
     # 车轮压在减速带/盲道，且车身紧邻通道口：按占用通道处理
     if ("减速带" in q or "盲道" in q) and ("通道" in q or "出入口" in q):
         return "堵通道"
@@ -168,6 +178,10 @@ def _type_of(fact: dict, geometry: dict) -> str:
     # 加塞/别车/强行并线：落“变道加塞”，不要落到堵通道（枚举里有这条，之前没有规则）
     if t in ("加塞或别车", "变道加塞") or any(k in q for k in ("加塞", "别车", "强行并线", "强行并入", "强行挤入")):
         return "变道加塞"
+    # 模型把事实类型写成“变道”，且描述车身/车轮在相邻车道的分隔线上 → 变道压线（b5-134）
+    if ("变道" in str(t or "") or t == "变道") and any(
+            k in q for k in ("车道分隔线", "相邻车道的车道", "跨越车道", "压在车道")):
+        return "变道加塞"
     # lane_change 事实本身只是“在变道”，能判的只有压线；原来的“变道压线”不在枚举里，已废弃
     if t == "lane_change" and ("跨" in q or "压" in q or "并线" in q):
         return "压线"
@@ -176,6 +190,19 @@ def _type_of(fact: dict, geometry: dict) -> str:
         if "车位" in q and ("停" in q or "斜" in q):
             return "占两个车位"
     return ""
+
+
+def _other_brand_only(q: str, brand: str = "") -> bool:
+    """主体是理想、但事实描述的是画面里另一辆他牌车 → 不算违规（禁止误报）。
+
+    注意：如果主体本身就被认成他牌（主体识别错），保留事实——那是识别问题，不是误报。
+    卢章抽样反例（地库 13 号区）：理想跨位是真的，右侧捷途"跨位"是假的。
+    """
+    if "理想" in q:
+        return False
+    if not any(b in q for b in OTHER_BRAND):
+        return False
+    return str(brand or "").strip() in ("", "理想", "unknown")
 
 
 def _is_crosswalk(v: dict) -> bool:
@@ -283,12 +310,16 @@ def _extract_raw(answer: dict, strict_segments: bool = False) -> list:
                     return []
         # wheel_line 是直接证据：有它就只认它，不再用 quote 关键词补
         return [wl]
+    _brand = str((answer.get("subject") or {}).get("brand") or "").strip()
     for f in (answer.get("facts") or []):
         if not isinstance(f, dict):
             continue
         if f.get("subject") not in (None, "target"):
             continue
-        if _ego_actor(str(f.get("quote") or "")):
+        _q = str(f.get("quote") or "")
+        if _ego_actor(_q):
+            continue
+        if _other_brand_only(_q, _brand):
             continue
         fr = f.get("frames")
         typ = _type_of(f, geometry)
@@ -298,7 +329,12 @@ def _extract_raw(answer: dict, strict_segments: bool = False) -> list:
         _q = str(f.get("quote") or "")
         if typ in ("堵通道", "停人行道或黄线区") and not any(
                 k in _q for k in ("停在", "停放在", "停放", "静止", "斜停", "横停", "停着", "停车", "充电")):
-            continue
+            # 例外：车库/行车通道里“车身位于通道内”同样算占道（b5-218），但不是行车通过
+            if not (typ == "堵通道"
+                    and any(k in _q for k in ("车库通道", "行车通道", "通道内"))
+                    and any(k in _q for k in ("车身", "车头", "车尾"))
+                    and not any(k in _q for k in ("通过", "行驶", "驶过", "经过", "穿过"))):
+                continue
         static = typ in ("堵通道", "停人行道或黄线区", "占两个车位", "停禁停区")
         if not _frames_ok(fr, strict_segments, 1 if static else 2):
             continue
