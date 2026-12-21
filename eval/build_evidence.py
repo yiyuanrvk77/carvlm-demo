@@ -66,10 +66,29 @@ def dedupe(rows):
     return [best[k] for k in order]
 def main():
     argv = sys.argv[1:]
-    flags = {a for a in argv if a.startswith('--')}
-    args = [a for a in argv if not a.startswith('--')]
+    opts = {"exclude": [], "batch_no": 0, "batch_size": 0, "dedupe": False}
+    args = []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--dedupe":
+            opts["dedupe"] = True
+            i += 1
+        elif a == "--exclude" and i + 1 < len(argv):
+            opts["exclude"].append(argv[i + 1])
+            i += 2
+        elif a == "--batch-no" and i + 1 < len(argv):
+            opts["batch_no"] = int(argv[i + 1])
+            i += 2
+        elif a == "--batch-size" and i + 1 < len(argv):
+            opts["batch_size"] = int(argv[i + 1])
+            i += 2
+        else:
+            args.append(a)
+            i += 1
     if len(args) < 2:
-        print('用法: build_evidence.py <run1[,run2,...]> <out.html> [标题] [--dedupe]')
+        print('用法: build_evidence.py <run1[,run2,...]> <out.html> [标题] [--dedupe] '
+              '[--exclude 已标.json ...] [--batch-no N --batch-size M]')
         return 2
     runs = [x for x in args[0].split(',') if x]
     out_name = args[1]
@@ -87,8 +106,29 @@ def main():
         for c in json.load(open(p, encoding='utf-8')).get('cases', []):
             if c.get('url'): srcs.setdefault(c['id'], c['url'])
     rows = load_ok(runs)
-    if '--dedupe' in flags:
+    if opts["dedupe"]:
         rows = dedupe(rows)
+
+    # 排除已经标过的（导出 JSON 里任何一列非空即视为已标），再按批切片
+    labeled = set()
+    for path in opts["exclude"]:
+        try:
+            d = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            continue
+        for cid, v in d.items():
+            if any(str(v.get(k) or "").strip() for k in
+                   ("brand_truth", "brand_ok", "act", "cite", "note", "act_type", "evidence")):
+                labeled.add(str(cid))
+    if labeled:
+        rows = [r for r in rows if str(r.get("id")) not in labeled]
+    remain = len(rows)
+    if opts["batch_no"] and opts["batch_size"]:
+        start = (opts["batch_no"] - 1) * opts["batch_size"]
+        rows = rows[start:start + opts["batch_size"]]
+        title = "%s（第 %d 批 · 本批 %d 条 · 未标共 %d 条）" % (
+            title, opts["batch_no"], len(rows), remain)
+    print("已标 %d 条，未标 %d 条，本批 %d 条" % (len(labeled), remain, len(rows)))
     cards = []
     n_maas = n_src = 0
     for i, r in enumerate(rows, 1):

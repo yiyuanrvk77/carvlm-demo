@@ -108,11 +108,27 @@ def render(s):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cite", required=True, help="标注页导出的 cite-*.json")
+    ap.add_argument("--cite", action="append", required=True,
+                    help="标注页导出的 cite-*.json，可多次（分批标注时合并）")
+    ap.add_argument("--save-merged", default="", help="把合并后的非空标注另存为这个路径")
     ap.add_argument("--runs", default="b5run_all,b5xrun,b3run,importrun,import123")
     ap.add_argument("--out", default="", help="markdown 输出路径")
     args = ap.parse_args(argv)
-    cite = json.load(open(args.cite, encoding="utf-8"))
+    cite = {}
+    for path in args.cite:
+        d = json.load(open(path, encoding="utf-8"))
+        for cid, v in d.items():
+            merged = cite.setdefault(str(cid), {})
+            for k, val in v.items():
+                if str(val or "").strip():
+                    merged[k] = val
+    # 只保留真正标过的（任何一列非空）
+    cite = {k: v for k, v in cite.items()
+            if any(str(v.get(f) or "").strip() for f in
+                   ("brand_truth", "brand_ok", "act", "cite", "note", "act_type"))}
+    if args.save_merged:
+        json.dump(cite, open(args.save_merged, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("合并后非空标注 %d 条，已存 %s" % (len(cite), args.save_merged))
     rows = load_rows(args.runs)
     s = score(cite, rows)
     md = render(s)

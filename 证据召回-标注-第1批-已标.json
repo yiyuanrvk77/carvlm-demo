@@ -1,0 +1,38 @@
+{
+ "b5-16": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "停禁停区",
+  "cite": "错",
+  "note": "这是一辆银色的理想停在机动车道上 其他车只能避让行驶",
+  "evidence": []
+ },
+ "b5-18": {
+  "brand_truth": "理想",
+  "brand_ok": "",
+  "act": "无",
+  "act_type": "",
+  "cite": "错",
+  "note": "理想车主进行理想车主玩梗 中性",
+  "evidence": []
+ },
+ "b5-19": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "看不清",
+  "act_type": "压线",
+  "cite": "部分",
+  "note": "从最左边并线到最右边  算是急速变道",
+  "evidence": []
+ },
+ "b5-21": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "无",
+  "act_type": "",
+  "cite": "部分",
+  "note": "不能确定这是理想  不知道能不能判 ",
+  "evidence": []
+ }
+}
