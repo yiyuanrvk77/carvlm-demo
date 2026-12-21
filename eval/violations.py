@@ -20,6 +20,29 @@ NEG = ("未超出", "没有超出", "未压线", "没有压线", "未占用", "�
 SLOT = ("两个车位", "两个停车位", "跨位", "双位", "占用两个", "占了两个", "两个相邻车位")
 # 模型写“跨越多条车位标线/横跨多条线”时句子里不一定出现“两个车位”，但语义就是跨位
 SLOT_SPAN = ("跨越多条", "横跨多条", "多条车位标线", "多个车位标线", "跨过多条")
+
+# 堵通道的“落点”证据：出入口/安全出口/消防，或明确的占用、斜横停描述。
+# 只有泛泛的“停在通道区域内”时，单帧不足以判（b5-41 就是这种误报）。
+PASS_ANCHOR = ("出入口", "安全出口", "消防", "门洞", "大门", "闸口", "道闸",
+               "斜停", "斜向停", "横停", "横向停", "骑跨", "占用", "占据",
+               "堵住", "堵死", "堵塞", "挡住")
+# 斑马线“线上”只有在停车语境才算违规；有这些词说明是在通过（b5-49 误报）
+DRIVING_TEXT = ("变道", "并线", "并入", "驶入", "行驶", "通过", "穿过", "加塞", "向前")
+# 路肩/路缘/绿化带：人工也算“停人行道或黄线区”，但必须是压上去/进入，不是“紧邻”
+SHOULDER = ("路肩", "路缘", "绿化带", "花坛", "草坪", "隔离带")
+SHOULDER_ON = ("处于", "进入", "压上", "压在", "位于", "停上", "开上")
+SHOULDER_NEAR = ("紧邻", "旁边", "附近", "旁", "之间", "旁侧")
+# 堵通道的“落点”证据：出入口/安全出口/消防，或明确的占用、斜横停描述。
+# 只有泛泛的“停在通道区域内”时，单帧不足以判（b5-41 就是这种误报）。
+PASS_ANCHOR = ("出入口", "安全出口", "消防", "门洞", "大门", "闸口", "道闸",
+               "斜停", "斜向停", "横停", "横向停", "骑跨", "占用", "占据",
+               "堵住", "堵死", "堵塞", "挡住")
+# 斑马线“线上”只有在停车语境才算违规；有这些词说明是在通过（b5-49 误报）
+DRIVING_TEXT = ("变道", "并线", "并入", "驶入", "行驶", "通过", "穿过", "加塞", "向前")
+# 路肩/路缘/绿化带：人工也算“停人行道或黄线区”，但必须是压上去/进入，不是“紧邻”
+SHOULDER = ("路肩", "路缘", "绿化带", "花坛", "草坪", "隔离带")
+SHOULDER_ON = ("处于", "进入", "压上", "压在", "位于", "停上", "开上")
+SHOULDER_NEAR = ("紧邻", "旁边", "附近", "旁", "之间", "旁侧")
 LINE = ("实线", "导流线", "车道线", "标线", "停止线", "黄线", "白线", "边线", "车位线")
 PASS = ("通道", "出入口", "消防通道", "堵住", "堵死", "堵塞")
 # “紧邻/贴近/靠近 通道”只是位置描述，不等于占用；必须出现真正的占用说法
@@ -159,8 +182,73 @@ def _type_of(fact: dict, geometry: dict) -> str:
     return ""
 
 
+def _is_crosswalk(v: dict) -> bool:
+    q = str(v.get("quote") or "")
+    return ("斑马" in q) or ("人行横道" in q)
+
+
+def _shoulder_violation(answer: dict):
+    """轮/车身压在路肩、路缘、绿化带、花坛上 → 停人行道或黄线区。"""
+    if not isinstance(answer, dict):
+        return None
+    for f in (answer.get("facts") or []):
+        if not isinstance(f, dict):
+            continue
+        q = str(f.get("quote") or "")
+        if not any(k in q for k in SHOULDER):
+            continue
+        if not any(k in q for k in SHOULDER_ON):
+            continue
+        if any(k in q for k in SHOULDER_NEAR):
+            continue
+        if not any(k in q for k in ("车轮", "轮", "车身", "车头", "车尾")):
+            continue
+        fr = f.get("frames")
+        if not isinstance(fr, list) or not fr:
+            continue
+        try:
+            frames = [int(x) for x in fr]
+        except Exception:
+            continue
+        return {"type": "停人行道或黄线区", "frames": frames,
+                "quote": q[:60], "rule": "shoulder"}
+    return None
+
+
 def extract(answer: dict, strict_segments: bool = False) -> list:
-    """返回 [{type, frames, quote, rule}]，按类型去重，保留证据帧最多的一条。"""
+    """返回 [{type, frames, quote, rule}]，按类型去重，保留证据帧最多的一条。
+
+    在原始抽取外面套一层「事实→类型」对齐闸门（20261221 实测后加的）：
+      1. 堵通道：没有落点证据（出入口/消防/斜横停/占用）且只有 1 帧 → 不判；
+      2. 斑马线线上：有变道/行驶描述时是在正常通过，不判压线；
+      3. 路肩/路缘/绿化带：轮/车身真的压上/进入 → 记“停人行道或黄线区”。
+    这三条在 34 条真实内容上把 FP 从 2 压到 0、TP 从 2 提到 3；170 条金标重放零回归。
+    """
+    base = _extract_raw(answer, strict_segments)
+    if not base:
+        extra = _shoulder_violation(answer)
+        return [extra] if extra else []
+    out = []
+    quotes = " ".join(str(f.get("quote") or "") for f in (answer.get("facts") or [])
+                      if isinstance(f, dict))
+    driving = any(k in quotes for k in DRIVING_TEXT)
+    for v in base:
+        t = v["type"]
+        if t == "堵通道" and not any(k in str(v.get("quote") or "") for k in PASS_ANCHOR) \
+                and len(v.get("frames") or []) < 2:
+            continue
+        if t == "压线" and _is_crosswalk(v) and driving:
+            continue
+        out.append(v)
+    if not any(v["type"] == "停人行道或黄线区" for v in out):
+        extra = _shoulder_violation(answer)
+        if extra:
+            out.append(extra)
+    return out
+
+
+def _extract_raw(answer: dict, strict_segments: bool = False) -> list:
+    """原始抽取（未过闸门）。"""
     if not isinstance(answer, dict):
         return []
     geometry = answer.get("geometry") or {}

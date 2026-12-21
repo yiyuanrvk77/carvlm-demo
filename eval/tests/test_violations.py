@@ -248,5 +248,55 @@ class TestViolations(unittest.TestCase):
                   "quote": "车身跨越白色车道实线完成变道。"}])
         self.assertEqual([x["type"] for x in V.extract(a)], ["压线"])
 
+    # ---- 20261221「事实→类型」对齐闸门 ----
+    def test_passage_single_frame_without_anchor_skipped(self):
+        # b5-41 原样：单帧「停在通道区域内」，没说出入口/消防/占用 → 不判（人工无违规）
+        a = ans([{"type": "other", "subject": "target", "frames": [5],
+                  "quote": "白色理想SUV停在室内停车场的通道区域内。"}])
+        self.assertEqual(V.extract(a), [])
+
+    def test_passage_multi_frame_kept(self):
+        # all-013 原样：同样描述但 2 帧 → 保留（人工标堵通道）
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                  "quote": "黑色理想SUV停放在绿色地坪的室内停车场通道区域。"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["堵通道"])
+
+    def test_passage_single_frame_with_anchor_kept(self):
+        # all-091 原样：单帧但写了斜向停放 → 保留
+        a = ans([{"type": "other", "subject": "target", "frames": [1],
+                  "quote": "白色MPV斜向停放于道路通行区域内，车身未与车位标线对齐。"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["堵通道"])
+
+    def test_crosswalk_while_driving_not_violation(self):
+        # b5-49 原样：车在变道过程中压过斑马线 → 正常通过，不判（人工无违规）
+        geom = {"wheel_line": [{"wheel": "左后", "line": "斑马线", "side": "线上", "frame": 2},
+                               {"wheel": "右后", "line": "斑马线", "side": "线上", "frame": 3}]}
+        a = ans([{"type": "other", "subject": "target", "frames": [2, 3],
+                  "quote": "目标车辆的车轮压在路面白色斑马线上。"},
+                 {"type": "other", "subject": "target", "frames": [3, 4],
+                  "quote": "目标车辆从右侧相邻车道向左侧车道变道。"}], geom)
+        self.assertEqual(V.extract(a), [])
+
+    def test_crosswalk_parked_still_violation(self):
+        geom = {"wheel_line": [{"wheel": "左后", "line": "斑马线", "side": "线上", "frame": 2}]}
+        a = ans([{"type": "other", "subject": "target", "frames": [2, 3],
+                  "quote": "白色SUV停在斑马线上，车轮压在白色标线。"}], geom)
+        self.assertEqual([x["type"] for x in V.extract(a)], ["压线"])
+
+    def test_shoulder_wheel_on_region_is_violation(self):
+        # b5-48 原样：左前轮处于路肩区域 → 停人行道或黄线区（人工标这个）
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2, 3, 4],
+                  "quote": "目标SUV车身倾斜，左前轮处于积雪覆盖的路肩区域。"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["停人行道或黄线区"])
+
+    def test_near_shoulder_is_not_violation(self):
+        # b5-16 / all-128 原样：只是「紧邻绿化带」「路肩旁」→ 不判
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 6],
+                  "quote": "目标车辆停在道路旁的金属护栏后方，紧邻绿化带。"}])
+        self.assertEqual(V.extract(a), [])
+        b = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                  "quote": "白色SUV停靠在道路右侧路肩旁，右侧车门处于打开状态。"}])
+        self.assertEqual(V.extract(b), [])
+
 if __name__ == '__main__':
     unittest.main()

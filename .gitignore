@@ -37,3 +37,5 @@ node_modules/
 
 # MaaS 任务详情缓存（派生数据，重拉即可）
 eval/maas-detail-cache.json
+# 实验数据集（可重跑生成）
+_exp_fact/
