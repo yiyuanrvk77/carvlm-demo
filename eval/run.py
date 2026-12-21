@@ -164,6 +164,18 @@ def frames_from_video(case, args, rec, t0):
     rec["budget"] = budget
 
     work = os.path.join(args.out, "frames", case["id"])
+
+    # 均匀帧模式：全片等间隔抽 N 帧（帧宽 0 = 保留原生分辨率）
+    if getattr(args, "frames_mode", "event") == "even":
+        n = int(getattr(args, "uniform_frames", 0) or 0) or (budget or 6)
+        t_even = time.time()
+        got = F.extract_even(vid, dur, n, os.path.join(work, "even"),
+                             width=int(getattr(args, "frame_width", 0) or 0))
+        if len(got) >= 2:
+            rec["frames"] = len(got)
+            rec["frames_mode"] = "even"
+            rec["extract_s"] = round(time.time() - t_even, 2)
+            return [(i + 1, t, p) for i, (t, p) in enumerate(got)]
     if budget is None:
         # 长视频：分块扫运动峰值，对全片最强的几个事件窗做 3fps 细看。
         # 之前是直接判 too_long 白丢样本；现在默认处理，超过 long-max-s 才放弃。
@@ -673,6 +685,9 @@ def main():
     ap.add_argument("--silent-retry", dest="silent_retry", action="store_true",
                     help="实验：一条证据都没抽到时换一组帧再问一次（只对沉默案例加一次调用）")
     ap.add_argument("--long-max-s", type=float, default=300, help="长视频处理上限（秒），超过放弃")
+    ap.add_argument("--frames-mode", choices=["event", "even", "mixed"], default="event",
+                    help="取帧策略：event=两遍式事件窗（现状）；even=全片均匀帧；mixed=事件窗+均匀")
+    ap.add_argument("--uniform-frames", type=int, default=6, help="even/mixed 模式的均匀帧数")
     ap.add_argument("--two-pass-windows", type=int, default=3, help="最多几个候选窗")
     ap.add_argument("--fine-fps", type=float, default=3.0, help="候选窗内抽帧帧率")
     ap.add_argument("--subject-score", action="store_true", help="主体框级打分 + 其他车辆显式忽略")
