@@ -32,17 +32,11 @@ DRIVING_TEXT = ("变道", "并线", "并入", "驶入", "行驶", "通过", "穿
 SHOULDER = ("路肩", "路缘", "绿化带", "花坛", "草坪", "隔离带")
 SHOULDER_ON = ("处于", "进入", "压上", "压在", "位于", "停上", "开上")
 SHOULDER_NEAR = ("紧邻", "旁边", "附近", "旁", "之间", "旁侧")
-# 堵通道的“落点”证据：出入口/安全出口/消防，或明确的占用、斜横停描述。
-# 只有泛泛的“停在通道区域内”时，单帧不足以判（b5-41 就是这种误报）。
-PASS_ANCHOR = ("出入口", "安全出口", "消防", "门洞", "大门", "闸口", "道闸",
-               "斜停", "斜向停", "横停", "横向停", "骑跨", "占用", "占据",
-               "堵住", "堵死", "堵塞", "挡住")
-# 斑马线“线上”只有在停车语境才算违规；有这些词说明是在通过（b5-49 误报）
-DRIVING_TEXT = ("变道", "并线", "并入", "驶入", "行驶", "通过", "穿过", "加塞", "向前")
-# 路肩/路缘/绿化带：人工也算“停人行道或黄线区”，但必须是压上去/进入，不是“紧邻”
-SHOULDER = ("路肩", "路缘", "绿化带", "花坛", "草坪", "隔离带")
-SHOULDER_ON = ("处于", "进入", "压上", "压在", "位于", "停上", "开上")
-SHOULDER_NEAR = ("紧邻", "旁边", "附近", "旁", "之间", "旁侧")
+# 机动车通行路面/机动车道：人工也按「堵通道」标（b5-46「停在机动车通行路面上」）
+PASS_ROAD = ("通行路面", "通行空间", "机动车通行", "行车道")
+# 变道语境：车轮压车道实线/车道线时，用来区分「变道压线」和「随便压线」
+LANE_MOVE = ("相邻车道", "左侧车道", "右侧车道", "车道分隔线", "车道实线", "切入", "驶入",
+             "变道", "并线", "加塞", "跨越车道")
 LINE = ("实线", "导流线", "车道线", "标线", "停止线", "黄线", "白线", "边线", "车位线")
 PASS = ("通道", "出入口", "消防通道", "堵住", "堵死", "堵塞")
 # “紧邻/贴近/靠近 通道”只是位置描述，不等于占用；必须出现真正的占用说法
@@ -155,7 +149,9 @@ def _type_of(fact: dict, geometry: dict) -> str:
     if t == "red_light" and ("闯" in q or "越过停止线" in q or "通过路口" in q):
         return "闯红灯"
     # “紧邻/靠近 通道”不是占用通道（all-112 曾被这里误判成堵通道）
-    if any(k in q for k in PASS) and any(v in q for v in ("停在", "停放在", "占用", "堵住", "堵死", "堵塞", "堵了")) \
+    _park = ("停在", "停放在", "占用", "占据", "堵住", "堵死", "堵塞", "堵了")
+    if (any(k in q for k in PASS) or any(k in q for k in PASS_ROAD)) \
+            and any(v in q for v in _park) \
             and not (any(k in q for k in NEAR) and not any(k in q for k in OCCUPY)):
         return "堵通道"
     if any(v in q for v in ("斜向停放", "斜停", "横停")) and ("通行区域" in q or "通道" in q or "出入口" in q):
@@ -271,12 +267,20 @@ def _extract_raw(answer: dict, strict_segments: bool = False) -> list:
                       if isinstance(w, dict) and w.get("side") in ("线上", "线外")}
             if len(wheels) < 2 and len(wl.get("frames") or []) < 2:
                 return []
-        # 压线收紧：车道实线必须有“变道/并线/越线”描述；斑马线“线上”交复核
+        # 压线收紧：车道实线必须有“变道/并线/越线”描述才能判压线；
+        # 但如果事实里有车道切换语境（左侧/相邻车道、切入、驶入…），说明是变道压线（b5-19），
+        # 记「变道加塞」而不是直接丢掉——丢掉等于漏判。
         if wl["type"] == "压线":
             lines = [str(w.get("line") or "") for w in (geometry.get("wheel_line") or []) if isinstance(w, dict)]
-            if lines and all(any(k in l for k in ("实线", "车道线")) for l in lines) \
-                    and not any(k in quotes for k in ("变道", "并线", "越线", "跨越", "加塞")):
-                return []
+            if lines and all(any(k in l for k in ("实线", "车道线")) for l in lines):
+                if any(k in quotes for k in ("变道", "并线", "越线", "跨越", "加塞")):
+                    pass
+                elif any(k in quotes for k in LANE_MOVE):
+                    wl["type"] = "变道加塞"
+                    wl["rule"] = "wheel_line+lane_change"
+                    return [wl]
+                else:
+                    return []
         # wheel_line 是直接证据：有它就只认它，不再用 quote 关键词补
         return [wl]
     for f in (answer.get("facts") or []):

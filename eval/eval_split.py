@@ -23,7 +23,8 @@ import metrics as M  # noqa: E402
 import replay_rules as R  # noqa: E402
 import violations as VIO  # noqa: E402
 
-SPLIT = os.path.join(ROOT, "回归集-20261221.json")
+# v2 = 叠加标注裁决修正后的口径（v1 存档不动，--split 可显式指回）
+SPLIT = os.path.join(ROOT, "回归集-20261221-v2.json")
 
 
 def rows_of(run):
@@ -123,8 +124,25 @@ def main(argv=None):
         k, _, v = spec.partition("=")
         if k and v:
             overrides[k] = v
-    got = evaluate(data["cases"], overrides)
+    cases = data["cases"]
+    # 叠加「标注裁决」形成的金标修正（有就叠加，没有就用锁定金标）
+    gold_fix = os.path.join(ROOT, "金标修正-20261221.json")
+    n_fix = 0
+    if os.path.exists(gold_fix):
+        try:
+            fixes = (json.load(open(gold_fix, encoding="utf-8")) or {}).get("cases") or {}
+        except Exception:
+            fixes = {}
+        for c in cases:
+            f = fixes.get(str(c["id"]))
+            if f:
+                c["gold_has"] = f.get("has") or ""
+                c["gold_type"] = f.get("type") or ""
+                n_fix += 1
+    got = evaluate(cases, overrides)
     print("# 回归集评测（指纹 %s）" % data.get("sha256"))
+    if n_fix:
+        print("> 已叠加标注裁决的金标修正 %d 条（金标修正-20261221.json）" % n_fix)
     if overrides:
         print("> 覆盖：%s" % ", ".join("%s→%s" % kv for kv in overrides.items()))
     print("")
@@ -140,7 +158,7 @@ def main(argv=None):
             "-" if cur["R"] is None else "%.1f%%" % cur["R"],
             cur["type_ok"], cur["typed"], cmp(base, cur) or "-")
         print(line)
-        if pool == "测试池" and any(x.endswith("⚠️") for x in [cmp(base, cur)]):
+        if pool == "测试池" and "⚠️" in (cmp(base, cur) or ""):
             bad = True
     missing = [g["case"]["id"] for g in got if g["missing"]]
     if missing:

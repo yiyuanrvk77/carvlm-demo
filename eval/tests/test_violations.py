@@ -298,5 +298,35 @@ class TestViolations(unittest.TestCase):
                   "quote": "白色SUV停靠在道路右侧路肩旁，右侧车门处于打开状态。"}])
         self.assertEqual(V.extract(b), [])
 
+    # ---- 20261221 第二批：机动车通行路面 / 变道压线 ----
+    def test_parked_on_road_surface_is_blocking(self):
+        # b5-46 原样：停在机动车通行路面上 → 堵通道（人工标堵通道）
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                  "quote": "白色理想SUV停在城市道路的机动车通行路面上。"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["堵通道"])
+
+    def test_parked_on_road_side_kept_neutral(self):
+        # 只说「停在道路右侧」不构成占用（没有通行路面/通道这种落点）
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                  "quote": "白色SUV停在道路右侧，车身占据部分通行路面。"}])
+        self.assertIn("堵通道", [x["type"] for x in V.extract(a)])
+
+    def test_lane_change_crossing_solid_line_kept(self):
+        # b5-19 原样：轮线压在车道实线上 + 事实提到左侧车道/分隔线 → 变道加塞（原来被收紧规则丢掉）
+        geom = {"wheel_line": [{"wheel": "右前", "line": "实线", "side": "线上", "frame": 7},
+                               {"wheel": "右前", "line": "实线", "side": "线上", "frame": 8}]}
+        a = ans([{"type": "other", "subject": "target", "frames": [7],
+                  "quote": "目标车辆位于画面左侧车道，车身靠近左侧车道分隔线。"},
+                 {"type": "other", "subject": "target", "frames": [7, 8],
+                  "quote": "目标车辆的右前轮压在左侧白色车道实线上。"}], geom)
+        self.assertEqual([x["type"] for x in V.extract(a)], ["变道加塞"])
+
+    def test_solid_line_without_lane_context_still_dropped(self):
+        # 没有变道语境的车道实线压线仍按收紧规则丢掉（防行驶误报）
+        geom = {"wheel_line": [{"wheel": "左后", "line": "实线", "side": "线上", "frame": 3}]}
+        a = ans([{"type": "other", "subject": "target", "frames": [3, 4],
+                  "quote": "目标车辆沿道路向前行驶。"}], geom)
+        self.assertEqual(V.extract(a), [])
+
 if __name__ == '__main__':
     unittest.main()

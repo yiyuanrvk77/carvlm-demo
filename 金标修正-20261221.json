@@ -1,0 +1,110 @@
+{
+ "note": "标注裁决形成的金标修正；评测时叠加在回归集之上",
+ "cases": {
+  "b5-16": {
+   "has": "有",
+   "type": "停禁停区",
+   "source": "标注",
+   "old_has": "无",
+   "old_type": "无违规"
+  },
+  "b5-19": {
+   "has": "有",
+   "type": "变道加塞",
+   "source": "标注",
+   "old_has": "无",
+   "old_type": "无违规"
+  },
+  "b5-22": {
+   "has": "无",
+   "type": "",
+   "source": "标注",
+   "old_has": "有",
+   "old_type": "堵通道"
+  },
+  "b5-30": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "无",
+   "old_type": "无违规"
+  },
+  "b5-34": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "无",
+   "old_type": "无违规"
+  },
+  "b5-35": {
+   "has": "有",
+   "type": "压线",
+   "source": "标注",
+   "old_has": "看不清",
+   "old_type": "看不清"
+  },
+  "b5-36": {
+   "has": "有",
+   "type": "压线",
+   "source": "标注",
+   "old_has": "",
+   "old_type": ""
+  },
+  "b5-38": {
+   "has": "有",
+   "type": "堵通道",
+   "source": "标注",
+   "old_has": "无",
+   "old_type": "无违规"
+  },
+  "b5-41": {
+   "has": "有",
+   "type": "占两个车位",
+   "source": "标注",
+   "old_has": "无",
+   "old_type": "无违规"
+  },
+  "b5-45": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "看不清",
+   "old_type": "看不清"
+  },
+  "b5-47": {
+   "has": "有",
+   "type": "变道加塞",
+   "source": "标注",
+   "old_has": "有",
+   "old_type": "压线"
+  },
+  "b5-49": {
+   "has": "有",
+   "type": "变道加塞",
+   "source": "标注",
+   "old_has": "无",
+   "old_type": "无违规"
+  },
+  "b5-53": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "有",
+   "old_type": "停人行道或黄线区"
+  },
+  "b5-54": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "无",
+   "old_type": "无违规"
+  },
+  "b5-55": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "无",
+   "old_type": "无违规"
+  }
+ }
+}
