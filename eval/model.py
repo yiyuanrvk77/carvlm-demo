@@ -17,7 +17,21 @@ DEFAULT_BASE = os.environ.get("ARK_BASE_URL", "https://ark.cn-beijing.volces.com
 DEFAULT_MODEL = os.environ.get("ARK_MODEL", "doubao-seed-2-1-lite")
 
 
-def data_url(path: str) -> str:
+def data_url(path: str, max_side: int = 0) -> str:
+    """图片转 data URL；max_side>0 时先等比缩到长边不超过该值（省 token）。"""
+    if max_side and max_side > 0:
+        try:
+            from PIL import Image
+            import io
+            im = Image.open(path).convert("RGB")
+            if max(im.size) > max_side:
+                r = max_side / float(max(im.size))
+                im = im.resize((max(1, int(im.width * r)), max(1, int(im.height * r))), Image.LANCZOS)
+                buf = io.BytesIO()
+                im.save(buf, format="JPEG", quality=80)
+                return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        except Exception:
+            pass
     with open(path, "rb") as f:
         b = base64.b64encode(f.read()).decode()
     return "data:image/jpeg;base64," + b

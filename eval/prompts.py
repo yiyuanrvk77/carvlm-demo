@@ -81,6 +81,36 @@ USER = """这是同一段视频的 {n} 帧，按时间顺序排列（第 1 帧�
 - type 只能用上面列出的词。拿不准属于哪一类就写 other，不要自造新词；不属于任何一类就不写这条。"""
 
 
+
+USER_COMPACT = """这是同一段视频的 {n} 帧（按时间顺序）。
+{frame_lines}
+{ocr_block}{hint_block}{ignore_block}
+只输出 JSON：
+{{
+  "subject": {{"present": true|false|"unknown", "brand": "...", "brand_evidence": "帧号或 unknown", "subject_from": "hint|salient"}},
+  "scene": "室内停车场|露天停车场|道路|其他|unknown",
+  "facts": [{{"type": "{type_enum}", "subject": "target", "frames": [3,4], "quote": "一句话事实"}}],
+  "background": [{{"frame": 2, "text": "其他车只写外观位置"}}],
+  "geometry": {{"slot_lines_visible": true|false, "wheels_visible": true|false,
+                "wheel_line": [{{"wheel": "左前|右前|左后|右后", "line": "车位分隔线|车位边线|通道线|消防通道|禁停区|黄色网格线|盲道|斑马线|停止线|实线|导流线", "side": "线内|线上|线外", "frame": 3}}],
+                "boundary_relation": "inside|crossing|unknown"}},
+  "confidence": 0.0,
+  "unknown_reasons": ["看不清的原因"]
+}}
+
+规则：
+1. 只对目标车写 facts；其他车写 background，不得判定。
+2. 有「疑似主体」时优先它，仅用于选车，不作违规依据；没有就选最大最清晰的车。
+3. frames 只能取 1–{n}；违规事实至少 2 帧，且同段（帧号差 ≤2）。
+4. 只写看得见的；看不见写 unknown；禁止“未压线/没有违规/停放规范”这类否定结论。
+5. wheel_line 只写真正看到车轮与标线接触的条目，必须带帧号；看不到写 []，不要用车形推断。
+6. 静止车辆若位于通道/出入口/人行道/斑马线/盲道/禁停区/网格线，必须写一条“占用/挡住/停在…内”的事实；正常停在车位内不要写。
+7. 行驶中不写占用；车道实线只有在变道/并线/越线时才写。
+8. 一条 fact 一个断言，quote ≤40 字，最多 5 条，不重复；禁写剐蹭/追尾/别车/故意/责任等定性词。
+9. type 只用枚举；拿不准写 other。
+10. side 与 boundary_relation 必须一致：有线上/线外 → crossing，全線内 → inside，空 → unknown。"""
+
+
 def _hint_block(subject_hint: str) -> str:
     if not subject_hint:
         return ""
@@ -93,7 +123,7 @@ def _ignore_block(text: str) -> str:
     return "\n" + text + "\n"
 
 
-def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "") -> list:
+def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "", compact: bool = False) -> list:
     """frames: [(frame_no, time_s, image_data_url)]，ocr_text 来自画面 OCR。"""
     frame_lines = "\n".join(
         f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
@@ -101,7 +131,7 @@ def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_te
     ocr_block = ""
     if ocr_text:
         ocr_block = "画面 OCR（来自像素，可能有错字）：\n" + ocr_text[:1200]
-    text = USER.format(n=len(frames), frame_lines=frame_lines, ocr_block=ocr_block,
+    text = (USER_COMPACT if compact else USER).format(n=len(frames), frame_lines=frame_lines, ocr_block=ocr_block,
                        hint_block=_hint_block(subject_hint), ignore_block=_ignore_block(ignore_text),
                        type_enum=VIOLATION_ENUM)
 
@@ -115,7 +145,7 @@ def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_te
     ]
 
 
-def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "") -> str:
+def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "", compact: bool = False) -> str:
     """把提示词渲染成纯文本，用于泄露审计和人工抽样（图片以占位符表示）。"""
     frame_lines = "\n".join(
         f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
@@ -123,7 +153,7 @@ def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignor
     ocr_block = ""
     if ocr_text:
         ocr_block = "画面 OCR（来自像素，可能有错字）：\n" + ocr_text[:1200]
-    return SYSTEM + "\n\n" + USER.format(n=len(frames), frame_lines=frame_lines,
+    return SYSTEM + "\n\n" + (USER_COMPACT if compact else USER).format(n=len(frames), frame_lines=frame_lines,
                                          ocr_block=ocr_block, hint_block=_hint_block(subject_hint),
                                          ignore_block=_ignore_block(ignore_text),
                                          type_enum=VIOLATION_ENUM)

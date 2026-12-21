@@ -251,14 +251,9 @@ def run_one(case, args):
     if got is None:
         rec["total_s"] = round(time.time() - t0, 2)
         return rec
-    # 证据不足：单图/图文不硬判，直接标不可判（0 token）
+    # 单图/图文也判，但标 single_frame、强制进复核
     min_judge = int(getattr(args, "min_frames_judge", 2) or 0)
-    if min_judge > 1 and len(got) < min_judge:
-        rec["status"] = "insufficient_frames"
-        rec["reason"] = "frames=%d<%d" % (len(got), min_judge)
-        rec["frames"] = len(got)
-        rec["total_s"] = round(time.time() - t0, 2)
-        return rec
+    rec["single_frame"] = bool(min_judge > 1 and len(got) < min_judge)
     extract_s = time.time() - t0
 
     ignore_text = ""
@@ -318,8 +313,10 @@ def run_one(case, args):
         else:
             rec["subject_crop"] = {"skipped": True, "count": len(crops)}
 
-    frames = [(no, t, data_url(p)) for no, t, p in got]
-    msgs = P.build_messages(frames, case.get("ocr", ""), hint, ignore_text)
+    _max_side = int(getattr(args, "max_side", 0) or 0)
+    frames = [(no, t, data_url(p, _max_side)) for no, t, p in got]
+    _compact = bool(getattr(args, "compact_prompt", False))
+    msgs = P.build_messages(frames, case.get("ocr", ""), hint, ignore_text, compact=_compact)
 
     if args.dump_prompts:
         os.makedirs(os.path.join(args.out, "prompts"), exist_ok=True)
@@ -408,6 +405,10 @@ def run_one(case, args):
         rec["violations"] = VIO.extract(first, strict_segments=strict)
     rec["violation_types"] = [v["type"] for v in rec["violations"]]
     rec["review"] = REVIEW.assess(first)
+    if rec.get("single_frame"):
+        _rv = rec.get("review") or {}
+        rec["review"] = {"uncertain": True,
+                         "reasons": sorted(set((_rv.get("reasons") or []) + ["single_frame"]))}
     brand1 = ((first.get("subject") or {}).get("brand") or "unknown")
     rec["brand_first"] = brand1
     brand_s, brand_tok = 0.0, 0
@@ -535,6 +536,9 @@ def main():
     ap.add_argument("--model", default="doubao-seed-2-1-lite")
     ap.add_argument("--min-frames", type=int, default=6,
                     help="MaaS 帧少于此数时回退到原片两遍式")
+    ap.add_argument("--compact-prompt", action="store_true", help="用短提示词（约 1.3k 字符，省 token）")
+    ap.add_argument("--max-side", type=int, default=0,
+                    help="送入模型前把图片长边缩到该值（0=不缩，512/768 可省 token）")
     ap.add_argument("--min-frames-judge", type=int, default=2,
                     help="帧数少于此数标不可判（单图/图文），0 表示关闭")
     ap.add_argument("--vote", type=int, default=1,
