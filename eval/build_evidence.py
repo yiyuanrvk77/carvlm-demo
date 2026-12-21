@@ -90,6 +90,7 @@ def main():
     if '--dedupe' in flags:
         rows = dedupe(rows)
     cards = []
+    n_maas = n_src = 0
     for i, r in enumerate(rows, 1):
         a = parse(r.get('answer') or '')
         brand = (a.get('subject') or {}).get('brand') or 'unknown'
@@ -100,9 +101,12 @@ def main():
         imgs = ''.join('<img class="f" data-i="%d" loading="lazy" src="%s">' % (j, p)
                        for j, p in enumerate(frames_rel([r.get('_run')] + runs, r['id'])[:12]))
         if maas.get(r['id']):
-            link = '<a class="maas" href="%s" target="_blank">MaaS</a>' % esc(maas[r['id']])
+            link = '<a class="maas" href="%s" target="_blank" title="MaaS 任务详情">MaaS</a>' % esc(maas[r['id']])
+            n_maas += 1
         elif srcs.get(r['id']):
-            link = '<a class="maas" href="%s" target="_blank">原链接</a>' % esc(srcs[r['id']])
+            link = ('<a class="src" href="%s" target="_blank" title="原视频链接（这批没导进 MaaS）">原链接</a>'
+                    '<span class="nom" title="没有 MaaS 任务，只能看原链接">无MaaS</span>') % esc(srcs[r['id']])
+            n_src += 1
         else:
             link = ''
         cards.append(f'''<section class="card" data-id="{r['id']}">
@@ -136,11 +140,14 @@ def main():
 .top{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e6eb;padding:10px 18px;display:flex;gap:14px;align-items:center;z-index:9}
 .top h1{font-size:16px;margin:0}.sp{flex:1}.top button{padding:6px 14px;border:0;background:#165dff;color:#fff;border-radius:4px;cursor:pointer}
 .ck{color:#4e5969;font-size:12px;display:flex;align-items:center;gap:4px}
+.lnk{color:#86909c;font-size:12px}
 .wrap{max-width:1150px;margin:0 auto;padding:14px}
 .card{background:#fff;border:1px solid #e5e6eb;border-radius:6px;margin:12px 0;padding:10px 12px}
 .card header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .idx{background:#1f4e79;color:#fff;border-radius:3px;padding:0 6px;font-size:12px}
 a.maas{background:#165dff;color:#fff;border-radius:3px;padding:0 6px;font-size:12px;text-decoration:none}
+a.src{background:#00b42a;color:#fff;border-radius:3px;padding:0 6px;font-size:12px;text-decoration:none}
+.nom{background:#fff1f0;border:1px solid #ffccc7;color:#cb2634;border-radius:3px;padding:0 5px;font-size:12px;margin-left:4px}
 .t{color:#4e5969;flex:1;min-width:200px}
 .sys{display:flex;gap:12px;flex-wrap:wrap;color:#4e5969;font-size:12px;margin:6px 0}
 .tag{background:#fff7e8;border:1px solid #ffd591;color:#d25f00;border-radius:3px;padding:0 5px}
@@ -176,7 +183,10 @@ document.getElementById('unfilled').onchange=pg;
 '''
     html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>' % (title, css)
     html += '<div class="top"><h1>%s</h1><span id="pg"></span><span class="sp"></span><button id="exp">导出 JSON</button></div>' % title
-    html = html.replace('<span class="sp"></span>', '<label class="ck"><input type="checkbox" id="unfilled"> 只看未填</label><span class="sp"></span>')
+    html = html.replace('<span class="sp"></span>',
+                        '<span class="lnk">链接：MaaS %d / 原链接 %d</span>'
+                        '<label class="ck"><input type="checkbox" id="unfilled"> 只看未填</label><span class="sp"></span>'
+                        % (n_maas, n_src))
     html += '<div class="wrap"><p style="color:#4e5969">三列：车标（画面里是什么/模型对错）、行为（有没有/什么类型/点选证据帧）、可引用性（模型给的证据能不能支撑结论）。<br>车标列：先选画面真实情况（理想/他牌/看不清/遮挡），再判模型对错；<b>遮挡或太糊</b>时模型写 unknown 记“对”（合理弃权），写具体品牌记“错”。</p>' + '\n'.join(cards) + '</div><script>' + js + '</script></body></html>'
     out = os.path.join(ROOT, out_name)
     open(out,'w',encoding='utf-8').write(html)
