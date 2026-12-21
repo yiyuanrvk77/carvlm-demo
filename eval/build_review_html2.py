@@ -55,10 +55,12 @@ def main():
     run = sys.argv[1]
     out_name = sys.argv[2]
     title = sys.argv[3] if len(sys.argv) > 3 else '留出集金标'
+    slice_from = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+    slice_to = int(sys.argv[5]) if len(sys.argv) > 5 else 10**9
     d = os.path.join(HERE, 'results', run)
     recs = [json.loads(l) for l in open(os.path.join(d, 'results.jsonl'), encoding='utf-8') if l.strip()]
     maas = {}
-    for cf in ('heldout-cases.json', 'cases-all.json'):
+    for cf in ('heldout-cases.json', 'import-done.json', 'import-all.json', 'cases-all.json'):
         p = os.path.join(HERE, cf)
         if os.path.exists(p):
             for c in json.load(open(p, encoding='utf-8')).get('cases', []):
@@ -66,9 +68,14 @@ def main():
                     maas.setdefault(c['id'], c['maas_task'])
     cards = []
     idx = 0
+    seen_ok = 0
     for r in recs:
         if r.get('status') != 'ok':
             continue
+        if not (slice_from <= seen_ok < slice_to):
+            seen_ok += 1
+            continue
+        seen_ok += 1
         idx += 1
         a = parse(r.get('answer') or '')
         ts = r.get('violation_types') or [v['type'] for v in V.extract(a)]
