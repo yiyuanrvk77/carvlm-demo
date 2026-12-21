@@ -1,0 +1,202 @@
+{
+ "generated_at": "20261220",
+ "stats": {
+  "逆行": 15,
+  "闯红灯": 2
+ },
+ "target_per_class": 20,
+ "shortfall": {
+  "逆行": 5,
+  "闯红灯": 18
+ },
+ "items": [
+  {
+   "id": "all-010",
+   "title": "陕ABC19**理想撞死流浪喵 @西安交警 @陕西交警 @西安公安各位官方叔叔，请问这样开车合法合规吗？路口为什么不减速！没有超车条件为什么逆行超车！前车明显减速为什么还要加速冲刺！司机对生命如此漠视撞完竟加速驶离，今天敢撞小动物明天就敢肇事逃逸！！！#流浪猫 #埋葬车祸的毛孩子 #理想 #交通举报 #强行变道危险驾驶",
+   "url": "https://www.douyin.com/share/video/7718304551157822089",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/54aa89e7-772d-4ce5-817f-8c2b11f644e8",
+   "platform": "抖音",
+   "source": "cases-all.json",
+   "category": "逆行",
+   "has_maas": true,
+   "local": "C:\\Users\\jinxi\\Documents\\deepseek-harness\\default-workspace\\carvlm-demo\\eval\\videos\\longtail\\逆行-all-010.mp4",
+   "download": "cached"
+  },
+  {
+   "id": "all-056",
+   "title": "不愧是理想车主 逆行还不减速...",
+   "url": "https://weibo.com/1885414552/Rtn0VAJ92#ocr",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/1f166dd4-6489-4405-8b11-b293a66af45c",
+   "platform": "微博",
+   "source": "cases-all.json",
+   "category": "逆行",
+   "has_maas": true,
+   "download": "skip_platform"
+  },
+  {
+   "id": "all-103",
+   "title": "理想车主携妻儿强行逆行超车导致双向拥堵不愧是理想的车主",
+   "url": "http://www.toutiao.com/i7718398610035016246/",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/afd0fd57-992b-4e3d-984f-d04c7cd5b771",
+   "platform": "今日头条",
+   "source": "cases-all.json",
+   "category": "逆行",
+   "has_maas": true,
+   "download": "skip_platform"
+  },
+  {
+   "id": "all-134",
+   "title": "理想车主携妻儿强行逆行超车导致双向拥堵不愧是理想车主",
+   "url": "http://www.toutiao.com/i7716731632275571226/",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/8ff95085-fe08-4be1-b2b1-35c6dfa54160",
+   "platform": "今日头条",
+   "source": "cases-all.json",
+   "category": "逆行",
+   "has_maas": true,
+   "download": "skip_platform"
+  },
+  {
+   "id": "b3-041",
+   "title": "#理想 #理想进行曲 这车指定是有点说法，逆行停快车道上🫡🫡",
+   "url": "http://www.iesdouyin.com/share/video/7711236638610017508",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/1f32d71c-c6d7-4ca0-b538-01db861a280a",
+   "platform": "",
+   "source": "cases-batch3.json",
+   "category": "逆行",
+   "has_maas": true,
+   "download": "fail"
+  },
+  {
+   "id": "b3-055",
+   "title": "理想车主携妻儿强行逆行超车导致双向拥堵不愧是理想的车主",
+   "url": "http://www.toutiao.com/i7711910493699342863",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/54ee24c3-7f25-419d-bc27-8eb0bfab4b8a",
+   "platform": "",
+   "source": "cases-batch3.json",
+   "category": "逆行",
+   "has_maas": true,
+   "download": "skip_platform"
+  },
+  {
+   "id": "第二批#20",
+   "title": "胶州三中校门口放学高峰期，全员礼让学生，唯独该理想车车主加速逆行、不礼让行人，还出言辱骂。 孩子的安全不容漠视，望严肃查处！",
+   "url": "https://www.douyin.com/share/video/7715386736146891109",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/0ddb3965-89e5-4377-ab26-b826b1a2fb97",
+   "platform": "",
+   "source": "653清单",
+   "category": "逆行",
+   "has_maas": true,
+   "download": "fail"
+  },
+  {
+   "id": "第二批#21",
+   "title": "胶州三中校门口放学高峰期，全员礼让学生，唯独该理想车车主加速逆行、不礼让行人，还出言辱骂。(应车主要求打个马赛克)",
+   "url": "http://www.toutiao.com/video/7715793216569966607/#ocr",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/685000e1-5e6b-4b8f-ad13-8ff60e3e7fbf",
+   "platform": "",
+   "source": "653清单",
+   "category": "逆行",
+   "has_maas": true,
+   "download": "skip_platform"
+  },
+  {
+   "id": "第二批#8",
+   "title": "你只管胡调开 逆行的理想#理想汽车 #监利交通 #变道超车 #违章操作 #防御性驾驶",
+   "url": "http://www.douyin.com/video/7716214114041608930",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/aa20f1d4-a125-4abe-bcdc-f7640a845952",
+   "platform": "",
+   "source": "653清单",
+   "category": "逆行",
+   "has_maas": true,
+   "download": "fail"
+  },
+  {
+   "id": "第四批#12",
+   "title": "执着的逆行#理想进行曲 #行车记录仪",
+   "url": "http://www.iesdouyin.com/share/video/7712262372161178176",
+   "maas": "",
+   "platform": "",
+   "source": "653清单",
+   "category": "逆行",
+   "has_maas": false,
+   "download": "fail"
+  },
+  {
+   "id": "第四批#173",
+   "title": "碰到一辆逆行的理想 理想车主名不虚传#交通违规 #记录仪行车视角",
+   "url": "http://www.iesdouyin.com/share/video/7713150001295262897",
+   "maas": "",
+   "platform": "",
+   "source": "653清单",
+   "category": "逆行",
+   "has_maas": false,
+   "download": "fail"
+  },
+  {
+   "id": "第四批#209",
+   "title": "#理想汽车 网上都说 力帆车主一上车就会被夺舍 看来是真的 你超车就快点超啊 慢慢悠悠逆行过来 减速让你快走还磨磨蹭蹭 往前顶打喇叭催你 你扭头就开始降玻璃仰着头 “ 你想杂折 ” 给爷气笑了 “ 来来来 你退回来 你看我撞不撞你吧 ” 然",
+   "url": "https://www.douyin.com/share/video/7715309869645777329",
+   "maas": "",
+   "platform": "",
+   "source": "653清单",
+   "category": "逆行",
+   "has_maas": false,
+   "download": "fail"
+  },
+  {
+   "id": "第四批#244",
+   "title": "不愧是理想车主，直接逆行左拐#分享行车记录仪视角 #车载视角记录 #晚上开车遇到这种情况怎么办 #行车记录仪拍摄角度 #分享你遇到的奇怪红绿灯",
+   "url": "http://www.iesdouyin.com/share/video/7719165751026935763",
+   "maas": "",
+   "platform": "",
+   "source": "653清单",
+   "category": "逆行",
+   "has_maas": false,
+   "download": "fail"
+  },
+  {
+   "id": "第四批#470",
+   "title": "理想汽车被指习惯性逆行",
+   "url": "http://mbd.baidu.com/newspage/data/videolanding",
+   "maas": "",
+   "platform": "",
+   "source": "653清单",
+   "category": "逆行",
+   "has_maas": false,
+   "download": "skip_platform"
+  },
+  {
+   "id": "第四批#479",
+   "title": "不愧是理想车主，还以为我逆行了呢#尊贵的理想车主",
+   "url": "http://www.douyin.com/share/video/7716594890960779007",
+   "maas": "",
+   "platform": "",
+   "source": "653清单",
+   "category": "逆行",
+   "has_maas": false,
+   "download": "fail"
+  },
+  {
+   "id": "第三批#95",
+   "title": "理想车主的口碑有目共睹#理想 #闯红灯",
+   "url": "http://www.iesdouyin.com/share/video/7712427049055238265",
+   "maas": "https://maas.zhiruicx.com/analyse-admin/tasks/3be62087-ef53-408a-82b8-9b80e600002c",
+   "platform": "",
+   "source": "653清单",
+   "category": "闯红灯",
+   "has_maas": true,
+   "download": "fail"
+  },
+  {
+   "id": "第四批#376",
+   "title": "理想果然不一样，红灯说闯就闯#理想汽车 #理想车主 #窗红灯",
+   "url": "http://www.iesdouyin.com/share/video/7715712951768665211",
+   "maas": "",
+   "platform": "",
+   "source": "653清单",
+   "category": "闯红灯",
+   "has_maas": false,
+   "download": "fail"
+  }
+ ]
+}

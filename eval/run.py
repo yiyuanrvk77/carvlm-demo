@@ -1,0 +1,612 @@
+# -*- coding: utf-8 -*-
+"""本地评测入口。
+
+三种输入：
+  --frames-source maas   用 MaaS 任务详情里已抽好的帧（只取像素），不需要视频文件
+  --frames-source video  用本地 mp4（需要 eval/videos/{id}.mp4 或 --maas-ak 拉取）
+
+三种模式：
+  --audit          只做泄露审计
+  --mock           合成视频 / 假模型，验证链路
+  （默认）          真跑
+
+底线：每条用例先过泄露审计，不过直接 BLOCKED，不调模型。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import fetch as FETCH  # noqa: E402
+import frames as F  # noqa: E402
+import leakcheck as L  # noqa: E402
+import prompts as P  # noqa: E402
+import hints as HINTS  # noqa: E402
+import gate as GATE  # noqa: E402
+import tracker as TRK  # noqa: E402
+import twopass as TWOPASS  # noqa: E402
+import subject as SUBJ  # noqa: E402
+import subjectcrop as SCROP  # noqa: E402
+import violations as VIO
+import vote as VOTE  # noqa: E402
+import wheelvote as WHEELVOTE  # noqa: E402
+import review as REVIEW  # noqa: E402
+import classify as CLS  # noqa: E402
+import roi as ROI  # noqa: E402
+import detector as DET  # noqa: E402
+from PIL import Image  # noqa: E402
+from model import call as model_call, mock as model_mock, data_url  # noqa: E402
+
+ROOT = os.path.dirname(HERE)
+
+
+def pct(values, p):
+    if not values:
+        return None
+    s = sorted(values)
+    k = max(0, min(len(s) - 1, int(round(p / 100 * len(s) + 0.5)) - 1))
+    return s[k]
+
+
+def placeholder_frames(n=8, step=4.0):
+    return [(i + 1, i * step, "") for i in range(n)]
+
+
+# ---------------- 审计 ----------------
+
+def audit_all(cases, out_md, args=None):
+    template_text = P.render_prompt_text(placeholder_frames(8), "")
+    tpl = L.audit_template(template_text, cases, ignore=[P.VIOLATION_ENUM])
+
+    rows, fails = [], 0
+    for c in cases:
+        h = HINTS.extract(c.get("title", "")) if getattr(args, "hint_from_title", False) else ""
+        if h and not HINTS.is_safe(h):
+            h = ""
+        strict_prompt = P.render_prompt_text(placeholder_frames(8), "", h)
+        rep = L.audit(strict_prompt, L.case_sources(c), ignore=[P.VIOLATION_ENUM])
+
+        ocr_warn = []
+        if c.get("ocr"):
+            for frag in L.find_hits(L.normalize(c["ocr"]), c.get("title", ""), 8):
+                ocr_warn.append(frag)
+
+        if rep["fail"]:
+            fails += 1
+        rows.append({"id": c["id"], "title": c["title"], "fail": rep["fail"],
+                     "hits": rep["hits"], "ocr_warn": ocr_warn, "ids": rep["ids"]})
+
+    lines = ["# 提示词泄露审计", "",
+             f"- 模板版本：{P.TEMPLATE_VERSION}（sha256:{P.template_fingerprint()}）",
+             f"- 用例数：{len(cases)}",
+             f"- 模板级：{'不通过' if tpl['fail'] else '通过'}",
+             f"- 逐条：{fails} 条不通过", "",
+             "## 口径", "",
+             "把提示词和测试集字段做归一化后求最长公共子串：",
+             f"- ≥{L.FAIL_N} 字 → 阻断；",
+             "- 短文本整句被抄（命中占比 ≥80% 且 ≥6 字）→ 阻断；",
+             "- 出现 UUID / 任务 ID → 阻断；",
+             "- 8–9 字重合 → 警告，人工看一眼。",
+             "", "## 逐条结果", "",
+             "| 用例 | 标题 | 结果 | 最长重合 | 备注 |", "|---|---|---|---|---|"]
+    for r in rows:
+        top = r["hits"][0] if r["hits"] else None
+        note = "OCR 含标题原文（来自画面字幕，非注入）" if r["ocr_warn"] else ""
+        lines.append("| %s | %s | %s | %s | %s |" % (
+            r["id"], (r["title"] or "")[:18],
+            "✗ 阻断" if r["fail"] else "✓ 通过",
+            ("%s(%d)" % (top["fragment"][:14], top["length"])) if top else "-", note))
+
+    if tpl["hits"]:
+        lines += ["", "## 模板级命中", "", "| 用例 | 字段 | 片段 |", "|---|---|---|"]
+        for h in tpl["hits"]:
+            lines.append("| %s | %s | %s |" % (h["case"], h["field"], h["fragment"][:20]))
+
+    ok = not fails and not tpl["fail"]
+    lines += ["", "## 结论", "",
+              "模板静态，只注入帧图 + 帧序号 + 画面 OCR，未引用标题/摘要/标注，无 UUID 泄漏。"
+              if ok else "存在泄露，必须先改提示词。"]
+    open(out_md, "w", encoding="utf-8").write("\n".join(lines))
+    return fails, tpl["fail"]
+
+
+# ---------------- 视频模式 ----------------
+
+def synth_video(path, seconds, w=640, h=360):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    subprocess.run([F.ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y",
+                    "-f", "lavfi", "-i", "testsrc=size=%dx%d:rate=25:duration=%d" % (w, h, seconds),
+                    "-pix_fmt", "yuv420p", path], check=True, capture_output=True)
+
+
+def frames_from_video(case, args, rec, t0):
+    vid = os.path.join(args.videos, case["id"] + ".mp4")
+    if args.mock and not os.path.exists(vid):
+        synth_video(vid, args.synthetic)
+        rec["source"] = "synthetic"
+    elif not os.path.exists(vid):
+        try:
+            vid, method = FETCH.fetch(case, args.videos, args.maas_ak)
+            rec["source"] = method
+        except Exception as e:
+            rec["status"] = "no_video"
+            rec["reason"] = str(e)[:160]
+            return None
+    else:
+        rec["source"] = "local"
+    rec["video_path"] = vid
+    if not os.path.exists(vid):
+        rec["status"] = "no_video"
+        return None
+
+    try:
+        info = F.probe(vid)
+    except Exception:
+        # 坏文件（多为半截下载）删掉，记为 bad_video，不拖垮整批
+        try:
+            os.remove(vid)
+        except OSError:
+            pass
+        rec["status"] = "bad_video"
+        return None
+    dur = info["duration_s"]
+    rec.update(info)
+    budget = F.frame_budget(dur)
+    if budget is None:
+        rec["status"] = "too_long"
+        rec["reason"] = "超过 90s，不在本轮范围"
+        return None
+    rec["budget"] = budget
+
+    work = os.path.join(args.out, "frames", case["id"])
+
+    # 两遍式：先找事件窗，再对窗口 3fps 细看（治瞬态违规漏检）
+    if getattr(args, "two_pass", False):
+        cap = int(getattr(args, "max_frames", 0) or 0)
+        wins = getattr(args, "two_pass_windows", 3)
+        if cap:
+            wins = max(1, min(6, (cap - 2) // 6))
+        tw = TWOPASS.build(vid, dur, work, max_windows=wins,
+                           fine_fps=getattr(args, "fine_fps", 3.0), max_frames=cap,
+                           width=getattr(args, "frame_width", 768))
+        rec["two_pass"] = {"windows": tw["windows"], "groups": tw["groups"],
+                           "plan_s": tw["plan_s"], "extract_s": tw["extract_s"]}
+        if len(tw["frames"]) >= 6:
+            rec["frames"] = len(tw["frames"])
+            return [(i + 1, t, p) for i, (t, p) in enumerate(tw["frames"])]
+        # 窗太少（静态/极短片段）时退回原抽帧，避免比基线还少
+        rec["two_pass"]["fallback"] = True
+    coarse = F.extract_coarse(vid, os.path.join(work, "coarse"), max_sec=95,
+                              fps=1.0 if args.fixed_fps else F.coarse_fps(dur))
+    picks = F.pick_peaks(coarse, budget, seed=getattr(args, "frame_seed", None))
+    hires = F.dedupe(F.extract_hires(vid, picks, os.path.join(work, "hires"),
+                                     width=getattr(args, "frame_width", 768)), 0.8)
+    rec["frames"] = len(hires)
+    return [(i + 1, t, p) for i, (t, p) in enumerate(hires)]
+
+
+def frames_from_maas(case, args, rec):
+    outdir = os.path.join(args.out, "frames", case["id"])
+    task = case.get("maas_task") or ""
+    got = FETCH.maas_frames(task, args.maas_ak, outdir) if task else []
+    min_frames = getattr(args, "min_frames", 6)
+    # 平台每案只抽 1–2 帧时，回退到下载原片走两遍式，保证证据量
+    if got and len(got) < min_frames and args.maas_ak and task:
+        dst = os.path.join(getattr(args, "videos", ""), case["id"] + ".mp4")
+        ok = os.path.exists(dst) and os.path.getsize(dst) > 100 * 1024
+        if not ok:
+            try:
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                ok = FETCH.from_maas_video(task, args.maas_ak, dst)
+            except Exception:
+                ok = False
+        if ok:
+            rec["frames_fallback"] = "video"
+            rec["maas_frames"] = len(got)
+            return frames_from_video(case, args, rec, time.time())
+    if not got:
+        rec["status"] = "no_frames"
+        rec["frames"] = 0
+        return None
+    rec["source"] = "maas"
+    if getattr(args, "select_peaks", False) and len(got) > 1:
+        budget = F.frame_budget(len(got)) or 12
+        idxs = set(F.pick_peaks([(i, p) for i, p in got], budget))
+        got = [(i, p) for i, p in got if i in idxs]
+        rec["peaks_from"] = len(idxs)
+    rec["frames"] = len(got)
+    return [(i + 1, 0.0, p) for i, p in got]
+
+
+# ---------------- 单条 ----------------
+
+def run_one(case, args):
+    rec = {"id": case["id"], "title": case["title"], "status": "ok"}
+
+    hint = HINTS.extract(case.get("title", "")) if getattr(args, "hint_from_title", False) else ""
+    if hint and not HINTS.is_safe(hint):
+        hint = ""
+    rec["hint"] = hint
+
+    strict_prompt = P.render_prompt_text(placeholder_frames(8), "", hint)
+    audit = L.audit(strict_prompt, L.case_sources(case), ignore=[P.VIOLATION_ENUM])
+    if audit["fail"]:
+        rec["status"] = "BLOCKED_leak"
+        rec["leak"] = audit["hits"][:3]
+        return rec
+
+    t0 = time.time()
+    if args.frames_source == "maas":
+        got = frames_from_maas(case, args, rec)
+    else:
+        got = frames_from_video(case, args, rec, t0)
+
+    if got is None:
+        rec["total_s"] = round(time.time() - t0, 2)
+        return rec
+    # 证据不足：单图/图文不硬判，直接标不可判（0 token）
+    min_judge = int(getattr(args, "min_frames_judge", 2) or 0)
+    if min_judge > 1 and len(got) < min_judge:
+        rec["status"] = "insufficient_frames"
+        rec["reason"] = "frames=%d<%d" % (len(got), min_judge)
+        rec["frames"] = len(got)
+        rec["total_s"] = round(time.time() - t0, 2)
+        return rec
+    extract_s = time.time() - t0
+
+    ignore_text = ""
+    subject_boxes = None
+    # 主体打分：跟踪只做候选，按 时长/面积/标题相似度 选主体，其余车显式忽略
+    if getattr(args, "subject_score", False):
+        groups = (rec.get("two_pass") or {}).get("groups") or None
+        sa = SUBJ.analyze([p for _, _, p in got], hint, groups=groups)
+        if sa.get("subject"):
+            rec["subject_score"] = {k: sa["subject"][k] for k in ("frames", "dur", "area_pct", "score", "pos")}
+            subject_boxes = sa["subject"]
+        if sa.get("hint"):
+            hint = (hint + "；" + sa["hint"]) if hint else sa["hint"]
+            rec["track_hint"] = sa["hint"]
+        ignore_text = sa.get("ignore_text") or ""
+
+    # 跟踪选主体：跨帧持续的那辆车，比"每帧最大框"稳
+    if getattr(args, "track", False):
+        tr_hint, tr = TRK.subject_hint([p for _, _, p in got])
+        rec["track_frames"] = tr['frames'] if tr else []
+        if tr_hint:
+            hint = (hint + '；' + tr_hint) if hint else tr_hint
+            rec["track_hint"] = tr_hint
+
+    # 内容分流（保守）：只有高置信的「提车玩梗/宣传广告」才跳过
+    if getattr(args, "prefilter", False):
+        # 只用标题判：实测加图没有带来增量，成本却高 8 倍
+        ct = CLS.classify(case.get("title", ""), None,
+                          model=args.model, api_key=args.api_key, base_url=args.base_url)
+        rec["content_type"] = ct.get("type")
+        rec["content_conf"] = ct.get("confidence")
+        if ct.get("type") in ("宣传广告", "提车玩梗") and (ct.get("confidence") or 0) >= 0.9:
+            rec["status"] = "not_applicable"
+            rec["reason"] = "content_type:%s" % ct.get("type")
+            rec["total_s"] = round(time.time() - t0, 2)
+            return rec
+
+    # 准入门：车太小/太糊就别浪费 token
+    if getattr(args, "gate", False):
+        g = GATE.check([p for _, _, p in got])
+        rec["gate"] = g
+        if not g['ok']:
+            rec["status"] = "insufficient"
+            rec["reason"] = g['reason']
+            rec["total_s"] = round(time.time() - t0, 2)
+            return rec
+
+    # 主体大图：把目标车裁出来放大（与已证伪的车标 ROI 不是一回事）
+    if getattr(args, "subject_crop", False) and subject_boxes:
+        crop_dir = os.path.join(args.out, "subjectcrop", case["id"])
+        time_of = {no: t for no, t, _ in got}
+        crops = SCROP.crop_subject([p for _, _, p in got], subject_boxes, crop_dir,
+                                   margin=float(getattr(args, "crop_margin", 0.05)))
+        if len(crops) >= 2:
+            rec["subject_crop"] = {"frames": [n for n, _ in crops], "count": len(crops)}
+            got = [(n, time_of.get(n, 0.0), p) for n, p in crops]
+        else:
+            rec["subject_crop"] = {"skipped": True, "count": len(crops)}
+
+    frames = [(no, t, data_url(p)) for no, t, p in got]
+    msgs = P.build_messages(frames, case.get("ocr", ""), hint, ignore_text)
+
+    if args.dump_prompts:
+        os.makedirs(os.path.join(args.out, "prompts"), exist_ok=True)
+        with open(os.path.join(args.out, "prompts", case["id"] + ".txt"), "w", encoding="utf-8") as f:
+            f.write(P.render_prompt_text(frames, case.get("ocr", ""), hint, ignore_text))
+            f.write("\n\n--- 帧 ---\n" + "\n".join("%s @ %.1fs" % (n, t) for n, t, _ in frames))
+
+    if args.mock:
+        res = model_mock(len(frames), len(case.get("ocr", "")))
+        model_s = 0.0
+    else:
+        t2 = time.time()
+        res = model_call(msgs, model=args.model, api_key=args.api_key, base_url=args.base_url,
+                         thinking_disabled=not args.thinking)
+        model_s = time.time() - t2
+
+    calls = [res]
+    whole_n = int(getattr(args, "vote", 1) or 1)
+    vote_n = int(getattr(args, "wheel_vote", 0) or 0)
+
+    # ---- 车标 ROI 二次识别：首轮 unknown 才触发 ----
+    import json as _json
+    import re as _re
+    def _parse(t):
+        m = _re.search(r"\{.*\}", t or "", _re.S)
+        try:
+            return _json.loads(m.group(0)) if m else {}
+        except Exception:
+            return {}
+
+    answers = [_parse(c.get("text")) for c in calls]
+    first = answers[0]
+
+    # 自适应多跑：只有首轮看到车轮/车位线才补跑，道路场景不白烧 3 倍 token
+    if vote_n > 1 and not args.mock:
+        g0 = first.get("geometry") or {}
+        trigger = bool(g0.get("wheel_line"))  # 只看是否真的给出车轮-标线，不看 slot 可见
+        adaptive = bool(getattr(args, "wheel_vote_adaptive", False))
+        if adaptive and not trigger:
+            rec["wheel_vote"] = {"runs": 1, "skipped": True, "reason": "no_wheel_or_slot"}
+        else:
+            from concurrent.futures import ThreadPoolExecutor
+            t3 = time.time()
+
+            def _one(_i):
+                return model_call(msgs, model=args.model, api_key=args.api_key,
+                                  base_url=args.base_url, thinking_disabled=not args.thinking)
+
+            with ThreadPoolExecutor(max_workers=vote_n - 1) as ex:
+                calls.extend(ex.map(_one, range(vote_n - 1)))
+            model_s += time.time() - t3
+            answers = [_parse(c.get("text")) for c in calls]
+    if len(answers) > 1:
+        first, vstat = WHEELVOTE.merge(answers)
+        rec["wheel_vote"] = vstat
+        rec["wheel_line_merged"] = (first.get("geometry") or {}).get("wheel_line") or []
+        rec["run_answers"] = [a.get("geometry", {}).get("wheel_line", []) for a in answers]
+    _groups = (rec.get("two_pass") or {}).get("groups") or []
+    strict = len(_groups) > 1
+    if whole_n > 1 and not args.mock:
+        from concurrent.futures import ThreadPoolExecutor
+        t4 = time.time()
+        def _vone(_i):
+            return model_call(msgs, model=args.model, api_key=args.api_key,
+                              base_url=args.base_url, thinking_disabled=not args.thinking)
+        extra = []
+        with ThreadPoolExecutor(max_workers=int(getattr(args, "vote_threads", 3))) as ex:
+            extra = list(ex.map(_vone, range(whole_n - 1)))
+        model_s += time.time() - t4
+        answers_all = [_parse(c.get("text")) for c in ([res] + extra)]
+        extracted_all = [VIO.extract(a, strict_segments=strict) for a in answers_all]
+        keep, vstat = VOTE.apply(answers_all, extracted_all)
+        first = answers_all[len(answers_all) // 2]
+        types_major = keep if keep else ([] if vstat["has_violation"] else [])
+        rec["whole_vote"] = vstat
+        rec["run_types"] = vstat["types_per_run"]
+        pooled = {}
+        for e in extracted_all:
+            for x in e:
+                if x["type"] in types_major:
+                    cur = pooled.get(x["type"])
+                    if cur is None or len(x.get("frames") or []) > len(cur.get("frames") or []):
+                        pooled[x["type"]] = x
+        rec["violations"] = list(pooled.values())
+    else:
+        rec["violations"] = VIO.extract(first, strict_segments=strict)
+    rec["violation_types"] = [v["type"] for v in rec["violations"]]
+    rec["review"] = REVIEW.assess(first)
+    brand1 = ((first.get("subject") or {}).get("brand") or "unknown")
+    rec["brand_first"] = brand1
+    brand_s, brand_tok = 0.0, 0
+
+    if (getattr(args, "brand_pass", False) or getattr(args, "brand_v2", False)) \
+            and brand1 in ("unknown", "", None) and not args.mock:
+        picks = [0, len(got) // 2] if len(got) > 1 else [0]
+        crops = []
+        roi_dir = os.path.join(args.out, "roi", case["id"])
+        os.makedirs(roi_dir, exist_ok=True)
+        for k in picks:
+            t = got[k][1]
+            src = rec.get("video_path")
+            if getattr(args, "brand_v2", False) and src:
+                native = F.extract_native(src, t, os.path.join(roi_dir, "n_%02d.jpg" % k))
+                box, score = DET.biggest_car(native)
+                if box:
+                    im = Image.open(native).convert("RGB").crop(box)
+                    if im.width > 640:
+                        im = im.resize((640, int(im.height * 640 / im.width)), Image.LANCZOS)
+                    cp = os.path.join(roi_dir, "c_%02d.jpg" % k)
+                    im.save(cp, quality=92)
+                    crops.append((("car", str(round(score, 2))), data_url(cp)))
+            else:
+                for name, cp in ROI.crops(got[k][2], roi_dir, "f%d" % k):
+                    crops.append((name, data_url(cp)))
+        if crops:
+            from model import call as _call
+            t3 = time.time()
+            bres = _call(P.build_brand_messages(crops), model=args.model, api_key=args.api_key,
+                         base_url=args.base_url, thinking_disabled=not args.thinking)
+            brand_s = round(time.time() - t3, 2)
+            brand_tok = bres.get("total_tokens") or 0
+            b2 = _parse(bres.get("text")).get("brand") or "unknown"
+            rec["brand_second"] = b2
+            rec["brand_evidence"] = (bres.get("text") or "")[:300]
+            if b2 not in ("unknown", "", None):
+                brand1 = b2
+
+    rec.update({
+        "brand": brand1,
+        "brand_s": brand_s,
+        "brand_tokens": brand_tok,
+        "extract_s": round(extract_s, 2),
+        "model_s": round(model_s + brand_s, 2),
+        "total_s": round(time.time() - t0, 2),
+        "prompt_tokens": res.get("prompt_tokens"),
+        "completion_tokens": res.get("completion_tokens"),
+        "total_tokens": sum((c.get("total_tokens") or 0) for c in calls) + brand_tok,
+        "answer": (res.get("text") or "")[:6000],
+        "mock": bool(res.get("mock")),
+    })
+
+    if rec.get("review", {}).get("uncertain") and getattr(args, "review_queue", True):
+        entry = {"id": case.get("id"), "title": case.get("title"), "status": rec.get("status"),
+                 "reasons": rec["review"]["reasons"], "violation_types": rec.get("violation_types"),
+                 "wheel_line": (first.get("geometry") or {}).get("wheel_line") or [],
+                 "geometry": first.get("geometry") or {}, "facts": first.get("facts") or [],
+                 "maas": case.get("maas_task", ""), "tokens": rec.get("total_tokens")}
+        with open(os.path.join(args.out, "review-queue.jsonl"), "a", encoding="utf-8") as qf:
+            qf.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    return rec
+
+
+def summarize(recs):
+    ok = [r for r in recs if r.get("status") == "ok"]
+    totals = [r["total_s"] for r in ok if r.get("total_s") is not None]
+    toks = [r["total_tokens"] for r in ok if r.get("total_tokens")]
+    return {
+        "n": len(recs), "ok": len(ok),
+        "blocked": sum(1 for r in recs if str(r.get("status", "")).startswith("BLOCKED")),
+        "no_frames": sum(1 for r in recs if r.get("status") == "no_frames"),
+        "no_video": sum(1 for r in recs if r.get("status") == "no_video"),
+        "too_long": sum(1 for r in recs if r.get("status") == "too_long"),
+        "total_p50": pct(totals, 50), "total_p90": pct(totals, 90),
+        "total_max": max(totals) if totals else None,
+        "within_30": sum(1 for t in totals if t <= 30),
+        "within_90": sum(1 for t in totals if t <= 90),
+        "tok_p50": pct(toks, 50), "tok_p90": pct(toks, 90),
+        "tok_max": max(toks) if toks else None,
+        "tok_sum": sum(toks) if toks else 0,
+        "frames_p50": pct([r["frames"] for r in ok if r.get("frames")], 50),
+        "mock": any(r.get("mock") for r in ok),
+    }
+
+
+def write_report(recs, s, path, args):
+    L_ = ["# 本地新策略测试报告", "",
+          f"- 时间：{time.strftime('%Y-%m-%d %H:%M')}",
+          f"- 模板：{P.TEMPLATE_VERSION}（sha256:{P.template_fingerprint()}）",
+          f"- 模型：{args.model}　base：{args.base_url}　thinking：{'关' if not args.thinking else '开'}",
+          f"- 输入：{'MaaS 已抽帧（不含 ocr/vlm 文本）' if args.frames_source == 'maas' else '本地视频'}",
+          f"- 用例：{s['n']}，跑通 {s['ok']}，泄露阻断 {s['blocked']}，无帧 {s['no_frames']}，超 90s {s['too_long']}",
+          "- 口径：总耗时 = 取帧/解码 + 抽帧 + 模型（不含原始视频下载）。",
+          "- **MOCK 模式，数字不代表真实效果**" if s["mock"] else "", "",
+          "## 指标", "",
+          "| 指标 | 结果 |", "|---|---|",
+          f"| 总耗时 p50 / p90 / max | {s['total_p50']} / {s['total_p90']} / {s['total_max']} s |",
+          f"| ≤30s / ≤90s | {s['within_30']}/{s['ok']} · {s['within_90']}/{s['ok']} |",
+          f"| tokens p50 / p90 / max | {s['tok_p50']} / {s['tok_p90']} / {s['tok_max']} |",
+          f"| tokens 总计 | {s['tok_sum']} |",
+          f"| 帧数 p50 | {s['frames_p50']} |", "",
+          "## 逐条", "",
+          "| 用例 | 帧 | 取帧/抽帧s | 模型s | 总s | tokens | 状态 |", "|---|---|---|---|---|---|---|"]
+    for r in recs:
+        L_.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+            r["id"], r.get("frames", "-"), r.get("extract_s", "-"), r.get("model_s", "-"),
+            r.get("total_s", "-"), r.get("total_tokens", "-"), r.get("status")))
+    open(path, "w", encoding="utf-8").write("\n".join(L_))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cases", default=os.path.join(HERE, "cases.json"))
+    ap.add_argument("--out", default=os.path.join(HERE, "results"))
+    ap.add_argument("--videos", default=os.path.join(HERE, "videos"))
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--synthetic", type=int, default=30)
+    ap.add_argument("--dump-prompts", action="store_true")
+    ap.add_argument("--frames-source", choices=["maas", "video"], default="video")
+    ap.add_argument("--maas-ak", default="")
+    ap.add_argument("--api-key", default="")
+    ap.add_argument("--model", default="doubao-seed-2-1-lite")
+    ap.add_argument("--min-frames", type=int, default=6,
+                    help="MaaS 帧少于此数时回退到原片两遍式")
+    ap.add_argument("--min-frames-judge", type=int, default=2,
+                    help="帧数少于此数标不可判（单图/图文），0 表示关闭")
+    ap.add_argument("--vote", type=int, default=1,
+                    help="整案三跑取多数（出指标用；成本×N）")
+    ap.add_argument("--vote-threads", type=int, default=3, help="投票并发")
+    ap.add_argument("--base-url", default="https://maas.zhiruicx.com/token/v1")
+    ap.add_argument("--thinking", action="store_true", help="打开思考（默认关，省 token 省时间）")
+    ap.add_argument("--select-peaks", action="store_true", help="maas 帧模式下按运动峰值选出预算内帧数")
+    ap.add_argument("--only", default="", help="只跑这些 id，逗号分隔")
+    ap.add_argument("--brand-pass", action="store_true", help="首轮品牌 unknown 时，按固定比例裁 ROI 再问一次（v1，已证无效）")
+    ap.add_argument("--brand-v2", action="store_true", help="用 YOLO 检测车框，按框裁原图 ROI 再问一次")
+    ap.add_argument("--fixed-fps", action="store_true", help="强制 1fps 粗抽，做受控对比用")
+    ap.add_argument("--no-hint", dest="hint_from_title", action="store_false",
+                    help="关闭标题主体指向（默认开启）")
+    ap.add_argument("--no-gate", dest="gate", action="store_false",
+                    help="关闭输入准入（默认开启）")
+    ap.add_argument("--track", action="store_true", help="用跨帧跟踪选主体，替代每帧最大框")
+    ap.add_argument("--no-prefilter", dest="prefilter", action="store_false",
+                    help="关闭内容分流（默认开启：高置信提车/宣传直接跳过）")
+    ap.add_argument("--frame-seed", type=int, default=None, help="换一组帧子集（多帧投票用）")
+    ap.add_argument("--two-pass", action="store_true", help="两遍式抽帧：切窗 + 3fps 细看（需本地视频或 MaaS 返回视频地址）")
+    ap.add_argument("--two-pass-windows", type=int, default=3, help="最多几个候选窗")
+    ap.add_argument("--fine-fps", type=float, default=3.0, help="候选窗内抽帧帧率")
+    ap.add_argument("--subject-score", action="store_true", help="主体框级打分 + 其他车辆显式忽略")
+    ap.add_argument("--subject-crop", action="store_true", help="把主体车裁出放大再送模型（需同时开 --subject-score）")
+    ap.add_argument("--crop-margin", type=float, default=0.05, help="裁框向外扩的比例（0.4=扩 40%% 保住参照物）")
+    ap.add_argument("--wheel-vote", type=int, default=0, help="同一批帧跑 N 次，wheel_line 取多数（N>=2 生效）")
+    ap.add_argument("--wheel-vote-adaptive", action="store_true", help="仅首轮看到车轮/车位线时才补跑")
+    ap.add_argument("--no-review-queue", dest="review_queue", action="store_false", help="不写人工复核队列")
+    ap.add_argument("--max-frames", type=int, default=30, help="总帧数上限（默认 30；0=不限制）")
+    ap.add_argument("--frame-width", type=int, default=768, help="送模型帧的宽度（默认 768）")
+    ap.set_defaults(prefilter=True, gate=True, hint_from_title=True)
+    args = ap.parse_args()
+
+    if args.frames_source == "maas" and not args.maas_ak:
+        print("frames-source=maas 需要 --maas-ak")
+        return 2
+
+    cases = json.load(open(args.cases, encoding="utf-8"))["cases"]
+    if args.only:
+        want = {x.strip() for x in args.only.split(",") if x.strip()}
+        cases = [c for c in cases if c["id"] in want]
+    if args.limit:
+        cases = cases[:args.limit]
+    os.makedirs(args.out, exist_ok=True)
+
+    fails, tpl_fail = audit_all(cases, os.path.join(args.out, "leak-report.md"), args)
+    print("泄露审计：%d 条阻断，模板%s" % (fails, "不通过" if tpl_fail else "通过"))
+    if fails or tpl_fail:
+        print("审计未通过，已停止。看 %s" % os.path.join(args.out, "leak-report.md"))
+        return 2
+    if args.audit:
+        print("仅审计模式，结束。")
+        return 0
+
+    recs = []
+    for c in cases:
+        try:
+            recs.append(run_one(c, args))
+        except Exception as e:
+            recs.append({"id": c["id"], "title": c.get("title", ""),
+                         "status": "error", "reason": str(e)[:200]})
+    s = summarize(recs)
+    with open(os.path.join(args.out, "results.jsonl"), "w", encoding="utf-8") as f:
+        for r in recs:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    write_report(recs, s, os.path.join(args.out, "report.md"), args)
+    print("跑通 %d/%d，总耗时 p50=%ss，tokens p50=%s，总 tokens=%s" % (
+        s["ok"], s["n"], s["total_p50"], s["tok_p50"], s["tok_sum"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())

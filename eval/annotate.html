@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>停车几何标点</title>
+<style>
+body{margin:0;background:#0f1115;color:#e6e8eb;font:13px/1.6 system-ui,sans-serif}
+.wrap{display:flex;gap:16px;padding:16px}
+#stage{position:relative;flex:0 0 auto}
+canvas{border:1px solid #30363d;display:block;cursor:crosshair}
+.side{flex:1;min-width:320px}
+button{background:#238636;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;margin:4px 6px 4px 0}
+button.gray{background:#30363d}
+textarea{width:100%;height:210px;background:#161b22;color:#e6e8eb;border:1px solid #30363d;border-radius:6px;font:12px/1.5 ui-monospace,monospace}
+ol{padding-left:20px;color:#8b949e}
+b{color:#e6e8eb}
+.hint{color:#8b949e;font-size:12px}
+</style></head><body>
+<div class="wrap">
+  <div id="stage"><canvas id="cv"></canvas></div>
+  <div class="side">
+    <h3 style="margin:0 0 8px">停车几何标点</h3>
+    <input type="file" id="file" accept="image/*">
+    <div class="hint">选一张帧图，然后按顺序点：<b>车位 4 角</b> → <b>4 个车轮触地点</b>（左前、右前、左后、右后）。</div>
+    <ol id="steps">
+      <li>车位 左上</li><li>车位 右上</li><li>车位 右下</li><li>车位 左下</li>
+      <li>左前轮</li><li>右前轮</li><li>左后轮</li><li>右后轮</li>
+    </ol>
+    <div>
+      <button onclick="undo()">撤销</button>
+      <button class="gray" onclick="reset()">重来</button>
+      <button onclick="exportJSON()">导出 JSON</button>
+    </div>
+    <textarea id="out" placeholder="点完 8 个点后这里会出现 JSON"></textarea>
+    <div class="hint">把 JSON 存成 .json，然后：<br><code>python eval/geometry.py ann.json</code></div>
+    <img id="overlay" style="max-width:100%;margin-top:10px;display:none">
+  </div>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let img=null,pts=[],scale=1,srcW=0,srcH=0;
+const NAMES=['车位左上','车位右上','车位右下','车位左下','左前轮','右前轮','左后轮','右后轮'];
+const COLORS=['#58a6ff','#58a6ff','#58a6ff','#58a6ff','#f85149','#f85149','#f85149','#f85149'];
+document.getElementById('file').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const im=new Image(); im.onload=()=>{img=im;srcW=im.width;srcH=im.height;
+    const maxW=1100;scale=Math.min(1,maxW/im.width);cv.width=im.width*scale;cv.height=im.height*scale;
+    draw();}; im.src=URL.createObjectURL(f);
+};
+function draw(){
+  if(!img)return;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.drawImage(img,0,0,cv.width,cv.height);
+  pts.forEach((p,i)=>{
+    ctx.fillStyle=COLORS[i];ctx.beginPath();ctx.arc(p[0]*scale,p[1]*scale,5,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='12px sans-serif';ctx.fillText(NAMES[i],p[0]*scale+8,p[1]*scale-8);
+  });
+  if(pts.length>=4){ctx.strokeStyle='#58a6ff';ctx.lineWidth=2;ctx.beginPath();
+    pts.slice(0,4).forEach((p,i)=>i?ctx.lineTo(p[0]*scale,p[1]*scale):ctx.moveTo(p[0]*scale,p[1]*scale));
+    ctx.closePath();ctx.stroke();}
+  if(pts.length>=8){ctx.strokeStyle='#f85149';ctx.beginPath();
+    pts.slice(4).forEach((p,i)=>i?ctx.lineTo(p[0]*scale,p[1]*scale):ctx.moveTo(p[0]*scale,p[1]*scale));
+    ctx.closePath();ctx.stroke();}
+}
+cv.onclick=e=>{
+  if(!img||pts.length>=8)return;
+  const r=cv.getBoundingClientRect();
+  const x=(e.clientX-r.left)/scale, y=(e.clientY-r.top)/scale;
+  pts.push([Math.round(x),Math.round(y)]);draw();
+  document.querySelectorAll('#steps li').forEach((li,i)=>li.style.color=i<pts.length?'#3fb950':'#8b949e');
+};
+function undo(){pts.pop();draw();}
+function reset(){pts=[];draw();document.getElementById('out').value='';}
+function exportJSON(){
+  const data={slot_px:pts.slice(0,4),wheels_px:pts.slice(4),image:{w:srcW,h:srcH}};
+  document.getElementById('out').value=JSON.stringify(data,null,1);
+}
+</script></body></html>

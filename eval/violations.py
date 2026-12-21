@@ -1,0 +1,213 @@
+# -*- coding: utf-8 -*-
+"""现象 → 违规类型：模型只描述画面，这一层负责把“事实”升级成“违规”。
+
+为什么单独一层：28 条标注里 7 条“说偏”，模型描述的是可见现象（车身不平行、
+停在车道内），人工要的是违规类型（占两个车位、压线）。让模型直接下结论会弃权，
+让规则做映射才可控。
+
+原则：
+  1. 只对 subject=target 的事实判定；background 一律不判；
+  2. 否定性表述（“未超出/未见/正常”）一律不算违规——模型证明不了“没有”；
+  3. 违规必须有 >=2 帧；帧号必须落在同一连续段（差 <=2）；
+  4. 同类型只保留一条（取证据最强的）。
+"""
+from __future__ import annotations
+
+NEG = ("未超出", "没有超出", "未压线", "没有压线", "未占用", "没有占用",
+       "未见", "未发现", "不存在", "无违规", "没有违规", "正常停放", "停放规范",
+       "未越线", "没有越线", "未跨", "没有跨")
+
+SLOT = ("两个车位", "两个停车位", "跨位", "双位", "占用两个", "占了两个", "两个相邻车位")
+LINE = ("实线", "导流线", "车道线", "标线", "停止线", "黄线", "白线", "边线", "车位线")
+PASS = ("通道", "出入口", "消防通道", "堵住", "堵死", "堵塞")
+WALK = ("人行道", "盲道", "非机动车道", "黄线区", "黄色标线")
+
+
+def _negative(q: str) -> bool:
+    return any(n in q for n in NEG)
+
+
+def _frames_ok(fr, strict: bool = False, need: int = 2) -> bool:
+    """静态违规 1 帧即可证，动态违规要 2 帧；strict=True 时还要求帧号连续。"""
+    if not isinstance(fr, list) or len(fr) < need:
+        return False
+    try:
+        xs = sorted(int(x) for x in fr)
+    except Exception:
+        return False
+    if not strict:
+        return True
+    return all(b - a <= 2 for a, b in zip(xs, xs[1:]))
+
+
+def _from_wheel_line(geom: dict, strict: bool = False):
+    """优先读 geometry.wheel_line：模型直接给车轮-标线关系，不再靠 quote 猜。
+
+    同一 (wheel,line,side) 跨帧重复的条目会折叠成一条，frames 合并。
+    """
+    wl = geom.get("wheel_line")
+    if not isinstance(wl, list) or not wl:
+        return None
+    groups, order = {}, []
+    for w in wl:
+        if not isinstance(w, dict):
+            continue
+        side = str(w.get("side") or "")
+        line = str(w.get("line") or "")
+        if side not in ("线内", "线上", "线外"):
+            continue
+        key = (str(w.get("wheel") or "?"), line, side)
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        try:
+            groups[key].append(int(w.get("frame")))
+        except Exception:
+            pass
+    types, ev = [], []
+    for key in order:
+        wheel, line, side = key
+        frames = groups[key]
+        ev.append("%s %s %s%s" % (wheel, line or "?", side,
+                                  ("×%d" % len(frames)) if len(frames) > 1 else ""))
+        if "消防" in line:
+            types.append("堵通道")
+        elif "通道" in line:
+            if side == "线外":
+                types.append("堵通道")
+        elif "禁停" in line or "网格" in line:
+            types.append("停禁停区")
+        elif "盲道" in line:
+            types.append("停人行道或黄线区")
+        elif "斑马" in line or "人行横道" in line:
+            # 车轮压在斑马线上（线上）算压线；整轮在斑马线区域内（线内）交复核，避免等灯误判
+            if side == "线上":
+                types.append("压线")
+        elif any(k in line for k in ("车位", "分隔", "边线")):
+            if side == "线外":
+                types.append("占两个车位")
+            elif side == "线上":
+                types.append("压线")
+        elif any(k in line for k in ("实线", "导流线", "车道")):
+            if side in ("线上", "线外"):
+                types.append("压线")
+    if not types:
+        return None
+    frames = sorted({f for fs in groups.values() for f in fs})
+    if not frames:
+        return None
+    if strict and any(b - a > 2 for a, b in zip(frames, frames[1:])):
+        return None
+    typ = "占两个车位" if "占两个车位" in types else types[0]
+    return {"type": typ, "frames": frames,
+            "quote": ("wheel_line: " + "; ".join(ev))[:80], "rule": "wheel_line"}
+
+def _type_of(fact: dict, geometry: dict) -> str:
+    q = str(fact.get("quote") or "")
+    t = str(fact.get("type") or "")
+    if _negative(q):
+        return ""
+    if any(k in q for k in SLOT):
+        return "占两个车位"
+    if t == "reverse" or "逆行" in q or ("逆向" in q):
+        return "逆行"
+    if "对向" in q and ("本车道" in q or "同向" in q or "迎面" in q):
+        return "逆行"
+    if t == "red_light" and ("闯" in q or "越过停止线" in q or "通过路口" in q):
+        return "闯红灯"
+    if any(k in q for k in PASS) and any(v in q for v in ("停在", "停放在", "占用", "堵住", "堵死", "堵塞", "堵了")):
+        return "堵通道"
+    if any(v in q for v in ("斜向停放", "斜停", "横停")) and ("通行区域" in q or "通道" in q or "出入口" in q):
+        return "堵通道"
+    # 车轮压在减速带/盲道，且车身紧邻通道口：按占用通道处理
+    if ("减速带" in q or "盲道" in q) and ("通道" in q or "出入口" in q):
+        return "堵通道"
+    if any(k in q for k in WALK):
+        return "停人行道或黄线区"
+    if any(k in q for k in LINE) and any(v in q for v in ("压", "超出", "越过", "跨")):
+        return "压线"
+    if "跨" in q and any(k in q for k in LINE):
+        return "压线"
+    if t == "lane_change" and ("跨" in q or "压" in q or "并线" in q):
+        return "变道压线"
+    # 几何给了 crossing 且能看到车位线，但描述没写“跨”：按占位处理（弱证据不升级）
+    if geometry.get("boundary_relation") == "crossing" and geometry.get("slot_lines_visible"):
+        if "车位" in q and ("停" in q or "斜" in q):
+            return "占两个车位"
+    return ""
+
+
+def extract(answer: dict, strict_segments: bool = False) -> list:
+    """返回 [{type, frames, quote, rule}]，按类型去重，保留证据帧最多的一条。"""
+    if not isinstance(answer, dict):
+        return []
+    geometry = answer.get("geometry") or {}
+    best = {}
+    wl = _from_wheel_line(geometry, strict_segments)
+    if wl:
+        quotes = " ".join(str(x.get("quote") or "") for x in (answer.get("facts") or [])
+                          if isinstance(x, dict))
+        # 等红灯/停止线前静止，不算违停
+        if wl["type"] in ("停人行道或黄线区", "占两个车位") and any(
+                k in quotes for k in ("等红灯", "等待红灯", "停止线前", "等灯")):
+            return []
+        # 车轮压在车位分隔线上，若事实明确说占用两个车位，按“占两个车位”记
+        if wl["type"] == "压线" and any(k in quotes for k in
+                ("两个车位", "两个相邻车位", "跨两个", "占用两个", "占据两个")):
+            wl["type"] = "占两个车位"
+        # 占两个车位必须有 >=2 个车轮压线，或 >=2 帧证据；只有一轮一帧时降级复核
+        if wl["type"] == "占两个车位":
+            wheels = {str(w.get("wheel")) for w in (geometry.get("wheel_line") or [])
+                      if isinstance(w, dict) and w.get("side") in ("线上", "线外")}
+            if len(wheels) < 2 and len(wl.get("frames") or []) < 2:
+                return []
+        # 压线收紧：车道实线必须有“变道/并线/越线”描述；斑马线“线上”交复核
+        if wl["type"] == "压线":
+            lines = [str(w.get("line") or "") for w in (geometry.get("wheel_line") or []) if isinstance(w, dict)]
+            if lines and all(any(k in l for k in ("实线", "车道线")) for l in lines) \
+                    and not any(k in quotes for k in ("变道", "并线", "越线", "跨越", "加塞")):
+                return []
+        # wheel_line 是直接证据：有它就只认它，不再用 quote 关键词补
+        return [wl]
+    for f in (answer.get("facts") or []):
+        if not isinstance(f, dict):
+            continue
+        if f.get("subject") not in (None, "target"):
+            continue
+        fr = f.get("frames")
+        typ = _type_of(f, geometry)
+        if not typ:
+            continue
+        # 占用类必须出现“停/停放/静止”，否则视为行车描述，不判
+        _q = str(f.get("quote") or "")
+        if typ in ("堵通道", "停人行道或黄线区") and not any(
+                k in _q for k in ("停在", "停放在", "停放", "静止", "斜停", "横停", "停着", "停车", "充电")):
+            continue
+        static = typ in ("堵通道", "停人行道或黄线区", "占两个车位", "停禁停区")
+        if not _frames_ok(fr, strict_segments, 1 if static else 2):
+            continue
+        cand = {"type": typ, "frames": [int(x) for x in fr],
+                "quote": str(f.get("quote") or "")[:60], "rule": "keyword"}
+        old = best.get(typ)
+        if old is None or len(cand["frames"]) > len(old["frames"]):
+            best[typ] = cand
+    # 组合规则：一条事实说车轮压减速带/盲道、另一条说紧邻通道口 → 占用通道
+    if not best:
+        has_bump = any(("减速带" in str(f.get("quote") or "") or "盲道" in str(f.get("quote") or ""))
+                       for f in (answer.get("facts") or []) if isinstance(f, dict))
+        has_pass = any(("通道" in str(f.get("quote") or "") or "出入口" in str(f.get("quote") or ""))
+                       for f in (answer.get("facts") or []) if isinstance(f, dict))
+        if has_bump and has_pass:
+            fr = []
+            for f in (answer.get("facts") or []):
+                if isinstance(f, dict) and isinstance(f.get("frames"), list):
+                    fr += [int(x) for x in f["frames"] if str(x).isdigit()]
+            fr = sorted(set(fr))
+            if len(fr) >= 2:
+                best["堵通道"] = {"type": "堵通道", "frames": fr,
+                                  "quote": "车轮压减速带/盲道 + 紧邻通道口", "rule": "combined"}
+    return list(best.values())
+
+
+def types(answer: dict, strict_segments: bool = False) -> list:
+    return [v["type"] for v in extract(answer, strict_segments)]

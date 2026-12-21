@@ -11,3 +11,27 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+# 本地评测产物
+eval/videos/
+eval/results/frames/
+
+# 本地模型与临时产物
+.yolo/
+eval/videos/longtail/
+eval/results/_*/
+tmp_*.py
+tmp_*.json
+
+# 评测产物与数据
+eval/results/
+eval/videos/
+*.mp4
+*.onnx
+*.zip
+*.jpg
+*.png
+node_modules/
+
+# 交付页（体积大，本地保留）
+*-2026*.html
+

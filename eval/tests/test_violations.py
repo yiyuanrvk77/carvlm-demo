@@ -1,0 +1,181 @@
+# -*- coding: utf-8 -*-
+"""规则层测试：现象→违规类型、否定性表述、帧段、去重。"""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import violations as V  # noqa: E402
+
+
+def ans(facts, geom=None):
+    return {"facts": facts, "geometry": geom or {}}
+
+
+class TestViolations(unittest.TestCase):
+    def test_slot_crossing(self):
+        a = ans([{"type": "parking", "subject": "target", "frames": [2, 3],
+                 "quote": "车身跨压两个相邻车位的白色分隔线，占用两个车位"}])
+        v = V.extract(a)
+        self.assertEqual([x["type"] for x in v], ["占两个车位"])
+
+    def test_negative_claim_dropped(self):
+        a = ans([{"type": "parking", "subject": "target", "frames": [2, 3],
+                 "quote": "车身未超出车位标线，停放规范"}])
+        self.assertEqual(V.extract(a), [])
+
+    def test_red_light_waiting_is_not_violation(self):
+        a = ans([{"type": "red_light", "subject": "target", "frames": [1, 2],
+                 "quote": "车辆停在停止线前等待红灯"}])
+        self.assertEqual(V.extract(a), [])
+
+    def test_oncoming_traffic_is_not_reverse(self):
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                 "quote": "白色轿车沿隧道对向车道朝向拍摄车方向行驶"}])
+        self.assertEqual(V.extract(a), [])
+
+    def test_explicit_reverse(self):
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                 "quote": "车辆逆向驶入本车道"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["逆行"])
+
+    def test_red_light_running(self):
+        a = ans([{"type": "red_light", "subject": "target", "frames": [1, 2],
+                 "quote": "红灯亮起时车辆越过停止线通过路口"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["闯红灯"])
+
+    def test_frame_gap_rejected_in_multi_window(self):
+        a = ans([{"type": "parking", "subject": "target", "frames": [1, 9],
+                 "quote": "车身跨压两个车位标线"}])
+        self.assertEqual(V.extract(a, strict_segments=True), [])
+        # 单段视频的 1/9 帧是正常跨度，不该拒
+        self.assertEqual(len(V.extract(a)), 1)
+
+    def test_background_subject_ignored(self):
+        a = ans([{"type": "parking", "subject": "background", "frames": [1, 2],
+                 "quote": "旁边车辆跨压两个车位标线"}])
+        self.assertEqual(V.extract(a), [])
+
+    def test_dedup_keep_longer_evidence(self):
+        a = ans([{"type": "parking", "subject": "target", "frames": [1, 2],
+                 "quote": "跨压两个车位标线"},
+                {"type": "parking", "subject": "target", "frames": [3, 4, 5],
+                 "quote": "车身占用两个车位"}])
+        v = V.extract(a)
+        self.assertEqual(len(v), 1)
+        self.assertEqual(v[0]["frames"], [3, 4, 5])
+
+    def test_channel_heading_is_not_block(self):
+        a = ans([{"type": "other", "subject": "target", "frames": [2, 3],
+                 "quote": "车头朝向通道方向停放"}])
+        self.assertEqual(V.extract(a), [])
+
+    def test_channel_block(self):
+        a = ans([{"type": "parking", "subject": "target", "frames": [4, 5],
+                 "quote": "车辆停在消防通道内，堵住出入口"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["堵通道"])
+
+    def test_wheel_line_outside_slot_line(self):
+        a = ans([], {"wheels_visible": True, "slot_lines_visible": True, "boundary_relation": "crossing",
+                 "wheel_line": [{"wheel": "右前", "line": "车位分隔线", "side": "线外", "frame": 3},
+                                {"wheel": "右前", "line": "车位分隔线", "side": "线外", "frame": 4}]})
+        v = V.extract(a)
+        self.assertEqual([x["type"] for x in v], ["占两个车位"])
+        self.assertEqual(v[0]["rule"], "wheel_line")
+
+    def test_wheel_line_inside_is_not_violation(self):
+        a = ans([], {"wheels_visible": True, "slot_lines_visible": True,
+                 "wheel_line": [{"wheel": "右前", "line": "车位分隔线", "side": "线内", "frame": 3},
+                                {"wheel": "右前", "line": "车位分隔线", "side": "线内", "frame": 4}]})
+        self.assertEqual(V.extract(a), [])
+
+    def test_wheel_line_single_frame_allowed(self):
+        a = ans([], {"wheels_visible": True, "slot_lines_visible": True,
+                 "wheel_line": [{"wheel": "左后", "line": "车位边线", "side": "线上", "frame": 2}]})
+        self.assertEqual([x["type"] for x in V.extract(a)], ["压线"])
+
+    def test_wheel_line_on_slot_line_is_press_line(self):
+        a = ans([], {"wheels_visible": True, "slot_lines_visible": True,
+                 "wheel_line": [{"wheel": "右前", "line": "车位边线", "side": "线上", "frame": 3}]})
+        self.assertEqual([x["type"] for x in V.extract(a)], ["压线"])
+
+    def test_wheel_line_channel_outside_is_block(self):
+        a = ans([], {"wheels_visible": True, "slot_lines_visible": True,
+                 "wheel_line": [{"wheel": "左后", "line": "通道线", "side": "线外", "frame": 1},
+                                {"wheel": "左后", "line": "通道线", "side": "线外", "frame": 2}]})
+        self.assertEqual([x["type"] for x in V.extract(a)], ["堵通道"])
+
+    def test_bump_plus_passage_is_blocking(self):
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                 "quote": "左后轮压在减速带表面"},
+                {"type": "other", "subject": "target", "frames": [2, 3],
+                 "quote": "车尾紧邻停车场通道的出入口门洞"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["堵通道"])
+
+    def test_crosswalk_inside_is_not_auto_violation(self):
+        a = ans([], {"wheels_visible": True, "slot_lines_visible": False,
+                 "wheel_line": [{"wheel": "左后", "line": "斑马线", "side": "线内", "frame": 10},
+                                {"wheel": "左后", "line": "斑马线", "side": "线内", "frame": 11}]})
+        self.assertEqual(V.extract(a), [])
+
+    def test_fire_lane_inside(self):
+        a = ans([], {"wheel_line": [{"wheel": "左前", "line": "消防通道", "side": "线内", "frame": 2},
+                                     {"wheel": "左前", "line": "消防通道", "side": "线内", "frame": 3}]})
+        self.assertEqual([x["type"] for x in V.extract(a)], ["堵通道"])
+
+    def test_no_parking_zone(self):
+        a = ans([], {"wheel_line": [{"wheel": "右后", "line": "黄色网格线", "side": "线内", "frame": 4},
+                                     {"wheel": "右后", "line": "黄色网格线", "side": "线内", "frame": 5}]})
+        self.assertEqual([x["type"] for x in V.extract(a)], ["停禁停区"])
+
+    def test_blind_road(self):
+        a = ans([], {"wheel_line": [{"wheel": "左后", "line": "盲道", "side": "线内", "frame": 6},
+                                     {"wheel": "左后", "line": "盲道", "side": "线内", "frame": 7}]})
+        self.assertEqual([x["type"] for x in V.extract(a)], ["停人行道或黄线区"])
+
+    def test_waiting_at_red_light_on_crosswalk_is_not_parking(self):
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                 "quote": "本车在斑马线前等红灯"}],
+                {"wheel_line": [{"wheel": "左后", "line": "斑马线", "side": "线内", "frame": 1},
+                                 {"wheel": "左后", "line": "斑马线", "side": "线内", "frame": 2}]})
+        self.assertEqual(V.extract(a), [])
+
+    def test_double_parking_needs_two_wheels_or_frames(self):
+        weak = ans([{"type": "other", "subject": "target", "frames": [3, 4],
+                     "quote": "车身跨在092与093两个相邻车位的分隔线上"}],
+                   {"wheel_line": [{"wheel": "右前", "line": "车位分隔线", "side": "线上", "frame": 3},
+                                    {"wheel": "右后", "line": "车位边线", "side": "线内", "frame": 3}]})
+        self.assertEqual(V.extract(weak), [])
+        strong = ans([], {"wheel_line": [{"wheel": "右前", "line": "车位分隔线", "side": "线外", "frame": 3},
+                                        {"wheel": "右前", "line": "车位分隔线", "side": "线外", "frame": 4}]})
+        self.assertEqual([x["type"] for x in V.extract(strong)], ["占两个车位"])
+
+    def test_lane_solid_line_needs_lane_change_wording(self):
+        geom = {"wheels_visible": True, "slot_lines_visible": False,
+                "wheel_line": [{"wheel": "右前", "line": "实线", "side": "线上", "frame": 7}]}
+        self.assertEqual(V.extract(ans([], geom)), [])
+        a = ans([{"type": "other", "subject": "target", "frames": [7, 8],
+                  "quote": "车辆变道时右前轮压过白色实线"}], geom)
+        self.assertEqual([x["type"] for x in V.extract(a)], ["压线"])
+
+    def test_wheel_line_folds_same_relation(self):
+        a = ans([], {"wheels_visible": True, "slot_lines_visible": True,
+                 "wheel_line": [{"wheel": "左前", "line": "车位边线", "side": "线内", "frame": i} for i in (1, 2, 3)]})
+        self.assertEqual(V.extract(a), [])
+        b = ans([], {"wheels_visible": True, "slot_lines_visible": True,
+                 "wheel_line": [{"wheel": "右前", "line": "车位边线", "side": "线上", "frame": i} for i in (1, 2, 3)]})
+        v = V.extract(b)
+        self.assertEqual(v[0]["frames"], [1, 2, 3])
+        self.assertIn("×3", v[0]["quote"])
+
+    def test_wheel_line_beats_keywords(self):
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                 "quote": "车辆停在路边"}],
+                {"wheels_visible": True, "slot_lines_visible": True,
+                 "wheel_line": [{"wheel": "右前", "line": "车位分隔线", "side": "线外", "frame": 5},
+                                {"wheel": "右前", "line": "车位分隔线", "side": "线外", "frame": 6}]})
+        self.assertEqual([x["type"] for x in V.extract(a)], ["占两个车位"])
+
+
+if __name__ == '__main__':
+    unittest.main()

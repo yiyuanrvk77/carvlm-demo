@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>点 8 个点</title>
+<style>
+body{margin:0;background:#111;color:#eee;font:14px/1.6 system-ui}
+#wrap{position:relative;display:inline-block;margin:12px}
+#im{display:block;max-width:1180px;width:100%;height:auto;cursor:crosshair}
+.dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}
+#panel{padding:12px 16px;max-width:1180px}
+button{background:#238636;color:#fff;border:0;border-radius:6px;padding:7px 14px;margin:4px 8px 4px 0;cursor:pointer}
+button.g{background:#333}
+textarea{width:100%;height:180px;background:#181818;color:#ddd;border:1px solid #333;border-radius:6px;font:12px ui-monospace}
+#step{color:#3fb950;font-weight:600}
+</style></head><body>
+<div id="panel">
+<div>当前要点的位置：<span id="step">车位左上</span>　（<span id="prog">0/8</span>）</div>
+<div style="color:#888;font-size:12px">车位四角按 左上→右上→右下→左下 绕一圈；车轮点轮胎与地面的交界，不是轮毂中心。</div>
+<button onclick="undo()">撤销</button><button class="g" onclick="reset()">重来</button><button onclick="exp()">导出 JSON</button>
+</div>
+<div id="wrap"><img id="im" src="data:image/jpeg;base64,__B64__"><svg id="svg" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></svg></div>
+<div id="panel"><textarea id="out" placeholder="导出后把这里的内容发我"></textarea></div>
+<script>
+var NAMES=["车位左上","车位右上","车位右下","车位左下","左前轮","右前轮","左后轮","右后轮"];
+var COLORS=["#58a6ff","#58a6ff","#58a6ff","#58a6ff","#f85149","#f85149","#f85149","#f85149"];
+var pts=[];
+var im=document.getElementById("im"), svg=document.getElementById("svg");
+im.onclick=function(e){
+  if(pts.length>=8) return;
+  var r=im.getBoundingClientRect();
+  var x=(e.clientX-r.left)*im.naturalWidth/r.width;
+  var y=(e.clientY-r.top)*im.naturalHeight/r.height;
+  pts.push([Math.round(x),Math.round(y)]);
+  render();
+};
+function render(){
+  var r=im.getBoundingClientRect();
+  var sx=r.width/im.naturalWidth, sy=r.height/im.naturalHeight;
+  var box=document.getElementById("wrap");
+  var old=box.querySelectorAll(".dot"); for(var i=0;i<old.length;i++) old[i].remove();
+  svg.innerHTML="";
+  pts.forEach(function(p,i){
+    var d=document.createElement("div"); d.className="dot";
+    d.style.left=(p[0]*sx)+"px"; d.style.top=(p[1]*sy)+"px"; d.style.background=COLORS[i];
+    box.appendChild(d);
+  });
+  if(pts.length>=4) polyline(0,4,"#58a6ff");
+  if(pts.length>=8) polyline(4,8,"#f85149");
+  document.getElementById("prog").textContent=pts.length+"/8";
+  document.getElementById("step").textContent=pts.length<8?NAMES[pts.length]:"点完了，点导出 JSON";
+  document.getElementById("out").value = pts.length? JSON.stringify({slot_px:pts.slice(0,4),wheels_px:pts.slice(4),image:{w:im.naturalWidth,h:im.naturalHeight}},null,1) : "";
+}
+function polyline(a,b,color){
+  var r=im.getBoundingClientRect();
+  var sx=r.width/im.naturalWidth, sy=r.height/im.naturalHeight;
+  var ps=pts.slice(a,b).concat([pts[a]]);
+  var d=ps.map(function(p,i){return (i?"L":"M")+(p[0]*sx)+" "+(p[1]*sy)}).join(" ");
+  svg.innerHTML+="<path d=\""+d+"\" fill=\"none\" stroke=\""+color+"\" stroke-width=\"2\"/>";
+}
+function undo(){pts.pop();render();}
+function reset(){pts=[];render();}
+function exp(){render();}
+window.addEventListener("load",function(){render();});
+</script></body></html>

@@ -1,0 +1,25 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#1d2129}
+.top{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #e5e6eb;padding:10px 18px;display:flex;gap:14px;align-items:center}
+.top h1{font-size:16px;margin:0}.top .sp{flex:1}.top button{padding:6px 14px;border:1px solid #165dff;background:#165dff;color:#fff;border-radius:4px;cursor:pointer}
+.top .ghost{background:#fff;color:#165dff}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #e5e6eb;border-radius:6px;margin:14px 0;padding:12px 14px}
+.card header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.idx{background:#1f4e79;color:#fff;border-radius:3px;padding:0 7px;font-size:12px}
+.card .t{color:#4e5969;flex:1;min-width:200px}
+.card a{color:#165dff;text-decoration:none}
+.sys{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;color:#4e5969;font-size:13px}
+.tag{background:#fff7e8;color:#d25f00;border:1px solid #ffd591;border-radius:3px;padding:0 6px}
+.facts{font-size:12px;color:#86909c;background:#fafafa;border-left:3px solid #e5e6eb;padding:6px 10px;margin-bottom:8px}
+.imgs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.im{position:relative;flex:0 0 auto;cursor:pointer;border:2px solid transparent;border-radius:4px}
+.im img{display:block;height:210px;border-radius:3px}
+.im span{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:0 5px;border-radius:2px}
+.im.sel{border-color:#165dff}.im.sel span{background:#165dff}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center}.row label{width:82px;color:#4e5969;flex:0 0 auto}
+.row select,.row input{flex:1;padding:4px 6px;border:1px solid #c9cdd4;border-radius:3px;font-size:13px}
+.opt{padding:3px 12px;border:1px solid #c9cdd4;background:#fff;border-radius:3px;cursor:pointer}
+.opt.on{background:#165dff;color:#fff;border-color:#165dff}
+.hint{grid-column:1/-1;color:#86909c;font-size:12px}
+.done{box-shadow:inset 4px 0 0 #00b42a}

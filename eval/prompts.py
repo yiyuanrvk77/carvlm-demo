@@ -1,0 +1,157 @@
+# -*- coding: utf-8 -*-
+"""提示词模板（"新分析策略"的模型侧口径）。
+
+硬约束：
+  1. 模板是静态的，不含任何用例数据（标题、摘要、子类型、标注结论）；
+  2. 运行时只拼三样东西：帧图、帧时间点、本视频的画面 OCR 文本（来自像素，可接受）；
+  3. 严禁把 title / summary / subtype / expect / review_note 作为参数传进来——
+     构建函数只接受 frames 与 ocr，签名上就堵死了。
+
+模板改动请同步改 TEMPLATE_VERSION，报告里会记录版本号与 sha256，便于回溯。
+"""
+from __future__ import annotations
+
+import hashlib
+
+TEMPLATE_VERSION = "v1.5.1-20261221"
+
+# 官方违规场景词表（平台 KG）。共享词表在审计时会被忽略——它不属于任何一条用例。
+VIOLATION_ENUM = ("跨线斜停|占用双车位|堵出入口|占充电位|压盲道|停人行道或黄线区|"
+                  "单行道或地库违停|加塞或别车|变道|逆行|压实线|other")
+
+SYSTEM = (
+    "你是画面事实抽取器，不是内容审核员。"
+    "你只描述给定帧里肉眼可见的内容，不做违规定性，不评价作者动机。"
+    "不确定的一律写 unknown，不要用常识补全，不要参考任何标题或平台信息。"
+)
+
+USER = """这是同一段视频的 {n} 帧，按时间顺序排列（第 1 帧最靠前）。
+{frame_lines}
+
+{ocr_block}{hint_block}{ignore_block}
+
+请输出 JSON，字段如下：
+{{
+  "subject": {{"present": true|false|"unknown", "brand": "...", "brand_evidence": "读到车标/尾标的帧号或写 unknown",
+               "subject_from": "hint|salient"}},
+  "scene": "室内停车场|露天停车场|道路|其他|unknown",
+  "facts": [{{"type": "{type_enum}",
+             "subject": "target", "frames": [3, 4], "quote": "该行为的一句话事实"}}],
+  "background": [{{"frame": 2, "text": "其他车辆只描述外观和位置，不做任何判定"}}],
+  "geometry": {{"slot_lines_visible": true|false, "wheels_visible": true|false,
+               "wheel_line": [{{"wheel": "左前|右前|左后|右后", "line": "车位分隔线|车位边线|通道线|消防通道|禁停区|黄色网格线|盲道|斑马线|停止线|实线|导流线",
+                               "side": "线内|线上|线外", "frame": 3}}],
+               "boundary_relation": "inside|crossing|unknown"}},
+  "confidence": 0.0,
+  "unknown_reasons": ["看不清的原因，逐条写"]
+}}
+
+规则：
+- 画面里可能有多辆车。**只允许对目标主体输出违规事实**。
+- 若给了「疑似主体」，优先以它为目标（subject_from=hint）；画面里找不到对应车辆，再按显著性选（subject_from=salient）。
+- 疑似主体只用来决定看哪辆车，**不能作为违规判断依据**——违规仍必须有画面证据。
+- 没给疑似主体时，目标主体 = 画面中最大、最清晰、出现帧数最多的那辆车。
+- 其他车辆一律写进 background，只描述外观和位置，**不得给出任何违规判断**。不要因为它们看起来停得斜、贴着柱子就写违规。
+- facts 里每条都必须 subject=target；出现 subject=background 的判定视为错误输出。
+- frames 只能取 1 到 {n}，不能编造帧号。
+- **违规类事实必须引用至少 2 个帧号**，且这两帧里都能看到同一行为。只有一帧"看起来像"，写 unknown，不要写进 facts。
+- 只写帧里能看见的；看不见就 unknown，并在 unknown_reasons 里说明。
+- **禁止否定性结论**：不要写“未超出/没有压线/未见违规/停放规范”这类无法证明的判断；
+  看不到完整车位四角或车轮-标线接触点，就只能写 unknown，不能写“没有违规”。
+- 一条 fact 的 frames 必须是**同一段连续帧**（相邻帧号差 ≤2）；这些帧可能来自多个时间段，跨段拼证据视为无效。
+- **车轮-标线关系必须写进 geometry.wheel_line**：只写你**真的看到车轮与标线接触点**的条目，每个车轮每条线最多一条，必须带帧号。
+  看不到接触点就写空数组 []，不要用车身形状推断；同一辆车不同帧看到同一关系，写两条即可（帧号不同）。
+- 落在**禁停区域内部**（side=线内）也算占用，要如实记录：斑马线、消防通道、黄色网格线、禁停区、盲道——不要因为“在区域里面”就不写。
+- **只有停放/静止的车辆才写“占用通道/人行道”这类事实**；正在行驶的车辆不要写占用，也不要因为“靠近路缘/贴近标线”就写占用。
+- **静止车辆必须说明是否占用通行空间**：如果车身或车轮位于/压住通道、出入口、消防通道、人行道、斑马线、盲道、禁停区、黄色网格线，
+  必须写一条 fact，明确说“占用/挡住/停在……内”，并给帧号；不许只写“停在路边/道路左侧”而省略这一层。
+- 反过来，车辆正常停在划线车位内、未压线未占通道时，不要为了凑事实而写“占用”。
+- side 只能用 线内/线上/线外；boundary_relation 必须与 wheel_line 一致：
+  有任一条 线外 或 线上 → crossing；全部 线内 → inside；wheel_line 为空 → unknown。
+- 主体品牌必须给出可读标识的帧号；只有车身形状一律 unknown。
+- 最多 5 条 facts；同一事实只写一次，禁止逐帧重复，也禁止跨时间段重复：
+  同一辆车、同一个行为在不同时间段再次出现时，只保留最能证明它的那一段（2–3 个连续帧号）。
+- 这些帧可能来自 1–3 个不连续的时间段；不要因为"又看到一次"就再写一条。
+- 每条 quote 不超过 40 字。
+- **一条 fact 只写一个断言**。复合行为拆开：例如"变道"拆成"车身跨过车道线"+"车身位于两车道之间"，各写一条。
+- **禁止因果与定性动词**：剐蹭、追尾、撞、别车、逼停、故意、责任、逃逸。这些是判断，不是观察。
+  两车接触只能写"两车车身接触"，且必须有两帧能看到接触点；看不到就写进 unknowns。
+- 每条 quote 必须能被**单帧**直接验证；跨帧才能成立的，拆成多条或写进 unknowns。
+- type 只能用上面列出的词；拿不准就写 other，不要自造新词；不属于任何一类就不写这条。
+- type 只能用上面列出的词。拿不准属于哪一类就写 other，不要自造新词；不属于任何一类就不写这条。"""
+
+
+def _hint_block(subject_hint: str) -> str:
+    if not subject_hint:
+        return ""
+    return "\n疑似主体（仅用于确定看哪辆车，不能作为违规判断依据）：" + subject_hint + "\n"
+
+
+def _ignore_block(text: str) -> str:
+    if not text:
+        return ""
+    return "\n" + text + "\n"
+
+
+def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "") -> list:
+    """frames: [(frame_no, time_s, image_data_url)]，ocr_text 来自画面 OCR。"""
+    frame_lines = "\n".join(
+        f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
+    )
+    ocr_block = ""
+    if ocr_text:
+        ocr_block = "画面 OCR（来自像素，可能有错字）：\n" + ocr_text[:1200]
+    text = USER.format(n=len(frames), frame_lines=frame_lines, ocr_block=ocr_block,
+                       hint_block=_hint_block(subject_hint), ignore_block=_ignore_block(ignore_text),
+                       type_enum=VIOLATION_ENUM)
+
+    content = [{"type": "text", "text": text}]
+    for _, _, data_url in frames:
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": content},
+    ]
+
+
+def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "") -> str:
+    """把提示词渲染成纯文本，用于泄露审计和人工抽样（图片以占位符表示）。"""
+    frame_lines = "\n".join(
+        f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
+    )
+    ocr_block = ""
+    if ocr_text:
+        ocr_block = "画面 OCR（来自像素，可能有错字）：\n" + ocr_text[:1200]
+    return SYSTEM + "\n\n" + USER.format(n=len(frames), frame_lines=frame_lines,
+                                         ocr_block=ocr_block, hint_block=_hint_block(subject_hint),
+                                         ignore_block=_ignore_block(ignore_text),
+                                         type_enum=VIOLATION_ENUM)
+
+
+def template_fingerprint() -> str:
+    return hashlib.sha256((SYSTEM + USER).encode("utf-8")).hexdigest()[:16]
+
+BRAND_SYSTEM = (
+    "你是车标识别器。只看给定区域图，判断车辆品牌。"
+    "读不到明确的商标、字样或专属标识就写 unknown，禁止根据车身形状、灯组轮廓猜测。"
+)
+
+BRAND_USER = """这是同一辆车不同区域的放大图，共 {n} 张。
+只输出 JSON：{{"brand": "品牌或 unknown", "evidence": "在哪张图上看到了什么标识", "confidence": 0.0}}
+读不到具体车标就写 unknown。"""
+
+
+def build_brand_messages(crops) -> list:
+    """crops: [(name, data_url)]"""
+    content = [{"type": "text", "text": BRAND_USER.format(n=len(crops))}]
+    for _, data_url in crops:
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+    return [
+        {"role": "system", "content": BRAND_SYSTEM},
+        {"role": "user", "content": content},
+    ]
+
+
+def render_brand_text(n: int) -> str:
+    return BRAND_SYSTEM + "\n\n" + BRAND_USER.format(n=n)

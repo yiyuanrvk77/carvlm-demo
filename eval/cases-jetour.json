@@ -1,0 +1,35 @@
+{
+ "generated_at": "2026-12-18",
+ "note": "卢章截图里那一条，用于前后对比",
+ "cases": [
+  {
+   "id": "jetour-01",
+   "title": "理想汽车的刻板印象也太真实了\n楼下地库所见，车大也不该是占两个车位的理由啊，人家也是SUV，就可以停在车位里",
+   "url": "http://m.dcdapp.com/motor/m/feed/detail?group_id=7719510748191784984",
+   "platform": "今日头条",
+   "batch": "jetour",
+   "seq": 0,
+   "subtype": "",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/e3f0af3f-241b-4c1c-9bec-749df99a0456",
+   "frames_reported": "3",
+   "status": "已完成",
+   "fail_reason": "",
+   "duration_s": null,
+   "system": {
+    "valid": "有效",
+    "brand": "理想",
+    "violation": "parking",
+    "frames": "",
+    "evidence": "",
+    "tokens": ""
+   },
+   "summary": "",
+   "review_note": "",
+   "expect": "",
+   "ocr": "[帧1] 13 JETOUR\n[帧1] JETOUR 13\n[帧1] 208",
+   "reasons": [
+    "manual"
+   ]
+  }
+ ]
+}
