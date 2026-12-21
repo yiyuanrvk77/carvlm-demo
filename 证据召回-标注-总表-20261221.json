@@ -76,8 +76,10 @@
   "brand_ok": "对",
   "act": "有",
   "act_type": "堵通道",
-  "cite": "错",
-  "evidence": []
+  "cite": "部分",
+  "evidence": [],
+  "note": "右边有一辆黑色的车没有动 它堵了右车道",
+  "decision": "label"
  },
  "b5-39": {
   "brand_truth": "看不清",
@@ -117,6 +119,89 @@
   "brand_ok": "错",
   "act": "有",
   "act_type": "堵通道",
+  "cite": "对",
+  "evidence": []
+ },
+ "b5-47": {
+  "brand_truth": "理想",
+  "brand_ok": "错",
+  "act": "有",
+  "act_type": "变道加塞",
+  "cite": "部分",
+  "note": "加塞",
+  "evidence": [],
+  "decision": "label"
+ },
+ "b5-48": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "停人行道或黄线区",
+  "cite": "对",
+  "evidence": []
+ },
+ "b5-49": {
+  "brand_truth": "理想",
+  "brand_ok": "错",
+  "act": "有",
+  "act_type": "变道加塞",
+  "cite": "错",
+  "evidence": [],
+  "decision": "label"
+ },
+ "b5-53": {
+  "brand_truth": "看不清",
+  "brand_ok": "错",
+  "act": "看不清",
+  "cite": "错",
+  "evidence": [],
+  "decision": "unclear"
+ },
+ "b5-54": {
+  "brand_truth": "他牌",
+  "brand_ok": "对",
+  "act": "无",
+  "cite": "对",
+  "evidence": [],
+  "decision": "unclear"
+ },
+ "b5-55": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "无",
+  "cite": "错",
+  "evidence": [],
+  "decision": "unclear"
+ },
+ "b5-72": {
+  "brand_truth": "理想",
+  "brand_ok": "错",
+  "act": "有",
+  "act_type": "压线",
+  "cite": "对",
+  "evidence": []
+ },
+ "b5-6": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "占两个车位",
+  "cite": "部分",
+  "evidence": []
+ },
+ "b5-36": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "压线",
+  "cite": "部分",
+  "evidence": [],
+  "decision": "label"
+ },
+ "b5-91": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "无",
   "cite": "对",
   "evidence": []
  }
