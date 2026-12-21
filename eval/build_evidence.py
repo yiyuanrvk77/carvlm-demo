@@ -64,6 +64,58 @@ def dedupe(rows):
         elif evidence_rank(r) > evidence_rank(best[k]):
             best[k] = r
     return [best[k] for k in order]
+def _norm_title(s):
+    return "".join(str(s or "").split()).lower()
+
+
+def load_gold():
+    """金标（按标题）：卡片上直接显示「金标怎么标」，冲突时当场裁决。"""
+    import glob
+    files = sorted(glob.glob(os.path.join(os.path.expanduser("~/Downloads"), "*金标*全填*.xlsx")))
+    try:
+        files += [os.path.join(ROOT, f) for f in os.listdir(ROOT)
+                  if f.endswith(".xlsx") and "金标" in f]
+    except Exception:
+        pass
+    gold = {}
+    try:
+        import openpyxl
+    except Exception:
+        return gold
+    for path in dict.fromkeys(files):
+        try:
+            wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+            ws = wb.worksheets[0]
+            rows_g = list(ws.iter_rows(values_only=True))
+            wb.close()
+        except Exception:
+            continue
+        if not rows_g:
+            continue
+        head = [str(x or "").strip() for x in rows_g[0]]
+        col = {}
+        for i, h in enumerate(head):
+            if "是否有违规" in h:
+                col["has"] = i
+            elif "违规类型" in h and "人工" in h:
+                col["type"] = i
+            elif h == "标题":
+                col["title"] = i
+        if "has" not in col or "title" not in col:
+            continue
+        for row in rows_g[1:]:
+            try:
+                t = _norm_title(row[col["title"]])
+                if not t:
+                    continue
+                has = str(row[col["has"]] or "").strip()
+                typ = str(row[col["type"]] or "").strip() if "type" in col else ""
+                gold.setdefault(t, {"has": has, "type": typ})
+            except Exception:
+                continue
+    return gold
+
+
 def main():
     argv = sys.argv[1:]
     opts = {"exclude": [], "batch_no": 0, "batch_size": 0, "dedupe": False}
@@ -109,8 +161,11 @@ def main():
     if opts["dedupe"]:
         rows = dedupe(rows)
 
-    # 排除已经标过的（导出 JSON 里任何一列非空即视为已标），再按批切片
-    labeled = set()
+    gold = load_gold()
+    title_of = {str(r.get("id")): r.get("title") for r in rows}
+
+    # 排除已经标过的（任何一列非空即视为已标）；但「看不清」和「与金标冲突」的重新放回本批待裁决
+    labeled = {}
     for path in opts["exclude"]:
         try:
             d = json.load(open(path, encoding="utf-8"))
@@ -119,16 +174,30 @@ def main():
         for cid, v in d.items():
             if any(str(v.get(k) or "").strip() for k in
                    ("brand_truth", "brand_ok", "act", "cite", "note", "act_type", "evidence")):
-                labeled.add(str(cid))
-    if labeled:
-        rows = [r for r in rows if str(r.get("id")) not in labeled]
-    remain = len(rows)
+                labeled[str(cid)] = v
+
+    def _needs_decision(cid, v):
+        act = str(v.get("act") or "").strip()
+        if act == "看不清":
+            return True
+        gh = str((gold.get(_norm_title(title_of.get(cid))) or {}).get("has") or "").strip()
+        if act == "有" and gh == "无":
+            return True
+        if act == "无" and gh == "有":
+            return True
+        return False
+
+    need = [r for r in rows if str(r.get("id")) in labeled and _needs_decision(str(r.get("id")), labeled[str(r.get("id"))])]
+    fresh = [r for r in rows if str(r.get("id")) not in labeled]
+    remain = len(fresh)
     if opts["batch_no"] and opts["batch_size"]:
         start = (opts["batch_no"] - 1) * opts["batch_size"]
-        rows = rows[start:start + opts["batch_size"]]
-        title = "%s（第 %d 批 · 本批 %d 条 · 未标共 %d 条）" % (
-            title, opts["batch_no"], len(rows), remain)
-    print("已标 %d 条，未标 %d 条，本批 %d 条" % (len(labeled), remain, len(rows)))
+        rows = need + fresh[start:start + opts["batch_size"]]
+        title = "%s（第 %d 批 · 新标 %d 条 + 待裁决 %d 条 · 未标共 %d 条）" % (
+            title, opts["batch_no"], min(opts["batch_size"], len(fresh) - start), len(need), remain)
+    else:
+        rows = need + fresh
+    print("已标 %d 条，未标 %d 条，本批新标 %d 条 + 待裁决 %d 条" % (len(labeled), remain, len(rows) - len(need), len(need)))
     cards = []
     n_maas = n_src = 0
     for i, r in enumerate(rows, 1):
@@ -149,9 +218,13 @@ def main():
             n_src += 1
         else:
             link = ''
+        need_tag = '<span class="nom">待裁决</span>' if str(r.get("id")) in labeled else ""
+        g = gold.get(_norm_title(r.get("title"))) or {}
+        gtxt = (g.get("has") or "未标") + (("·" + g["type"]) if g.get("type") else "")
         cards.append(f'''<section class="card" data-id="{r['id']}">
-  <header><span class="idx">{i}</span><b>{r['id']}</b>{link}<span class="t">{esc(r.get('title'))}</span></header>
+  <header><span class="idx">{i}</span><b>{r['id']}</b>{link}{need_tag}<span class="t">{esc(r.get('title'))}</span></header>
   <div class="sys"><span class="tag">系统违规：{esc('/'.join(r.get('violation_types') or []) or '无')}</span>
+    <span class="tag gl">金标：{esc(gtxt)}</span>
     <span>品牌：{esc(brand)}</span><span>facts：{esc(qs)}</span><span>wheel_line：{esc(wls)}</span></div>
   <div class="imgs">{imgs}</div>
   <div class="form">
@@ -173,6 +246,11 @@ def main():
       <button class="opt" data-f="cite" data-v="部分">部分</button>
       <button class="opt" data-f="cite" data-v="错">错</button>
       <input data-f="note" placeholder="备注"></div>
+    <div class="row"><label>与金标</label>
+      <button class="opt" data-f="decision" data-v="gold">按金标</button>
+      <button class="opt" data-f="decision" data-v="label">按我标的</button>
+      <button class="opt" data-f="decision" data-v="unclear">记为不可判</button>
+      <span class="sep">不一致时才要选；一致可以不管</span></div>
   </div>
 </section>''')
     css = '''
@@ -220,12 +298,17 @@ c.querySelectorAll('.f').forEach(im=>{const i=+im.dataset.i;if((d.evidence||[]).
 document.getElementById('exp').onclick=()=>{const b=new Blob([JSON.stringify(store,null,1)],{type:'application/json'});
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cite-'+document.title+'.json';a.click()};
 document.getElementById('unfilled').onchange=pg;
+const UNC=document.getElementById('uncskip');
+if(store.__config&&store.__config.uncskip===false)UNC.checked=false;
+UNC.onchange=()=>{store.__config={uncskip:UNC.checked};save();};
 '''
     html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>' % (title, css)
     html += '<div class="top"><h1>%s</h1><span id="pg"></span><span class="sp"></span><button id="exp">导出 JSON</button></div>' % title
     html = html.replace('<span class="sp"></span>',
                         '<span class="lnk">链接：MaaS %d / 原链接 %d</span>'
-                        '<label class="ck"><input type="checkbox" id="unfilled"> 只看未填</label><span class="sp"></span>'
+                        '<label class="ck"><input type="checkbox" id="unfilled"> 只看未填</label>'
+                        '<label class="ck"><input type="checkbox" id="uncskip" checked> 看不清=不计入统计</label>'
+                        '<span class="sp"></span>'
                         % (n_maas, n_src))
     html += '<div class="wrap"><p style="color:#4e5969">三列：车标（画面里是什么/模型对错）、行为（有没有/什么类型/点选证据帧）、可引用性（模型给的证据能不能支撑结论）。<br>车标列：先选画面真实情况（理想/他牌/看不清/遮挡），再判模型对错；<b>遮挡或太糊</b>时模型写 unknown 记“对”（合理弃权），写具体品牌记“错”。</p>' + '\n'.join(cards) + '</div><script>' + js + '</script></body></html>'
     out = os.path.join(ROOT, out_name)
