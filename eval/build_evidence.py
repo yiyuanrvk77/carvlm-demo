@@ -118,7 +118,7 @@ def load_gold():
 
 def main():
     argv = sys.argv[1:]
-    opts = {"exclude": [], "batch_no": 0, "batch_size": 0, "dedupe": False}
+    opts = {"exclude": [], "batch_no": 0, "batch_size": 0, "dedupe": False, "uncskip": "on"}
     args = []
     i = 0
     while i < len(argv):
@@ -134,6 +134,9 @@ def main():
             i += 2
         elif a == "--batch-size" and i + 1 < len(argv):
             opts["batch_size"] = int(argv[i + 1])
+            i += 2
+        elif a == "--uncskip-default" and i + 1 < len(argv):
+            opts["uncskip"] = argv[i + 1]
             i += 2
         else:
             args.append(a)
@@ -177,6 +180,9 @@ def main():
                 labeled[str(cid)] = v
 
     def _needs_decision(cid, v):
+        # 已经裁决过的不再回批
+        if str(v.get("decision") or "").strip() in ("label", "gold", "unclear"):
+            return False
         act = str(v.get("act") or "").strip()
         if act == "看不清":
             return True
@@ -304,12 +310,12 @@ UNC.onchange=()=>{store.__config={uncskip:UNC.checked};save();};
 '''
     html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>' % (title, css)
     html += '<div class="top"><h1>%s</h1><span id="pg"></span><span class="sp"></span><button id="exp">导出 JSON</button></div>' % title
-    html = html.replace('<span class="sp"></span>',
-                        '<span class="lnk">链接：MaaS %d / 原链接 %d</span>'
-                        '<label class="ck"><input type="checkbox" id="unfilled"> 只看未填</label>'
-                        '<label class="ck"><input type="checkbox" id="uncskip" checked> 看不清=不计入统计</label>'
-                        '<span class="sp"></span>'
-                        % (n_maas, n_src))
+    unc_attr = " checked" if opts["uncskip"] != "off" else ""
+    top_extra = ('<span class="lnk">链接：MaaS %d / 原链接 %d</span>'
+                 '<label class="ck"><input type="checkbox" id="unfilled"> 只看未填</label>'
+                 '<label class="ck"><input type="checkbox" id="uncskip"%s> 看不清=不计入统计</label>'
+                 '<span class="sp"></span>') % (n_maas, n_src, unc_attr)
+    html = html.replace('<span class="sp"></span>', top_extra)
     html += '<div class="wrap"><p style="color:#4e5969">三列：车标（画面里是什么/模型对错）、行为（有没有/什么类型/点选证据帧）、可引用性（模型给的证据能不能支撑结论）。<br>车标列：先选画面真实情况（理想/他牌/看不清/遮挡），再判模型对错；<b>遮挡或太糊</b>时模型写 unknown 记“对”（合理弃权），写具体品牌记“错”。</p>' + '\n'.join(cards) + '</div><script>' + js + '</script></body></html>'
     out = os.path.join(ROOT, out_name)
     open(out,'w',encoding='utf-8').write(html)

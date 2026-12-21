@@ -4,8 +4,10 @@
   "brand_ok": "对",
   "act": "有",
   "act_type": "停禁停区",
-  "cite": "错",
-  "note": "这是一辆银色的理想停在机动车道上 其他车只能避让行驶"
+  "cite": "部分",
+  "note": "银色轿车停在机动车道",
+  "evidence": [],
+  "decision": "label"
  },
  "b5-18": {
   "brand_truth": "理想",
@@ -16,10 +18,14 @@
  "b5-19": {
   "brand_truth": "看不清",
   "brand_ok": "对",
-  "act": "看不清",
-  "act_type": "压线",
+  "act": "有",
+  "act_type": "变道加塞",
   "cite": "部分",
-  "note": "从最左边并线到最右边  算是急速变道"
+  "note": "车急速变道加塞",
+  "evidence": [
+   7
+  ],
+  "decision": "label"
  },
  "b5-21": {
   "brand_truth": "看不清",
@@ -27,5 +33,91 @@
   "act": "无",
   "cite": "部分",
   "note": "不能确定这是理想  不知道能不能判 "
+ },
+ "b5-22": {
+  "brand_truth": "理想",
+  "brand_ok": "错",
+  "act": "无",
+  "cite": "错",
+  "note": "这是嘲讽理想车主开车技术差 没有造成违规 理想车主只是剐蹭了自己的车 ",
+  "evidence": [],
+  "decision": "label"
+ },
+ "b5-30": {
+  "brand_truth": "看不清",
+  "brand_ok": "错",
+  "act": "看不清",
+  "cite": "部分",
+  "note": "这是吐槽没有充电桩 似乎还是理想车主 转人工",
+  "evidence": [],
+  "decision": "unclear"
+ },
+ "b5-34": {
+  "brand_truth": "理想",
+  "brand_ok": "错",
+  "act": "无",
+  "cite": "错",
+  "note": "只是龟速行驶 没有违规 ",
+  "evidence": [],
+  "decision": "unclear"
+ },
+ "b5-35": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "压线",
+  "cite": "部分",
+  "note": "从左边开右边压黄实线",
+  "evidence": [],
+  "decision": "label"
+ },
+ "b5-38": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "堵通道",
+  "cite": "错",
+  "evidence": []
+ },
+ "b5-39": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "无",
+  "cite": "错",
+  "evidence": []
+ },
+ "b5-40": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "无",
+  "cite": "错",
+  "evidence": []
+ },
+ "b5-41": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "占两个车位",
+  "cite": "错",
+  "note": "这是ai生成的短剧 里面有理想车占两个车位的画面 ",
+  "evidence": [],
+  "decision": "label"
+ },
+ "b5-45": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "看不清",
+  "cite": "错",
+  "note": "没看懂 ",
+  "evidence": [],
+  "decision": "unclear"
+ },
+ "b5-46": {
+  "brand_truth": "理想",
+  "brand_ok": "错",
+  "act": "有",
+  "act_type": "堵通道",
+  "cite": "对",
+  "evidence": []
  }
 }
