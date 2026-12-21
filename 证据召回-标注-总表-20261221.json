@@ -204,5 +204,103 @@
   "act": "无",
   "cite": "对",
   "evidence": []
+ },
+ "b5-93": {
+  "brand_truth": "理想",
+  "brand_ok": "错",
+  "act": "有",
+  "act_type": "堵通道",
+  "cite": "部分",
+  "evidence": [],
+  "decision": "label"
+ },
+ "b5-134": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "变道加塞",
+  "cite": "部分",
+  "evidence": [],
+  "decision": "label"
+ },
+ "b5-161": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "无",
+  "cite": "部分",
+  "note": "没有停 后面后退了 ",
+  "evidence": [],
+  "decision": "label"
+ },
+ "b5-165": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "压线",
+  "cite": "部分",
+  "note": "这要结合ocr文本看 虽然压线了但是没有嘲讽 是正面的 ",
+  "evidence": [],
+  "decision": "unclear"
+ },
+ "b5-172": {
+  "brand_truth": "理想",
+  "brand_ok": "错",
+  "act": "有",
+  "act_type": "压线",
+  "cite": "部分",
+  "note": "这是两辆理想车主车在较劲  要结合文本看 ",
+  "evidence": [],
+  "decision": "unclear"
+ },
+ "b5-218": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "堵通道",
+  "cite": "对",
+  "evidence": []
+ },
+ "b5-226": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "压线",
+  "cite": "部分",
+  "note": "没什么错 这个是嘲讽理想车主不好好开车 但这里面的理想车主确实在正常行驶",
+  "evidence": [],
+  "decision": "unclear"
+ },
+ "b5-247": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "堵通道",
+  "cite": "部分",
+  "evidence": [
+   0
+  ],
+  "decision": "label"
+ },
+ "b5-252": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "无",
+  "cite": "对",
+  "evidence": [
+   0
+  ],
+  "decision": "unclear"
+ },
+ "b5-265": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "逆行",
+  "cite": "部分",
+  "note": "右转道打右转灯1往左边开",
+  "evidence": [
+   0
+  ],
+  "decision": "label"
  }
 }

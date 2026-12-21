@@ -252,6 +252,11 @@ def main():
       <button class="opt" data-f="cite" data-v="部分">部分</button>
       <button class="opt" data-f="cite" data-v="错">错</button>
       <input data-f="note" placeholder="备注"></div>
+    <div class="row"><label>处置判断</label>
+      <button class="opt" data-f="dispose" data-v="该处置">该处置</button>
+      <button class="opt" data-f="dispose" data-v="不该处置">不该处置</button>
+      <button class="opt" data-f="dispose" data-v="不确定">不确定</button>
+      <span class="sep">研判层：只影响要不要处置，不计入「违规事实召回」</span></div>
     <div class="row"><label>与金标</label>
       <button class="opt" data-f="decision" data-v="gold">按金标</button>
       <button class="opt" data-f="decision" data-v="label">按我标的</button>
@@ -316,7 +321,7 @@ UNC.onchange=()=>{store.__config={uncskip:UNC.checked};save();};
                  '<label class="ck"><input type="checkbox" id="uncskip"%s> 看不清=不计入统计</label>'
                  '<span class="sp"></span>') % (n_maas, n_src, unc_attr)
     html = html.replace('<span class="sp"></span>', top_extra)
-    html += '<div class="wrap"><p style="color:#4e5969">三列：车标（画面里是什么/模型对错）、行为（有没有/什么类型/点选证据帧）、可引用性（模型给的证据能不能支撑结论）。<br>车标列：先选画面真实情况（理想/他牌/看不清/遮挡），再判模型对错；<b>遮挡或太糊</b>时模型写 unknown 记“对”（合理弃权），写具体品牌记“错”。</p>' + '\n'.join(cards) + '</div><script>' + js + '</script></body></html>'
+    html += '<div class="wrap"><p style="color:#4e5969">三列：车标（画面里是什么/模型对错）、行为（有没有/什么类型/点选证据帧）、可引用性（模型给的证据能不能支撑结论）。<br><b>行为列只判"画面里有没有这个违规事实"，不要掺"该不该处置/内容正负面"——那是下面「处置判断」列的事。</b><br>车标列：先选画面真实情况（理想/他牌/看不清/遮挡），再判模型对错；<b>遮挡或太糊</b>时模型写 unknown 记“对”（合理弃权），写具体品牌记“错”。</p>' + '\n'.join(cards) + '</div><script>' + js + '</script></body></html>'
     out = os.path.join(ROOT, out_name)
     open(out,'w',encoding='utf-8').write(html)
     print(out, len(rows), 'cases', round(os.path.getsize(out)/1024), 'KB')

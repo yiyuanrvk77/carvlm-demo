@@ -1,12 +1,40 @@
 {
  "note": "标注裁决形成的金标修正；评测时叠加在回归集之上",
  "cases": {
+  "b5-134": {
+   "has": "有",
+   "type": "变道加塞",
+   "source": "标注",
+   "old_has": "",
+   "old_type": ""
+  },
   "b5-16": {
    "has": "有",
    "type": "停禁停区",
    "source": "标注",
    "old_has": "无",
    "old_type": "无违规"
+  },
+  "b5-161": {
+   "has": "无",
+   "type": "",
+   "source": "标注",
+   "old_has": "",
+   "old_type": ""
+  },
+  "b5-165": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "",
+   "old_type": ""
+  },
+  "b5-172": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "",
+   "old_type": ""
   },
   "b5-19": {
    "has": "有",
@@ -21,6 +49,34 @@
    "source": "标注",
    "old_has": "有",
    "old_type": "堵通道"
+  },
+  "b5-226": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "",
+   "old_type": ""
+  },
+  "b5-247": {
+   "has": "有",
+   "type": "堵通道",
+   "source": "标注",
+   "old_has": "",
+   "old_type": ""
+  },
+  "b5-252": {
+   "has": "",
+   "type": "",
+   "source": "不可判",
+   "old_has": "",
+   "old_type": ""
+  },
+  "b5-265": {
+   "has": "有",
+   "type": "逆行",
+   "source": "标注",
+   "old_has": "",
+   "old_type": ""
   },
   "b5-30": {
    "has": "",
@@ -105,6 +161,13 @@
    "source": "不可判",
    "old_has": "无",
    "old_type": "无违规"
+  },
+  "b5-93": {
+   "has": "有",
+   "type": "堵通道",
+   "source": "标注",
+   "old_has": "",
+   "old_type": ""
   }
  }
 }
