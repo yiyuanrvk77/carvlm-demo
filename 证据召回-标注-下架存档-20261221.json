@@ -1,0 +1,13 @@
+{
+ "b5-247": {
+  "brand_truth": "理想",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "堵通道",
+  "cite": "部分",
+  "evidence": [
+   0
+  ],
+  "decision": "label"
+ }
+}

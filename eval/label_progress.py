@@ -45,6 +45,15 @@ def load_gold():
 
 def main():
     labels = json.load(open(TOTAL, encoding='utf-8'))
+    # 下架的不计入分母
+    down = set()
+    _dp = os.path.join(ROOT, '下架清单-20261221.json')
+    if os.path.exists(_dp):
+        try:
+            down = set((json.load(open(_dp, encoding='utf-8')) or {}).get('ids') or [])
+        except Exception:
+            down = set()
+    labels = {k: v for k, v in labels.items() if k not in down}
     split = json.load(open(SPLIT, encoding='utf-8'))
     title_of = {str(c['id']): c.get('title') or '' for c in split['cases']}
     gold = load_gold()
@@ -118,7 +127,9 @@ def main():
     L = []
     L.append('# 标注进度与证据精度（2026-12-21）')
     L.append('')
-    L.append('- 已标 **%d/182** 条；其中可算 P/R 的 %d 条（看不清/记为不可判的已排除）' % (n, usable))
+    total_active = 182 - len(down) if down else 182
+    L.append('- 已标 **%d/%d** 条（平台已下架 %d 条不计入）；其中可算 P/R 的 %d 条（看不清/记为不可判的已排除）' % (
+        n, total_active, len(down), usable))
     L.append('- 与旧金标冲突 %d 条；裁决分布：%s' % (conflicts, '，'.join('%s %d' % kv for kv in decided.items())))
     L.append('')
     L.append('## 一、判定层（按你的裁决口径）')

@@ -3,7 +3,7 @@
 
 为什么不直接改回归集：回归集要留档可追溯。修正单独成文件，评测时叠加。
 """
-import json, sys
+import json, os, sys
 sys.path.insert(0, 'eval'); sys.stdout.reconfigure(encoding='utf-8')
 import metrics as M
 total = json.load(open('证据召回-标注-总表-20261221.json', encoding='utf-8'))
@@ -16,8 +16,14 @@ for p in [r'C:\Users\jinxi\Downloads\第五批-21条-金标-20261221-全填.xlsx
     except Exception: pass
 split = json.load(open('回归集-20261221.json', encoding='utf-8'))
 title_of = {str(c['id']): c.get('title') or '' for c in split['cases']}
+down = set()
+_dp = "下架清单-20261221.json"
+if os.path.exists(_dp):
+    down = set(json.load(open(_dp, encoding="utf-8")).get("ids") or [])
 out = {}
 for cid, v in sorted(total.items()):
+    if cid in down:
+        continue
     dec = str(v.get('decision') or '').strip()
     act = str(v.get('act') or '').strip()
     typ = str(v.get('act_type') or '').strip()

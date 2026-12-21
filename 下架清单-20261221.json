@@ -1,0 +1,305 @@
+{
+ "note": "平台侧已下架/取不到内容的用例，标注与评测都不再计入",
+ "count": 33,
+ "ids": [
+  "b3-001",
+  "b3-003",
+  "b3-005",
+  "b3-007",
+  "b3-008",
+  "b3-009",
+  "b3-012",
+  "b3-017",
+  "b3-027",
+  "b3-028",
+  "b3-030",
+  "b3-032",
+  "b3-034",
+  "b3-036",
+  "b3-039",
+  "b3-041",
+  "b3-044",
+  "b3-045",
+  "b3-049",
+  "b3-050",
+  "b3-054",
+  "b3-055",
+  "b3-056",
+  "b3-057",
+  "b3-060",
+  "b3-061",
+  "b3-062",
+  "b3-063",
+  "b3-065",
+  "b3-066",
+  "b3-069",
+  "b3-070",
+  "b5-247"
+ ],
+ "detail": {
+  "b3-001": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "#问界M8 #深圳停车 #理想进行曲",
+   "labeled": false
+  },
+  "b3-003": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "#理想进行曲 诶盆友 哪冒出来的吗",
+   "labeled": false
+  },
+  "b3-005": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "别说理想车主了，尊贵的宝马车主也是想怎么停就怎么停#理想停车 #理想进行曲 #想怎么停就怎么停",
+   "labeled": false
+  },
+  "b3-007": {
+   "post_status": "removed",
+   "snapshot_status": "removed",
+   "task_status": "completed",
+   "error": null,
+   "title": "#理想进行曲 #问界",
+   "labeled": false
+  },
+  "b3-008": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "#理想进行曲  #邪恶大鼠标 #占车位 #乱停车",
+   "labeled": false
+  },
+  "b3-009": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "#新能源汽车 #停车位 #理想进行曲 小曲一开谁都不爱",
+   "labeled": false
+  },
+  "b3-012": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "理他们干什么，想怎么样就怎么样。#汽车 #地下停车场 #理想进行曲",
+   "labeled": false
+  },
+  "b3-017": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "理想开门杀 不亏是理想，真是又刷新了大家对理想车主的看法，开门杀自己都察觉了 还能肇事逃逸，找到你后言语油腻的让人恶心，把我车碰了还一直拖着。这几天下雨淋的不是你的车是吧？",
+   "labeled": false
+  },
+  "b3-027": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "举报我？理他们干嘛，想停在那里就停在那里。举报我，那就继续发！大哥，停车位在前面，不在这里，一切尽在不言中，懂得都懂#理想 #违规停车 #举报投诉 #停车问题",
+   "labeled": false
+  },
+  "b3-028": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "为什么很多人都觉得开某xiang的车主素质都很差？\n说一说我自己的经历。\n送儿子去上学，刚从小区出来，儿子的水杯不小心从书包里掉了下来滚到了马路上。\n儿子站在马路边等着车过去了再去捡，第一辆小轿车把水杯绕过去了，紧接着的一辆白色理想，很明显带有故意性的把水杯给碾碎了。我非常确定司机是故意的。\n当时着急送娃上学没有管，事后有点儿生气。",
+   "labeled": false
+  },
+  "b3-030": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "开理想的第一天就被夺舍了。想老实排个队等左转\n结果横在路中间把东单路口堵了\n气得警察叔叔喊我去前面加塞儿#理想车主 #没素质之后精神状态稳定多了",
+   "labeled": false
+  },
+  "b3-032": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "为什么都说理想车主素质低？",
+   "labeled": false
+  },
+  "b3-034": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "充电遇到的，这车果然从来没有让我们失望。 若不是亲眼所见，我以为大家是玩梗#理想车主都爱乱停车的梗",
+   "labeled": false
+  },
+  "b3-036": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "物以类聚，人以群分，理想车主是出了名的素质低！",
+   "labeled": false
+  },
+  "b3-039": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "一直以为是段子，直到我真遇到了#理想车主",
+   "labeled": false
+  },
+  "b3-041": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "#理想 #理想进行曲 这车指定是有点说法，逆行停快车道上🫡🫡",
+   "labeled": false
+  },
+  "b3-044": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "理他们干嘛！想怎么停就怎么停！#理想汽车 #理想汽车 #理想停车位 #理想停车 #理想口碑",
+   "labeled": false
+  },
+  "b3-045": {
+   "post_status": "removed",
+   "snapshot_status": "removed",
+   "task_status": "completed",
+   "error": null,
+   "title": "理想车主有画像。今天过马路，切身体会到理想车主的横冲直撞，素质真的差，只是辆i6开得飞一样，以前不信，现在相信了#理想车主 #理想口碑 #没素质的司机 #理想车主画像",
+   "labeled": false
+  },
+  "b3-049": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "果然开理想的都没素质，家属也不例外，自己斜这停车怪别人电动车停的不对。（还好觉得自个忒NB呢，上来都嚷）#理想车主看过来 #理想车主 #没素质的司机 #理想口碑",
+   "labeled": false
+  },
+  "b3-050": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "贴脸开大 理想进行曲#理想 #理想进行曲 #管别人怎么想 #想怎么停就怎么停",
+   "labeled": false
+  },
+  "b3-054": {
+   "post_status": "removed",
+   "snapshot_status": "removed",
+   "task_status": "completed",
+   "error": null,
+   "title": "理想车主果然名不虚传😂😂 #论文明行车的重要性",
+   "labeled": false
+  },
+  "b3-055": {
+   "post_status": "removed",
+   "snapshot_status": "removed",
+   "task_status": "completed",
+   "error": null,
+   "title": "理想车主携妻儿强行逆行超车导致双向拥堵不愧是理想的车主",
+   "labeled": false
+  },
+  "b3-056": {
+   "post_status": "removed",
+   "snapshot_status": "removed",
+   "task_status": "completed",
+   "error": null,
+   "title": "理想车主果然名不虚传 直行道左转别车，还树中指#行车记录仪拍下的一幕",
+   "labeled": false
+  },
+  "b3-057": {
+   "post_status": "removed",
+   "snapshot_status": "removed",
+   "task_status": "completed",
+   "error": null,
+   "title": "#路况随手拍 #遥遥领先 #理想进行曲 #金寨",
+   "labeled": false
+  },
+  "b3-060": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "理想车主路怒挤又挤不过打也打不赢最后给自己弄个全责",
+   "labeled": false
+  },
+  "b3-061": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "我评论了@Hi浩末 的作品：\n支撑妹妹，刚亲身经历，果然名不虚传",
+   "labeled": false
+  },
+  "b3-062": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "我评论了@柳静缘 的作品：\n三个视频6个车主没素质的不少，lx车主偏偏占大多数。",
+   "labeled": false
+  },
+  "b3-063": {
+   "post_status": "removed",
+   "snapshot_status": "removed",
+   "task_status": "completed",
+   "error": null,
+   "title": "@@X 哈哈哈哈哈哈，被理想夺舍成功！不枉我经常给你发视频！",
+   "labeled": false
+  },
+  "b3-065": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "某想车主还是有点说法的👍。#小米汽车 #问界",
+   "labeled": false
+  },
+  "b3-066": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "吐槽理想车主乱停车被恶意举报了。本来反感是针对某些人的，虽然可能是批量举报，但对品牌的好感度直接没了🙂以前还总说换车换理想，我这么记仇的人，直接就是一个拉黑#理想车主 #理想停车位 #线上平台审核 #理想汽车 #理想",
+   "labeled": false
+  },
+  "b3-069": {
+   "post_status": "failed",
+   "snapshot_status": "removed",
+   "task_status": "completed",
+   "error": null,
+   "title": "见识到了所谓的理想车主。#汽车剐蹭 #理想车主 小孩子开门可能不小心刚好拉手自动弹出剐蹭到了一点点，当时也没有说要报交警处理，等到回到家1个小时后交警电话打过来说我是所谓的开门杀，我也是第一次碰到这种男人，所谓的理想车主，名不虚传。为了这点风中凌乱了2小时",
+   "labeled": false
+  },
+  "b3-070": {
+   "post_status": "removed",
+   "snapshot_status": "active",
+   "task_status": "completed",
+   "error": null,
+   "title": "e人 emo的e",
+   "labeled": false
+  },
+  "b5-247": {
+   "post_status": "active",
+   "snapshot_status": "active",
+   "task_status": "failed",
+   "error": null,
+   "title": "素质在哪里，电话不留，12123也没反应#理想车主",
+   "labeled": true
+  }
+ }
+}

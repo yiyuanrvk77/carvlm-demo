@@ -8,7 +8,11 @@ sys.path.insert(0, 'eval'); sys.stdout.reconfigure(encoding='utf-8')
 import metrics as M, replay_rules as RR, violations as VIO
 v1 = json.load(open('回归集-20261221.json', encoding='utf-8'))
 fixes = (json.load(open('金标修正-20261221.json', encoding='utf-8')) or {}).get('cases') or {}
-cases = [dict(c) for c in v1['cases']]
+down = set()
+_dp = '下架清单-20261221.json'
+if os.path.exists(_dp):
+    down = set(json.load(open(_dp, encoding='utf-8')).get('ids') or [])
+cases = [dict(c) for c in v1['cases'] if str(c['id']) not in down]
 n = 0
 for c in cases:
     f = fixes.get(str(c['id']))
@@ -50,7 +54,7 @@ def metrics_of(pool):
             'P': round(100.0*tp/pred,1) if pred else None, 'R': round(100.0*tp/pos,1) if pos else None,
             'type_acc': round(100.0*ok/typed,1) if typed else None}
 v2 = {'created_at': time.strftime('%Y-%m-%d %H:%M:%S'),
-      'note': 'v2：叠加标注裁决修正的金标（%d 条）。v1 存档不动；以后评测用 v2。' % n,
+      'note': 'v2：叠加标注裁决修正的金标（%d 条），剔除平台已下架 %d 条。v1 存档不动；以后评测用 v2。' % (n, len(down)),
       'pools': {p: metrics_of(p) for p in ('开发池','测试池')},
       'cases': cases, 'supersedes': v1.get('sha256'), 'gold_fix_count': n}
 blob = json.dumps(v2, ensure_ascii=False, sort_keys=True).encode()

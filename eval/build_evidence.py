@@ -161,6 +161,15 @@ def main():
         for c in json.load(open(p, encoding='utf-8')).get('cases', []):
             if c.get('url'): srcs.setdefault(c['id'], c['url'])
     rows = load_ok(runs)
+    # 平台已下架/取不到内容的用例不再进标注页
+    _dp = os.path.join(ROOT, "下架清单-20261221.json")
+    if os.path.exists(_dp):
+        try:
+            _down = set((json.load(open(_dp, encoding="utf-8")) or {}).get("ids") or [])
+        except Exception:
+            _down = set()
+        if _down:
+            rows = [r for r in rows if str(r.get("id")) not in _down]
     if opts["dedupe"]:
         rows = dedupe(rows)
 
