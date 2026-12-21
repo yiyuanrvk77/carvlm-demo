@@ -24,8 +24,9 @@ from frames import ffmpeg_exe
 GW, GH = 128, 72
 
 
-def _gray_stream(path: str, fps: float = 6.0, max_sec: float = 95.0):
-    cmd = [ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-t", "%.2f" % max_sec,
+def _gray_stream(path: str, fps: float = 6.0, max_sec: float = 95.0, start_s: float = 0.0):
+    cmd = [ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-ss", "%.2f" % start_s,
+           "-t", "%.2f" % max_sec,
            "-i", path, "-vf", "fps=%s,scale=%d:%d" % (fps, GW, GH),
            "-f", "rawvideo", "-pix_fmt", "gray", "-"]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -49,9 +50,12 @@ def _hist(gray: np.ndarray, bins: int = 16) -> np.ndarray:
     return h / s if s else h
 
 
-def scan(path: str, fps: float = 6.0, max_sec: float = 95.0) -> dict:
-    """返回 {diffs, cuts, fps, frames}，diffs[i] 对应第 i 帧与第 i-1 帧。"""
-    frames, fps = _gray_stream(path, fps, max_sec)
+def scan(path: str, fps: float = 6.0, max_sec: float = 95.0, start_s: float = 0.0) -> dict:
+    """返回 {diffs, cuts, fps, frames}，diffs[i] 对应第 i 帧与第 i-1 帧。
+
+    start_s > 0 表示只扫 start_s 之后的那一段（长视频分块用），返回的时间仍是相对本段开头。
+    """
+    frames, fps = _gray_stream(path, fps, max_sec, start_s)
     diffs, cuts = [], []
     prev = None
     for g in frames:
@@ -154,13 +158,75 @@ def build(path: str, duration_s: float, workdir: str, max_windows: int = 3,
     """两遍式抽帧主入口。返回 {frames:[(t,path)], windows, plan_s, extract_s}。"""
     import time
     plan = plan_windows(path, duration_s, max_windows=max_windows)
+    return _extract_plan(path, duration_s, workdir, plan, fine_fps, per_window, width, context, max_frames)
+
+
+def long_plan(path: str, duration_s: float, chunk_s: float = 90.0,
+              max_windows: int = 3, top_k: int = 6) -> dict:
+    """长视频（>90s）分块扫运动峰值：返回 {windows, chunks, scan_s}。
+
+    整段扫会漏掉 90s 之后的事件（原来直接判 too_long，白丢样本），
+    这里按 chunk_s 切块分别扫，再全局按峰值强度取前 max_windows 个窗。
+    """
+    import math
+    import time
+    t0 = time.time()
+    n = max(1, int(math.ceil(duration_s / chunk_s)))
+    raw = []
+    for c in range(n):
+        start = c * chunk_s
+        length = min(chunk_s, duration_s - start)
+        if length < 2.0:
+            continue
+        m = scan(path, max_sec=length, start_s=start)
+        for t_rel, s in peaks(m, top_k=top_k):
+            t = start + t_rel
+            w_start = max(start, t - 0.8)
+            w_end = min(start + length, t + 1.6)
+            if w_end - w_start < 0.6:
+                continue
+            raw.append({"start": round(w_start, 2), "end": round(w_end, 2),
+                        "peak": round(t, 2), "score": round(s, 4)})
+    wins = _merge_windows(raw, max_windows)
+    return {"windows": wins, "chunks": n, "scan_s": round(time.time() - t0, 2)}
+
+
+def _merge_windows(wins: list, max_windows: int, gap: float = 0.4) -> list:
+    """重叠窗合并 → 按峰值强度取前 N → 按时间排序。"""
+    wins = sorted(wins, key=lambda w: w["start"])
+    merged = []
+    for w in wins:
+        if merged and w["start"] <= merged[-1]["end"] + gap:
+            merged[-1]["end"] = max(merged[-1]["end"], w["end"])
+            merged[-1]["score"] = max(merged[-1]["score"], w["score"])
+        else:
+            merged.append(dict(w))
+    merged.sort(key=lambda w: -w["score"])
+    merged = merged[:max_windows]
+    merged.sort(key=lambda w: w["start"])
+    return merged
+
+
+def build_long(path: str, duration_s: float, workdir: str, chunk_s: float = 90.0,
+               max_windows: int = 3, fine_fps: float = 3.0, per_window: int = 6,
+               width: int = 768, context: int = 2, max_frames: int = 0) -> dict:
+    """长视频切片 + 两遍式：分块扫描后，对全片最强的几个事件窗做 3fps 细看。"""
+    plan = long_plan(path, duration_s, chunk_s=chunk_s, max_windows=max_windows)
+    out = _extract_plan(path, duration_s, workdir, plan, fine_fps, per_window, width, context, max_frames)
+    out["chunks"] = plan["chunks"]
+    return out
+
+
+def _extract_plan(path: str, duration_s: float, workdir: str, plan: dict,
+                  fine_fps: float, per_window: int, width: int, context: int,
+                  max_frames: int) -> dict:
+    import time
     t0 = time.time()
     frames = []
     for k, w in enumerate(plan["windows"]):
         got = extract_window(path, w["start"], w["end"], os.path.join(workdir, "w%02d" % k),
                              fps=fine_fps, width=width, tag="f%02d" % k, max_frames=per_window)
         frames.extend(got[:per_window])
-    # 全景锚点：只放在候选窗之外，避免打断窗口内的帧连续性
     if context and duration_s > 6:
         from frames import extract_hires
         anchors = [duration_s * 0.1, duration_s * 0.9][:context]
@@ -168,23 +234,20 @@ def build(path: str, duration_s: float, workdir: str, max_windows: int = 3,
                    if not any(w["start"] - 0.05 <= a <= w["end"] + 0.05 for w in plan["windows"])]
         if anchors:
             frames.extend(extract_hires(path, anchors, os.path.join(workdir, "ctx"), width=width))
-    # 去重 + 排序
     frames.sort(key=lambda x: x[0])
     dedup = []
-    for t, p in frames:
+    for t, pth in frames:
         if not dedup or t - dedup[-1][0] >= 0.25:
-            dedup.append((t, p))
-    # 总量封顶：真的超过 cap 就等比抽稀，避免 token 和时延失控
+            dedup.append((t, pth))
     if max_frames and len(dedup) > max_frames:
         step = len(dedup) / float(max_frames)
         keep = sorted({min(len(dedup) - 1, int(i * step)) for i in range(max_frames)})
         dedup = [dedup[i] for i in keep]
-
-    # 每个候选窗在排序后的连续下标，供主体打分按窗做跟踪
     groups = []
     for w in plan["windows"]:
         idx = [i for i, (t, _) in enumerate(dedup) if w["start"] - 0.05 <= t <= w["end"] + 0.05]
         if len(idx) >= 3 and idx == list(range(idx[0], idx[-1] + 1)):
             groups.append([idx[0], idx[-1] + 1])
     return {"frames": dedup, "windows": plan["windows"], "groups": groups,
-            "plan_s": plan["scan_s"], "extract_s": round(time.time() - t0, 2)}
+            "plan_s": plan.get("scan_s"), "extract_s": round(time.time() - t0, 2)}
+

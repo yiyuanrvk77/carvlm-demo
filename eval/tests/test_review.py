@@ -36,6 +36,17 @@ class TestReview(unittest.TestCase):
         x = a({}, [{"quote": "车尾压在斑马线上"}])
         self.assertIn("keyword_without_wheel_line", R.assess(x)["reasons"])
 
+    def test_parking_type_uncertain_on_divider_line(self):
+        # 车位分隔线 线上：类型可能是压线也可能是占位，入队人工定
+        x = a({"slot_lines_visible": True,
+               "wheel_line": [{"wheel": "左后", "line": "车位分隔线", "side": "线上", "frame": 6}]})
+        self.assertIn("parking_type_uncertain", R.assess(x)["reasons"])
+
+    def test_edge_line_not_flagged_as_parking_uncertain(self):
+        x = a({"slot_lines_visible": True,
+               "wheel_line": [{"wheel": "左前", "line": "车位边线", "side": "线上", "frame": 1}]})
+        self.assertNotIn("parking_type_uncertain", R.assess(x)["reasons"])
+
     def test_crosswalk_flagged_for_review(self):
         x = a({"wheel_line": [{"wheel": "左后", "line": "斑马线", "side": "线内"}]})
         self.assertIn("crosswalk_inside", R.assess(x)["reasons"])

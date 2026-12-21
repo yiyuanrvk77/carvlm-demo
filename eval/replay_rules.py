@@ -98,7 +98,7 @@ def best_run(gold, names):
     return best, best_n, best_rows, best_pairs
 
 
-def score(pairs, types_of, baseline=None):
+def score(pairs, types_of, baseline=None, strict=False):
     tp = fp = fn = tn = 0
     typed = type_ok = 0
     miss, changed, unmatched = [], [], 0
@@ -117,7 +117,7 @@ def score(pairs, types_of, baseline=None):
                 tp += 1
                 if g.get("type"):
                     typed += 1
-                    if M.type_hit(g["type"], types):
+                    if M.type_hit(g["type"], types, strict):
                         type_ok += 1
                     else:
                         miss.append((cid, g["type"], "/".join(types)))
@@ -165,6 +165,7 @@ def main(argv=None):
     ap.add_argument("--save-baseline", default="", help="把当前抽取结果存成基线 json")
     ap.add_argument("--baseline", default="", help="和基线 json 比")
     ap.add_argument("--out", default="", help="markdown 输出路径")
+    ap.add_argument("--strict", action="store_true", help="类型严口径（字面一致）")
     args = ap.parse_args(argv)
 
     specs = sorted(glob.glob(os.path.join(args.gold_dir, "*金标*全填*.xlsx")))
@@ -202,11 +203,18 @@ def main(argv=None):
         if not run or not n:
             print("跳过 %s：配不到 results 目录" % os.path.basename(path))
             continue
-        new = score(pairs, cur_types)
+        new = score(pairs, cur_types, strict=args.strict)
         if baseline is not None:
-            old = score(pairs, lambda r: baseline.get(str(r.get("id")) or "", []) , baseline)
+            old = score(pairs, lambda r: baseline.get(str(r.get("id")) or "", []), baseline, strict=args.strict)
             for k in agg_old:
                 agg_old[k] += old[k]
+            for cid, g, r in pairs:
+                if r is None:
+                    continue
+                b = baseline.get(str(r.get("id")))
+                cur = cur_types(r)
+                if b is not None and sorted(b) != sorted(cur):
+                    new["changed"].append((cid, "/".join(b) or "-", "/".join(cur) or "-"))
         for k in agg_new:
             agg_new[k] += new[k]
         for cid, g, r in pairs:

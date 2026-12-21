@@ -22,6 +22,12 @@ SLOT = ("两个车位", "两个停车位", "跨位", "双位", "占用两个", "
 SLOT_SPAN = ("跨越多条", "横跨多条", "多条车位标线", "多个车位标线", "跨过多条")
 LINE = ("实线", "导流线", "车道线", "标线", "停止线", "黄线", "白线", "边线", "车位线")
 PASS = ("通道", "出入口", "消防通道", "堵住", "堵死", "堵塞")
+# “紧邻/贴近/靠近 通道”只是位置描述，不等于占用；必须出现真正的占用说法
+NEAR = ("紧邻", "靠近", "贴近", "相邻", "旁边", "之间")
+OCCUPY = ("占用", "占据", "堵住", "堵死", "堵塞", "挡住", "通道内", "通道区域",
+           "通行通道内", "通道上")
+# 拍摄车 = 记录仪所在车，不是被分析的主体；它的描述不能当违规事实
+EGO = ("拍摄车", "本车", "视频车", "行车记录仪所在车")
 WALK = ("人行道", "盲道", "非机动车道", "黄线区", "黄色标线")
 
 
@@ -85,6 +91,12 @@ def _from_wheel_line(geom: dict, strict: bool = False):
             # 车轮压在斑马线上（线上）算压线；整轮在斑马线区域内（线内）交复核，避免等灯误判
             if side == "线上":
                 types.append("压线")
+        elif any(k in line for k in ("黄线", "黄色标线")):
+            # 车轮压黄线 = 压线；整轮停在黄线区内才按占黄线区处理（all-112 实测）
+            if side == "线上":
+                types.append("压线")
+            elif side == "线内":
+                types.append("停人行道或黄线区")
         elif any(k in line for k in ("车位", "分隔", "边线")):
             if side == "线外":
                 types.append("占两个车位")
@@ -119,7 +131,9 @@ def _type_of(fact: dict, geometry: dict) -> str:
         return "逆行"
     if t == "red_light" and ("闯" in q or "越过停止线" in q or "通过路口" in q):
         return "闯红灯"
-    if any(k in q for k in PASS) and any(v in q for v in ("停在", "停放在", "占用", "堵住", "堵死", "堵塞", "堵了")):
+    # “紧邻/靠近 通道”不是占用通道（all-112 曾被这里误判成堵通道）
+    if any(k in q for k in PASS) and any(v in q for v in ("停在", "停放在", "占用", "堵住", "堵死", "堵塞", "堵了")) \
+            and not (any(k in q for k in NEAR) and not any(k in q for k in OCCUPY)):
         return "堵通道"
     if any(v in q for v in ("斜向停放", "斜停", "横停")) and ("通行区域" in q or "通道" in q or "出入口" in q):
         return "堵通道"
@@ -132,8 +146,12 @@ def _type_of(fact: dict, geometry: dict) -> str:
         return "压线"
     if "跨" in q and any(k in q for k in LINE):
         return "压线"
+    # 加塞/别车/强行并线：落“变道加塞”，不要落到堵通道（枚举里有这条，之前没有规则）
+    if t in ("加塞或别车", "变道加塞") or any(k in q for k in ("加塞", "别车", "强行并线", "强行并入", "强行挤入")):
+        return "变道加塞"
+    # lane_change 事实本身只是“在变道”，能判的只有压线；原来的“变道压线”不在枚举里，已废弃
     if t == "lane_change" and ("跨" in q or "压" in q or "并线" in q):
-        return "变道压线"
+        return "压线"
     # 几何给了 crossing 且能看到车位线，但描述没写“跨”：按占位处理（弱证据不升级）
     if geometry.get("boundary_relation") == "crossing" and geometry.get("slot_lines_visible"):
         if "车位" in q and ("停" in q or "斜" in q):
@@ -178,6 +196,8 @@ def extract(answer: dict, strict_segments: bool = False) -> list:
             continue
         if f.get("subject") not in (None, "target"):
             continue
+        if _ego_actor(str(f.get("quote") or "")):
+            continue
         fr = f.get("frames")
         typ = _type_of(f, geometry)
         if not typ:
@@ -215,3 +235,13 @@ def extract(answer: dict, strict_segments: bool = False) -> list:
 
 def types(answer: dict, strict_segments: bool = False) -> list:
     return [v["type"] for v in extract(answer, strict_segments)]
+def _ego_actor(q: str) -> bool:
+    """这句事实是不是在说“拍摄车自己”（主体错位，不能判）。"""
+    for k in EGO:
+        i = q.find(k)
+        if i < 0:
+            continue
+        tail = q[i + len(k):i + len(k) + 4]
+        if tail.startswith(("停在", "停放", "行驶", "位于", "在", "占", "开")):
+            return True
+    return False

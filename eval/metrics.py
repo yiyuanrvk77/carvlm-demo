@@ -173,8 +173,16 @@ def cost_stats(rows):
             "frames_p50": percentile(frames, 50)}
 
 
+def dup_stats(rows):
+    """同一用例 id 出现多次（重跑往同名 results.jsonl 追加）时告警用。"""
+    ids = [str(r.get("id")) for r in ok_rows(rows)]
+    counter = collections.Counter(ids)
+    return {"dup_ids": sum(1 for v in counter.values() if v > 1),
+            "dup_rows": len(ids) - len(set(ids))}
+
+
 def summarize(rows, label=None):
-    return {"label": label or "", "n_rows": len(rows),
+    return {"label": label or "", "n_rows": len(rows), "dup": dup_stats(rows),
             "evidence": evidence_stats(rows),
             "verdict": verdict_stats(rows),
             "cost": cost_stats(rows)}
@@ -238,7 +246,7 @@ def split_types(text):
     return [x.strip() for x in s.split("|") if x.strip()]
 
 
-def type_hit(human, sys_types):
+def type_hit(human, sys_types, strict=False):
     """人工类型有没有被系统类型接住（宽松口径）。"""
     if not human:
         return False
@@ -247,6 +255,9 @@ def type_hit(human, sys_types):
         allow.update(TYPE_ALIAS.get(tok, [tok]))
     allow.update(TYPE_ALIAS.get(str(human).strip(), []))
     sys_set = {str(x) for x in (sys_types or [])}
+    if strict:
+        # 严口径：类型必须字面一致（宽松口径会把「占位判成压线」也算对，抬高类型正确率）
+        return bool({t.strip() for t in split_types(human)} & sys_set)
     return bool(sys_set & allow)
 
 
@@ -331,8 +342,11 @@ def _match_row(by_id, by_title, cid, title):
     return None
 
 
-def gold_score(rows, gold):
-    """按金标算 TP/FP/FN/TN、P/R 与类型正确率。只看人工明确有/无的条。"""
+def gold_score(rows, gold, strict=False):
+    """按金标算 TP/FP/FN/TN、P/R 与类型正确率。只看人工明确有/无的条。
+
+    strict=True 时类型必须字面一致；默认宽松（同义/包含算对），两种口径要分开报。
+    """
     by_id, by_title = _index_rows(rows)
     used = set()
     tp = fp = fn = tn = 0
@@ -356,7 +370,7 @@ def gold_score(rows, gold):
                 tp += 1
                 if g.get("type"):
                     typed += 1
-                    if type_hit(g["type"], sys_types):
+                    if type_hit(g["type"], sys_types, strict):
                         type_ok += 1
             else:
                 fn += 1
@@ -396,6 +410,10 @@ def render_md(s, label=None, sc=None, runs=None):
     L.append("")
     L.append("- 数据：%s（来源：%s）" % (name, ", ".join(runs or []) or "-"))
     L.append("- 行数：%d，跑通 %d 条" % (s["n_rows"], vd["ok"]))
+    dup = s.get("dup") or {}
+    if dup.get("dup_ids"):
+        L.append("- **重复告警：%d 个用例 id 共多出 %d 行**（重跑追加到同名 results.jsonl），发指标要用 `--dedupe`" % (
+            dup["dup_ids"], dup["dup_rows"]))
     L.append("")
     L.append("**证据覆盖率**（模型到底抽出了多少有效信息）")
     L.append("")
@@ -475,6 +493,7 @@ def main(argv=None):
     ap.add_argument("--gold", default="", help="金标 xlsx（人工·是否有违规 等列）")
     ap.add_argument("--label", default="", help="报告里的数据名")
     ap.add_argument("--dedupe", action="store_true", help="按用例 id 去重（多批合并用）")
+    ap.add_argument("--strict", action="store_true", help="金标类型严口径（字面一致）")
     ap.add_argument("--out-md", default="", help="markdown 输出路径")
     ap.add_argument("--out-json", default="", help="summary json 输出路径")
     args = ap.parse_args(argv)
@@ -490,7 +509,7 @@ def main(argv=None):
     sc = None
     if args.gold:
         gold = load_gold(args.gold)
-        sc = gold_score(rows, gold)
+        sc = gold_score(rows, gold, strict=args.strict)
         s["gold"] = sc
     md = render_md(s, args.label, sc, args.runs)
     print(md)

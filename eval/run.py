@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import subprocess
@@ -160,13 +161,37 @@ def frames_from_video(case, args, rec, t0):
     dur = info["duration_s"]
     rec.update(info)
     budget = F.frame_budget(dur)
-    if budget is None:
-        rec["status"] = "too_long"
-        rec["reason"] = "超过 90s，不在本轮范围"
-        return None
     rec["budget"] = budget
 
     work = os.path.join(args.out, "frames", case["id"])
+    if budget is None:
+        # 长视频：分块扫运动峰值，对全片最强的几个事件窗做 3fps 细看。
+        # 之前是直接判 too_long 白丢样本；现在默认处理，超过 long-max-s 才放弃。
+        long_max = float(getattr(args, "long_max_s", 300) or 0)
+        if not getattr(args, "long_video", False) or (long_max and dur > long_max):
+            rec["status"] = "too_long"
+            rec["reason"] = "超过 %.0fs，不在本轮范围" % (long_max or 90)
+            return None
+        frames_cap = int(getattr(args, "max_frames", 0) or 0) or 12
+        try:
+            tw = TWOPASS.build_long(vid, dur, work, chunk_s=90.0,
+                                    max_windows=getattr(args, "two_pass_windows", 3),
+                                    fine_fps=getattr(args, "fine_fps", 3.0),
+                                    width=getattr(args, "frame_width", 768),
+                                    max_frames=frames_cap)
+        except Exception as e:
+            rec["status"] = "too_long"
+            rec["reason"] = "长视频切片失败：%s" % str(e)[:120]
+            return None
+        rec["long_video"] = {"chunks": tw.get("chunks"), "windows": tw["windows"],
+                             "plan_s": tw.get("plan_s"), "extract_s": tw["extract_s"]}
+        if len(tw["frames"]) >= 2:
+            rec["frames"] = len(tw["frames"])
+            rec["budget"] = frames_cap
+            return [(i + 1, t, pth) for i, (t, pth) in enumerate(tw["frames"])]
+        rec["status"] = "no_frames"
+        rec["reason"] = "长视频切片没抽到帧"
+        return None
 
     # 两遍式：先找事件窗，再对窗口 3fps 细看（治瞬态违规漏检）
     if getattr(args, "two_pass", False):
@@ -463,6 +488,14 @@ def run_one(case, args):
         "mock": bool(res.get("mock")),
     })
 
+    # 沉默重试（实验开关，默认关）：只在一条证据都没有时多花一次调用
+    if getattr(args, "silent_retry", False) and not args.mock \
+            and _is_silent(first, rec.get("brand")) and args.frames_source != "maas":
+        try:
+            rec = silent_retry(case, args, rec, first, res, rec.get("brand"))
+        except Exception as e:
+            rec["silent_retry"] = {"ok": False, "error": str(e)[:120]}
+
     if rec.get("review", {}).get("uncertain") and getattr(args, "review_queue", True):
         entry = {"id": case.get("id"), "title": case.get("title"), "status": rec.get("status"),
                  "reasons": rec["review"]["reasons"], "violation_types": rec.get("violation_types"),
@@ -473,6 +506,78 @@ def run_one(case, args):
             qf.write(json.dumps(entry, ensure_ascii=False) + "\n")
     return rec
 
+
+def _parse_json(text):
+    """从模型输出里抠 JSON（模块级，silent_retry 等辅助函数共用）。"""
+    import json as _json
+    import re as _re
+    m = _re.search(r"\{.*\}", text or "", _re.S)
+    try:
+        return _json.loads(m.group(0)) if m else {}
+    except Exception:
+        return {}
+
+
+def _is_silent(ans: dict, brand: str) -> bool:
+    """模型什么都没抽出来：没有 facts、没有 wheel_line、车标也没认出来。"""
+    if not isinstance(ans, dict):
+        return True
+    if ans.get("facts"):
+        return False
+    if (ans.get("geometry") or {}).get("wheel_line"):
+        return False
+    return str(brand or "unknown").strip().lower() in ("", "unknown")
+
+
+def silent_retry(case, args, rec, first, res, brand1):
+    """沉默案例第二次看：换一组帧（不同 seed / 更密）再问一次，只留证据更全的答案。
+
+    依据：8 条真实沉默样本实测，换帧后 2/8 能重新抽出证据——沉默主要是“模型在哪几帧看到了什么”，
+    不是永久抽不出。代价只在沉默案例上多一次调用（约 27% 流量）。
+    """
+    import copy as _copy
+    sub = _copy.copy(args)
+    sub.out = os.path.join(args.out, "retry")
+    sub.frame_seed = (getattr(args, "frame_seed", None) or 0) + 7
+    base_cap = int(getattr(args, "max_frames", 0) or 0) or 12
+    sub.max_frames = base_cap + 6
+    sub.two_pass_windows = int(getattr(args, "two_pass_windows", 3) or 3) + 1
+    rec2 = {"id": case["id"], "title": case["title"], "status": "ok"}
+    t_r = time.time()
+    try:
+        got2 = frames_from_video(case, sub, rec2, t_r)
+    except Exception as e:
+        rec["silent_retry"] = {"ok": False, "error": str(e)[:120]}
+        return rec
+    if not got2:
+        rec["silent_retry"] = {"ok": False, "error": rec2.get("status")}
+        return rec
+    frames2 = [(no, t, data_url(path, int(getattr(args, "max_side", 0) or 0))) for no, t, path in got2]
+    msgs = P.build_messages(frames2, case.get("ocr", ""), rec.get("hint") or "", "",
+                            compact=bool(getattr(args, "compact_prompt", False)))
+    try:
+        res2 = model_call(msgs, model=args.model, api_key=args.api_key, base_url=args.base_url,
+                          thinking_disabled=not args.thinking)
+    except Exception as e:
+        rec["silent_retry"] = {"ok": False, "error": str(e)[:120]}
+        return rec
+    ans2 = _parse_json(res2.get("text"))
+    brand2 = (ans2.get("subject") or {}).get("brand") or "unknown"
+    n_ev = len(ans2.get("facts") or []) + len((ans2.get("geometry") or {}).get("wheel_line") or [])
+    n_old = len(first.get("facts") or []) + len((first.get("geometry") or {}).get("wheel_line") or [])
+    rec["silent_retry"] = {"ok": True, "frames": len(got2), "tokens": res2.get("total_tokens"),
+                          "recovered": bool(n_ev > n_old or brand2 not in ("unknown", "", None)),
+                          "evidence": n_ev, "evidence_before": n_old}
+    rec["total_tokens"] = (rec.get("total_tokens") or 0) + (res2.get("total_tokens") or 0)
+    rec["retry_s"] = round(time.time() - t_r, 2)
+    rec["total_s"] = round((rec.get("total_s") or 0) + rec["retry_s"], 2)
+    if n_ev > n_old or (brand2 not in ("unknown", "", None) and brand1 in ("unknown", "", None)):
+        rec["answer"] = (res2.get("text") or "")[:6000]
+        rec["violations"] = VIO.extract(ans2, strict_segments=False)
+        rec["violation_types"] = [v["type"] for v in rec["violations"]]
+        rec["brand"] = brand2
+        rec["review"] = REVIEW.assess(ans2)
+    return rec
 
 def summarize(recs):
     ok = [r for r in recs if r.get("status") == "ok"]
@@ -561,6 +666,13 @@ def main():
                     help="关闭内容分流（默认开启：高置信提车/宣传直接跳过）")
     ap.add_argument("--frame-seed", type=int, default=None, help="换一组帧子集（多帧投票用）")
     ap.add_argument("--two-pass", action="store_true", help="两遍式抽帧：切窗 + 3fps 细看（需本地视频或 MaaS 返回视频地址）")
+    ap.add_argument("--long-video", dest="long_video", action="store_true",
+                    help="长视频（>90s）分块切片 + 事件密集抽帧（默认开）")
+    ap.add_argument("--no-long-video", dest="long_video", action="store_false",
+                    help="长视频仍按 too_long 放弃")
+    ap.add_argument("--silent-retry", dest="silent_retry", action="store_true",
+                    help="实验：一条证据都没抽到时换一组帧再问一次（只对沉默案例加一次调用）")
+    ap.add_argument("--long-max-s", type=float, default=300, help="长视频处理上限（秒），超过放弃")
     ap.add_argument("--two-pass-windows", type=int, default=3, help="最多几个候选窗")
     ap.add_argument("--fine-fps", type=float, default=3.0, help="候选窗内抽帧帧率")
     ap.add_argument("--subject-score", action="store_true", help="主体框级打分 + 其他车辆显式忽略")
@@ -571,7 +683,7 @@ def main():
     ap.add_argument("--no-review-queue", dest="review_queue", action="store_false", help="不写人工复核队列")
     ap.add_argument("--max-frames", type=int, default=30, help="总帧数上限（默认 30；0=不限制）")
     ap.add_argument("--frame-width", type=int, default=768, help="送模型帧的宽度（默认 768）")
-    ap.set_defaults(prefilter=True, gate=True, hint_from_title=True)
+    ap.set_defaults(prefilter=True, gate=True, hint_from_title=True, long_video=True, silent_retry=False)
     args = ap.parse_args()
 
     if args.frames_source == "maas" and not args.maas_ak:

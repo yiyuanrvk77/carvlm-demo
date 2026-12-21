@@ -212,5 +212,41 @@ class TestViolations(unittest.TestCase):
         self.assertEqual([x["type"] for x in V.extract(a)], ["占两个车位"])
 
 
+    # ---- 20261221 批量修正：拍摄车/堵通道/黄线/加塞 ----
+    def test_ego_vehicle_fact_ignored(self):
+        # all-214 原样：事实全在说拍摄车自己，不能算目标车的违规
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                  "quote": "拍摄车停在单位出入口闸道前方的黄色禁停网格线内。"}])
+        self.assertEqual(V.extract(a), [])
+
+    def test_ego_vehicle_mention_but_other_actor_kept(self):
+        # 提到拍摄车但主体是别的车，照常判
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                  "quote": "白色SUV停在拍摄车前方的通道内，占用通行空间。"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["堵通道"])
+
+    def test_near_channel_is_not_blocking(self):
+        # all-112 原样：只是“紧邻通道”，不是占用通道
+        a = ans([{"type": "other", "subject": "target", "frames": [4, 5],
+                  "quote": "目标车辆车头部分停放在黄色标线区域内，紧邻停车场通行通道。"}])
+        self.assertNotIn("堵通道", [x["type"] for x in V.extract(a)])
+
+    def test_wheel_on_yellow_line_is_crossing_line(self):
+        geom = {"wheel_line": [{"wheel": "右前", "line": "黄色标线", "side": "线上", "frame": 4}]}
+        a = ans([{"type": "other", "subject": "target", "frames": [4, 5],
+                  "quote": "车头部分停放在黄色标线区域内。"}], geom)
+        self.assertEqual([x["type"] for x in V.extract(a)], ["压线"])
+
+    def test_merge_aggression_is_lane_change_type(self):
+        a = ans([{"type": "加塞或别车", "subject": "target", "frames": [1, 2],
+                  "quote": "黑色车辆从右侧强行并入本车道，挤在拍摄车前方。"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["变道加塞"])
+
+    def test_lane_change_fact_maps_to_crossing_line(self):
+        # 原来会返回非枚举的“变道压线”，现在归一到压线
+        a = ans([{"type": "lane_change", "subject": "target", "frames": [1, 2],
+                  "quote": "车身跨越白色车道实线完成变道。"}])
+        self.assertEqual([x["type"] for x in V.extract(a)], ["压线"])
+
 if __name__ == '__main__':
     unittest.main()

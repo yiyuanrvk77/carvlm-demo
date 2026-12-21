@@ -44,6 +44,12 @@ def assess(answer):
     if not wl and any(k in quotes for k in KEYWORDS):
         reasons.append("keyword_without_wheel_line")
 
+    # 车位分隔线 线上/线外：类型在「压线 / 占两个车位」之间摇摆（4 例类型错全来自这里），
+    # 有没有违规不受影响，把"是哪一类"交人工定（实测 8/182 = 4.4% 入队）。
+    if any(isinstance(w, dict) and "分隔线" in str(w.get("line") or "")
+           and str(w.get("side") or "") in ("线上", "线外") for w in wl):
+        reasons.append("parking_type_uncertain")
+
     if any(isinstance(w, dict) and ("斑马" in str(w.get("line") or "") or
                                     "人行横道" in str(w.get("line") or "")) for w in wl):
         reasons.append("crosswalk_inside")
