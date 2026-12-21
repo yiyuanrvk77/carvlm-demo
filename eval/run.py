@@ -356,6 +356,7 @@ def run_one(case, args):
     _compact = bool(getattr(args, "compact_prompt", False))
     msgs = P.build_messages(frames, case.get("ocr", ""), hint, ignore_text, compact=_compact,
                             dense=bool(getattr(args, "facts_dense", False)))
+    _describe_after = bool(getattr(args, "describe_pass", False))
 
     if args.dump_prompts:
         os.makedirs(os.path.join(args.out, "prompts"), exist_ok=True)
@@ -488,16 +489,35 @@ def run_one(case, args):
             if b2 not in ("unknown", "", None):
                 brand1 = b2
 
+    desc_tok, desc_s, desc_facts = 0, 0.0, []
+    if _describe_after and not args.mock:
+        try:
+            from model import call as _call2
+            _t4 = time.time()
+            _dres = _call2(P.build_describe_messages(frames, hint), model=args.model,
+                           api_key=args.api_key, base_url=args.base_url,
+                           thinking_disabled=not args.thinking)
+            desc_s = round(time.time() - _t4, 2)
+            desc_tok = _dres.get("total_tokens") or 0
+            _dans = _parse(_dres.get("text"))
+            desc_facts = [f for f in (_dans.get("facts") or []) if isinstance(f, dict)]
+            rec["describe"] = {"facts": desc_facts[:10], "scene": _dans.get("scene"),
+                               "s": desc_s, "tokens": desc_tok}
+        except Exception as e:
+            rec["describe"] = {"error": str(e)[:120]}
+
     rec.update({
         "brand": brand1,
-        "brand_s": brand_s,
+        "brand_s": brand_s + desc_s,
+        "desc_facts": desc_facts,
+        "desc_tokens": desc_tok,
         "brand_tokens": brand_tok,
         "extract_s": round(extract_s, 2),
         "model_s": round(model_s + brand_s, 2),
         "total_s": round(time.time() - t0, 2),
         "prompt_tokens": res.get("prompt_tokens"),
         "completion_tokens": res.get("completion_tokens"),
-        "total_tokens": sum((c.get("total_tokens") or 0) for c in calls) + brand_tok,
+        "total_tokens": sum((c.get("total_tokens") or 0) for c in calls) + brand_tok + desc_tok,
         "answer": (res.get("text") or "")[:6000],
         "mock": bool(res.get("mock")),
     })
@@ -691,6 +711,8 @@ def main():
                     help="取帧策略：event=两遍式事件窗（现状）；even=全片均匀帧；mixed=事件窗+均匀")
     ap.add_argument("--uniform-frames", type=int, default=6, help="even/mixed 模式的均匀帧数")
     ap.add_argument("--facts-dense", action="store_true", help="要求模型多写描述类事实（提高分析结果信息量）")
+    ap.add_argument("--describe-pass", action="store_true",
+                    help="第二遍只描述画面现象（desc_facts），补信息量但不参与判定")
     ap.add_argument("--two-pass-windows", type=int, default=3, help="最多几个候选窗")
     ap.add_argument("--fine-fps", type=float, default=3.0, help="候选窗内抽帧帧率")
     ap.add_argument("--subject-score", action="store_true", help="主体框级打分 + 其他车辆显式忽略")

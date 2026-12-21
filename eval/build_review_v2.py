@@ -125,11 +125,13 @@ def main():
         cite_cls = {"对": "ok", "部分": "warn", "错": "bad"}.get(cite_v, "na")
         link = '<a class="maas" href="%s" target="_blank">MaaS</a>' % esc(maas[cid]) if maas.get(cid) else ""
         plat_sum_short = plat_sum[:260] + ("…" if len(plat_sum) > 260 else "")
+        plat_tags = " ".join(str(t) for t in (dt.get("tags") or [])[:8])
+        plat_scene = str(dt.get("scene") or "")
         cards.append("""<section class="card" data-v="%s" data-silent="%d" data-lab="%d" data-cite="%s" data-brand="%s">
   <header><b>%s</b>%s<span class="t">%s</span>
     <span class="tag %s">%s</span>%s%s%s</header>
   <div class="cmp">
-    <div class="pane plat"><h4>平台原分析（旧）</h4><div class="sum">%s</div><ul>%s</ul></div>
+    <div class="pane plat"><h4>平台原分析（旧）</h4><div class="sum">%s</div><div class="wl">标签：%s｜场景：%s</div><ul>%s</ul></div>
     <div class="pane cur"><h4>现行策略（新）</h4><div class="kv">品牌 <b>%s</b>｜判定 <b>%s</b>｜facts %d｜轮线 %d</div><ul>%s</ul><div class="wl">%s</div></div>
   </div>
   <div class="human"><span class="tag %s">人工事实 %s</span><span class="tag %s">可引用性 %s</span><span class="tag na">处置 %s</span><span class="note">%s</span></div>
@@ -140,7 +142,7 @@ def main():
                  "<span class='tag warn'>沉默</span>" if silent else "",
                  ("<span class='tag warn'>读到品牌</span>" if brand not in ("unknown", "") else ""),
                  ("<span class='tag bad'>车标错</span>" if lab.get("brand_ok") == "错" else ""),
-                 esc(plat_sum_short), pf, esc(brand), esc("/".join(types) or "无"), len(facts), len(wl), cf, esc(cw),
+                 esc(plat_sum_short), esc(plat_tags or "-"), esc(plat_scene or "-"), pf, esc(brand), esc("/".join(types) or "无"), len(facts), len(wl), cf, esc(cw),
                  tag, esc(gh or "未标"), cite_cls, esc(cite_v or "-"), esc(disp or "-"), esc(str(lab.get("note") or "")[:60]),
                  imgs))
         meta.append((cid, verdict, silent, bool(lab), cite_v))

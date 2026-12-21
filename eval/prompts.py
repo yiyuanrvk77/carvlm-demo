@@ -183,6 +183,43 @@ def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignor
 def template_fingerprint() -> str:
     return hashlib.sha256((SYSTEM + USER).encode("utf-8")).hexdigest()[:16]
 
+DESCRIBE_SYSTEM = """你是交通视频的画面记录员，不做任何违规判定。
+只输出「看得见的现象」，供后续人工研判使用。严格输出 JSON。"""
+
+DESCRIBE_USER = """这是同一段视频的 {n} 帧（按时间顺序）。
+{frame_lines}
+{hint_block}
+请只描述画面，**不要判断是否违规**，输出 JSON：
+{{"scene": "室内停车场|露天停车场|道路|其他|unknown",
+  "facts": [{{"type": "other", "subject": "target", "frames": [1], "quote": "一句话现象描述"}}],
+  "background": [{{"frame": 1, "text": "其他车/环境的描述"}}]}}
+
+规则：
+1. facts 只写**目标车**（有疑似主体就用它，否则选最大最清晰的车），每条 1 帧即可，最多 8 条。
+2. 写什么：目标车的位置与朝向、周边车位是否被占用、地面标线类型（车位线/导向箭头/禁停线/斑马线/通道线）、
+   通道口/出入口/坡道位置、能读出的文字或编号、车标或可辨认的品牌标识（有就写，没有就 unknown）。
+3. 只写画面里能看见的；看不见就写 unknown，不得猜测。
+4. 禁止任何判断词：违规、不该、规范、责任、该处置、疑似……只写现象。
+5. 每条 quote ≤ 40 字，一条只写一个现象，禁止重复。
+"""
+
+
+def build_describe_messages(frames, subject_hint: str = "") -> list:
+    """第二遍：只描述画面现象（补信息量，不参与判定）。"""
+    frame_lines = "\n".join(
+        f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
+    )
+    text = DESCRIBE_USER.format(n=len(frames), frame_lines=frame_lines,
+                                hint_block=_hint_block(subject_hint))
+    content = [{"type": "text", "text": text}]
+    for _, _, data_url in frames:
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+    return [
+        {"role": "system", "content": DESCRIBE_SYSTEM},
+        {"role": "user", "content": content},
+    ]
+
+
 BRAND_SYSTEM = (
     "你是车标识别器。只看给定区域图，判断车辆品牌。"
     "读不到明确的商标、字样或专属标识就写 unknown，禁止根据车身形状、灯组轮廓猜测。"
