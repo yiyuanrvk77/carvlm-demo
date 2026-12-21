@@ -18,6 +18,8 @@ NEG = ("未超出", "没有超出", "未压线", "没有压线", "未占用", "�
        "未越线", "没有越线", "未跨", "没有跨")
 
 SLOT = ("两个车位", "两个停车位", "跨位", "双位", "占用两个", "占了两个", "两个相邻车位")
+# 模型写“跨越多条车位标线/横跨多条线”时句子里不一定出现“两个车位”，但语义就是跨位
+SLOT_SPAN = ("跨越多条", "横跨多条", "多条车位标线", "多个车位标线", "跨过多条")
 LINE = ("实线", "导流线", "车道线", "标线", "停止线", "黄线", "白线", "边线", "车位线")
 PASS = ("通道", "出入口", "消防通道", "堵住", "堵死", "堵塞")
 WALK = ("人行道", "盲道", "非机动车道", "黄线区", "黄色标线")
@@ -109,6 +111,8 @@ def _type_of(fact: dict, geometry: dict) -> str:
         return ""
     if any(k in q for k in SLOT):
         return "占两个车位"
+    if "车位" in q and any(k in q for k in SLOT_SPAN):
+        return "占两个车位"
     if t == "reverse" or "逆行" in q or ("逆向" in q):
         return "逆行"
     if "对向" in q and ("本车道" in q or "同向" in q or "迎面" in q):
@@ -153,7 +157,7 @@ def extract(answer: dict, strict_segments: bool = False) -> list:
             return []
         # 车轮压在车位分隔线上，若事实明确说占用两个车位，按“占两个车位”记
         if wl["type"] == "压线" and any(k in quotes for k in
-                ("两个车位", "两个相邻车位", "跨两个", "占用两个", "占据两个")):
+                tuple(SLOT) + SLOT_SPAN):
             wl["type"] = "占两个车位"
         # 占两个车位必须有 >=2 个车轮压线，或 >=2 帧证据；只有一轮一帧时降级复核
         if wl["type"] == "占两个车位":

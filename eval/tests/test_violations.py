@@ -13,6 +13,41 @@ def ans(facts, geom=None):
 
 
 class TestViolations(unittest.TestCase):
+    # ---- 跨位 vs 压线：20261221 修正 ----
+    def test_multi_divider_crossing_is_two_bays(self):
+        # all-116 原样：wheel_line 只写「车位分隔线 线上」，但事实说跨越多条车位标线
+        geom = {"slot_lines_visible": True, "wheels_visible": True,
+                "wheel_line": [{"wheel": "左后", "line": "车位分隔线", "side": "线上", "frame": 6},
+                               {"wheel": "左后", "line": "车位分隔线", "side": "线上", "frame": 7}]}
+        a = ans([{"type": "跨线斜停", "subject": "target", "frames": [5, 6],
+                  "quote": "白色SUV横向斜停，车身跨越多条白色车位标线。"}], geom)
+        self.assertEqual([x["type"] for x in V.extract(a)], ["占两个车位"])
+
+    def test_plain_wheel_on_space_line_stays_crossing_line(self):
+        # all-004 原样：只是轮子压在车位分隔线上，人工标的是「压线」，不能升级成占位
+        geom = {"slot_lines_visible": True, "wheels_visible": True,
+                "wheel_line": [{"wheel": "左前", "line": "车位分隔线", "side": "线上", "frame": 1},
+                               {"wheel": "右前", "line": "车位分隔线", "side": "线上", "frame": 2}]}
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                  "quote": "黑色理想SUV车身斜向停放，左前轮压在黄色车位分隔线上。"}], geom)
+        self.assertEqual([x["type"] for x in V.extract(a)], ["压线"])
+
+    def test_slanted_with_edge_line_stays_crossing_line(self):
+        # all-037 原样：斜停 + 超出车位边线 = 压线，不能因为「斜」就判占位
+        geom = {"slot_lines_visible": True,
+                "wheel_line": [{"wheel": "左后", "line": "车位边线", "side": "线上", "frame": 1}]}
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                  "quote": "黑色AITO SUV车身斜向停放，左侧车身超出车位白色边线。"}], geom)
+        self.assertEqual([x["type"] for x in V.extract(a)], ["压线"])
+
+    def test_lane_divider_crossing_not_treated_as_two_bays(self):
+        # 车道分隔线是两车道之间，不是两车位之间
+        geom = {"wheel_line": [{"wheel": "左前", "line": "车道分隔线", "side": "线上", "frame": 1},
+                               {"wheel": "左前", "line": "车道分隔线", "side": "线上", "frame": 2}]}
+        a = ans([{"type": "other", "subject": "target", "frames": [1, 2],
+                  "quote": "黑色车辆的左前轮压在车道白色分隔实线上。"}], geom)
+        self.assertNotIn("占两个车位", [x["type"] for x in V.extract(a)])
+
     def test_slot_crossing(self):
         a = ans([{"type": "parking", "subject": "target", "frames": [2, 3],
                  "quote": "车身跨压两个相邻车位的白色分隔线，占用两个车位"}])
