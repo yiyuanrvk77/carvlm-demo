@@ -291,5 +291,15 @@
    0
   ],
   "decision": "label"
+ },
+ "b3-010": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "压线",
+  "cite": "对",
+  "evidence": [],
+  "dispose": "不该处置",
+  "decision": "label"
  }
 }
