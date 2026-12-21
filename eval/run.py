@@ -27,6 +27,7 @@ sys.path.insert(0, HERE)
 import fetch as FETCH  # noqa: E402
 import frames as F  # noqa: E402
 import leakcheck as L  # noqa: E402
+import metrics as METRICS  # noqa: E402
 import prompts as P  # noqa: E402
 import hints as HINTS  # noqa: E402
 import gate as GATE  # noqa: E402
@@ -606,6 +607,12 @@ def main():
         for r in recs:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     write_report(recs, s, os.path.join(args.out, "report.md"), args)
+    # 常规指标：证据覆盖率 / 判定分布 / 成本，落 metrics.json 并追加到 report.md。
+    # 单独 try：指标模块出问题不能影响已经花过钱的跑批结果。
+    try:
+        METRICS.annotate_run(args.out, recs)
+    except Exception as e:
+        print("常规指标生成失败（结果已落盘，不影响）：%s" % e)
     print("跑通 %d/%d，总耗时 p50=%ss，tokens p50=%s，总 tokens=%s" % (
         s["ok"], s["n"], s["total_p50"], s["tok_p50"], s["tok_sum"]))
     return 0
