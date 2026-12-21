@@ -35,3 +35,5 @@ node_modules/
 # 交付页（体积大，本地保留）
 *-2026*.html
 
+# MaaS 任务详情缓存（派生数据，重拉即可）
+eval/maas-detail-cache.json
