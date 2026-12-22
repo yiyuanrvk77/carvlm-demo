@@ -191,7 +191,7 @@ a{color:#165dff}
 <tr><td>误报</td><td>当前 1 条（b5-22）；新增规则全部离线验证零新增误报，宁可漏判不放松口径</td></tr>
 <tr><td>可引用性</td><td>结构 100% 合规（带帧号、帧号在范围内），语义对率 23.5% 待提升</td></tr>
 </table>
-<p class="note" style="margin-top:18px">详细文档：<a href="策略流程图-现行-20261221.md">策略流程图</a> · 
+<p class="note" style="margin-top:18px">详细文档：<a href="策略流程图-现行-20261222.md">策略流程图 v2</a> · 
 <a href="解决方案-证据层-20261221.md">证据层解决方案</a> · <a href="验收指标-20261221.md">验收指标</a></p>
 </div></body></html>"""
 
