@@ -173,6 +173,9 @@ def _type_of(fact: dict, geometry: dict) -> str:
         return "停人行道或黄线区"
     if any(k in q for k in LINE) and any(v in q for v in ("压", "超出", "越过", "跨")):
         return "压线"
+    # 车身位于导流线区域内也算压线/占道（b3-035：实线变道后停在导流线里）
+    if "导流线" in q and any(v in q for v in ("位于", "进入", "占用", "停", "挤入")):
+        return "压线"
     if "跨" in q and any(k in q for k in LINE):
         return "压线"
     # 加塞/别车/强行并线：落“变道加塞”，不要落到堵通道（枚举里有这条，之前没有规则）

@@ -301,5 +301,36 @@
   "evidence": [],
   "dispose": "不该处置",
   "decision": "label"
+ },
+ "b3-018": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "变道加塞",
+  "cite": "错",
+  "evidence": [
+   0,
+   1
+  ],
+  "dispose": "该处置",
+  "decision": "label"
+ },
+ "b3-035": {
+  "brand_truth": "看不清",
+  "brand_ok": "对",
+  "act": "有",
+  "act_type": "变道加塞",
+  "cite": "部分",
+  "note": "急速实线变道加塞  导致后面的车急刹车",
+  "evidence": [
+   0
+  ],
+  "dispose": "该处置",
+  "decision": "label"
+ },
+ "b3-043": {
+  "evidence": [
+   0
+  ]
  }
 }
