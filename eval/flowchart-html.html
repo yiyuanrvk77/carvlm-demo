@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fc;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#1d2129}
+.page{width:1700px;padding:40px 48px 44px;background:#f7f9fc}
+h1{font-size:40px;margin:0 0 8px;font-weight:700;letter-spacing:.5px}
+.sub{font-size:19px;color:#4e5969;margin-bottom:26px}
+.sub b{color:#165dff}
+.grid{display:grid;grid-template-columns:1.42fr 1fr;gap:32px}
+.flow{display:flex;flex-direction:column;align-items:stretch}
+.card{background:#fff;border-radius:12px;border:1px solid #dfe5ee;border-left:7px solid #165dff;padding:12px 18px 12px 16px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card .num{flex:0 0 34px;height:34px;border-radius:50%;background:#165dff;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.card h3{margin:0 0 3px;font-size:21px;font-weight:700}
+.card p{margin:0;font-size:16.5px;color:#3a4452;line-height:1.55}
+.card.alt{border-left-color:#00a870}
+.card.alt .num{background:#00a870}
+.card.warn{border-left-color:#ff7d00}
+.card.warn .num{background:#ff7d00}
+.card.gray{border-left-color:#8f9bb3}
+.card.gray .num{background:#8f9bb3}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:14.5px;padding:2px 10px;border-radius:14px;background:#eef3ff;color:#165dff;border:1px solid #c5d6ff}
+.chip.g{background:#eafaf2;color:#00794e;border-color:#a8e6c8}
+.chip.o{background:#fff5e8;color:#a85a00;border-color:#ffd9a8}
+.arrow{display:flex;align-items:center;justify-content:center;height:28px;color:#8f9bb3;font-size:20px;line-height:1}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.side{display:flex;flex-direction:column;gap:18px}
+.panel{background:#fff;border:1px solid #dfe5ee;border-radius:12px;padding:16px 18px}
+.panel h2{margin:0 0 10px;font-size:20px}
+.kv{display:flex;justify-content:space-between;border-bottom:1px dashed #e5e9f0;padding:5px 0;font-size:15.5px}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:700}
+.kv .hi{color:#165dff}
+.panel ul{margin:0;padding-left:0;list-style:none}
+.panel li{font-size:15px;line-height:1.55;padding:4px 0;color:#3a4452;border-bottom:1px dashed #eef1f6}
+.panel li:last-child{border-bottom:0}
+.panel li b{color:#1d2129}
+.legend{font-size:13.5px;color:#86909c;margin-top:10px}
+</style></head><body><div class="page">
+<h1>carvlm 现行链路流程图</h1>
+<div class="sub">2026-12-22 · 目标 <b>分析准确度 + 违规事实召回率</b>，误报一条也不能涨 · 当前 <b>P 91.7% / R 57.9%</b>（26 条可算，1 条误报）</div>
+<div class="grid">
+  <div class="flow">
+    <div class="card"><div class="num">1</div><div><h3>内容进入</h3><p>182 条采集用例，剔除平台已下架 33 条 → 149 条活跃</p></div></div>
+    <div class="arrow">▼</div>
+    <div class="card"><div class="num">2</div><div><h3>取帧</h3><p>有本地视频 → 探测时长；没有 → 取平台帧（<6 帧且能拿到视频 → 下载原片）</p>
+      <div class="chips"><span class="chip g">even 均匀 6 帧 · 原生 1080 ⭐ 已验证</span><span class="chip">event 事件窗 8 帧 @768</span><span class="chip">mixed 事件 2 + 均匀 5</span><span class="chip o">时长 >90s → 两遍切片</span></div></div></div>
+    <div class="arrow">▼</div>
+    <div class="card gray"><div class="num">3</div><div><h3>硬门</h3><p>帧数 &lt; 2 → 不可判（0 token，不硬判）｜泄露审计：标题 / 标签不得进画面提示</p></div></div>
+    <div class="arrow">▼</div>
+    <div class="card"><div class="num">4</div><div><h3>视觉模型 · doubao-seed-2-1-lite</h3><p>只输出「看得见的事实 + 帧号」：facts / wheel_line / brand；不下结论</p></div></div>
+    <div class="arrow">▼</div>
+    <div class="card"><div class="num">5</div><div><h3>规则层（确定性）</h3>
+      <div class="chips"><span class="chip">① wheel_line 结构证据优先</span><span class="chip">② 事实→类型映射（8 类）</span><span class="chip">③ 三条闸门 + 他牌门</span></div>
+      <p style="margin-top:6px;font-size:14.5px;color:#86909c">闸门：堵通道要落点证据、单帧不判 ｜ 斑马线线上遇行驶描述不判压线 ｜ 路肩/绿化带需车轮压上 ｜ 他牌车不作违规主体</p></div></div>
+    <div class="arrow">▼</div>
+    <div class="branch">
+      <div class="card warn"><div class="num">6</div><div><h3>复核队列</h3><p>证据不足 → 挂起<br><b>挂起率 18.1%</b>（27/149）</p></div></div>
+      <div class="card alt"><div class="num">7</div><div><h3>输出</h3><p>证据充分 → 违规 + 证据帧 + 依据<br><b>自动处置率 81.9%</b>（122/149）</p></div></div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="card"><div class="num">8</div><div><h3>出指标 / 研判模式</h3><p>出指标 → 三跑多数票（25–27s）；实时链路 → 单跑 6.8s / 9.7k tokens<br>研判模式 → 第二遍「只描述不判定」，desc_facts <b>6.7 条/案</b>（100% 带帧，不参与判定）</p></div></div>
+  </div>
+  <div class="side">
+    <div class="panel"><h2>当前指标（2026-12-22）</h2>
+      <div class="kv"><span>判定精确率 P</span><b class="hi">91.7%</b></div>
+      <div class="kv"><span>违规事实召回率 R</span><b class="hi">57.9%</b></div>
+      <div class="kv"><span>误报</span><b>1 条</b></div>
+      <div class="kv"><span>挂起率 / 自动处置率</span><b>18.1% / 81.9%</b></div>
+      <div class="kv"><span>车标认对 / 合理弃权</span><b>74% / 88.9%</b></div>
+      <div class="kv"><span>行为召回 / 可引用性对率</span><b>81.8% / 21.6%</b></div>
+      <div class="kv"><span>信息量（研判模式）</span><b>6.7 条/案</b></div>
+      <div class="kv"><span>成本</span><b>9.7k tokens · 6.8s</b></div>
+    </div>
+    <div class="panel"><h2>评测与治理环（不进线上链路）</h2>
+      <ul>
+        <li><b>标注页</b>：车标 / 行为 / 可引用性 / 处置判断 → 标注总表（37/149）</li>
+        <li><b>金标修正</b>：以人工标注裁决为准（旧金标 37 条错 6 条）</li>
+        <li><b>回归集 v2</b>：开发池 161 / 测试池 33 → eval_split（回退退出码 2）</li>
+        <li><b>验收</b>：验收指标一页纸 / 149 条前后对比抽检页</li>
+      </ul>
+      <div class="legend">口径：误报不可涨；召回只能从证据质量要。任何新规则过 170 重放 + 开发池 + 测试池三段验证。</div>
+    </div>
+  </div>
+</div>
+</div></body></html>
