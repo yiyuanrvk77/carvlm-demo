@@ -1,0 +1,109 @@
+{
+ "results_ab15_vote_even": {
+  "n": 15,
+  "before_tp": 0,
+  "after_tp": 0,
+  "before_fp": 0,
+  "after_fp": 0,
+  "pos": 14,
+  "neg": 1,
+  "changed": [
+   {
+    "id": "b5-93",
+    "human": "有·堵通道",
+    "before": [],
+    "after": [
+     "占两个车位"
+    ]
+   }
+  ]
+ },
+ "results_ab15_vote_adaptive": {
+  "n": 15,
+  "before_tp": 3,
+  "after_tp": 3,
+  "before_fp": 1,
+  "after_fp": 0,
+  "pos": 14,
+  "neg": 1,
+  "changed": [
+   {
+    "id": "b5-22",
+    "human": "无",
+    "before": [
+     "堵通道"
+    ],
+    "after": []
+   }
+  ]
+ },
+ "results_fp_neg_even": {
+  "n": 11,
+  "before_tp": 0,
+  "after_tp": 0,
+  "before_fp": 0,
+  "after_fp": 0,
+  "pos": 0,
+  "neg": 11,
+  "changed": []
+ },
+ "results_fp_neg_adaptive": {
+  "n": 11,
+  "before_tp": 0,
+  "after_tp": 0,
+  "before_fp": 1,
+  "after_fp": 0,
+  "pos": 0,
+  "neg": 11,
+  "changed": [
+   {
+    "id": "b5-22",
+    "human": "无",
+    "before": [
+     "堵通道"
+    ],
+    "after": []
+   }
+  ]
+ },
+ "results_vote_even": {
+  "n": 6,
+  "before_tp": 0,
+  "after_tp": 0,
+  "before_fp": 0,
+  "after_fp": 0,
+  "pos": 6,
+  "neg": 0,
+  "changed": []
+ },
+ "results_vote_adaptive": {
+  "n": 6,
+  "before_tp": 0,
+  "after_tp": 0,
+  "before_fp": 0,
+  "after_fp": 0,
+  "pos": 6,
+  "neg": 0,
+  "changed": []
+ },
+ "results_ab15_even": {
+  "n": 15,
+  "before_tp": 0,
+  "after_tp": 0,
+  "before_fp": 0,
+  "after_fp": 0,
+  "pos": 14,
+  "neg": 1,
+  "changed": []
+ },
+ "results_ab15_adaptive": {
+  "n": 15,
+  "before_tp": 3,
+  "after_tp": 3,
+  "before_fp": 0,
+  "after_fp": 0,
+  "pos": 14,
+  "neg": 1,
+  "changed": []
+ }
+}

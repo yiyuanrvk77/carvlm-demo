@@ -54,6 +54,19 @@ PASS = ("通道", "出入口", "消防通道", "堵住", "堵死", "堵塞")
 NEAR = ("紧邻", "靠近", "贴近", "相邻", "旁边", "之间")
 OCCUPY = ("占用", "占据", "堵住", "堵死", "堵塞", "挡住", "通道内", "通道区域",
            "通行通道内", "通道上")
+# 堵通道要有“真的被阻断”的证据，不能只看“停在通道旁/通道内”（b5-22 误报）：
+#   1) 强阻断词：横跨/横挡/堵住/堵死/堵塞/挡住/无法通行/通行受阻/占满/截断
+#   2) 封闭或受限通道语境：地下车库/地库/停车楼/消防通道/单行道 —— 停在通道内即视为占用
+#   3) 露天停车场/地面停车场的「通行通道」不算堵通道（通道宽，靠边停放不构成阻断）
+BLOCK_STRONG = ("横跨", "横挡", "横向阻挡", "阻断", "堵住", "堵死", "堵塞", "挡住",
+                "无法通行", "不能通行", "无法通过", "通行受阻", "过不去", "占满",
+                "完全占满", "截断", "挡住去路", "阻碍通行")
+GARAGE_CTX = ("地下车库", "地库", "地下停车", "停车楼", "车库通道", "行车通道",
+              "单行道", "消防通道", "安全出口", "门洞", "道闸", "闸口")
+OPEN_LOT = ("露天停车场", "露天停车", "地面停车场", "停车场内", "路边停车场",
+            "露天车位", "室外停车场")
+DRIVING_PASS = ("行驶在", "驶过", "经过", "穿过", "通过通道", "正在行驶", "行车中",
+                "驶入通道", "沿通道行驶")
 # 拍摄车 = 记录仪所在车，不是被分析的主体；它的描述不能当违规事实
 EGO = ("拍摄车", "本车", "视频车", "行车记录仪所在车")
 WALK = ("人行道", "盲道", "非机动车道", "黄线区", "黄色标线")
@@ -144,6 +157,18 @@ def _from_wheel_line(geom: dict, strict: bool = False):
     return {"type": typ, "frames": frames,
             "quote": ("wheel_line: " + "; ".join(ev))[:80], "rule": "wheel_line"}
 
+
+def _block_evidence(q: str) -> bool:
+    """堵通道必须能证明“通行被阻断”，而不是“车停在通道附近”。"""
+    if any(k in q for k in DRIVING_PASS):
+        return False          # 正在通道里行驶，不是占用
+    if any(k in q for k in BLOCK_STRONG):
+        return True
+    if any(k in q for k in GARAGE_CTX):
+        return True           # 地库/消防/单行等受限通道，停在通道内即占用
+    if any(k in q for k in OPEN_LOT):
+        return False          # 露天停车场通道宽，靠边停不构成阻断
+    return False
 def _type_of(fact: dict, geometry: dict) -> str:
     q = str(fact.get("quote") or "")
     t = str(fact.get("type") or "")
@@ -163,18 +188,21 @@ def _type_of(fact: dict, geometry: dict) -> str:
     _park = ("停在", "停放在", "占用", "占据", "堵住", "堵死", "堵塞", "堵了")
     if (any(k in q for k in PASS) or any(k in q for k in PASS_ROAD)) \
             and any(v in q for v in _park) \
-            and not (any(k in q for k in NEAR) and not any(k in q for k in OCCUPY)):
+            and not (any(k in q for k in NEAR) and not any(k in q for k in OCCUPY)) \
+            and _block_evidence(q):
         return "堵通道"
     if any(v in q for v in ("斜向停放", "斜停", "横停")) and ("通行区域" in q or "通道" in q or "出入口" in q):
-        return "堵通道"
+        if _block_evidence(q) or any(k in q for k in ("出入口", "消防", "安全出口")):
+            return "堵通道"
     # 车身/车头“位于车库通道内”（不是开车通过）：地下车库行车通道被占（b5-218）
     # 只认车库/行车通道语境；铁路道口、站台等不算（all-186 曾在这里误报）
     if (any(k in q for k in ("车库通道", "行车通道", "通道内", "通道区域"))
             and any(k in q for k in ("车身", "车头", "车尾", "车轮", "轮"))
-            and not any(k in q for k in ("通过", "行驶", "驶过", "经过", "穿过", "道口", "铁轨", "铁路", "站台"))):
+            and not any(k in q for k in ("通过", "行驶", "驶过", "经过", "穿过", "道口", "铁轨", "铁路", "站台"))
+            and _block_evidence(q)):
         return "堵通道"
     # 车轮压在减速带/盲道，且车身紧邻通道口：按占用通道处理
-    if ("减速带" in q or "盲道" in q) and ("通道" in q or "出入口" in q):
+    if ("减速带" in q or "盲道" in q) and ("通道" in q or "出入口" in q) and _block_evidence(q):
         return "堵通道"
     if any(k in q for k in WALK):
         return "停人行道或黄线区"
