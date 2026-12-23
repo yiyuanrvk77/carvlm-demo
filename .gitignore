@@ -63,3 +63,9 @@ _mk_*.py
 _k_*.json
 _feishu_*detail.txt
 _feishu_*.txt
+
+# 解密后的 Cookie（仅本地）
+_cookies_plain.json
+_localstate.json
+_dec.ps1
+*.db
