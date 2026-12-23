@@ -63,23 +63,44 @@ def extract_coarse(path: str, workdir: str, max_sec: float = 95, fps: float = 1.
     return [(i, os.path.join(workdir, f)) for i, f in enumerate(files)]
 
 
-def pick_peaks(coarse: list, budget: int, min_gap_s: float = 1.2, seed=None) -> list:
-    """按帧间差异选运动峰值，再补均匀采样。返回时间点（秒）。"""
+def pick_peaks(coarse: list, budget: int, min_gap_s: float = 1.2, seed=None,
+                quality_weight: float = 0.35, coverage_slots: int = 0) -> list:
+    """按“帧间运动 + 清晰度”选关键帧，再用均匀采样补齐。
+
+    纯运动峰值会把糊帧/过场帧选进来；quality_weight=0 可退化成旧行为。
+    """
     if not coarse:
         return []
     from PIL import Image, ImageChops
-    prev, diffs = None, []
+    try:
+        import cv2
+        import numpy as np
+    except Exception:
+        cv2 = None
+    prev, raw = None, []
     for t, p in coarse:
         im = Image.open(p).convert("L").resize((48, 27))
+        motion = 0.0
         if prev is not None:
             d = ImageChops.difference(im, prev)
-            diffs.append((t, sum(d.getdata()) / (48 * 27)))
+            motion = sum(d.getdata()) / (48 * 27)
+        sharp = 0.0
+        if cv2 is not None:
+            try:
+                g = cv2.imread(p, cv2.IMREAD_GRAYSCALE)
+                if g is not None:
+                    sharp = float(cv2.Laplacian(g, cv2.CV_64F).var())
+            except Exception:
+                sharp = 0.0
+        raw.append((t, motion, sharp))
         prev = im
-
-    ranked = [t for t, _ in sorted(diffs, key=lambda x: -x[1])]
+    mm = max([x[1] for x in raw] or [0.0]) or 1.0
+    sm = max([x[2] for x in raw] or [0.0]) or 1.0
+    scored = [(t, (1.0 - quality_weight) * motion / mm + quality_weight * sharp / sm)
+              for t, motion, sharp in raw]
+    ranked = [t for t, _ in sorted(scored, key=lambda x: -x[1])]
 
     if seed is not None:
-        # 多帧投票用：从运动峰值的前 2 倍候选里随机挑，制造不同的帧子集
         import random
         rnd = random.Random(seed)
         pool = ranked[:max(budget * 2, budget)]
@@ -92,10 +113,11 @@ def pick_peaks(coarse: list, budget: int, min_gap_s: float = 1.2, seed=None) -> 
                 break
     else:
         chosen = []
+        limit = max(0, budget - int(coverage_slots or 0))
         for t in ranked:
             if all(abs(t - c) >= min_gap_s for c in chosen):
                 chosen.append(t)
-            if len(chosen) >= budget:
+            if len(chosen) >= limit:
                 break
 
     total = len(coarse)
@@ -105,6 +127,11 @@ def pick_peaks(coarse: list, budget: int, min_gap_s: float = 1.2, seed=None) -> 
             chosen.append(t)
         if len(chosen) >= budget:
             break
+    for t in ranked:
+        if len(chosen) >= budget:
+            break
+        if t not in chosen:
+            chosen.append(t)
 
     return sorted(chosen[:budget])
 

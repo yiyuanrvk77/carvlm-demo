@@ -1,0 +1,272 @@
+{
+ "b5-16": {
+  "even": [
+   "assets/ab15/even_b5-16_00.jpg",
+   "assets/ab15/even_b5-16_01.jpg",
+   "assets/ab15/even_b5-16_02.jpg",
+   "assets/ab15/even_b5-16_03.jpg",
+   "assets/ab15/even_b5-16_04.jpg",
+   "assets/ab15/even_b5-16_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-16_00.jpg",
+   "assets/ab15/adaptive_b5-16_01.jpg",
+   "assets/ab15/adaptive_b5-16_02.jpg",
+   "assets/ab15/adaptive_b5-16_03.jpg",
+   "assets/ab15/adaptive_b5-16_04.jpg",
+   "assets/ab15/adaptive_b5-16_05.jpg"
+  ]
+ },
+ "b5-19": {
+  "even": [
+   "assets/ab15/even_b5-19_00.jpg",
+   "assets/ab15/even_b5-19_01.jpg",
+   "assets/ab15/even_b5-19_02.jpg",
+   "assets/ab15/even_b5-19_03.jpg",
+   "assets/ab15/even_b5-19_04.jpg",
+   "assets/ab15/even_b5-19_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-19_00.jpg",
+   "assets/ab15/adaptive_b5-19_01.jpg",
+   "assets/ab15/adaptive_b5-19_02.jpg",
+   "assets/ab15/adaptive_b5-19_03.jpg",
+   "assets/ab15/adaptive_b5-19_04.jpg",
+   "assets/ab15/adaptive_b5-19_05.jpg"
+  ]
+ },
+ "b5-35": {
+  "even": [
+   "assets/ab15/even_b5-35_00.jpg",
+   "assets/ab15/even_b5-35_01.jpg",
+   "assets/ab15/even_b5-35_02.jpg",
+   "assets/ab15/even_b5-35_03.jpg",
+   "assets/ab15/even_b5-35_04.jpg",
+   "assets/ab15/even_b5-35_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-35_00.jpg",
+   "assets/ab15/adaptive_b5-35_01.jpg",
+   "assets/ab15/adaptive_b5-35_02.jpg",
+   "assets/ab15/adaptive_b5-35_03.jpg",
+   "assets/ab15/adaptive_b5-35_04.jpg",
+   "assets/ab15/adaptive_b5-35_05.jpg"
+  ]
+ },
+ "b5-38": {
+  "even": [
+   "assets/ab15/even_b5-38_00.jpg",
+   "assets/ab15/even_b5-38_01.jpg",
+   "assets/ab15/even_b5-38_02.jpg",
+   "assets/ab15/even_b5-38_03.jpg",
+   "assets/ab15/even_b5-38_04.jpg",
+   "assets/ab15/even_b5-38_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-38_00.jpg",
+   "assets/ab15/adaptive_b5-38_01.jpg",
+   "assets/ab15/adaptive_b5-38_02.jpg",
+   "assets/ab15/adaptive_b5-38_03.jpg",
+   "assets/ab15/adaptive_b5-38_04.jpg",
+   "assets/ab15/adaptive_b5-38_05.jpg"
+  ]
+ },
+ "b5-41": {
+  "even": [
+   "assets/ab15/even_b5-41_00.jpg",
+   "assets/ab15/even_b5-41_01.jpg",
+   "assets/ab15/even_b5-41_02.jpg",
+   "assets/ab15/even_b5-41_03.jpg",
+   "assets/ab15/even_b5-41_04.jpg",
+   "assets/ab15/even_b5-41_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-41_00.jpg",
+   "assets/ab15/adaptive_b5-41_01.jpg",
+   "assets/ab15/adaptive_b5-41_02.jpg",
+   "assets/ab15/adaptive_b5-41_03.jpg",
+   "assets/ab15/adaptive_b5-41_04.jpg",
+   "assets/ab15/adaptive_b5-41_05.jpg"
+  ]
+ },
+ "b5-47": {
+  "even": [
+   "assets/ab15/even_b5-47_00.jpg",
+   "assets/ab15/even_b5-47_01.jpg",
+   "assets/ab15/even_b5-47_02.jpg",
+   "assets/ab15/even_b5-47_03.jpg",
+   "assets/ab15/even_b5-47_04.jpg",
+   "assets/ab15/even_b5-47_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-47_00.jpg",
+   "assets/ab15/adaptive_b5-47_01.jpg",
+   "assets/ab15/adaptive_b5-47_02.jpg",
+   "assets/ab15/adaptive_b5-47_03.jpg",
+   "assets/ab15/adaptive_b5-47_04.jpg",
+   "assets/ab15/adaptive_b5-47_05.jpg"
+  ]
+ },
+ "b5-48": {
+  "even": [
+   "assets/ab15/even_b5-48_00.jpg",
+   "assets/ab15/even_b5-48_01.jpg",
+   "assets/ab15/even_b5-48_02.jpg",
+   "assets/ab15/even_b5-48_03.jpg",
+   "assets/ab15/even_b5-48_04.jpg",
+   "assets/ab15/even_b5-48_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-48_00.jpg",
+   "assets/ab15/adaptive_b5-48_01.jpg",
+   "assets/ab15/adaptive_b5-48_02.jpg",
+   "assets/ab15/adaptive_b5-48_03.jpg",
+   "assets/ab15/adaptive_b5-48_04.jpg",
+   "assets/ab15/adaptive_b5-48_05.jpg"
+  ]
+ },
+ "b5-49": {
+  "even": [
+   "assets/ab15/even_b5-49_00.jpg",
+   "assets/ab15/even_b5-49_01.jpg",
+   "assets/ab15/even_b5-49_02.jpg",
+   "assets/ab15/even_b5-49_03.jpg",
+   "assets/ab15/even_b5-49_04.jpg",
+   "assets/ab15/even_b5-49_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-49_00.jpg",
+   "assets/ab15/adaptive_b5-49_01.jpg",
+   "assets/ab15/adaptive_b5-49_02.jpg",
+   "assets/ab15/adaptive_b5-49_03.jpg",
+   "assets/ab15/adaptive_b5-49_04.jpg",
+   "assets/ab15/adaptive_b5-49_05.jpg"
+  ]
+ },
+ "b5-72": {
+  "even": [
+   "assets/ab15/even_b5-72_00.jpg",
+   "assets/ab15/even_b5-72_01.jpg",
+   "assets/ab15/even_b5-72_02.jpg",
+   "assets/ab15/even_b5-72_03.jpg",
+   "assets/ab15/even_b5-72_04.jpg",
+   "assets/ab15/even_b5-72_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-72_00.jpg",
+   "assets/ab15/adaptive_b5-72_01.jpg",
+   "assets/ab15/adaptive_b5-72_02.jpg",
+   "assets/ab15/adaptive_b5-72_03.jpg",
+   "assets/ab15/adaptive_b5-72_04.jpg",
+   "assets/ab15/adaptive_b5-72_05.jpg"
+  ]
+ },
+ "b5-6": {
+  "even": [
+   "assets/ab15/even_b5-6_00.jpg",
+   "assets/ab15/even_b5-6_01.jpg",
+   "assets/ab15/even_b5-6_02.jpg",
+   "assets/ab15/even_b5-6_03.jpg",
+   "assets/ab15/even_b5-6_04.jpg",
+   "assets/ab15/even_b5-6_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-6_00.jpg",
+   "assets/ab15/adaptive_b5-6_01.jpg",
+   "assets/ab15/adaptive_b5-6_02.jpg",
+   "assets/ab15/adaptive_b5-6_03.jpg",
+   "assets/ab15/adaptive_b5-6_04.jpg",
+   "assets/ab15/adaptive_b5-6_05.jpg"
+  ]
+ },
+ "b5-36": {
+  "even": [
+   "assets/ab15/even_b5-36_00.jpg",
+   "assets/ab15/even_b5-36_01.jpg",
+   "assets/ab15/even_b5-36_02.jpg",
+   "assets/ab15/even_b5-36_03.jpg",
+   "assets/ab15/even_b5-36_04.jpg",
+   "assets/ab15/even_b5-36_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-36_00.jpg",
+   "assets/ab15/adaptive_b5-36_01.jpg",
+   "assets/ab15/adaptive_b5-36_02.jpg",
+   "assets/ab15/adaptive_b5-36_03.jpg",
+   "assets/ab15/adaptive_b5-36_04.jpg",
+   "assets/ab15/adaptive_b5-36_05.jpg"
+  ]
+ },
+ "b5-93": {
+  "even": [
+   "assets/ab15/even_b5-93_00.jpg",
+   "assets/ab15/even_b5-93_01.jpg",
+   "assets/ab15/even_b5-93_02.jpg",
+   "assets/ab15/even_b5-93_03.jpg",
+   "assets/ab15/even_b5-93_04.jpg",
+   "assets/ab15/even_b5-93_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-93_00.jpg",
+   "assets/ab15/adaptive_b5-93_01.jpg",
+   "assets/ab15/adaptive_b5-93_02.jpg",
+   "assets/ab15/adaptive_b5-93_03.jpg",
+   "assets/ab15/adaptive_b5-93_04.jpg",
+   "assets/ab15/adaptive_b5-93_05.jpg"
+  ]
+ },
+ "b5-134": {
+  "even": [
+   "assets/ab15/even_b5-134_00.jpg",
+   "assets/ab15/even_b5-134_01.jpg",
+   "assets/ab15/even_b5-134_02.jpg",
+   "assets/ab15/even_b5-134_03.jpg",
+   "assets/ab15/even_b5-134_04.jpg",
+   "assets/ab15/even_b5-134_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-134_00.jpg",
+   "assets/ab15/adaptive_b5-134_01.jpg",
+   "assets/ab15/adaptive_b5-134_02.jpg",
+   "assets/ab15/adaptive_b5-134_03.jpg",
+   "assets/ab15/adaptive_b5-134_04.jpg",
+   "assets/ab15/adaptive_b5-134_05.jpg"
+  ]
+ },
+ "b5-218": {
+  "even": [
+   "assets/ab15/even_b5-218_00.jpg",
+   "assets/ab15/even_b5-218_01.jpg",
+   "assets/ab15/even_b5-218_02.jpg",
+   "assets/ab15/even_b5-218_03.jpg",
+   "assets/ab15/even_b5-218_04.jpg",
+   "assets/ab15/even_b5-218_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-218_00.jpg",
+   "assets/ab15/adaptive_b5-218_01.jpg",
+   "assets/ab15/adaptive_b5-218_02.jpg",
+   "assets/ab15/adaptive_b5-218_03.jpg",
+   "assets/ab15/adaptive_b5-218_04.jpg",
+   "assets/ab15/adaptive_b5-218_05.jpg"
+  ]
+ },
+ "b5-22": {
+  "even": [
+   "assets/ab15/even_b5-22_00.jpg",
+   "assets/ab15/even_b5-22_01.jpg",
+   "assets/ab15/even_b5-22_02.jpg",
+   "assets/ab15/even_b5-22_03.jpg",
+   "assets/ab15/even_b5-22_04.jpg",
+   "assets/ab15/even_b5-22_05.jpg"
+  ],
+  "adaptive": [
+   "assets/ab15/adaptive_b5-22_00.jpg",
+   "assets/ab15/adaptive_b5-22_01.jpg",
+   "assets/ab15/adaptive_b5-22_02.jpg",
+   "assets/ab15/adaptive_b5-22_03.jpg",
+   "assets/ab15/adaptive_b5-22_04.jpg",
+   "assets/ab15/adaptive_b5-22_05.jpg"
+  ]
+ }
+}

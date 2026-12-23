@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "carvlm 信息要素标注 v2",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": [
+      "schema_version",
+      "path",
+      "human_summary",
+      "system_decision",
+      "vote_pattern",
+      "run_brands",
+      "run_types",
+      "system_types",
+      "type_match",
+      "human_brand_status",
+      "exclude_from_recall",
+      "leak_attribution",
+      "what_happened",
+      "brands_models",
+      "location",
+      "disposition",
+      "hallucinations",
+      "scenario_tags",
+      "difficulty_tags",
+      "modality_flags",
+      "unclear",
+      "unclear_reason",
+      "second_review_status",
+      "annotator_id",
+      "revealed"
+    ],
+    "properties": {
+      "schema_version": {
+        "const": 2
+      },
+      "path": {
+        "enum": [
+          "video_multimodal",
+          "single_image_summary",
+          "reuse_summary"
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "human_summary": {
+        "type": "string"
+      },
+      "system_decision": {
+        "type": "string"
+      },
+      "vote_pattern": {
+        "type": "string"
+      },
+      "run_brands": {
+        "type": "string"
+      },
+      "run_types": {
+        "type": "string"
+      },
+      "system_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "type_match": {
+        "enum": [
+          "一致",
+          "不一致",
+          "—"
+        ]
+      },
+      "human_brand_status": {
+        "enum": [
+          "confirmed_target",
+          "confirmed_other",
+          "unidentifiable",
+          "待人工确认"
+        ]
+      },
+      "manual_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "exclude_from_recall": {
+        "type": "boolean"
+      },
+      "leak_attribution": {
+        "enum": [
+          "—",
+          "品牌未识别",
+          "品牌对了但类型不符",
+          "摘要没提到违规事实",
+          "三跑多数票吃掉",
+          "人工也认不出"
+        ]
+      },
+      "hallucination_note": {
+        "type": "string"
+      },
+      "reviewed": {
+        "type": "boolean"
+      },
+      "hallucinations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ]
+        }
+      },
+      "what_happened": {
+        "$ref": "#/$defs/items"
+      },
+      "brands_models": {
+        "$ref": "#/$defs/items"
+      },
+      "location": {
+        "$ref": "#/$defs/items"
+      },
+      "disposition": {
+        "$ref": "#/$defs/items"
+      },
+      "scenario_tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "difficulty_tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "modality_flags": {
+        "type": "object",
+        "required": [
+          "visual",
+          "ocr",
+          "asr",
+          "bgm",
+          "title_metadata"
+        ],
+        "properties": {
+          "visual": {
+            "type": "boolean"
+          },
+          "ocr": {
+            "type": "boolean"
+          },
+          "asr": {
+            "type": "boolean"
+          },
+          "bgm": {
+            "type": "boolean"
+          },
+          "title_metadata": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "unclear": {
+        "type": "boolean"
+      },
+      "unclear_reason": {
+        "type": "string"
+      },
+      "second_review_status": {
+        "enum": [
+          "not_required",
+          "pending",
+          "done"
+        ]
+      },
+      "annotator_id": {
+        "type": "string"
+      },
+      "revealed": {
+        "type": "boolean"
+      }
+    }
+  },
+  "$defs": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "entity",
+          "status",
+          "hallucination"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "entity": {
+            "enum": [
+              "主体车",
+              "他车",
+              "门店/产品",
+              "环境/其他"
+            ]
+          },
+          "status": {
+            "enum": [
+              "covered",
+              "partial",
+              "missing",
+              "wrong"
+            ]
+          },
+          "hallucination": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "carvlm 证据召回与实体事件标注 v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "source",
+          "platform",
+          "duration_s",
+          "events",
+          "summary_claims"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "duration_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "modality_presence": {
+            "type": "object",
+            "properties": {
+              "visual": {
+                "type": "boolean"
+              },
+              "ocr": {
+                "type": "boolean"
+              },
+              "asr": {
+                "type": "boolean"
+              },
+              "bgm": {
+                "type": "boolean"
+              },
+              "title_metadata": {
+                "type": "boolean"
+              }
+            }
+          },
+          "difficulty_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "event_id",
+                "subject",
+                "action",
+                "time",
+                "evidence",
+                "target_brand",
+                "gold_violation"
+              ],
+              "properties": {
+                "event_id": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "object",
+                  "required": [
+                    "track_id",
+                    "entity_type",
+                    "brand",
+                    "brand_status"
+                  ],
+                  "properties": {
+                    "track_id": {
+                      "type": "string"
+                    },
+                    "entity_type": {
+                      "enum": [
+                        "目标车",
+                        "他车",
+                        "人物",
+                        "门店",
+                        "车品/产品",
+                        "环境/其他"
+                      ]
+                    },
+                    "brand": {
+                      "type": "string"
+                    },
+                    "brand_status": {
+                      "enum": [
+                        "confirmed_target",
+                        "confirmed_other",
+                        "unidentifiable",
+                        "not_applicable"
+                      ]
+                    },
+                    "bbox_frames": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "action": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "text"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "time": {
+                  "type": "object",
+                  "required": [
+                    "start_s",
+                    "end_s",
+                    "frames"
+                  ],
+                  "properties": {
+                    "start_s": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "end_s": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "frames": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "source",
+                      "text"
+                    ],
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "visual",
+                          "ocr",
+                          "asr",
+                          "bgm",
+                          "title_metadata",
+                          "platform_metadata"
+                        ]
+                      },
+                      "frame": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "time_s": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "provider": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "enum": [
+                          "pending",
+                          "confirmed",
+                          "rejected"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "target_brand": {
+                  "type": "boolean"
+                },
+                "gold_violation": {
+                  "type": "boolean"
+                },
+                "confidence": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "summary_claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "claim_id",
+                "text",
+                "status"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "event_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "status": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported",
+                    "contradicted",
+                    "not_verifiable"
+                  ]
+                },
+                "hallucination": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

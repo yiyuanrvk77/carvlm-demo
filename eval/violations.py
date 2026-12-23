@@ -13,6 +13,11 @@
 """
 from __future__ import annotations
 
+import os
+
+# 业务判定层的目标品牌。分析层全品牌通用；只有“下违规结论”这一步按客户配置。
+TARGET_BRAND = os.environ.get("CARVLM_TARGET_BRAND", "理想").strip() or "理想"
+
 NEG = ("未超出", "没有超出", "未压线", "没有压线", "未占用", "没有占用",
        "未见", "未发现", "不存在", "无违规", "没有违规", "正常停放", "停放规范",
        "未越线", "没有越线", "未跨", "没有跨")
@@ -36,8 +41,10 @@ SHOULDER_NEAR = ("紧邻", "旁边", "附近", "旁", "之间", "旁侧")
 PASS_ROAD = ("通行路面", "通行空间", "机动车通行", "行车道")
 # 他牌车：本项目主体是理想；画面里顺带出现的他牌车即使描述里带违规动作，也不算违规事实。
 # 卢章抽样反例：同一画面里理想跨位是真的，右侧捷途"跨位"其实停放规范 → 按他牌过滤掉，禁止误报。
-OTHER_BRAND = ("捷途", "JETOUR", "问界", "小米", "蔚来", "特斯拉", "比亚迪", "宝马", "奔驰",
-               "奥迪", "大众", "丰田", "本田", "吉利", "极氪", "小鹏", "领克", "哈弗", "长安")
+OTHER_BRAND = ("理想", "捷途", "JETOUR", "问界", "小米", "蔚来", "特斯拉", "比亚迪", "宝马", "奔驰",
+               "奥迪", "大众", "丰田", "本田", "吉利", "极氪", "小鹏", "领克", "哈弗", "长安",
+               "奇瑞", "荣威", "名爵", "零跑", "岚图", "阿维塔", "智界", "五菱", "传祺", "埃安",
+               "红旗", "别克", "福特", "日产", "沃尔沃", "凯迪拉克", "雷克萨斯", "保时捷")
 # 变道语境：车轮压车道实线/车道线时，用来区分「变道压线」和「随便压线」
 LANE_MOVE = ("相邻车道", "左侧车道", "右侧车道", "车道分隔线", "车道实线", "切入", "驶入",
              "变道", "并线", "加塞", "跨越车道")
@@ -195,17 +202,18 @@ def _type_of(fact: dict, geometry: dict) -> str:
     return ""
 
 
-def _other_brand_only(q: str, brand: str = "") -> bool:
-    """主体是理想、但事实描述的是画面里另一辆他牌车 → 不算违规（禁止误报）。
+def _other_brand_only(q: str, brand: str = "", target_brand: str | None = None) -> bool:
+    """主体是目标品牌、但事实描述的是画面里另一辆他牌车 → 不算违规（禁止误报）。
 
     注意：如果主体本身就被认成他牌（主体识别错），保留事实——那是识别问题，不是误报。
-    卢章抽样反例（地库 13 号区）：理想跨位是真的，右侧捷途"跨位"是假的。
+    卢章抽样反例（地库 13 号区）：目标车跨位是真的，右侧捷途“跨位”是假的。
     """
-    if "理想" in q:
+    _target = str(target_brand or TARGET_BRAND).strip()
+    if _target and _target in q:
         return False
     if not any(b in q for b in OTHER_BRAND):
         return False
-    return str(brand or "").strip() in ("", "理想", "unknown")
+    return str(brand or "").strip() in ("", _target, "unknown")
 
 
 def _is_crosswalk(v: dict) -> bool:
@@ -241,7 +249,7 @@ def _shoulder_violation(answer: dict):
     return None
 
 
-def extract(answer: dict, strict_segments: bool = False) -> list:
+def extract(answer: dict, strict_segments: bool = False, target_brand: str | None = None) -> list:
     """返回 [{type, frames, quote, rule}]，按类型去重，保留证据帧最多的一条。
 
     在原始抽取外面套一层「事实→类型」对齐闸门（20261221 实测后加的）：
@@ -250,7 +258,17 @@ def extract(answer: dict, strict_segments: bool = False) -> list:
       3. 路肩/路缘/绿化带：轮/车身真的压上/进入 → 记“停人行道或黄线区”。
     这三条在 34 条真实内容上把 FP 从 2 压到 0、TP 从 2 提到 3；170 条金标重放零回归。
     """
-    base = _extract_raw(answer, strict_segments)
+    # 品牌门（2026-12-22 口径）：主体必须等于当前 target_brand；
+    # 分析层全品牌通用，只有“下违规结论”按客户配置。
+    _subject = answer.get("subject") or {}
+    _target = str(target_brand or TARGET_BRAND).strip()
+    _brand = str(_subject.get("brand") or "").strip()
+    _brand_evidence = str(_subject.get("brand_evidence") or "").strip().lower()
+    # 判定侧还必须同跑给出非 unknown 的可视品牌证据。
+    if _brand != _target or not _brand_evidence or _brand_evidence in ("unknown", "none", "n/a", "null", "无"):
+        return []
+
+    base = _extract_raw(answer, strict_segments, _target)
     if not base:
         extra = _shoulder_violation(answer)
         return [extra] if extra else []
@@ -273,7 +291,7 @@ def extract(answer: dict, strict_segments: bool = False) -> list:
     return out
 
 
-def _extract_raw(answer: dict, strict_segments: bool = False) -> list:
+def _extract_raw(answer: dict, strict_segments: bool = False, target_brand: str | None = None) -> list:
     """原始抽取（未过闸门）。"""
     if not isinstance(answer, dict):
         return []
@@ -322,7 +340,7 @@ def _extract_raw(answer: dict, strict_segments: bool = False) -> list:
         _q = str(f.get("quote") or "")
         if _ego_actor(_q):
             continue
-        if _other_brand_only(_q, _brand):
+        if _other_brand_only(_q, _brand, target_brand):
             continue
         fr = f.get("frames")
         typ = _type_of(f, geometry)
@@ -364,8 +382,8 @@ def _extract_raw(answer: dict, strict_segments: bool = False) -> list:
     return list(best.values())
 
 
-def types(answer: dict, strict_segments: bool = False) -> list:
-    return [v["type"] for v in extract(answer, strict_segments)]
+def types(answer: dict, strict_segments: bool = False, target_brand: str | None = None) -> list:
+    return [v["type"] for v in extract(answer, strict_segments, target_brand)]
 def _ego_actor(q: str) -> bool:
     """这句事实是不是在说“拍摄车自己”（主体错位，不能判）。"""
     for k in EGO:

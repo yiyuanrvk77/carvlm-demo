@@ -1,0 +1,2392 @@
+{
+ "summary": {
+  "total": 149,
+  "errors": 0,
+  "unit_type": {
+   "video": 82,
+   "article": 3,
+   "mixed": 64
+  },
+  "post_status": {
+   "active": 149
+  },
+  "frame_count_bucket": {
+   "0": 3,
+   ">16": 31,
+   "2-16": 115
+  },
+  "frame_unique": {
+   ">4": 104,
+   "2-4": 45
+  },
+  "all_frames_same": 3,
+  "dup_groups": 1,
+  "dup_cases": 2,
+  "news_uuid_dup_groups": 0,
+  "news_uuid_dup_cases": 0
+ },
+ "rows": [
+  {
+   "id": "b5-18",
+   "task_id": "6a171099-bd3a-480d-a47e-e9fe906544cc",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "f47e9215-3681-4eb0-b15c-172f196ab458",
+   "media_hashes": [
+    "59df64f4981d1d6c84a020b020b342ddbce81249a8433f2b4c3105386e5e2a99",
+    "afdeb05c6036a034a2073c13a5847d3df02f74fe0851a28dd0676edfeb36d9c8"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-16",
+   "task_id": "cb3c9ab9-fa29-452a-a1f1-3402106f9046",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "a086de99-40aa-44db-869f-6b7420d340e6",
+   "media_hashes": [
+    "03e0b8d4e536aaee32e86372b07d76b0e9c24f710fdac2eabb27176f46f9a23e",
+    "39c0d7af6511f835311a55bf4c942c83fb23e718e999af54fb55d301ba98b112"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-22",
+   "task_id": "0f585651-cea8-4201-b0e6-694215b23153",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "58849f7d-3e33-44fc-b83e-a0f3cdf4c57d",
+   "media_hashes": [
+    "e69db0b135fb1262adde6562625d635ba1e95f4e239bf31fac3ef0ae777e1b14",
+    "f567f9ed64898a9a9c1d125bb416833c120c97cb246f6187670fa8c6fd977068"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-39",
+   "task_id": "5d37ca8f-600b-42d1-af6c-bdc82220c06b",
+   "unit_type": "video",
+   "frame_count": 13,
+   "frame_unique": 13,
+   "all_frames_same": false,
+   "news_uuid": "b9bed31c-b64f-4fb2-a5e3-fa46984649ba",
+   "media_hashes": [
+    "d6ee2252ba73492b64386732f12e3a82a463d02f5225d2666afe477d7401577f",
+    "f952b44e17e4d442fc397e6ea9f3558b424cf74a6a1eccbb871e94b135834764"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-19",
+   "task_id": "e82546ff-620b-4e51-9544-b407b9885311",
+   "unit_type": "video",
+   "frame_count": 10,
+   "frame_unique": 10,
+   "all_frames_same": false,
+   "news_uuid": "64c1540f-03ba-42a8-9935-5a4bdf47dd86",
+   "media_hashes": [
+    "4d1ebd92bbd522a764776234cc7074eda230f20df26ff0e8163cff277182cf48",
+    "804df08aa588201d7ccb72fe0a31f760288c059d5b7097644d85e72dd0890a7a"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-40",
+   "task_id": "2a241464-a706-45aa-9281-7a4dccf21950",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "87395fe7-612c-4362-ae22-2ddcae3db7dd",
+   "media_hashes": [
+    "10a09df46cb4c1826a840c3837c496c2aae71b692b74127010adf63e4b6c6ff7",
+    "16091f03d42035339099b39b61ee3ea7046685108ca155bc6cb94bc62b6b6548"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-38",
+   "task_id": "628b162e-b1b8-4da0-9133-ae61a508e499",
+   "unit_type": "video",
+   "frame_count": 15,
+   "frame_unique": 15,
+   "all_frames_same": false,
+   "news_uuid": "343ce0df-4627-477a-89d2-448d8215580a",
+   "media_hashes": [
+    "183f4c0171a5ce018e7e121b935849c27f7ad97e58b245a117272b940cb2e353",
+    "ee7855b9710a65f46922cd3e562b7a9c42dccee6228c0e4fbff4856c9a2bc72b"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-35",
+   "task_id": "bbbbef09-1a8f-4ca6-a96a-888d7ca51072",
+   "unit_type": "video",
+   "frame_count": 9,
+   "frame_unique": 9,
+   "all_frames_same": false,
+   "news_uuid": "fb5dde6d-ee81-4b7b-b73c-cde1ce202f05",
+   "media_hashes": [
+    "1986f3268d0126d125b7c9ebf32045698972386dcf8c4306b1d4c48550579dc9",
+    "37d3ae35a558283907bdc5bd7b82e6a50ff3c916cf618de787efc4ca6675cc2e"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-30",
+   "task_id": "260575b2-286c-463d-97f8-3da3dcfdcd1f",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "3e0fd2df-abf6-4aa8-b480-ff18fd75aba9",
+   "media_hashes": [
+    "02b92a75365df14a6055e4fce214c0f3d4ac29d5b149910c0300a23650960d12",
+    "0f7cbb1354cadd080f296aaf52f498be6c0503d6b429d9c93709dbe3ec04ce4e"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-34",
+   "task_id": "edd76a0d-5dc4-4524-9231-407220a5c9aa",
+   "unit_type": "video",
+   "frame_count": 13,
+   "frame_unique": 13,
+   "all_frames_same": false,
+   "news_uuid": "89d2e3e2-82e6-42e4-a76e-f628400bfdc7",
+   "media_hashes": [
+    "85bdc616023d4f5f85888816b6d932bd611666a49cb0ae3af8c60a8294b2e1ab",
+    "faddd00708fdbaf8d7d1583fd6c690fb3a24b4d23842512c9362fd346f1cf86b"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-21",
+   "task_id": "b882a42e-3804-4b9c-bf4b-0fa8b19c4378",
+   "unit_type": "video",
+   "frame_count": 15,
+   "frame_unique": 15,
+   "all_frames_same": false,
+   "news_uuid": "c5517e32-fad4-4b06-ae1f-cfa7f270cd57",
+   "media_hashes": [
+    "c2a3e0e0eb2f81e2c6b388a4b3cb82f2393b88cfb9a6fa06d82170717bc43336",
+    "c9589e183fe38919de609837ee5b311a838009d33ac5141f25d421fe57a81aa7"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-53",
+   "task_id": "eca581da-ae95-48fd-b0bb-6084b4d4d49c",
+   "unit_type": "video",
+   "frame_count": 10,
+   "frame_unique": 10,
+   "all_frames_same": false,
+   "news_uuid": "3e40fae8-84f8-46a0-a6ec-d33d8cdc5257",
+   "media_hashes": [
+    "2fbac506dafd414217eede32204c5434e893019bc871993e8adb274b28e98542",
+    "ffefd19c77e4d9324e67f2a1c15f28859ab455a00f9d043c92e4c9d848bd3da5"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-47",
+   "task_id": "b3daac9c-eea3-48fd-b6ed-a2349b292c84",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "89d8421a-63fe-4db4-993d-0a97dd0d3047",
+   "media_hashes": [
+    "3508fa93e550b1a519507dc95e2c62c6ef882938580696d596ee20e6d0526ec8",
+    "86c5e69ac76a3073233a1f0d9d41ded812b57868ca28ce9d531e4cc086cae8be"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-46",
+   "task_id": "df727309-4c37-403f-b15e-5acc726e09e1",
+   "unit_type": "video",
+   "frame_count": 4,
+   "frame_unique": 4,
+   "all_frames_same": false,
+   "news_uuid": "f3fb0dad-8e41-4083-a4c1-3ad6cf37b17e",
+   "media_hashes": [
+    "934ea2c719a6ccdf48480f09d73d6bc9f2228c0f4f62a84f9918c52de1c7e6c9",
+    "d1362d1c352e751cdb7bac51c87b4f74b378cd02ae18d88cd40736e247c2b2fc"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-48",
+   "task_id": "83e7643a-8758-47f0-80ac-3f588016abf6",
+   "unit_type": "video",
+   "frame_count": 13,
+   "frame_unique": 13,
+   "all_frames_same": false,
+   "news_uuid": "42847a82-fdd5-4dce-b40c-2115d51ad7d6",
+   "media_hashes": [
+    "8af67886730fec3f7e9187edf7c32e68fe7d494c9d07e3060d5ee4cd69c61733",
+    "c3225d47df2b4c3e5952662c60c2438de7723e68958ec0a9b49880d23734b561"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-72",
+   "task_id": "12ee6f76-6f82-4c15-9717-c2a7c9ad6712",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "a93ec831-fbfd-4743-8eb8-f14d7e43bdad",
+   "media_hashes": [
+    "8b1ca58947bd1fd9274bc06dc58831fa8f4fdf55a6a5c18bc5144ce2eb8f6a7f",
+    "bba4c31d4254fbcd7488762d8766b4a54688ed1eb9511c13515883edddc9624b"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-55",
+   "task_id": "20f1df52-4921-46ed-8dde-a6ebc988b493",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "8ab1815f-489b-41d5-a784-4e9f68e82d1f",
+   "media_hashes": [
+    "790dccc26015097d1d3f505ed5dccb69ec12225d34961d3a31c06df6783d043a",
+    "c9d86135ea941e7314c409b6e15e50028327c1032916a3dd8cc70e377a676366"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-41",
+   "task_id": "e87a1791-e33f-4960-ae0f-666684f81c66",
+   "unit_type": "video",
+   "frame_count": 25,
+   "frame_unique": 25,
+   "all_frames_same": false,
+   "news_uuid": "a2ed46d3-e27d-4237-9293-ff8a9e1fefd9",
+   "media_hashes": [
+    "748de3b005467dcdaea9c658df0a50ba6fc15f77594f6b14be6ebae22594eb86",
+    "97d627ec0b3fb4aaa301ef1937c4cf3699a3a8da40ce87cb7af60d17f6f04fcf",
+    "f9734c3f98d696ff5c44eeb813b7d66639946d5b110e9c57651bb8ebedb7f32c"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-54",
+   "task_id": "69269470-bf71-4476-b471-ab3e8c2bd530",
+   "unit_type": "video",
+   "frame_count": 15,
+   "frame_unique": 15,
+   "all_frames_same": false,
+   "news_uuid": "f3834e53-bfae-48c9-a6a2-e489946111d8",
+   "media_hashes": [
+    "096daec7b9b6d00efdc98f107ba53ec803491bed49d3ecca13f96c240ebd5310",
+    "f3678675c3722d9bac26e7b9783ddbdda48b92c487c6cb7e03dfb8d8ef8b281b"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-45",
+   "task_id": "d2c7f3be-b181-4625-b753-199e2d42ae5b",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "adfa59e7-9457-4913-8f1f-19d3cec1b034",
+   "media_hashes": [
+    "af832ca33f38ff4046f69e1124f83b9c8b2031f7262cfa189471cd805df668f8",
+    "c62a16a6b63018ddf09827d01f27538990c98e2bb5c3fbb0f857aeca393f183b"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-49",
+   "task_id": "32b42eae-9cc1-4849-ad89-50ad12f2ccd5",
+   "unit_type": "video",
+   "frame_count": 12,
+   "frame_unique": 12,
+   "all_frames_same": false,
+   "news_uuid": "67b1417d-32ee-4847-8823-9bf5643b9abf",
+   "media_hashes": [
+    "5f563a4635aac2cda336c66dd5f2fd38bc32de2339f6bbfee39d922bbb6c449e",
+    "9606bcad0e8e194427adc80e0d7c2e793625b310d54e770d4c9ea6c0d2560069"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-91",
+   "task_id": "a917e02f-f927-4f87-aba4-61f0d6d46de1",
+   "unit_type": "article",
+   "frame_count": 0,
+   "frame_unique": 0,
+   "all_frames_same": true,
+   "news_uuid": "00103886-75ca-4245-be0a-d26bf69b4af5",
+   "media_hashes": [
+    "41b48c5ea08ee76dec7b331145db5f9020dab8d68d955091eb67ac8e7050a1ff"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-36",
+   "task_id": "43fce3b8-d461-4fa7-9f5e-1f2940e9cad0",
+   "unit_type": "video",
+   "frame_count": 15,
+   "frame_unique": 15,
+   "all_frames_same": false,
+   "news_uuid": "20ba3cfb-84a1-4a98-9384-be8a897c6d18",
+   "media_hashes": [
+    "80c0d8b685ffef936af40cb5a22c64b50fa7a42e4fe7b9ee5c3341af0a1504e2",
+    "bc0ecbcf9b6cd69b0fd8b50fffc6c33e0eb10abb588d7158c5ea173d29663db1"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-165",
+   "task_id": "8d60518c-02e2-4048-8e99-a7d175a0f972",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "519462e0-c268-470c-be3f-166ae39319ae",
+   "media_hashes": [
+    "94b421863e56cae6ed59e4524401756f73b55368d22574fedc863ded6fdffd3e",
+    "f8c6becb7880f3eef5456a29b152a8cb0cc3a08dc5841ee612af6ae3c6ce51f8"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-172",
+   "task_id": "883f38a7-4ad6-47eb-9ba0-656c79521825",
+   "unit_type": "video",
+   "frame_count": 24,
+   "frame_unique": 24,
+   "all_frames_same": false,
+   "news_uuid": "be46fcd4-29c1-49bc-877e-75c49b4e32c6",
+   "media_hashes": [
+    "1207103616fa4dbe4cfe249402ba1af141afb9bcf38fb10b26b786e6a8f3485c",
+    "7a8cce1f514e71d62e86f8431f00ee1826be7ee28b85bc597f856fa70b5405a5"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-6",
+   "task_id": "e85138b4-8d6b-49e0-8399-b4af16ddcab7",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "9b97726a-b0bc-4fa5-8277-b29fb09f2cca",
+   "media_hashes": [
+    "4a93d7d8d3a9a831a00096d48a5ac83af94a3cd0d772f935ba2e4c0edd5cf5fc",
+    "fe8bfd4347d254b7455cadc965f95bab0c959c637517b23ce7db3cc1628a7b7b"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-226",
+   "task_id": "12daa444-c3fc-457f-ba27-95a2d3cab6e7",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "06c6cf36-22ef-43d3-9d89-104670fa7fec",
+   "media_hashes": [
+    "586e1120b82e5d33b8968c5b94ac2f76da2620ad413c4602827cd4b5f69c6444",
+    "84d32a040d930236436509f93a28624b28f5b5c35a86bb912c36a37a62869d4b"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-93",
+   "task_id": "622d817f-71b5-4af5-b82d-5c0e1a1c77de",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "f708b198-121c-4613-bea1-038e4daa95f2",
+   "media_hashes": [
+    "2cc56549ae70031eefe4dcb552cb31b544079c9f57eb6984cb74be016efbd88b",
+    "acaf110ffdea49441f41998e6bf24de35f33acc4ae4311d0c34ffdc58fcbe5d0"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-161",
+   "task_id": "fcbb261c-18ca-4535-ac43-5b64afa0cd6f",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "1c7d01cf-c795-447d-9184-67734ecf9bb5",
+   "media_hashes": [
+    "32a4da3bd74cf34f6ebb4f26b871c278048f1ff584a1d56aa6d917221eb2724e",
+    "e2790e240c397d128f7c4af4886d1a8828ff32e72333a59a645491d12fc38fe6"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-134",
+   "task_id": "c7b1ef02-ada7-4c3e-84d4-4a88fcb4a427",
+   "unit_type": "video",
+   "frame_count": 25,
+   "frame_unique": 25,
+   "all_frames_same": false,
+   "news_uuid": "598807d4-3b0d-45f1-8030-682a99c9dd03",
+   "media_hashes": [
+    "2a979bf8e9b46456a154c082d026dec31c42458eb0eddae93422082dcc727c7f",
+    "88011c0a16b36e9fa74ceb302a2a474f6da2ef5254894b9fa6f8dad48b93129a"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-218",
+   "task_id": "290c077b-190b-4070-99b8-bc080ac6b690",
+   "unit_type": "video",
+   "frame_count": 14,
+   "frame_unique": 14,
+   "all_frames_same": false,
+   "news_uuid": "dbc1297d-212e-4dca-95cb-7fd6d193bca4",
+   "media_hashes": [
+    "6466c05398fa9215ca0d78f72eecd4a15af199f636e2719bffa8f63b78a84802",
+    "baf56d7373df583fedf55f576c24a1a47276146d63f2624025091ab7e391d6af"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-252",
+   "task_id": "d43aea07-96e5-4532-a411-e249816b1b56",
+   "unit_type": "article",
+   "frame_count": 0,
+   "frame_unique": 0,
+   "all_frames_same": true,
+   "news_uuid": "e5f42894-a015-4320-9c6e-b0da1345a7c9",
+   "media_hashes": [],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b3-010",
+   "task_id": "e24fc588-197a-4ea2-8130-2ff9ef0a2047",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "1ad28c01-82a2-4cfa-9b78-6e5c2c3db8b6",
+   "media_hashes": [
+    "3bcd8e4362522758bc25dbb8d5a7d2ab8b2e844e21aa43d06af4af45ba313eff",
+    "60ab566dada924153eacebaaceef827b416cabc979e45056e3f19d9f227c7a00"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b5-265",
+   "task_id": "e3a58b26-48e5-4ac7-a79c-e12cbf0eb65c",
+   "unit_type": "article",
+   "frame_count": 0,
+   "frame_unique": 0,
+   "all_frames_same": true,
+   "news_uuid": "289a9502-d7a7-471b-a806-015bb14c3ff8",
+   "media_hashes": [],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b3-035",
+   "task_id": "2d063b8c-f3e7-4cc8-b67d-c1067eb01226",
+   "unit_type": "mixed",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "f4e3a973-a9cd-4564-bb11-fb36df909208",
+   "media_hashes": [
+    "234e51672c336951008c3443004286238c146d262a7b255305e8551a4332f1a7",
+    "441080a2d8aee2de70fb79b00325445d2b9d22622e8bf412b85d58d53755a705"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b3-018",
+   "task_id": "25b9659a-1459-4dcb-aa2a-056564676fff",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "7041a98a-6ff7-4a73-a694-441f9a4b1600",
+   "media_hashes": [
+    "3abbb3c9e9912d3ccd605b42645eaa7fa7e497355c613f2ae9278212f8dae67b",
+    "68c557c6b7503442d2718bee765ae99c0304cfa5d55d1147ee6c7bff53ee9b32",
+    "b34f27e13e2f10ab97a0da12074d7f412c95f1f93223843e8435138e8787e6e7"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-02344e8c",
+   "task_id": "02344e8c-627c-483c-bf6d-782ef72eac74",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "ab6a2128-bf44-4393-b55f-d9dbc2c50a40",
+   "media_hashes": [
+    "bceed162297815e165bdf5086d2624d3d3bc41d75e6b921f1b5ba0b44c4bbc49",
+    "e55244f0559c3bc1804305e07c8d0e149c0cbafff517be762de0181178f2a404"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b3-059",
+   "task_id": "4b78c264-9f6e-45d7-8e5b-0bcba9f067f3",
+   "unit_type": "mixed",
+   "frame_count": 8,
+   "frame_unique": 8,
+   "all_frames_same": false,
+   "news_uuid": "c623db2e-eb8a-4545-b733-04c006e650b9",
+   "media_hashes": [
+    "07ef523be66a16fcce8ae75114968f483f1eae461d402bc15b23d6fa88bc1e62",
+    "0d03b4603be3b28f3e954552c59cac0d5f447ead44087111cd7a4d4be225b6da",
+    "3e6c5d7eae9fee020a6685d8b0ec45c9fad5e82d79119b68e2bb1f17d4be55bb",
+    "6978c6bfa5b507b30987eb152760103564e384e18cd6f54b2bd5e0d22597d688",
+    "9062770a2be037915869eb3bc8ca78597854916a98abbe11e2d37936f645e95b",
+    "90895722e767df0877b89b48e1ac7b55e1077f24261fbb530507f5c9677836f3",
+    "ca48ddf4bf922fea76e4e7274396f2af8ebb9accaaf0f4749d49fec4af311a30",
+    "d42845fdb338db51f9365b53e8285cf5117cb87f172163c6c047bfd9eb253fc5"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-fb0173a4",
+   "task_id": "fb0173a4-e45f-4edc-8128-628b12c09a50",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "da68d34b-f161-45da-92f7-ca2f86804155",
+   "media_hashes": [
+    "197c430edb103aae2474687ef73935e79af78fb2ee709f13a8fa4be7c9812995",
+    "5a44adad5fb50f59c859217e6059c3c267b53b2e528d035157e9b6227ffcfe26"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-5f975f0c",
+   "task_id": "5f975f0c-68a0-4216-b9be-5a7f2bb64fe1",
+   "unit_type": "video",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "ea0c966a-889b-405e-922e-b0cb6dfb23aa",
+   "media_hashes": [
+    "115c4c11d8165c73a9fe228d1f973fef870e657ebd486647de3c1ca826bc2463",
+    "8361557217a790970793e7e440c9f52af770d11f16503e8b041b9471dd52aa7f"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-9b787a78",
+   "task_id": "9b787a78-20a7-424a-a7ec-ff52f4e86e88",
+   "unit_type": "video",
+   "frame_count": 15,
+   "frame_unique": 15,
+   "all_frames_same": false,
+   "news_uuid": "55812c13-20a0-49ac-8f51-cb584feb3c7f",
+   "media_hashes": [
+    "331d7d7bf4eea61bcf44dc729405cd178ba94531e8581c9181650aff18e2ade5",
+    "5d80213ffd47ea803132c59fbabcaadccf946b01a42f414cdae33bfebdb4631c",
+    "cfc17e51b4acc37ef4054f76d87de0020ee1a965b7f4e0caa8059b154d7bc404"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-55a9b65d",
+   "task_id": "55a9b65d-9a16-49cc-ad1a-1cb18535da3e",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "f862c28f-127e-46f2-a636-58b56d4a439a",
+   "media_hashes": [
+    "09555e4ae5710a03ca22ff95e628d3e26fc1d9cdedc553dcd7ac62da69cd4b51",
+    "3ba6027fe857361e209afbf4e5f4f551353bf0c8199e4b1c48440d60c51656f4"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-c2134b03",
+   "task_id": "c2134b03-6357-4b15-bb10-c44da55a80af",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "fd845166-b6a6-4148-b4d0-6be9178656d4",
+   "media_hashes": [
+    "148657d717d4055fab77abc2e8ea0e23ea06e1c8a6e56ea382248f32e2009d9d",
+    "16bf19423261bd5b41856adffa08ee74415d7d6eeab744e240c2675b5d926cdd"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "b3-043",
+   "task_id": "dea6f905-6535-4e2a-a75a-ef9334d99d75",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "910fe604-eb8d-4c81-952a-7184196d0c6b",
+   "media_hashes": [
+    "111fddade0bda9dade24860d380be95df9f7f268c75c5d63ed19fe3d03332250",
+    "9d88fa4d15c91ac1af678bafee9300b2552419f82f57c3ad9e2c9be5a8291e39"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-e8ef1746",
+   "task_id": "e8ef1746-c4b4-4dc2-a1a1-449ed2100f8f",
+   "unit_type": "video",
+   "frame_count": 15,
+   "frame_unique": 15,
+   "all_frames_same": false,
+   "news_uuid": "6e441fdd-80c5-4958-93e3-9ad4e4396b7c",
+   "media_hashes": [
+    "10083c3f297bd944a83a6e2c27305c08d4605e0cb8f1eab43901cf6a75ce0ffa",
+    "1733c54881f947f9188a73c35f2c2eebd9bb527d1347995072632693c6cc346a"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-52d809b8",
+   "task_id": "52d809b8-357c-4744-8caf-4e78d1bd107d",
+   "unit_type": "video",
+   "frame_count": 3,
+   "frame_unique": 3,
+   "all_frames_same": false,
+   "news_uuid": "65b25342-d3bd-449f-94c4-a3a828ef0441",
+   "media_hashes": [
+    "472f6e916cff972dbc483c169a1f14de6792fc7fa30a4edf0241478ca25056db",
+    "a4d1bc3750fcf7f2ed4bfd9962b5a3b934d4e8d42d398a0cc662947b28d8211c",
+    "acb79dbbcd4e90b55514c0bfd66227afe51b253ba2f4edb75b1cdea6f56d4b1d"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-5c36aa7f",
+   "task_id": "5c36aa7f-31b7-48a5-897f-131c5e9fc1e9",
+   "unit_type": "video",
+   "frame_count": 13,
+   "frame_unique": 13,
+   "all_frames_same": false,
+   "news_uuid": "01989686-b30b-4395-99a4-cfdcbb319d62",
+   "media_hashes": [
+    "1e3e149b54132b80a6f731f09d17bf7fad417df7e48b1d176f1f6150e3224e0a",
+    "87c85fcbe5874362bf6d1dbeb7bc1d04fe8f825dcd43736f35b9b3a97076ed7c"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-cb10e218",
+   "task_id": "cb10e218-a7b0-4507-9086-b0a56362f91a",
+   "unit_type": "video",
+   "frame_count": 15,
+   "frame_unique": 15,
+   "all_frames_same": false,
+   "news_uuid": "d602b895-7548-4877-913b-95efd0af2bcb",
+   "media_hashes": [
+    "868899e682072ba0e368982a9bc128c299f383a18cd8329e8d416a0232e1942b",
+    "bf9e52d29fcfd9d4bebe90584185d75011ee70b0f5d46712fd7dc26513a19e3c"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-a99b8721",
+   "task_id": "a99b8721-f356-4ecd-ad7c-56ebff11dceb",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "b8bfa467-220f-40cc-acb7-ccb06595e251",
+   "media_hashes": [
+    "253c93eff264ba6e7ea6e809f96750e0c2ff8e1ae442e022e5200a89a4e15428",
+    "ef8eed2bdaa399ad6ff7c8f86d0204e906ddaf86d09670792bac9ca5eb4d1106",
+    "f101415bcafa8b092b64a61387c530be86b54fe8d6e994d2021e85948fc621b4"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-5d4374c4",
+   "task_id": "5d4374c4-f0fb-4c50-ab13-f9c1acb95790",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "3b0be753-4ef1-4cee-8caf-d0b4d5d2a28e",
+   "media_hashes": [
+    "5f6a65ad3c7969b5275de51d8539346d911489c90998ed17b29e70149d1cb02c",
+    "ad93bb62ef3000555b12c6aeb7d1a0c1a92434d457abbfea8ac8ab432f2e81a7"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-4254e28c",
+   "task_id": "4254e28c-fb96-4211-8557-51f3b862d713",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "c00bf931-742b-46b2-b0d1-a1d8caf3fb96",
+   "media_hashes": [
+    "5a11aa524ff1fdab841e785c51d1f25699fc4f23a178c4c9456aa653811c1ed0",
+    "6f5b287ab55317d74beed9afa04f7bcbfec455a1e3b538c58e7e4652e3237483"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-ac1fa0de",
+   "task_id": "ac1fa0de-c172-43e1-8513-0a9e2a0a30c3",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "e155e2c0-17eb-476d-baa4-9a5ae6c582fd",
+   "media_hashes": [
+    "9e7209c67a2adfe3cfca617ee7f81375544c83527dee419d3fd5dd3ba8cce9e0",
+    "e6163021ce4f8eb1597816e61f1b2b72cab1f3648021cdc0fa5f69f08e5c2c13"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-765d60f8",
+   "task_id": "765d60f8-bf08-4344-b6fe-74e6e67d22a0",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "aa8a411b-5642-4456-9a22-fe3de78b0954",
+   "media_hashes": [
+    "44cd1d21201ab7328e821fe49a358b3be17915dc0343c0793087c72becc67bc0",
+    "775789f0ecf7085c771a4b0271349a6d2da3f021e1a3da941c98072da3b6395e",
+    "7b887badac3a5babb33e23ae47aa45b9ed63a2accd3f2566bb88b16a57e25b4a",
+    "7be8d63cc08a6d9ea4c814a7852cbf6a2a5faa3e216c1adc76474e569d202afc",
+    "f5da3a8266204f6466e39213535ade4e257edde2486148d7f7e0bbcab8df4cd7"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-43d4c9de",
+   "task_id": "43d4c9de-823d-4caa-8e8c-a69c9cb66486",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "f62c5eee-b44d-489e-a349-c40f807e439d",
+   "media_hashes": [
+    "1cb2f78364560c7bcb04a8b630c99de9e1a12e1f7597088df2e62f0d1d42cc6a",
+    "ee58deacefd03022f6d1c70253d1e90c20762b9226aeb8c6666acd5be8c259d7"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-128137af",
+   "task_id": "128137af-77bd-4639-a1bd-90faa5ea83ed",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "ba6e80c6-aa4a-48f4-8dc4-6114b5764297",
+   "media_hashes": [
+    "900b267a2d953526e1db2dfc389bf7f29c53a15704cab39a69b753a3512d0209",
+    "b129c932e2da2f6501c915ce1ecf8651824acaf6e138ef2d5f36496751ec7840"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-7637e181",
+   "task_id": "7637e181-ed45-413d-a62a-f7f829eee7c4",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "24a279a6-92a7-4ed8-8f40-36f99b362a69",
+   "media_hashes": [
+    "17ae4075ef2808fc6d060ed3e7d9cd98284b2df6a03cea3710002663a19fa965",
+    "797f37725e343abee6b294d1cd697da7b161cb4e8fa1b3964335808ac49f97a5",
+    "936e4e0d44cfc8483614bf23bc6e9921435a9107b67a8b4568ad49acce272f55",
+    "ca1b508980935d545d0c486a5084d9e20897728a4c7812ec557bf5cb62883f78",
+    "d5970c3d074b2d6042234d4290419815a0b029d2ea581a910ca86d49c81dc79f"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-6d851a6e",
+   "task_id": "6d851a6e-6b0f-489c-8016-298fe7e9c9f3",
+   "unit_type": "video",
+   "frame_count": 14,
+   "frame_unique": 14,
+   "all_frames_same": false,
+   "news_uuid": "27c985a2-e4e1-41dd-8fde-468a7de2ecc8",
+   "media_hashes": [
+    "0d4c76c7af7a9303fe196066e5486aa86bce10de28cf5f66316dcdd96f46aea4",
+    "527275119cbd00ac304608852ac50b16652c8d38985676a427ff4f1763c3555b"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-c39d5bb6",
+   "task_id": "c39d5bb6-60b3-4b55-9442-bcff6d2aee12",
+   "unit_type": "mixed",
+   "frame_count": 3,
+   "frame_unique": 3,
+   "all_frames_same": false,
+   "news_uuid": "e666c6cf-ce95-4c42-8465-71c5c324594d",
+   "media_hashes": [
+    "087a01ae6b9df2a38961a203953932d837170b5ebdf57a60b55e891147130c4a",
+    "0ae8f3c47a687af03c909ecdc97637a648956ce3cfc5aabc33f9a62198556871",
+    "1507c8fe9aac7bae9048bededa505a6c345bfb4500766315465dc0bf9f9a5a71"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-fc31638d",
+   "task_id": "fc31638d-15d5-4a76-aa64-56e1d5ca2e51",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "a547f401-3c23-43c4-a0b7-5879289549bd",
+   "media_hashes": [
+    "585ed33c96a74d2760fed2390736e296f3e3e20486cb31210443c5f467a6de22",
+    "9dc02237a9a57b8c61ca8efe1d46504dc9a708d768843c472c741dc341f38c54"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-fd8866e8",
+   "task_id": "fd8866e8-ea1f-45cd-935d-2b282db2095e",
+   "unit_type": "video",
+   "frame_count": 8,
+   "frame_unique": 8,
+   "all_frames_same": false,
+   "news_uuid": "ccf3fe03-1f08-4622-bf99-9d86c0146bc0",
+   "media_hashes": [
+    "7c6ba5375e42293d545b628b92a7d03dc4c98f963dbaa34ea7baa749bb71fb18",
+    "bd653da48cf873662f60b7591d9fa20a43d23d794239d59fd8f975a88d18fe07"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-09aa6436",
+   "task_id": "09aa6436-e1f4-424f-a268-e4a829eab671",
+   "unit_type": "video",
+   "frame_count": 6,
+   "frame_unique": 6,
+   "all_frames_same": false,
+   "news_uuid": "552dc2c8-c818-4b4d-a03e-3353870450fa",
+   "media_hashes": [
+    "3e39981b388b2192e72eb741dbf96b6f20029bf02c1a9eb0ff3761fcb0bbfc26",
+    "ff5ddc7fcc12696198f49fd77ce29dbee83162e20df8a6a55a682e54beacda70"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-4aba55a4",
+   "task_id": "4aba55a4-2eaa-4240-b344-3f46d309f024",
+   "unit_type": "video",
+   "frame_count": 15,
+   "frame_unique": 15,
+   "all_frames_same": false,
+   "news_uuid": "e9558dd6-db7c-4169-a05f-ee22707521df",
+   "media_hashes": [
+    "0eedefb239c02bc016fafa43967cc46ae5af5957dca5cec4dadf84da71df7db8",
+    "67b5252db4ee6ff52f343836ffad51862fbe9c620e4e7698fb3c4e7a767968f9",
+    "b4edeacce53b10c10f980a928ea3aab9656046aabc2febd927895144cc0dce22"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-60a14d82",
+   "task_id": "60a14d82-2413-4e09-b94c-c0294efb2df5",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "d589a922-341d-4645-801c-67d01efb70f5",
+   "media_hashes": [
+    "c71cdb4aecf9571ff8beb68248617b7777d5b4c59bed1928abf608ff0b38cc41",
+    "d4b333a7e34dfc7d1ae501eb4445b235bb826de2dfba2d417e6894bb98eecbc4"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-42163c3c",
+   "task_id": "42163c3c-ffd5-483f-b36b-a59d4ee14459",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "e14b3506-1c30-4f6a-acc6-d4d05e0bbb2a",
+   "media_hashes": [
+    "b4fd698dee5727d38b36517e09e6f1e5976c582a79171e45acd69debaeca7bbf",
+    "baf9b000cba8f7c848e70673954a7539a59532eab3b2ee7f540e829cb9041fe2",
+    "e7bb2cddfd64c93bf9e2514d3a909913ef676f9eaa43da5f08fa8c3f31f7cc03"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-89dbf45e",
+   "task_id": "89dbf45e-3d38-4a92-889a-d628e4ee09c0",
+   "unit_type": "mixed",
+   "frame_count": 6,
+   "frame_unique": 6,
+   "all_frames_same": false,
+   "news_uuid": "34de1491-4736-4780-a3e9-cabd83debb1c",
+   "media_hashes": [
+    "086b3f0de8901ec2be65ed31e3019ec48ffce8f5f849e994a5993a5f970b22fb",
+    "30e676c9057de02402c26d1331726a8264bbd7eefd45d910672563c86322702b",
+    "38c129ce9986beb3f8edd262106ff29c8b44a3c081b71c0e0c69c180c07f84e4",
+    "3cc3c56a02984744ce22a6e79f9ae8457b4fd1a9d901341b7d9ddaff653f7207",
+    "b0bedc01f2870382f148861051e2cc5e5815b2971e72fa46c686beca97ff274f",
+    "c42b5d96d8e12c5c5661b9fb6df4447751ea73622c1e1d26f25dc51d46b89803"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-acab34dc",
+   "task_id": "acab34dc-00fe-43ef-b45f-9edaef153a13",
+   "unit_type": "video",
+   "frame_count": 4,
+   "frame_unique": 4,
+   "all_frames_same": false,
+   "news_uuid": "3be247d2-58b0-49db-ab16-64612633787e",
+   "media_hashes": [
+    "1575e61648ff22d147d1921ed01f84f45304350ce4c499fd1b10a4ffdf342449",
+    "cfc513708c61a9aa254f654f15577ca28c00d27ddb787a5f02739b4a06279cc2"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-a215457d",
+   "task_id": "a215457d-40d5-40a3-8e27-ebe9493c4176",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "9e4da559-1891-4a90-a835-f2e03691660b",
+   "media_hashes": [
+    "9d753f2e813ffd34c373401cafabc73d138ae939175727802a08e9daaaba6b08",
+    "e0db5daedef102dae6a98e919ed32cf6798dbfac611487264d59c9873bf1a859"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-5b9cc751",
+   "task_id": "5b9cc751-bab5-4858-9161-5633956570a1",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "3ecdf401-7c83-45c1-b500-4be7e66d57a3",
+   "media_hashes": [
+    "148c30b09a725ce145a67a4d75011616473278894ec2043ea9cb5b8453ce3362",
+    "22b76a7722b988442764bdc4fbe6dab3fbc06fbe3b3e25121947c21b56fdf641"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-d57cf171",
+   "task_id": "d57cf171-4272-4fbf-8b64-05b4a4be59b3",
+   "unit_type": "video",
+   "frame_count": 15,
+   "frame_unique": 15,
+   "all_frames_same": false,
+   "news_uuid": "65c23b64-5c43-4d72-b0b7-b45b3e2050e4",
+   "media_hashes": [
+    "07afc9a3c5729888c00ddfec438e4cdc9f583374810729a6259f0e8edb2ec17a",
+    "1e0354842be08ae7f2f74def77939478d812efb30278dc0814c83617e2194472"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-97963914",
+   "task_id": "97963914-434e-42f5-8ef7-6ae57b85d20e",
+   "unit_type": "video",
+   "frame_count": 13,
+   "frame_unique": 13,
+   "all_frames_same": false,
+   "news_uuid": "dc0fe8d4-ac9e-4bdd-8e21-874b34ff3eac",
+   "media_hashes": [
+    "730250220bb6b0db07d1bbf90d3511ddf027df7d8fe2495c5cb7014290f61e1b",
+    "8eb73a30f7db5da9fc510352b3c2aed7d7c7c62496b7016d04b131025394e251"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-5f453f2b",
+   "task_id": "5f453f2b-f5fc-4623-b2f9-b37d74c38d87",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "55dc8a0f-c440-449b-b4bb-93b8ecac07a4",
+   "media_hashes": [
+    "9da42be2f35fc3d812ab4a3a6d89c52b6f31eaa54b5d1df7c753ad6c71449e3f",
+    "b77c447d9d19c8f4d5f7745a215c1a72645aaed816f7ee51d87480aff8a372d4"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-1c3d1794",
+   "task_id": "1c3d1794-1815-4e99-b493-bacc4a417a1b",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "0c3a49af-20b4-4026-8147-58bac22cc244",
+   "media_hashes": [
+    "947159c1ddaf7e3c5aba729c63003d39df97b7bbdc2596a7049482874759af96",
+    "cb0b0c4462844084ca3a590d78799e62396ba229ffc349b42fc66ed6cdf64279"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-a7565668",
+   "task_id": "a7565668-bac4-47b4-90ac-8bd8d26344ad",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "d77d94b5-13a9-41ae-835f-88fc9194879d",
+   "media_hashes": [
+    "2bb2c9d73b1049243e1857f6799d27c5d4d189c19cd6f31e298b0cf1a11bf651",
+    "c31d9360dc1c2dfb46138458c539e7f8c5ce68ba300410b7f90840e19f1adc09"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-adede67a",
+   "task_id": "adede67a-f4d3-4b15-8c55-7ce5033a80bf",
+   "unit_type": "video",
+   "frame_count": 12,
+   "frame_unique": 12,
+   "all_frames_same": false,
+   "news_uuid": "4b895c14-b194-49cb-bd96-a27a6b234814",
+   "media_hashes": [
+    "313a55c596bb1284c63c9b27796fdc323acd116b841fbbe2dfd3ead523721154",
+    "7c97a7e81f32289ab900811dbb6024105f6509785834fc98670ddca3f48bd8d8"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-fefd8936",
+   "task_id": "fefd8936-ee3f-496b-8e28-859276ccd83f",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "381dbbca-3c49-4678-ba76-91862d6cc486",
+   "media_hashes": [
+    "038b643814c5342ba0040f7749b65137d5d9de620e576329f68e15eeb817e2fb",
+    "52e0eb6666afd7f23054e0aa0ef0d283d5a1577d7b0232c75717c0bc7b844a09"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-f381ee37",
+   "task_id": "f381ee37-b961-48b3-bdc0-8edc7c78b6e7",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "e263d7bf-a116-4618-b920-1d695491b54a",
+   "media_hashes": [
+    "bf1b1780dbac830acfce9764871bc5f675cb10df385273497221a0889cb9a318",
+    "c8ea3e00fe14ab7f297f0d792b756d9298da2865bc372c261daf3146322a4e5a"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-383babc7",
+   "task_id": "383babc7-e963-4bdc-bedc-a3980e149421",
+   "unit_type": "video",
+   "frame_count": 12,
+   "frame_unique": 12,
+   "all_frames_same": false,
+   "news_uuid": "f5bd74a4-a1bc-4e7b-acac-821f427b0542",
+   "media_hashes": [
+    "1bf4969af57a07c3a68c9f8acb4c2aeb2812e2be38b6b843cd858d6160c993a8",
+    "4d13dcf880a32726aa2d8270ea41663aafda4f5c7fa940daf000494e0fc6c77f"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-3e258b29",
+   "task_id": "3e258b29-5b32-409b-b805-98ca4b778dd6",
+   "unit_type": "video",
+   "frame_count": 14,
+   "frame_unique": 14,
+   "all_frames_same": false,
+   "news_uuid": "e0fa5465-12b6-4b24-9556-939e4c5b7f56",
+   "media_hashes": [
+    "a527ca3c3f14b493ad897d7062194e2dfcd81397112cd9977dca07525be18f02",
+    "d6286212a331343552e7e591ee87d8a444560bb8dd24f320bc4e1644a36cd92f"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-5ebcc74b",
+   "task_id": "5ebcc74b-3e0a-4407-8901-a9f975fecbf1",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "442ee5e7-eca8-42b5-9573-5c2cd16e975b",
+   "media_hashes": [
+    "1a98d921dd1d1f85afa1f4c35f4ebdc9aa1ceed6ae7e10ef469c7ea559b11648",
+    "218d27c8923e19df5eae1013683ac65319f76c381c432f777122cf7f74dc8dad",
+    "9dc18b47ec63c467728f56d0af65a1b596618b724ee8d46fd5e519ff9b252765",
+    "b697461df589d4ca0e61d5acb9476b932d8a54b5651cb24560796d79223f5c8b",
+    "e7b0c511d33a835075230e644217100e42a3dd025d2e3e2f68d9dfa6dacaad37"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-b42da35f",
+   "task_id": "b42da35f-4ee5-4587-962f-b8849c5738bd",
+   "unit_type": "mixed",
+   "frame_count": 3,
+   "frame_unique": 3,
+   "all_frames_same": false,
+   "news_uuid": "c84a1fbf-453e-4857-bb7c-e3f506599a86",
+   "media_hashes": [
+    "1a7c8a9c2fc60b825263b7e4e2e72a7f3acba1d83c0ee6b6b5b20c2bef1bdc34",
+    "55cc4ea7888295d49a82c7202ec9e9b5e9c78940278cce447666ad0d8d2a5dd7",
+    "cec733c5a61b2b1b0938acfa0c5183dbba5c47e08ec136a52c7facfc3438ff87"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-1452e97c",
+   "task_id": "1452e97c-da23-4a1a-8401-105f49530343",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "df787b34-372d-42c0-be42-000f15d5dcb1",
+   "media_hashes": [
+    "a957cb1ddbda93af5342f44068778b108525e6d710aa7f59838d6872d7057779",
+    "d03dc237bc62bc06acf9a673c0421df3511bcf3da6465f86af90f06fb701661a"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-b12ceaef",
+   "task_id": "b12ceaef-b8ff-4e21-9a3f-b806622a621b",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "bc4980a1-7bb7-4ede-8e4b-544d6858abe8",
+   "media_hashes": [
+    "06dcc9acabd5e9e7f4611019e2d39a675d0cf59272459f21cb33693552b76330",
+    "8022a779df385678b81672153dbb575c0a95ce2e85db72b65b4a2a2230d67035"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-de9a2149",
+   "task_id": "de9a2149-dcaa-454a-8b94-2e3f6318aaf8",
+   "unit_type": "mixed",
+   "frame_count": 4,
+   "frame_unique": 4,
+   "all_frames_same": false,
+   "news_uuid": "f5498bbf-1df3-4820-9617-4506793b9575",
+   "media_hashes": [
+    "71a19ff60347566bd906fe3d24ac3b61cf369c7774ae7c71e50e4ea4b5e81180",
+    "a223a2eb6d4aa58ef67b40e7a268a9d75cf01c93a5238d1047c980a2dbfc82cc",
+    "a7418812432c29c182d710ebdacf6441669365a353ef19bfe4caf4ed74f9d573",
+    "ffb5e4c7dd06b85597eda268fb3f21f84e4fa4f6399dc7dfcafb5365319f0c5f"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-eb3d46cd",
+   "task_id": "eb3d46cd-b182-4c72-b3a3-b23821f2a1f9",
+   "unit_type": "video",
+   "frame_count": 25,
+   "frame_unique": 25,
+   "all_frames_same": false,
+   "news_uuid": "6bff7a10-276d-44dd-9e02-f8e417dc19ae",
+   "media_hashes": [
+    "40275b2b69b996c3c1bc3a4386e2f71b9a87a8d055a81502456a32ef10046dae",
+    "8d090e9ab4370c328d923c684f6ba12127e464d51bd86c6a89ac1a9c7e7dfc27"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-e352a82f",
+   "task_id": "e352a82f-66c1-43b8-b899-9daf8ab95fdb",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "700447a0-9efb-4d0e-a13c-9faa85510c47",
+   "media_hashes": [
+    "126c6000863695eea65a0a84cb268d43ab1b9a9b4c6ce5cc4649b69c024700f3",
+    "6f322d43a6daa0907c0e49f91fd52d07fb6209b4ebb4a902a38c947c506a1a50"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-11195482",
+   "task_id": "11195482-a0d6-4752-bc61-1ad7cfcbbb6a",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "664816b4-a386-4928-9eb1-c9bb593300b8",
+   "media_hashes": [
+    "4879ea5c607b894ccfa980edf20847efb21eb0d0c7c7f9501289b0129321bc86",
+    "530de481a8af92d35d1cbe75274d3902bd81e253ac4936aa3bf8b42408c0f72e"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-534c58c0",
+   "task_id": "534c58c0-1f33-44aa-8904-d7d1fe783a42",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "85df3856-a9f9-4893-912e-8ce5d3df1fd0",
+   "media_hashes": [
+    "4a66eeeabb9319e257bcb17c3fd21cb17350e492bef8df8bbe9a309d8986bf45",
+    "ab7b45245bf42c1770195f1bfbeace2d87ea7314fa9c68d2ff1f0020da558cad"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-b005e891",
+   "task_id": "b005e891-3cf7-4da1-bb5a-b929de0b9ce7",
+   "unit_type": "video",
+   "frame_count": 9,
+   "frame_unique": 9,
+   "all_frames_same": false,
+   "news_uuid": "bfddd232-43a0-436e-82ea-c5eba83ab063",
+   "media_hashes": [
+    "7f21645b46ac90ecf5222e07e50f240a35a391ce2843b3328d8cbbc499cb7f35",
+    "e41461596e0bd7828b41d8da6a5a4fc1c8822a9c2f0aa7addb862dc9e4bd8e38"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-cc3c47ea",
+   "task_id": "cc3c47ea-29b3-4f8e-aec7-2e37f380a5bb",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "fcbefc94-65ba-4222-980a-f38b30a45fa9",
+   "media_hashes": [
+    "ab7bafe64ee9302ad476d2e8c2d019a6a02bff823c61155584bf0ba9b2b2cd82",
+    "dba542955c775620b8306c15e4a4c81746974a78eecf33376a6f69a87b717960"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-eb026ccc",
+   "task_id": "eb026ccc-a57c-439f-9069-00338bf1205c",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "bf9b5987-8ac4-4ee5-adc5-63c0f179f405",
+   "media_hashes": [
+    "191129ca98edaa7fff7c92da05dac7f6387cbf8c9ddba784c3ad07a52ed5a330",
+    "53ab05095fc8ebde3e42c2312a32b121b826b0c0e444c5389de356ce368f6916",
+    "7171ade34e625bca453c7c834687c92588f1577cf2c06a3684f34a1b15b852b8",
+    "86b9787f1c913e42602b531cd2922ada010fa10b18dec34f628732d925f999fd",
+    "b600ab32a5e9031e959ef815952d1c2007138b9221d284e9b9e9fb7e49d5e524"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-a4760465",
+   "task_id": "a4760465-97ec-4ce0-8a78-764b2be602f0",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "3722cb4a-c020-4c88-b543-91c8be5fed71",
+   "media_hashes": [
+    "1654b8202445dbca3a20b04723359d7647096e282bd9bf99d09c1a4b044d1d6c",
+    "8f8e5a54265377293bc711c7ebef00cbdd0e918710124a6ccc76c0c58d4ca7a0",
+    "8feaa963fa63f23d148892ed189b320017acd5d901276cbce6a6ae6dd9b6a4c5",
+    "a77f7771e46f770db6ccfdc4896bcdf937a61b8b752d798cabf286899b16838f",
+    "bbb886a512974a700f2ba39e83ad28a46698d180c813bf0049f9d38630655cfe"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-c94dc6a1",
+   "task_id": "c94dc6a1-12dc-495a-9b5d-1c912b54e3b2",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "3c01428b-a6a6-4ade-9056-09558e43799d",
+   "media_hashes": [
+    "075367110e0f81e639853f7c1ee9c4a3730d081c74cca7213b746ae91eddc004",
+    "2ac6f68a6295bc9de6a100a2345cee8b02e26a577e0a2f39bcae48d2466daa17",
+    "7227dba79390d00c1280bf176b1004c1020b8af8da8ccc458c9ccdff4aa0fb0b",
+    "9b5800df5ece8305258dee693513e80f1572c716202e80b54b02aed9342e75a6",
+    "b0ef6189a906400cfb610cde944ee5c2cc18a14181cf74d2595c5300fa3054b4"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-c576588a",
+   "task_id": "c576588a-91a5-4c1d-b906-2806f7b2a695",
+   "unit_type": "mixed",
+   "frame_count": 9,
+   "frame_unique": 9,
+   "all_frames_same": false,
+   "news_uuid": "6a736693-72e0-49be-a068-6646de77bf96",
+   "media_hashes": [
+    "346e65560b448f8953aa07057ff395cef8cd84258f267d607d3be348db4892a4",
+    "3ba27e11fb8bca0efad6e3ed2c02b736b321ba44188c784f209baa4d8019b1d7",
+    "5363b67e8d139f9b8e1fde68afc7f7bf35320a22538119e5f81f1dccc301d5de",
+    "54c4bc04882c6245f8f1bee86b6276899dfc8c3a5ec64852ee2a77096903ab9d",
+    "780c3c6dda336faf899d505172100c0fd8df3934e2097c0a0cad65b7fc2cee43",
+    "7d3138ecc28801d3120609f030a41433b85a0719971100731467347571cd6449",
+    "c830e3c0d6bbea737457038677400dfc0d6fb3d8300ec74a7d149e63612a4595",
+    "cd8a4c0983329f136d47736266e30d00a061912c29eaeea46907990612b90404",
+    "d4535bc68c77e2320414bc18295a29f98c332e7a70007a013ec81338c83cf68b"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-d6bcb9f5",
+   "task_id": "d6bcb9f5-3d45-4ba5-84a5-bac51fef6720",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "a9cc499d-be48-4fc6-b738-128a1ba0baaf",
+   "media_hashes": [
+    "0bfce0b8dfac62cb18ea2a2b0a14f807bd66def7f29cffdad99e93350d3c130c",
+    "177db9e75587c6afc4f7db58c8db51d83930a591f268976a01a63815b18174b0",
+    "25e179af11e101049a27c7af06c055aff34f40335ac8947661e60cf0ba134dd3",
+    "4087a10353bce1f0ff15cc1834f9f9b211154b4d5b49dbd57cfb15b2ea80f334",
+    "dd1b8ec929196a68aa583b8e3c64579e843d045a28a68bef193323c8c2d49b2e"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-d4ebaef5",
+   "task_id": "d4ebaef5-a026-4449-9215-f3667464e641",
+   "unit_type": "mixed",
+   "frame_count": 4,
+   "frame_unique": 4,
+   "all_frames_same": false,
+   "news_uuid": "429a0e89-4c30-4a59-bc90-e8b886d4cf35",
+   "media_hashes": [
+    "1abbfcd7858d218936ebc5b52eff221a83ca5d2f3b0baa9912781df8d4cb8a38",
+    "4c2b213ede05bb1be9050f6b2af8cb83f88fba9fa3accd1dd04fdd33101893b9",
+    "d0aede7456ba71280f601a714faed2653b13573d27dfd8650e5d5b87710e52ff",
+    "d1c406d021691c8bb6f69a509f53c50810283b1e2c297d2446f6adcbe22a05f8"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-39f11a32",
+   "task_id": "39f11a32-a75a-485b-a75e-23dbd1f20041",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "5df34f4c-1ee7-4e7b-a956-d6d5842e3619",
+   "media_hashes": [
+    "22b2e3e67da7c35abb896dc89d7700db04c441645c6efe017fa98139633a7ee5",
+    "d02fa79b1fd84978cd8ac156053a1e6986adb5a249bfcafa92054d4766df1fd5"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-1b6d5ad1",
+   "task_id": "1b6d5ad1-db10-434b-99b3-ff21504e48b2",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "883c2f76-2797-485c-a0fc-7ffd45df19b3",
+   "media_hashes": [
+    "52a0a04b8e8552e3912e68d3d72c6041bd09a082c71c75b5eac49a7674c023bf",
+    "6836a442f3cf844b37aef0e6852ceb90d364030c476971f1681a9e85422fc825",
+    "762203a60edd9aaa9b0831a3c88dcd850061d4341541dfd2a5577f43a7fb0a92",
+    "a2828d66814703674808194861b869130de809503c65ca467e8c45d40aad28d6",
+    "c987c88a1c7c3c7992080887f1ff44a4182cd816ee5c42192f5ff1c3486423f4"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-53e551c8",
+   "task_id": "53e551c8-de23-412b-ae83-5b69efe59706",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "ba70be0d-1237-4f18-933f-3fdd4893873a",
+   "media_hashes": [
+    "1fe28dde0158bfc0d9ff22678d7ad5ddc6230440bf1906cfa16441f59200cd27",
+    "746365ef3223102ce4421ffdb972d6039392e7866a6bacfec98cf8b717911464"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-2f59af3a",
+   "task_id": "2f59af3a-96f0-4eb6-9a2c-eedd20f374ef",
+   "unit_type": "mixed",
+   "frame_count": 4,
+   "frame_unique": 4,
+   "all_frames_same": false,
+   "news_uuid": "e232b2ca-e6ad-41f8-987f-f722ade17fd5",
+   "media_hashes": [
+    "1fafa72da842087bb02f0ac070a71fec8a50d45b2d2551e5294b191747e4d29f",
+    "3891367c695f4ea8548071039a313c1da1bba83082634d30005b967038a5442a",
+    "82f73622d930f412ce1d5ff5bacba0aef59546bca39fd0a3051ffa9eac7f3d50",
+    "d329b24cd962ea1287b3f54084c90909cf24f262148d8382d611c3c1dc1d6a2e"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-5125a5e1",
+   "task_id": "5125a5e1-a553-451c-94c9-7d3460cebd43",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "63c6c83e-3d73-482e-bb7a-6dbdaafaf197",
+   "media_hashes": [
+    "4deb1445c502a1664b3ce6b5c913678e9cb33376893457c6e67ebcaaa4c50701",
+    "c352f1b4415e383d24ccecefd291e0001bece8050681d84e9a7734fad5c56352"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-642d9c55",
+   "task_id": "642d9c55-5b4b-489c-a9c8-346559d56918",
+   "unit_type": "mixed",
+   "frame_count": 6,
+   "frame_unique": 6,
+   "all_frames_same": false,
+   "news_uuid": "f5a4de53-e3bf-48f8-bff7-31d701145de4",
+   "media_hashes": [
+    "286fe6a9b7b73a6a03b84e16b63d44d514340a1886212f4102a9b7d7aacb6888",
+    "426bcde6a7b13abcc36ad0804d7dde2034748850e51e881a49121d0e52e3d9bb",
+    "6703d3d1dda9d8204a09d32c0b38e7bd13fe0e74dd3530ea5cfac7c0409864e0",
+    "7467ae167a400b6bba453b975dd28fa84a2370ed0cfc19f524b28099e2e62d27",
+    "aa89a0f623e5f8fc6222d977a1ced6391b8101841011fc5b1ee2c67bd8d10874",
+    "e425506b528ba1994e862688c45702dad908724ce3c17e68db366313fd886180"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-146fe171",
+   "task_id": "146fe171-b8d3-4d37-8ba0-28fbb9012f24",
+   "unit_type": "mixed",
+   "frame_count": 6,
+   "frame_unique": 6,
+   "all_frames_same": false,
+   "news_uuid": "a78f307b-a79d-4173-b28f-935728f484f4",
+   "media_hashes": [
+    "1a6be5c86fd48e27cf62a7b8a04528c59825dbf09aad1aa268705e37a441ad27",
+    "33697703473b43bdb5780d8734ec2dc43b13c2edbff631a226a38a22167f4908",
+    "5dc5e5b4132a5716237ae1372dc6ebb19b4c89f14e34069581ea023d0ce1feab",
+    "b00deb6304c5dd0d7d38c40de4954c53850eeb7fd1297f6c6290eb5b2e15653e",
+    "e62bf782bd7d5da3bde03a22da692d45486d8b5fb9749be30f9912d57d4651e3",
+    "faf363380d8991b639d24fd3c8d6bf1215ed38ed08c39caefb8cee320c05a3c3"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-6d7b8fde",
+   "task_id": "6d7b8fde-a44a-473a-bae3-c80c5425a6b1",
+   "unit_type": "mixed",
+   "frame_count": 4,
+   "frame_unique": 4,
+   "all_frames_same": false,
+   "news_uuid": "61f1cb2d-49d8-480e-9a75-e3ee9148224f",
+   "media_hashes": [
+    "36323bc89a37574cb1603b16a9603d3ea355bf958f826b05131ea74bf308ee1e",
+    "36d930717c91a355a3c6b21beb37d78a97542c86adc9b212b6aeb639931ce303",
+    "4b46242448c61309338f3cfdd3a42e80d2654b4c08d5951f7fb71f94752a8ab3",
+    "dd7afdb7023b72583280f673aa80532b2952847fe5c79f53419a6bcca45a4034"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-0dedc01f",
+   "task_id": "0dedc01f-cacd-444d-b102-8be161657b14",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "8453b64a-f36b-458a-9583-a993c871f8b2",
+   "media_hashes": [
+    "558f892d133da0aeef4334d75a722e08af9e842a1846c7a59b0938311cb5c2cf",
+    "8dc4dc65e1fb1672a4e17cecc08ee15d2651eab254b718f71f64570337f9df02",
+    "9ce020ad7d5dcbb9f92a873759cb33697d7e9f4df10844c12498bf34bb2e3977"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-fb2a64b1",
+   "task_id": "fb2a64b1-3324-4cca-b5a4-6f6eb5a2d7ad",
+   "unit_type": "video",
+   "frame_count": 11,
+   "frame_unique": 11,
+   "all_frames_same": false,
+   "news_uuid": "4062b23a-93d2-4931-aac7-ab597aeeca5e",
+   "media_hashes": [
+    "146557523b08488c56e679bc95bcee09b4118cbdcbeac99eeaa2b0b97af3b3ad",
+    "8ca31555132364757f4a7f98a8e50b2cb57dc0f3312d8f551823031192a77fef"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-7b0de87d",
+   "task_id": "7b0de87d-6122-4b29-a533-382df6e0f545",
+   "unit_type": "mixed",
+   "frame_count": 12,
+   "frame_unique": 12,
+   "all_frames_same": false,
+   "news_uuid": "75eb75b5-8986-4403-913c-f118047cd358",
+   "media_hashes": [
+    "1c1a1048dfe413f643896e234faecfeb85f5c46b42d9185b0b4aaaa319915e22",
+    "38db51490eec2bcc61245e607d20c89492ef7e791e62d470f089e8e5064f1c09",
+    "84d9f4846d6c57695603608e984923c4e0e089096a8f4110bc2133504a9deec2",
+    "99602585b5cbe1edc8415d41d476cba3d46037182ee58527626c05ead64b431d",
+    "a17004d7e95ceac61d36a01978bc3a79c3fe1174163ec5d74cb87c372d40346e",
+    "ab4f2c2ae9c96a642db78b971a52872c39f95a3d8b2f876f467d49026f363fc4",
+    "b57a3882cf02532575f3b049603da398a637953a757b1a0c4f821853a602bf56",
+    "c91d0d641d0b5fc51bd9869c91a59b472002463fd5875ce7acc26ac386de113b",
+    "ded719a3960dcd53b37012a486e9509f4a241a78d426c44a56890aa1b1029bd2",
+    "f681f52d62e9c81eac89c4592ff43ef3f9a6eb507ec73acf05b13c17b59484d9",
+    "f961bad319559e5262a58c204b0807b2f7cc44673209ba42c0b0a5f589603d17",
+    "f9cf058f80ecd60f803eb204974af3de5baf54be63b8441e0306954356b71c60"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-0c1d950a",
+   "task_id": "0c1d950a-c79a-4587-85e0-ef3bd2c74a88",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "7b53d32a-2f28-4078-8c0f-ba7fa0deccda",
+   "media_hashes": [
+    "71d4ad03ce0242493e909eeee9936ef3c5b7c9066752e0adde12a53433347063",
+    "f377e08db9a942451109929197c6fbec193b034f3f1cca40945a817e1d374922"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-9e154a25",
+   "task_id": "9e154a25-aa1a-46dc-b1fe-b2bdd0718029",
+   "unit_type": "mixed",
+   "frame_count": 6,
+   "frame_unique": 6,
+   "all_frames_same": false,
+   "news_uuid": "ffc0181d-f259-4e4d-8042-e6c0c0588693",
+   "media_hashes": [
+    "0333ba8356689583a9f0d0c6d7d15cd75594de8d2c6b76dd5370476e4b886b82",
+    "1e921974f18fe69075ea800243364243b576429f55b997d155aa34bfbe433822",
+    "30dc877ecbc8ceb9deb1882c2ab6cf5d266f26efe846f32e8cfc6873e9f6f774",
+    "55fcc05eecce1622cb4d7d158a82c18b2724508e27830511f650820d239e1154",
+    "5a1e14796c2977a5faabc6de29e7ca21009b9c64e21d31b4e2a59996e8c2bff9",
+    "6be5facc99aec637eb8e6ac17d23d61aa7690c930eafdc53bb22de187c9a2577"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-e759df2e",
+   "task_id": "e759df2e-1419-46f8-8a98-025cd6b15b5e",
+   "unit_type": "mixed",
+   "frame_count": 7,
+   "frame_unique": 7,
+   "all_frames_same": false,
+   "news_uuid": "95a3205c-600e-4395-81e8-79d430e5575e",
+   "media_hashes": [
+    "0fcdb73a35a90258522735d81a90e0280291d2ff5f8aaacd5e793afd18846800",
+    "1cd159cba363a4925a08c0a39053cca50d661b6a77ce3697c65f362673b6117e",
+    "38b7672b6552bfbac95e3554bc3cadfa625ed08c0fbffe1b868e19615dc7079a",
+    "75e63b4e50bcfebfef6c139dbd5d122098cc90fb4be8f8c37af3af12ab7bdf79",
+    "7ec03c45570ca0acbd2e0a59ae86c4b60720a726464640aee2b6be9f20953599",
+    "e4a73a1c8d398c2b4d89555963d64434aa8184a562400a061029b0e1b77a3333",
+    "fa74588a0f23497174d4c5305b11f4cadea16495f52dc50535128f97533c7610"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-dfc6d231",
+   "task_id": "dfc6d231-b9e9-4486-92e1-9ca5e005ec78",
+   "unit_type": "mixed",
+   "frame_count": 6,
+   "frame_unique": 6,
+   "all_frames_same": false,
+   "news_uuid": "80f9d555-942d-4e2c-bb40-8dad1499e52f",
+   "media_hashes": [
+    "14bd3922f21610b10f12082635fb8bb77093bddcdac54becbe30eb116e50c62f",
+    "2abbb0ba155e7c11c4b77738451394cfe7b9589990b655c9f271598811c25e79",
+    "3ba026514b566a16ed105a037d54eb940f65b1c2472ef31498f9c7241476fd3f",
+    "4ca8dfdb445b6fb2904085f0e6c9aa74193f07a6614ba009e56e679b4cc67770",
+    "aa575ac3fb3a527a9a69bbfc8ee6879996fe91df10ebb34461e16b7d804e9409",
+    "acef03e22fb5942f320b2ffc3f77dade35155825b4f39548429d908cede30395"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-5e5edddb",
+   "task_id": "5e5edddb-4570-4e83-9065-58eee54e014d",
+   "unit_type": "mixed",
+   "frame_count": 7,
+   "frame_unique": 7,
+   "all_frames_same": false,
+   "news_uuid": "99fc40bb-1b11-4a3b-958f-6f3cc32f4303",
+   "media_hashes": [
+    "132cf0e6b7963cce3f41b3a93c9932fa6ee07f9253a240eb357e4a819d108f92",
+    "16982d8796691166276539a8fc5692449908d373158ec1c67a215ce3a5d29fe0",
+    "1f52cb5eec43347931ab88283aa99741017af8c5e6c5f47607773a98db4864d2",
+    "635afba8bec8abb451b1f3c6fb686b4073534277f18596bbf7d76688a7d534d9",
+    "7046c70bd3654ceaa0b865fa9d66db22fbea69485612c0594a7a9209ca42c154",
+    "7bb381d2866e7d63231ac9687d3befe3aef5ddec30ebabda82f09540f789b4a1",
+    "b71d56b0c8935d018a2c57f54a396f4776755c2d3afec1b76885dce423b56622"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-250681d7",
+   "task_id": "250681d7-1c76-4218-89f5-10ea96b61e37",
+   "unit_type": "mixed",
+   "frame_count": 3,
+   "frame_unique": 3,
+   "all_frames_same": false,
+   "news_uuid": "458f452c-7e55-4b57-b7ba-db4673d82edf",
+   "media_hashes": [
+    "22e227f11519a7a95be377059196f7c4bac0b341a840cdd272e0a1db760f5967",
+    "2ec8c8516958ad6232b4e6d554cd823055cafb4625520fdf43851fc66fbaad2a",
+    "8ae6483351b3ae07892d7870eacbff0477d6a457f2c64499049f7488c03cb581"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-fb9b1287",
+   "task_id": "fb9b1287-880c-45de-b4ef-04fdb7b526b6",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "1485c5af-7181-4f1c-82c7-169cd3073de3",
+   "media_hashes": [
+    "53781bc5505a2b46aca66a1f17956b1705329e4102160df61eb6aa23884ba3d1",
+    "d3d4d9932ef60a54445153ef097579037b73c63bb2a224d303422d253e010ee2"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-c32feed9",
+   "task_id": "c32feed9-48ef-4ddc-942e-ccdd1a7a3a48",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "b73d04b3-2809-489a-945d-b4c91c59878a",
+   "media_hashes": [
+    "013f935b203ecc3375e1e7c8ee6738151ad17ec3756aa5121ffa1bba5f395743",
+    "7586ebca3b9752108486c12e31556047cb565d7fcb2317f234abcfe649fbae3e"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-5609d7ed",
+   "task_id": "5609d7ed-4e1e-466e-8d84-52df4db6d206",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "7be35f9f-de87-464e-a174-80c66b6a9d85",
+   "media_hashes": [
+    "1d6097d011411ddfb00c84cd5dc87d4dcda45051f8cc0a5e4fcf4e49dc146d96",
+    "75f15c9f9a6be4c73e1e3ab5d10c13eb369b61fb874d8962f8521968fdfb9c82"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-c0bb3dbf",
+   "task_id": "c0bb3dbf-b9d3-4d50-9523-6d5d62bfc291",
+   "unit_type": "mixed",
+   "frame_count": 3,
+   "frame_unique": 3,
+   "all_frames_same": false,
+   "news_uuid": "427c5f59-0f17-4840-819e-0206578341f5",
+   "media_hashes": [
+    "59ed7e2393cb672f86e0886624de2b7d95b755d47d96db1a17eb30861d1ea787",
+    "d1762b8c679ebebef31fd9811dcd050891dec0e02565381cc8b30da48e48c7b6",
+    "f429f8db9046a452e1dcd6dc062908a6d2882f75c4651c999a4177836f6be9e9"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-a537a2a6",
+   "task_id": "a537a2a6-9792-40df-a8bf-e03b96870a73",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "0a249248-e113-422b-909e-e0985437180d",
+   "media_hashes": [
+    "438fc521447d137995a50e4ea6ccc5ffa876560d5febc5603cff93828245f620",
+    "771ec6d9dc035bd7ca08f18c0b129491a90c62cd32930f67ce1c6326bc017ddf",
+    "953c7fd6a102342d0e01d015820bcc0296add76b89f2b040984c43b9a8314d83",
+    "b23a48b36c5dc98843e9fe800f60e9a44f200b7ad8086b4590e377a3d8a4409e",
+    "d91525ee4e87faba4dfaf218aa442fb6d6ce751df9143b2a4185965a0e6b7eed"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-86f7bde8",
+   "task_id": "86f7bde8-6f67-4102-a303-718de03dd40f",
+   "unit_type": "video",
+   "frame_count": 24,
+   "frame_unique": 24,
+   "all_frames_same": false,
+   "news_uuid": "f03b3172-85e6-4470-a955-b7215a9614e9",
+   "media_hashes": [
+    "2fc2261fa53cdb04dad3141fa171e0cd9853ca0920096242832f788d70dc72da",
+    "f72dcdab1d90483c92a16c4d7623f6e185fe0a761e6c22ae55c3a00c9f59cf57"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-4ca68c64",
+   "task_id": "4ca68c64-d18e-40e2-ae20-ecd187f24ff4",
+   "unit_type": "mixed",
+   "frame_count": 3,
+   "frame_unique": 3,
+   "all_frames_same": false,
+   "news_uuid": "53d3f4b5-dca7-4cbb-b121-30baf43d9d9b",
+   "media_hashes": [
+    "546a38048faf7e6050c2eb4fa13170d2518ef1acda6367b82eef41ba5f29e732",
+    "5d2aaf5c02e74ef9ad8212ec7a80ce02973504eedda2e270b65a79e636dcaec4",
+    "679c6ce2919633cb9e2d7f6ebf09a8d899814cbac81999e5efc8705c34257b12"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-b7aee6af",
+   "task_id": "b7aee6af-cbbd-41b5-91e9-94ae05ead003",
+   "unit_type": "mixed",
+   "frame_count": 4,
+   "frame_unique": 4,
+   "all_frames_same": false,
+   "news_uuid": "d0293cf6-5e68-4b38-a956-0deb1a01e7ee",
+   "media_hashes": [
+    "094088b78b795e4c882b4c16a9e61bcbf9c63269ac5d0a43f19829fc0ae0a8eb",
+    "4cc7daed1a79487162e5f92a2eb9370ef03483f8f95d3dcc2c70764e69a9af33",
+    "6bd308dbb75f4842d2a6ea238ca866597ea1aaeff9c4ab9f4f2538b7a06d1ff0",
+    "7194a8bf34e4f27060e24d8762a96e987830c7a06b49d1a04c9470c1088a6d00"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-2056f729",
+   "task_id": "2056f729-c951-49c2-b8a9-fa86266749da",
+   "unit_type": "video",
+   "frame_count": 12,
+   "frame_unique": 12,
+   "all_frames_same": false,
+   "news_uuid": "7a8ad2a9-363d-4857-829f-6cb4d7a7fd74",
+   "media_hashes": [
+    "03312ce71ca47353d1b029380ee360e96825cb46e05482572227d9a1255f6086",
+    "9bbe777ae35011f0ef78580928fa46f82f6ca332c346f0957ad95540fed6ccdf"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-9be21b53",
+   "task_id": "9be21b53-eed6-46cb-9cae-efbabdb25e66",
+   "unit_type": "video",
+   "frame_count": 25,
+   "frame_unique": 25,
+   "all_frames_same": false,
+   "news_uuid": "88c8cd00-8f83-413f-80dd-3c26d0d1c7a1",
+   "media_hashes": [
+    "823677e0dbff495c4fa0f356b21eb709be0015de3bce24062e77375ec6bb3b52",
+    "cd041d4360a114295b47dad1ba2086b44d904112fb5284f3c563477e1557e762"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-4ee171da",
+   "task_id": "4ee171da-b127-44ab-b22e-03ebd26c531e",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "89c28bba-731d-494d-ae38-a9e58a7c24a2",
+   "media_hashes": [
+    "2ed2c0a5d35e3bd99815d1dcf076456a90d1e2876f06a04fefb7aafad8978a65",
+    "88954970316ed8f7328719b413eea935afa66d5ff4725f8524ad595e6d71b480"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-9e4f21c8",
+   "task_id": "9e4f21c8-a9ac-4095-ac93-5beee4681767",
+   "unit_type": "mixed",
+   "frame_count": 6,
+   "frame_unique": 6,
+   "all_frames_same": false,
+   "news_uuid": "35d3e4a3-4c21-4830-95f7-b28cf825970c",
+   "media_hashes": [
+    "78aa2797efd09120b21603a109459dd3da016c7d4a961fded191e68f7ea5fdf1",
+    "80af883ba6f1a388413716d8ed3706b115c14292895866db210d0ad13142b3df",
+    "8494050c218ceec384212e62728498903a96f2a55a64792eebd948530baab8d5",
+    "a0745c1f8a18f1662ff5408990d875bbcdb1234d072a1e9240ba7a9e876afac9",
+    "bd5e943d4dbdec0ea003b1fd90bea3b834c0b215d56ac1a7fd965c1ffc094888",
+    "c033f703b52f49f987a9f073aaf29ec92ca7fb96d6b636bc02f1bdd65544366d"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-972ee625",
+   "task_id": "972ee625-9b12-4552-aa98-8a09c22ed381",
+   "unit_type": "mixed",
+   "frame_count": 8,
+   "frame_unique": 8,
+   "all_frames_same": false,
+   "news_uuid": "1f45d54b-f3f7-4e02-b953-8421be65d5d9",
+   "media_hashes": [
+    "448ac7f5d396977f51b083b30dec8c27d06fa29e41340e17d872ae3284262fc4",
+    "466473b8502bfb104264fe4ea5befb48dcac727df6495bdfa42ebfb6696a650a",
+    "4c730732cec5f94a8d9f44db3c9293669c22cbc8819b26cd61d9325103b46f61",
+    "88022a5cfdead2363909279030bc4147a8a0a8b0fe036e71b0e36d9e41782a2e",
+    "951b25418e94fda5b693776db1ba78247ff84debe2513024e5e548762ea77ba2",
+    "a5703c5c4a7bdce420e886f4e5bb2ff6df010e8f86fc909dbb232f0b5c2ddb6f",
+    "a9fcbb5a16304fc4d355be1ad38f15d54754e50707d75e5928484eeab4025ce0",
+    "fb059e03897522a74f9a066e71ad04ca06e1cdf9e2d1c133be871fd4fb99d2da"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-f391dd7c",
+   "task_id": "f391dd7c-c3ad-42d7-b547-ec134fcf5e2c",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "25cfc032-2576-428f-baab-c2f34e9a5225",
+   "media_hashes": [
+    "07996e4610b2f8ab573819d767d705ed9c97c75462f7a5bbcb8d3b72975ce3a6",
+    "4db81caf99fe5f9f351781e2330d57ce68c097ceeafa427c00bd50dd100b7d42",
+    "6372e71c4c86726acfd96ad3003c892fbf7f6e55a75ecdbad387dd93ac92347a",
+    "a6541f8348c1f66a032a9fdd305e78ce58e91843b6216080db7ec3fb9a567cc2",
+    "b04c99a20ded18c4c0cf93bf617c1de785ac91c484885d8298d893cf9869ba62"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-271b9ea2",
+   "task_id": "271b9ea2-1211-4c11-baca-2c5d1f701356",
+   "unit_type": "mixed",
+   "frame_count": 8,
+   "frame_unique": 8,
+   "all_frames_same": false,
+   "news_uuid": "11d10fe8-f465-4769-a51f-b075f0c765b1",
+   "media_hashes": [
+    "022c49c6f9621efcf88a83f88af668d5304e58be5b00071015885373a59074f4",
+    "2185b03fa0132584506d2310803c697e254bbd285bee0da6cc8912824dc2b53c",
+    "3585343f9e6f8c5420dfaa0c87854939472f12b2e95a0ef38555440ffb75fab4",
+    "527344d02b63bac4a27cebb23842981b0fc13089a35be79796e2aee8b22c556e",
+    "ac2a61241cecf016a4a026466635aa4e7c2803fb74c0d78dddc83256a295f446",
+    "c0a8853c4736337fc88c0b14926f0ac3a3b34834368f12204d1dfe5c70eed0e4",
+    "c5a1393c6afac93401212b54c5d385fabe8a419aa1af4672d6c275336bd4bcc1",
+    "c646fd6ee0d34b13790bbc9fb2fb148c73f0c666477a158ace9fb4fe1f4324da"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-00be55cd",
+   "task_id": "00be55cd-acf1-4769-b37f-fc24ddd65778",
+   "unit_type": "video",
+   "frame_count": 25,
+   "frame_unique": 25,
+   "all_frames_same": false,
+   "news_uuid": "61c6919a-3a66-4e6e-afd2-bf48627347ca",
+   "media_hashes": [
+    "7032b3a1ec496b3420e193c0171cf5a283ce770fa5028faeeebbdca85aaf1ceb",
+    "da334ac3117c931325d7ee4339f07ea7d179648eea18f6edd31ac6aaef0d3c3f"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-34a7fe6a",
+   "task_id": "34a7fe6a-cb85-4d8d-a7fa-0d7f1ea8ea4c",
+   "unit_type": "video",
+   "frame_count": 16,
+   "frame_unique": 16,
+   "all_frames_same": false,
+   "news_uuid": "10db38a3-15f3-4a98-a38e-a24476882b5c",
+   "media_hashes": [
+    "34efccbf303329288a6654db9af18b0860bace7b5812bb7b613020270afcf14b",
+    "391f34a6b2409de45105f5d7e34b26c5d1a923e2c9941035e39de910ad1c87d6"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-1547ca84",
+   "task_id": "1547ca84-2c84-4d42-bd6e-c58b5b2a686d",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "715cb2f5-5b29-412f-94c0-cf476b44390f",
+   "media_hashes": [
+    "37277a785ca1fa546ab288ea6fa8e5a2a271035db452d9b5f6b472c0ad241c87",
+    "b9d9090588b68cdefe47aa9b607c80fdf50b8e1b52777067d741a165f752df6e"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-4182c234",
+   "task_id": "4182c234-fc3b-4944-8ae6-842f1d64c1f4",
+   "unit_type": "video",
+   "frame_count": 14,
+   "frame_unique": 14,
+   "all_frames_same": false,
+   "news_uuid": "142f2206-2a46-471b-beca-538531f191e8",
+   "media_hashes": [
+    "6b26e211ad37f513fdc4efc1c0bbbda70fcde34099aff7bcaa04c5d0c411b3cf",
+    "e7803807e8574f7312615ef027299dacb5359d5d649b2c9721efde86fdefc0a6"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-14a12885",
+   "task_id": "14a12885-32be-43ff-a2e2-ef1068d4f24d",
+   "unit_type": "video",
+   "frame_count": 25,
+   "frame_unique": 25,
+   "all_frames_same": false,
+   "news_uuid": "ef9e3414-e590-4dd9-89cb-e4162350d2ef",
+   "media_hashes": [
+    "57e3b8dc1cad964fd96c3ea3f220915d0282bfd1de9d6b0e7b3895fbf7f5cea6",
+    "93970bf07a892968f8a76f8319336ffb881ab3c40d7db650d52cd279de08b1aa"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-0c902d8d",
+   "task_id": "0c902d8d-a718-4241-b916-1c23c554286c",
+   "unit_type": "video",
+   "frame_count": 32,
+   "frame_unique": 32,
+   "all_frames_same": false,
+   "news_uuid": "63787562-5623-42b5-837b-f07a5d6271cd",
+   "media_hashes": [
+    "3870ce8c953f3c00751fbcde2c382f43c3ac5bbc158f9ab5a00b1030f68aa343",
+    "c534d6f5dc1448795c8d578f6e682782ea973e6a4258e3528cc1608fa30f42d5"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-fc9bf531",
+   "task_id": "fc9bf531-0c98-4af0-b314-099348d324c2",
+   "unit_type": "video",
+   "frame_count": 14,
+   "frame_unique": 14,
+   "all_frames_same": false,
+   "news_uuid": "846d33ad-2433-4d97-89ef-a53b2b898340",
+   "media_hashes": [
+    "5e1d7c64a14aeeb9a64959cb02ea51c47e58acabeda7617dc45e456b39cbe675",
+    "83edce7fc43eb7a0016428ba08d60381cb3adec64d1dbac8fa375f78077e1ad9"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-e599bf81",
+   "task_id": "e599bf81-873f-4156-802d-3b9e5b3035f1",
+   "unit_type": "video",
+   "frame_count": 22,
+   "frame_unique": 22,
+   "all_frames_same": false,
+   "news_uuid": "82e67030-a0e5-4395-ac28-dc919147ac3e",
+   "media_hashes": [
+    "1a42d0e4b26451b8c373e71d7a0ea72ab98c66366ab3e172d638b43fecdbcf72",
+    "abe6518e5d49a7fbe74e5d7aaabea6989d5ba8275c0e1c37bf1da3423fc1ce10"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-511197b2",
+   "task_id": "511197b2-39ae-47f8-b422-5e373dd97fa0",
+   "unit_type": "video",
+   "frame_count": 3,
+   "frame_unique": 3,
+   "all_frames_same": false,
+   "news_uuid": "8d462cbd-5c7b-4918-9dab-bae70a909339",
+   "media_hashes": [
+    "0453451e6cefdf186fa12e55b1c79f22d2266ed8afdf117aa5ce56c03abb75b7",
+    "1c93677c254dff9a68717bdbe538fd8b86b44f84f2932c9d6b946628a92109a8"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-27261a05",
+   "task_id": "27261a05-8e15-40b5-ab25-e0f49934a8b1",
+   "unit_type": "video",
+   "frame_count": 3,
+   "frame_unique": 3,
+   "all_frames_same": false,
+   "news_uuid": "4dd82023-cb03-4cec-9f4e-1e44bdc952df",
+   "media_hashes": [
+    "473ac97c55315d573ce8c8d3a50cea56e197ad644d23ab0c0f82a43b3a35607d",
+    "8b9bc0ab546134c3fdaa1d56d6b14961b2cb6bab4ec3244a9d141d74306cc40c"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-54c93911",
+   "task_id": "54c93911-9ac9-4bee-8a62-8a996ec769e9",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "8333755d-d236-46a4-9858-ace33c3a6b46",
+   "media_hashes": [
+    "b466bbef59293e37afd263d65b0eaa1f03d86ce52c141701b6dea6051a3ee75d",
+    "c8273ce9d2ff81979a39e10d99492b34a5120715d0b87bac0e624cd8ab37c6ed"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-f97a9839",
+   "task_id": "f97a9839-80ba-4ef9-b203-22a60bc0cb6c",
+   "unit_type": "video",
+   "frame_count": 25,
+   "frame_unique": 25,
+   "all_frames_same": false,
+   "news_uuid": "26ae5c67-ec08-452e-976c-b6ff47c799b1",
+   "media_hashes": [
+    "006ec176696dab3343e7d38ba7db0b64a848c1000dc7c3ac11dd4c191f12b1e2",
+    "8d3b29f1837caea3a9311ae873466e083c7b0033bd6af886befcfd509b9b121f"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-1b26c1de",
+   "task_id": "1b26c1de-4ef0-41d6-803b-23aacd159e06",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "08962e94-34b3-4f68-b97a-909ed84df527",
+   "media_hashes": [
+    "11ade42d8573a599082dd103743da0a75ebc5cea711129fc7e6c781aad243ce9",
+    "7554ad5cc76c9a401debd120e50cf0bf846f74d9c5ebd1cf57b5e971862074fe",
+    "e0499cd490a15aef82111120347760a94b06b70001b49b0f4d0d094b9aa574ed"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-81729ecf",
+   "task_id": "81729ecf-a46a-451a-9834-db3940803111",
+   "unit_type": "video",
+   "frame_count": 12,
+   "frame_unique": 12,
+   "all_frames_same": false,
+   "news_uuid": "2bc019f8-c235-486a-bf35-d67c8323a67c",
+   "media_hashes": [
+    "c0ac216475582f99b24f1d2325e67cec09755ec3609b85bf034731711ac32dce",
+    "fec4a89f224e5aecd01b43c6f7c597a9f82f2f95c698e481ced927afde2ed54f"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-066a0856",
+   "task_id": "066a0856-1f42-435a-b26e-cfbf78646d3a",
+   "unit_type": "video",
+   "frame_count": 17,
+   "frame_unique": 17,
+   "all_frames_same": false,
+   "news_uuid": "9bd0564e-9fd2-4d74-b601-4e83f82df46d",
+   "media_hashes": [
+    "1e9a16c632a73ac7a7e2f77d97f9c9b6b001550539d8895e8a58e826f2a845ad",
+    "6b57bdf268eb0d0c53f98850748b0378764184bcf901952f6e0de93878931246",
+    "79c94fd0def3da9f63bb4793d4b4ee2eb03753f3c0ff8269b94ed766d9f36808"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-cc3520fa",
+   "task_id": "cc3520fa-ea39-4929-b4dc-5a2b08ce85b4",
+   "unit_type": "mixed",
+   "frame_count": 6,
+   "frame_unique": 6,
+   "all_frames_same": false,
+   "news_uuid": "09e99238-e450-4bb8-9572-590352d3cb63",
+   "media_hashes": [
+    "0549b5b58f5c263b33edbffce16a1fe0a796ba80bbb8ca9ae0df8f9a072ed8c7",
+    "110336afdc584f92fa56030665a293baa4a6ec87f17d7221a62d378da5c431bc",
+    "85dcd1a8c99059ebb80030a8aabb6a86494774598ad744cf40fe89733c867995",
+    "999dc8b3888ec19d16cf9d098c0fbabb0a0a49da399ac9bfba6bd9b3c92d1688",
+    "d2aca9e5a9581989c15f7aebd9f689a2f61a7507b0f73004d49faf3887bcbfd5",
+    "ff048e15b712cc2ec74c3ece4a62721271664311291837ae436462785ba07510"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-4c4b0a57",
+   "task_id": "4c4b0a57-79ea-41f2-b39d-6a0be8f794d1",
+   "unit_type": "video",
+   "frame_count": 9,
+   "frame_unique": 9,
+   "all_frames_same": false,
+   "news_uuid": "e91fa1e6-64d7-4cc2-b9df-1441bb599e1c",
+   "media_hashes": [
+    "879252d18436fc7bf9b81417c603ea6cca24d0998c146c6ff855d31568f24961",
+    "ff289485546fec858917bbcfe5a87d5183a1eba1f81718aa129929f446bb07bc"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-9d096c6e",
+   "task_id": "9d096c6e-9998-4b00-bf3e-33e17fa14d14",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "8cab2ad1-4fb6-4b16-885f-8bbb58faebce",
+   "media_hashes": [
+    "4275ea27c8cbba88c7366ed3bc1e2183a8c91c6a286eb5d6b532004cffcbb8f7",
+    "93851a05e0c747c510b8e1bbd7366a8e6abbe31517e8e09e1892a78c2c503381",
+    "9c3bd2c40867f7b1b7f787df4f481e92b27f3b56efdefe5b16bdd0bdcf4db522",
+    "9da30063a6e9896f400c75502d5546c9eb45268e90f9f10f7d5f55a3c2558354",
+    "f631f3f2f6b2adfd8091c87d956826e288a00e061777af969b8ffe9fba3e0950"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-09eaf80f",
+   "task_id": "09eaf80f-000b-4443-a942-818d0fd5f2a3",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "4bf2d870-10f1-4500-89b5-b1759071bb0b",
+   "media_hashes": [
+    "50b8c2b8cd865eaee3530e870b1417d7ed3b2e3107c61f8b227940c14274b1f7",
+    "ca8a97d6a55593f9ae82d3ef7f60101db6e2023f6e530f2976379f5a61902f3e"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-fbeab223",
+   "task_id": "fbeab223-3b8f-4262-bdcf-56c61136bbf6",
+   "unit_type": "mixed",
+   "frame_count": 5,
+   "frame_unique": 5,
+   "all_frames_same": false,
+   "news_uuid": "19f8208b-3256-4852-9634-036cadfe977f",
+   "media_hashes": [
+    "2130a81639934fc7374d45dd9daf1450adebbfd8ed3b8cb0afaa09fff2f022a2",
+    "21beb79877797944afd266c65b1bb758c34e1e4d2d440d8c5744796096f9d0cc",
+    "488dbc91aff8239380403be1e53eec6809fc61317873879fcecafc16f476d0ab",
+    "8c3651ab7cf9c5b2bda001e01d59ccf47fc8e4494962c9e81e56b9d8cebba00d",
+    "9eb0fbe4aa48b0405b7adb7ac87639c19aa032c78ff3ebccdc10b88d22062aca"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-fcf4fdbb",
+   "task_id": "fcf4fdbb-f382-4c7e-803e-3adaaecc1ca1",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "3ff88e6f-9592-4ced-9fbe-dd2a388b6019",
+   "media_hashes": [
+    "44d32eb598d6e2168d153822702b104b08724ad8baa7a92878a9c808ea49040a",
+    "f8666143453d106146b050388b930ca915fc49f1bb5313edb70f85004cac2a2d"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  },
+  {
+   "id": "i-65d54b2e",
+   "task_id": "65d54b2e-3511-4e67-8d69-ea7a4e30f9ca",
+   "unit_type": "mixed",
+   "frame_count": 2,
+   "frame_unique": 2,
+   "all_frames_same": false,
+   "news_uuid": "a9030fe2-d947-4731-a391-4cdf8d92cd65",
+   "media_hashes": [
+    "6a171c15546133971007e21e4cd7e21558205924b9f1ca8df20e646a82a31c48",
+    "c514f7c3c39553b2f5fb0302325f255f8363283ea3a7749f1fb4d1b7143a0cb8"
+   ],
+   "image_recognition_enabled": false,
+   "post_status": "active"
+  }
+ ]
+}

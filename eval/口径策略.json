@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "gold": {
+    "authority": "manual_adjudication",
+    "legacy_wrong_count": 6,
+    "unclear_excluded": true,
+    "require_nonempty_has": true,
+    "expected_total_labeled": 37,
+    "expected_manual_label": 16,
+    "expected_unclear": 10,
+    "expected_fix_total": 36
+  },
+  "regression": {
+    "test_pool_role": "backstop_only",
+    "external_metrics_pool": "development_or_clean_holdout",
+    "contaminated_ids": [
+      "b5-19",
+      "b5-46"
+    ],
+    "expected_v2_fix_count": 33,
+    "expected_dev_n": 161,
+    "expected_test_n": 33
+  },
+  "metrics": {
+    "min_runs": 3,
+    "aggregation": "majority",
+    "single_run_external_allowed": false
+  },
+  "denominator": {
+    "collected": 182,
+    "down": 33,
+    "active": 149,
+    "forbid_mixing_legacy_batch": true
+  },
+  "frames": {
+    "decision_mode": "even",
+    "decision_frames": 6,
+    "decision_forbid_mixed": true,
+    "summary_mode": "shot_or_uniform",
+    "summary_frames_min": 12,
+    "summary_frames_max": 16
+  },
+  "sources": {
+    "decision_visual_excludes": [
+      "title",
+      "label",
+      "summary",
+      "annotation"
+    ],
+    "summary_sources": [
+      "visual",
+      "ocr",
+      "audio",
+      "title_metadata",
+      "platform_metadata"
+    ],
+    "machine_facts_require_citation": true,
+    "human_summary_forbids_frame_numbers": true
+  },
+  "brand": {
+    "decision_rule": "brand == target_brand and brand_evidence != unknown",
+    "non_ideal_decision": "no_violation_conclusion",
+    "summary_still_describes": true,
+    "target_brand_configurable": true,
+    "require_brand_evidence": true,
+    "unknown_decision": "no_violation_conclusion",
+    "target_brand_current": "理想",
+    "target_brand_env": "CARVLM_TARGET_BRAND",
+    "analysis_scope": "all_brands",
+    "decision_scope": "target_brand_configurable"
+  },
+  "summary": {
+    "required_slots": [
+      "what_happened",
+      "brands_models",
+      "location",
+      "disposition"
+    ],
+    "missing_text": "画面未呈现",
+    "unconditional_output": true
+  },
+  "same_frame": {
+    "static": "single_image_summary",
+    "duplicate": "reuse_summary",
+    "video": "video_multimodal",
+    "split_denominator": true
+  },
+  "rules": {
+    "frozen": true,
+    "recall_channel": "evidence_only",
+    "external_metric_requires_frozen_rules": true
+  }
+}

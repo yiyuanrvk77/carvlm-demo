@@ -4,6 +4,7 @@
 三种输入：
   --frames-source maas   用 MaaS 任务详情里已抽好的帧（只取像素），不需要视频文件
   --frames-source video  用本地 mp4（需要 eval/videos/{id}.mp4 或 --maas-ak 拉取）
+  --frames-source cached 复用已有帧目录（--cached-frames/{id}/**/*.jpg），用于规则层复测
 
 三种模式：
   --audit          只做泄露审计
@@ -41,6 +42,7 @@ import vote as VOTE  # noqa: E402
 import wheelvote as WHEELVOTE  # noqa: E402
 import review as REVIEW  # noqa: E402
 import classify as CLS  # noqa: E402
+import eval_policy as EP  # noqa: E402
 import roi as ROI  # noqa: E402
 import detector as DET  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -230,6 +232,27 @@ def frames_from_video(case, args, rec, t0):
     return [(i + 1, t, p) for i, (t, p) in enumerate(hires)]
 
 
+def frames_from_cached(case, args, rec):
+    """复用已抽好的帧，只用于冻结规则复测；不是新一次视觉推断。"""
+    root = getattr(args, "cached_frames", "") or ""
+    d = os.path.join(root, case["id"]) if root else ""
+    files = []
+    if d and os.path.isdir(d):
+        for cur, _, names in os.walk(d):
+            for n in names:
+                if n.lower().endswith((".jpg", ".jpeg", ".png")):
+                    files.append(os.path.join(cur, n))
+    files.sort()
+    if not files:
+        rec["status"] = "no_frames"
+        rec["reason"] = "cached frames missing: " + d
+        return None
+    rec["source"] = "cached"
+    rec["frames"] = len(files)
+    rec["cached_frames_dir"] = d
+    return [(i + 1, float(i), p) for i, p in enumerate(files)]
+
+
 def frames_from_maas(case, args, rec):
     outdir = os.path.join(args.out, "frames", case["id"])
     task = case.get("maas_task") or ""
@@ -254,13 +277,152 @@ def frames_from_maas(case, args, rec):
         rec["frames"] = 0
         return None
     rec["source"] = "maas"
-    if getattr(args, "select_peaks", False) and len(got) > 1:
+    mb = int(getattr(args, "maas_frame_budget", 0) or 0)
+    all_got = list(got)
+    rec["all_frame_paths"] = [p for _, p in all_got]
+    if mb and len(got) > mb:
+        if getattr(args, "select_peaks", False):
+            idxs = set(F.pick_peaks([(i, p) for i, p in got], mb, coverage_slots=int(getattr(args, "frame_coverage_slots", 0) or 0)))
+            got = [(i, p) for i, p in got if i in idxs]
+            rec["peaks_from"] = len(idxs)
+            if getattr(args, "frame_quality_fallback", False):
+                g0 = GATE.check([p for _, p in got]) if got else {"ok": False, "reason": "no_frames"}
+                rec["peak_gate"] = g0
+                if not g0.get("ok"):
+                    trials = []
+                    slots = max(3, mb // 2)
+                    ids2 = set(F.pick_peaks([(i, p) for i, p in all_got], mb, coverage_slots=slots))
+                    trials.append(("coverage", [(i, p) for i, p in all_got if i in ids2]))
+                    ids3 = sorted({round(j * (len(all_got) - 1) / (mb - 1)) for j in range(mb)}) if len(all_got) > 1 else [0]
+                    trials.append(("even", [all_got[i] for i in ids3 if i < len(all_got)]))
+                    for label, trial in trials:
+                        if not trial:
+                            continue
+                        gt = GATE.check([p for _, p in trial])
+                        rec["frame_fallback_" + label] = gt
+                        if gt.get("ok"):
+                            got = trial
+                            rec["frame_fallback_used"] = label
+                            rec["peaks_from"] = len(trial)
+                            break
+        else:
+            if mb == 1:
+                got = [got[0]]
+            else:
+                n0 = len(got)
+                idxs = sorted({round(j * (n0 - 1) / (mb - 1)) for j in range(mb)})
+                got = [got[i] for i in idxs]
+            rec["even_from"] = len(got)
+    elif getattr(args, "select_peaks", False) and len(got) > 1:
         budget = F.frame_budget(len(got)) or 12
         idxs = set(F.pick_peaks([(i, p) for i, p in got], budget))
         got = [(i, p) for i, p in got if i in idxs]
         rec["peaks_from"] = len(idxs)
     rec["frames"] = len(got)
     return [(i + 1, 0.0, p) for i, p in got]
+
+
+# ---------------- 摘要出口 ----------------
+
+def all_frames_same(paths, dot=1.5):
+    """轻量判断同一条内容里是否所有帧几乎一样（静态图/纯封面）。"""
+    if len(paths) < 2:
+        return True
+    try:
+        import numpy as np
+        base = Image.open(paths[0]).convert("L").resize((32, 32))
+        a = np.asarray(base, dtype=float)
+        for p in paths[1:]:
+            b = np.asarray(Image.open(p).convert("L").resize((32, 32)), dtype=float)
+            if float(np.mean(np.abs(a - b))) > dot:
+                return False
+        return True
+    except Exception:
+        return False
+
+
+def summary_frames_for(case, args, decision_frames, rec):
+    """摘要侧单独取低密度全程帧；拿不到原片时才回退到判定帧。"""
+    preferred = int(getattr(args, "summary_frames", 12) or 12)
+    src = str(rec.get("video_path") or "")
+    if getattr(args, "summary_frame_source", "video") == "video" and src and os.path.exists(src):
+        try:
+            info = F.probe(src)
+            work = os.path.join(args.out, "frames", case["id"], "summary")
+            got = F.extract_even(src, info["duration_s"], preferred, work,
+                                 width=int(getattr(args, "frame_width", 768) or 0))
+            if got:
+                return [(i + 1, t, p) for i, (t, p) in enumerate(got)], "summary_even"
+        except Exception as e:
+            rec["summary_frames_error"] = str(e)[:160]
+    # MaaS-only 任务没有本地原片时，用平台全部帧做低密度摘要取帧，不能退回 6 帧判定帧
+    paths = list(rec.get("all_frame_paths") or [])
+    if paths:
+        n = min(preferred, len(paths))
+        if n == 1:
+            idx = [0]
+        else:
+            idx = sorted({round(j * (len(paths) - 1) / (n - 1)) for j in range(n)})
+        return [(i + 1, 0.0, paths[j]) for i, j in enumerate(idx)], "maas_even"
+    return list(decision_frames or []), "fallback_decision"
+
+
+def run_summary_pass(case, args, frames, subject_hint=""):
+    """无条件摘要出口：判不判得出违规都要产出；规则层不读取此结果。"""
+    t0 = time.time()
+    max_side = int(getattr(args, "max_side", 0) or 0)
+    payload_frames = [(no, t, data_url(p, max_side)) for no, t, p in frames]
+    msgs = P.build_summary_messages(
+        payload_frames,
+        ocr_text=str(case.get("ocr") or ""),
+        audio_text=str(case.get("audio_text") or case.get("asr") or ""),
+        title_text=str(case.get("title") or ""),
+        platform_meta=str(case.get("platform_meta") or ""),
+        subject_hint=subject_hint,
+    )
+    if getattr(args, "mock", False):
+        ans = {"slots": {k: {"value": "画面未呈现", "sources": ["none"]} for k in EP.SUMMARY_SLOTS},
+               "machine_facts": [], "human_summary": "MOCK：未真实生成摘要。"}
+        tok = 0
+    else:
+        r = model_call(msgs, model=args.model, api_key=args.api_key, base_url=args.base_url,
+                       thinking_disabled=not args.thinking, max_tokens=3000)
+        tok = int(r.get("total_tokens") or 0)
+        raw_text = r.get("text") or ""
+        ans = _parse_json(raw_text)
+    # 规范化为内部槽位对象。新提示词用扁平结构；旧嵌套结构也兼容。
+    if not isinstance(ans.get("slots"), dict):
+        src_map = ans.get("sources") if isinstance(ans.get("sources"), dict) else {}
+        built = {}
+        for k in EP.SUMMARY_SLOTS:
+            v = ans.get(k)
+            if isinstance(v, str) and v.strip():
+                srcs = src_map.get(k) if isinstance(src_map.get(k), list) else ["visual"]
+                built[k] = {"value": v, "sources": srcs}
+        if built:
+            ans["slots"] = built
+    else:
+        slots_in = ans["slots"]
+        fallback_src = slots_in.get("sources") if isinstance(slots_in.get("sources"), list) else ["visual"]
+        for k in list(EP.SUMMARY_SLOTS):
+            v = slots_in.get(k)
+            if isinstance(v, str):
+                slots_in[k] = {"value": v, "sources": fallback_src}
+    # 「画面未呈现」是显式缺口语义，来源必须同步改成 none，避免把缺口伪装成视觉事实。
+    ans = EP.normalize_summary_packet(ans)
+    errs = EP.validate_summary_packet(ans, human=True)
+    return {
+        "slots": ans.get("slots") or {},
+        "machine_facts": ans.get("machine_facts") or [],
+        "human_summary": str(ans.get("human_summary") or ""),
+        "validation_errors": errs,
+        "frames": len(payload_frames),
+        "frame_source": getattr(args, "_summary_frame_source", ""),
+        "s": round(time.time() - t0, 2),
+        "tokens": tok,
+        "finish_reason": (r.get("finish_reason") if not getattr(args, "mock", False) else "mock"),
+        "raw_text": (raw_text[:8000] if not getattr(args, "mock", False) else ""),
+    }
 
 
 # ---------------- 单条 ----------------
@@ -283,11 +445,43 @@ def run_one(case, args):
     t0 = time.time()
     if args.frames_source == "maas":
         got = frames_from_maas(case, args, rec)
+    elif args.frames_source == "cached":
+        got = frames_from_cached(case, args, rec)
     else:
         got = frames_from_video(case, args, rec, t0)
 
+    # 同帧前置门只决定「走哪条摘要/判定路径」，不决定「有没有摘要」。
+    dup_of = str(case.get("duplicate_of") or "").strip()
+    same = all_frames_same([p for _, _, p in got]) if got else True
+    route = EP.classify_frame_path(all_frames_same=same, duplicate_of=dup_of or None)
+    rec["frame_route"] = route
+    rec["all_frames_same"] = same
+
+    # 摘要出口先于判定闸门：无帧、证据不足、复核都仍要产出摘要。
+    summary_tok, summary_s = 0, 0.0
+    if getattr(args, "summary_pass", True):
+        if route == "reuse_summary" and isinstance(case.get("reused_summary"), dict):
+            rec["summary"] = dict(case["reused_summary"])
+            rec["summary"].update({"unconditional": True, "decision_independent": True,
+                                   "frame_source": "reuse_summary", "reused_from": dup_of})
+        else:
+            sf, sf_src = summary_frames_for(case, args, got or [], rec)
+            if route == "single_image_summary" and sf:
+                sf = sf[:1]
+                sf_src = sf_src + "_single_image"
+            args._summary_frame_source = sf_src
+            try:
+                rec["summary"] = run_summary_pass(case, args, sf, hint)
+                summary_tok = int(rec["summary"].get("tokens") or 0)
+                summary_s = float(rec["summary"].get("s") or 0.0)
+            except Exception as e:
+                rec["summary"] = {"error": str(e)[:200], "frames": len(sf), "frame_source": sf_src}
+            rec["summary"]["unconditional"] = True
+            rec["summary"]["decision_independent"] = True
     if got is None:
         rec["total_s"] = round(time.time() - t0, 2)
+        rec["total_tokens"] = summary_tok
+        rec["model_s"] = round(summary_s, 2)
         return rec
     # 单图/图文也判，但标 single_frame、强制进复核
     min_judge = int(getattr(args, "min_frames_judge", 2) or 0)
@@ -434,6 +628,11 @@ def run_one(case, args):
         types_major = keep if keep else ([] if vstat["has_violation"] else [])
         rec["whole_vote"] = vstat
         rec["run_types"] = vstat["types_per_run"]
+        # 保留每次跑的原始 answer + 现行规则抽取结果：
+        # 之后改口径时必须先过开工门 --init，再用这些快照做三跑逐跑重抽，
+        # 不能只拿 rec["answer"]（其中只存了基准一次调用的文本）冒充三跑多数。
+        rec["run_answers_all"] = answers_all
+        rec["rule_extract_all"] = extracted_all
         pooled = {}
         for e in extracted_all:
             for x in e:
@@ -513,11 +712,12 @@ def run_one(case, args):
         "desc_tokens": desc_tok,
         "brand_tokens": brand_tok,
         "extract_s": round(extract_s, 2),
-        "model_s": round(model_s + brand_s, 2),
+        "model_s": round(model_s + brand_s + summary_s, 2),
         "total_s": round(time.time() - t0, 2),
         "prompt_tokens": res.get("prompt_tokens"),
         "completion_tokens": res.get("completion_tokens"),
-        "total_tokens": sum((c.get("total_tokens") or 0) for c in calls) + brand_tok + desc_tok,
+        "total_tokens": sum((c.get("total_tokens") or 0) for c in calls) + brand_tok + desc_tok + summary_tok,
+        "summary_tokens": summary_tok,
         "answer": (res.get("text") or "")[:6000],
         "mock": bool(res.get("mock")),
     })
@@ -542,12 +742,24 @@ def run_one(case, args):
 
 
 def _parse_json(text):
-    """从模型输出里抠 JSON（模块级，silent_retry 等辅助函数共用）。"""
+    """从模型输出里抠第一个完整 JSON 对象；容忍 Markdown 代码围栏和尾随说明。"""
     import json as _json
+    raw = (text or "").strip()
+    if raw.startswith("```"):
+        raw = raw.strip("`")
+        if raw.lower().startswith("json"):
+            raw = raw[4:].lstrip()
+    # 常见坏 JSON：槽位被写成 "location": "value": "...", "sources": [...]，
+    # 即多了一个 "value": 且少了对象花括号。这里做最小、可审计的语法修复。
     import re as _re
-    m = _re.search(r"\{.*\}", text or "", _re.S)
+    slot_pat = r'("(?:what_happened|brands_models|location|disposition)"\s*:\s*)"value"\s*:\s*("(?:\\.|[^"\\])*")\s*,\s*"sources"\s*:\s*(\[[^\]]*\])'
+    raw = _re.sub(slot_pat, r'\1{"value": \2, "sources": \3}', raw)
+    start = raw.find("{")
+    if start < 0:
+        return {}
     try:
-        return _json.loads(m.group(0)) if m else {}
+        obj, _ = _json.JSONDecoder().raw_decode(raw[start:])
+        return obj if isinstance(obj, dict) else {}
     except Exception:
         return {}
 
@@ -670,7 +882,7 @@ def main():
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--synthetic", type=int, default=30)
     ap.add_argument("--dump-prompts", action="store_true")
-    ap.add_argument("--frames-source", choices=["maas", "video"], default="video")
+    ap.add_argument("--frames-source", choices=["maas", "video", "cached"], default="video", help="maas=平台帧；video=本地视频；cached=复用已有帧目录")
     ap.add_argument("--maas-ak", default="")
     ap.add_argument("--api-key", default="")
     ap.add_argument("--model", default="doubao-seed-2-1-lite")
@@ -687,6 +899,9 @@ def main():
     ap.add_argument("--base-url", default="https://maas.zhiruicx.com/token/v1")
     ap.add_argument("--thinking", action="store_true", help="打开思考（默认关，省 token 省时间）")
     ap.add_argument("--select-peaks", action="store_true", help="maas 帧模式下按运动峰值选出预算内帧数")
+    ap.add_argument("--maas-frame-budget", type=int, default=0, help="MaaS 帧固定送入预算；even 均匀截取 / peaks 运动峰值")
+    ap.add_argument("--frame-coverage-slots", type=int, default=0, help="峰值选帧中保留多少帧给全片均匀覆盖")
+    ap.add_argument("--frame-quality-fallback", action="store_true", help="峰值帧过不了清晰度门时回退 coverage/even 选帧")
     ap.add_argument("--only", default="", help="只跑这些 id，逗号分隔")
     ap.add_argument("--brand-pass", action="store_true", help="首轮品牌 unknown 时，按固定比例裁 ROI 再问一次（v1，已证无效）")
     ap.add_argument("--brand-v2", action="store_true", help="用 YOLO 检测车框，按框裁原图 ROI 再问一次")
@@ -711,8 +926,16 @@ def main():
                     help="取帧策略：event=两遍式事件窗（现状）；even=全片均匀帧；mixed=事件窗+均匀")
     ap.add_argument("--uniform-frames", type=int, default=6, help="even/mixed 模式的均匀帧数")
     ap.add_argument("--facts-dense", action="store_true", help="要求模型多写描述类事实（提高分析结果信息量）")
+    ap.add_argument("--summary-pass", dest="summary_pass", action="store_true",
+                    help="无条件摘要出口（默认开；不参与判定）")
+    ap.add_argument("--no-summary-pass", dest="summary_pass", action="store_false",
+                    help="仅调试时关闭摘要出口（对外发布禁止）")
+    ap.add_argument("--summary-frames", type=int, default=12,
+                    help="摘要侧全程低密度帧数（默认 12）")
+    ap.add_argument("--summary-frame-source", choices=["video", "decision"], default="video",
+                    help="video=摘要单独取全程帧；decision=回退判定帧")
     ap.add_argument("--describe-pass", action="store_true",
-                    help="第二遍只描述画面现象（desc_facts），补信息量但不参与判定")
+                    help="旧版描述 pass（兼容保留；新链路请用默认摘要出口）")
     ap.add_argument("--two-pass-windows", type=int, default=3, help="最多几个候选窗")
     ap.add_argument("--fine-fps", type=float, default=3.0, help="候选窗内抽帧帧率")
     ap.add_argument("--subject-score", action="store_true", help="主体框级打分 + 其他车辆显式忽略")
@@ -721,9 +944,11 @@ def main():
     ap.add_argument("--wheel-vote", type=int, default=0, help="同一批帧跑 N 次，wheel_line 取多数（N>=2 生效）")
     ap.add_argument("--wheel-vote-adaptive", action="store_true", help="仅首轮看到车轮/车位线时才补跑")
     ap.add_argument("--no-review-queue", dest="review_queue", action="store_false", help="不写人工复核队列")
+    ap.add_argument("--cached-frames", default=os.path.join(HERE, "results"), help="cached 模式帧根目录")
     ap.add_argument("--max-frames", type=int, default=30, help="总帧数上限（默认 30；0=不限制）")
     ap.add_argument("--frame-width", type=int, default=768, help="送模型帧的宽度（默认 768）")
-    ap.set_defaults(prefilter=True, gate=True, hint_from_title=True, long_video=True, silent_retry=False)
+    ap.set_defaults(prefilter=True, gate=True, hint_from_title=True, long_video=True,
+                    silent_retry=False, summary_pass=True)
     args = ap.parse_args()
 
     if args.frames_source == "maas" and not args.maas_ak:
@@ -748,12 +973,18 @@ def main():
         return 0
 
     recs = []
-    for c in cases:
-        try:
-            recs.append(run_one(c, args))
-        except Exception as e:
-            recs.append({"id": c["id"], "title": c.get("title", ""),
-                         "status": "error", "reason": str(e)[:200]})
+    # 逐条落盘：长批被超时/中断时，已经花过 token 的结果不能丢。
+    partial = os.path.join(args.out, "results.jsonl")
+    with open(partial, "w", encoding="utf-8") as pf:
+        for c in cases:
+            try:
+                rec = run_one(c, args)
+            except Exception as e:
+                rec = {"id": c["id"], "title": c.get("title", ""),
+                       "status": "error", "reason": str(e)[:200]}
+            recs.append(rec)
+            pf.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            pf.flush()
     s = summarize(recs)
     with open(os.path.join(args.out, "results.jsonl"), "w", encoding="utf-8") as f:
         for r in recs:

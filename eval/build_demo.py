@@ -21,10 +21,10 @@ import metrics as M  # noqa: E402
 import violations as VIO  # noqa: E402
 
 CASES = [
-    ("b5-19", "变道压线：原来被「压线收紧」规则丢掉，现在映射成变道加塞", "救回"),
+    ("b5-19", "变道加塞：事实写到了，但主体为 unknown，品牌门后按口径不下违规结论", "漏判"),
     ("b5-46", "停在机动车通行路面：规则原来只认「通道/出入口」", "救回"),
     ("b5-16", "银车停在机动车道：模型只写了「两车同向行驶」——证据不足", "漏判"),
-    ("b5-22", "嘲讽内容非真违规：系统判「堵通道」——已知误报", "误报"),
+    ("b5-22", "嘲讽内容非真违规：旧规则曾判「堵通道」，品牌门后不下违规结论", "门控修复"),
 ]
 
 
@@ -88,7 +88,7 @@ def main():
                      for f in facts[:4]) or "<li>（无）</li>"
         lab = labels.get(cid) or {}
         imgs = "".join('<img src="%s">' % u for u in frame_thumbnails(cid))
-        tag = {"救回": "ok", "漏判": "warn", "误报": "bad"}.get(kind, "na")
+        tag = {"救回": "ok", "漏判": "warn", "误报": "bad", "门控修复": "ok"}.get(kind, "na")
         cards.append("""<section class="case">
   <div class="chead"><b>%s</b><span class="tag %s">%s</span><span class="note">%s</span></div>
   <div class="cbody">
@@ -113,7 +113,7 @@ h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:34px 0 10px}
 .row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
 .box{flex:1 1 180px;border:1px solid #c9cdd4;border-radius:6px;padding:8px 10px;background:#fcfcfd;font-size:12.5px}
 .box b{display:block;font-size:12.5px;margin-bottom:2px}
-.box .s{color:#86909c;font-size:11.5px}
+.box .s{color:#86909c;font-size:11.5px}.banner{background:#fff7e8;border:1px solid #ffd591;border-radius:8px;padding:9px 12px;color:#8a4b00;margin:10px 0}.notice{background:#f6fbff;border:1px solid #b8d8ff;border-radius:8px;padding:9px 12px;margin:10px 0}
 .arw{display:flex;align-items:center;color:#86909c;font-size:16px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .stat{background:#fff;border:1px solid #e5e6eb;border-radius:8px;padding:10px 12px}
@@ -140,59 +140,71 @@ th{background:#fafbfc;color:#4e5969;font-weight:normal}
 a{color:#165dff}
 @media(max-width:720px){.cbody{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
-<h1>carvlm 证据层 · 当前链路与实测</h1>
-<p class="lead">目标不是研判，而是<b>分析准确度 + 违规事实召回率</b>；<b>误报一条也不能涨</b>。
-这一页展示现行链路、最新指标，以及 4 条可核对的样例（平台原分析 vs 现行策略 vs 人工标注）。</p>"""
+<h1>carvlm v3 · 摘要主出口 + 判定支路</h1>
+<p class="lead">目标改为<b>读摘要 ≈ 直接看视频</b>：发生了什么 / 品牌型号 / 在哪 / 是否需处置。
+摘要无条件产出；违规判定单独跑；判定 P/R 与信息要素召回分开报。</p>
+<div class="banner">线上状态：carvlm 分析链路自 12-08 后未修改；12-13 是最新策略文档（仅采集/调度/样本清洗）；judge-smart 仍在评审。本页为离线评测 demo，不代表线上算法已更新。</div>"""
 
-    H += """<h2>一、现行链路</h2><div class="flow">
+    H += """<h2>一、现行链路（v3）</h2><div class="flow">
 <div class="row">
-  <div class="box"><b>① 取帧</b><span class="s">均匀 6 帧（原生 1080）/ 两遍事件窗 / 混帧<br>长视频 &gt;90s 自动切片</span></div>
+  <div class="box"><b>① 同帧前置门</b><span class="s">同条帧全相同 → 单图摘要<br>跨条重复 → 复用摘要<br>否则 → 视频多模态</span></div>
   <div class="arw">→</div>
-  <div class="box"><b>② 泄露审计</b><span class="s">标题/标签不得进画面提示<br>命中即阻断</span></div>
+  <div class="box"><b>② 摘要侧取帧</b><span class="s">12–16 帧全程低密度<br>按镜头 1–2 帧</span></div>
   <div class="arw">→</div>
-  <div class="box"><b>③ 视觉模型</b><span class="s">doubao-seed-2-1-lite<br>只输出「看得见的事实」+ 帧号</span></div>
+  <div class="box"><b>③ 多源事实</b><span class="s">视觉 + OCR + 音频 + 标题/平台元数据<br>每条带 source + frame/time</span></div>
   <div class="arw">→</div>
-  <div class="box"><b>④ 规则层</b><span class="s">wheel_line 结构证据优先<br>8 类违规 + 事实→类型映射</span></div>
+  <div class="box"><b>④ 四槽位</b><span class="s">发生了什么 / 品牌型号 / 在哪 / 是否需处置<br>缺失写「画面未呈现」</span></div>
+  <div class="arw">→</div>
+  <div class="box"><b>⑤ 两份摘要</b><span class="s">机器事实版：带帧号<br>人读摘要版：无帧号</span></div>
 </div>
 <div class="row" style="margin-top:10px">
-  <div class="box"><b>⑤ 三条闸门 + 他牌门</b><span class="s">仅 1 帧不判堵通道；斑马线行驶不判压线；<br>路肩需车轮压上；他牌车不作违规主体</span></div>
+  <div class="box"><b>判定侧：判定帧</b><span class="s">均匀 6 帧原生<br>长视频事件窗 7–8 帧</span></div>
   <div class="arw">→</div>
-  <div class="box"><b>⑥ 复核队列</b><span class="s">结构冲突 / 缺证据 / 低置信带证据<br>→ 人工</span></div>
+  <div class="box"><b>泄露审计</b><span class="s">标题/标签不进判定视觉提示</span></div>
   <div class="arw">→</div>
-  <div class="box"><b>⑦ 输出</b><span class="s">violations + 证据帧 + 依据<br>可选：三跑多数票</span></div>
+  <div class="box"><b>视觉模型</b><span class="s">只出 facts / wheel_line / brand</span></div>
   <div class="arw">→</div>
-  <div class="box"><b>⑧ 研判模式（可选）</b><span class="s">第二遍只描述不判定<br>信息量 1.2 → 6.7 条/案</span></div>
+  <div class="box"><b>规则层冻结</b><span class="s">结构证据 → 事实→类型<br>三条闸门 + 他牌门 + 品牌门</span></div>
+  <div class="arw">→</div>
+  <div class="box"><b>复核 / 输出</b><span class="s">证据不足进人工<br>充分才自动处置</span></div>
 </div>
 <div class="row" style="margin-top:10px">
   <div class="box" style="flex:1 1 100%"><b>评测与治理（不进线上链路）</b>
-    <span class="s">人工标注（事实层/处置层/可引用性）→ 金标修正 → 回归集 v2（开发池 161 / 测试池 33）→ eval_split 防回退；
-    下架用例剔除；单跑方差大 → 出指标用三跑取多数</span></div>
+    <span class="s">判定 P/R（每案 3 跑多数票）｜信息要素召回（人工 covered / partial / missing / wrong（hallucination 单列））｜视频 / 静态图 / 重复条分母拆分；
+    开工门拦截金标、测试池、下架、规则冻结、三跑票数和摘要结构问题。</span></div>
 </div></div>"""
 
-    H += """<h2>二、最新实测（2026-12-21 夜）</h2><div class="stats">
-<div class="stat"><div class="k">判定精确率</div><div class="v">90.9%<small> / 24 条可算</small></div></div>
-<div class="stat"><div class="k">判定召回率</div><div class="v">58.8%<small> / 7 条漏判全在证据层</small></div></div>
-<div class="stat"><div class="k">车标（能认定时认对）</div><div class="v">74%<small> 保留标题提示后</small></div></div>
-<div class="stat"><div class="k">行为召回</div><div class="v">85%<small> 有违规→写出事实</small></div></div>
-<div class="stat"><div class="k">信息量（研判模式）</div><div class="v">6.7<small> 条/案，100% 带帧</small></div></div>
-<div class="stat"><div class="k">单条成本</div><div class="v">9.7k<small> tokens / 6.8s（研判模式 18.5k / 14.3s）</small></div></div>
+    H += """<h2>二、最新实测（2026-12-22 · v3 三跑 + 摘要）</h2><div class="stats">
+<div class="stat"><div class="k">判定精确率</div><div class="v">100.0%<small> / TP 2 · FP 0</small></div></div>
+<div class="stat"><div class="k">判定召回率</div><div class="v">10.5%<small> / TP 2 · FN 17</small></div></div>
+<div class="stat"><div class="k">三跑 presence 一致</div><div class="v">23/26<small> 不一致按多数票</small></div></div>
+<div class="stat"><div class="k">摘要出口</div><div class="v">26/26<small> 判定不足/复核也有摘要</small></div></div>
+<div class="stat"><div class="k">摘要结构校验</div><div class="v">26/26<small> 四槽 + 来源 + 人读去帧号</small></div></div>
+<div class="stat"><div class="k">信息要素召回</div><div class="v">待标注<small> 不拿结构通过冒充语义正确</small></div></div>
+<div class="stat"><div class="k">摘要 tokens p50</div><div class="v">17.2k<small> 12 帧或复用判定帧</small></div></div>
+<div class="stat"><div class="k">判定成本</div><div class="v">9.7k<small> tokens / 6.8s（单跑）</small></div></div>
+<div class="stat"><div class="k">敏感性召回率</div><div class="v">18.2%<small> 剔 8 条人工不可辨识品牌</small></div></div>
+<div class="stat"><div class="k">类型一致率</div><div class="v">50.0%<small> 1/2，仅诊断</small></div></div>
 </div>
-<p class="note">口径：182 条采集用例剔除平台下架 33 条 → 149 条活跃，其中人工已标注 34 条（旧金标在已标注里错 6 条，已修正）。
-单跑方差大（同配置两次跑 TP 6 vs 9），对外数字需三跑取多数。</p>"""
+<div class="notice"><b>37 条逐条证据对照：</b><a href="evidence-37-v2.html">旧摘要 / 新 human_summary / 旧 facts / 新 facts / 对外判定 / MaaS 链接</a>（26 条有摘要，11 条 unclear/排除明确标无）。</div>
+<div class="notice"><b>关键帧技术 A/B：</b><a href="frame-ab-demo.html">15 条 even vs adaptive 真实模型对照</a>（6 帧预算、逐案帧图和模型类型；单次调用，不作对外总指标）。</div>
+<div class="notice"><b>2026-12-23 现行流程图：</b><a href="assets/flowchart-20261223.png">摘要主出口 + 判定支路 + 自适应选帧</a>（含 target_brand、brand_evidence、分母、A/B 技术更新）。</div>
+<p class="note">口径：26 条可算样本三跑多数票；摘要与判定分开跑。信息要素召回需人工从视频列四类要素并标 covered / wrong；结构合规不等于摘要正确。</p>"""
 
     H += "<h2>三、四条样例（可核对）</h2>" + "".join(cards)
 
     H += """<h2>四、口径与边界</h2><table>
 <tr><th>项</th><th>结论</th></tr>
-<tr><td>取帧</td><td>均匀 6 帧原生：沉默 12→9/34、召回 27.3%→36.4%、tokens -20%；混帧有害；12 帧无增益</td></tr>
-<tr><td>信息量</td><td>两遍调用（违规+描述）实测信息量 1.2→6.7 条/案，成本 +90%，建议做成研判模式开关</td></tr>
+<tr><td>取帧</td><td>判定侧均匀 6 帧原生；摘要侧 12–16 帧全程低密度。「12 帧零增益」只相对判定 P/R，不代表摘要信息覆盖无增益</td></tr>
+<tr><td>摘要</td><td>v3 摘要为无条件主出口；四槽校验 26/26；机器事实版带帧号，人读版不带帧号</td></tr>
 <tr><td>车标</td><td>问题在帧清晰度，不在模型不认识；不建图片库，走原生分辨率 + 主体大图</td></tr>
 <tr><td>瞬态违规</td><td>逆行/闯红灯真实样本 4/1 条（多为否定句），需专门造样本后验证事件窗</td></tr>
-<tr><td>误报</td><td>当前 1 条（b5-22）；新增规则全部离线验证零新增误报，宁可漏判不放松口径</td></tr>
-<tr><td>可引用性</td><td>结构 100% 合规（带帧号、帧号在范围内），语义对率 23.5% 待提升</td></tr>
+<tr><td>品牌门</td><td>主体 brand ≠ 理想（他牌 + unknown）不下违规结论；描述仍保留，判定精确率 100.0%、误报 0</td></tr>
+<tr><td>判定</td><td>v3 三跑 P 100.0% / R 10.5%，FP 0；单跑与规则重放数字降级为诊断，不作对外指标</td></tr>
+<tr><td>可引用性</td><td>结构 100% 合规（带帧号、帧号在范围内），语义对率 22.2% 待提升（8/36；b3-043 全—已剔出）</td></tr>
 </table>
-<p class="note" style="margin-top:18px">详细文档：<a href="策略流程图-现行-20261222.md">策略流程图 v2</a> · 
-<a href="解决方案-证据层-20261221.md">证据层解决方案</a> · <a href="验收指标-20261221.md">验收指标</a></p>
+<p class="note" style="margin-top:18px">详细文档：<a href="策略流程图-现行-20261222.md">v3 流程图</a> ·
+<a href="评估-v3-三跑与摘要-20261222.md">v3 三跑与摘要实测</a> · <a href="信息要素标注-20261222.json">信息要素标注模板</a> · <a href="前后对照表-20261222.html">149 条前后对照表</a></p>
 </div></body></html>"""
 
     out = os.path.join(ROOT, "evidence-v2.html")
