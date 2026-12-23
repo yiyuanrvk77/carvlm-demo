@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成回归集 v2：把标注裁决的 24 条修正叠进金标，并重算基线。
+"""生成回归集 v2：把标注裁决修正叠进金标，并重算基线。
 
 v1 保持不动（存档）；v2 才是今后评测口径。
 """
@@ -61,7 +61,7 @@ blob = json.dumps(v2, ensure_ascii=False, sort_keys=True).encode()
 v2['sha256'] = hashlib.sha256(blob).hexdigest()[:16]
 json.dump(v2, open('回归集-20261221-v2.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 L = ['# 跨批次回归集 v2（2026-12-21）', '',
-     '> v1 存档不动；v2 把已标注 24 条裁决叠进金标，并重算基线。',
+     '> v1 存档不动；v2 把已标注裁决叠进金标（本版覆盖 %d 条），并重算基线。' % n,
      '> 指纹 `%s`，supersedes `%s`。' % (v2['sha256'], v1.get('sha256')), '',
      '| 池 | 条数 | 有标注 | 沉默 | TP | FP | FN | TN | P | R | 类型(严) |',
      '|---|---|---|---|---|---|---|---|---|---|---|']

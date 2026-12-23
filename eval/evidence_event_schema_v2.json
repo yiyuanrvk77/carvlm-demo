@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "carvlm 证据召回与实体事件标注 v2（一条内容 → N 个主体）",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "source",
+          "platform",
+          "duration_s",
+          "subjects",
+          "events",
+          "summary_claims"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "duration_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "modality_presence": {
+            "type": "object",
+            "properties": {
+              "visual": {
+                "type": "boolean"
+              },
+              "ocr": {
+                "type": "boolean"
+              },
+              "asr": {
+                "type": "boolean"
+              },
+              "bgm": {
+                "type": "boolean"
+              },
+              "title_metadata": {
+                "type": "boolean"
+              }
+            }
+          },
+          "difficulty_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "subjects": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "subject_id",
+                "entity_type",
+                "is_primary",
+                "brand",
+                "brand_status"
+              ],
+              "properties": {
+                "subject_id": {
+                  "type": "string",
+                  "description": "本条内唯一，如 S1/S2；跨版本稳定"
+                },
+                "track_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "跟踪后的稳定 id；未跟踪时 null"
+                },
+                "entity_type": {
+                  "enum": [
+                    "目标车",
+                    "他车",
+                    "人物",
+                    "门店",
+                    "车品/产品",
+                    "环境/其他"
+                  ]
+                },
+                "is_primary": {
+                  "type": "boolean",
+                  "description": "是否本条主主体（通常 1 个；多车同框时只能 1 个 true）"
+                },
+                "brand": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "series": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "车系/型号，如 L7 / MEGA / SU7"
+                },
+                "brand_status": {
+                  "enum": [
+                    "confirmed_target",
+                    "confirmed_other",
+                    "unidentifiable",
+                    "not_applicable"
+                  ]
+                },
+                "brand_evidence": {
+                  "enum": [
+                    "model_text_ocr",
+                    "model_text_vlm",
+                    "logo_visual",
+                    "plate_region",
+                    "none"
+                  ],
+                  "description": "品牌是怎么定出来的；none 表示没定出"
+                },
+                "brand_evidence_text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "原文片段，可引用"
+                },
+                "bbox_first_frame": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "[x0,y0,x1,y1] 归一化"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "event_id",
+                "subject_id",
+                "action",
+                "time",
+                "evidence",
+                "target_brand",
+                "gold_violation"
+              ],
+              "properties": {
+                "event_id": {
+                  "type": "string"
+                },
+                "subject_id": {
+                  "type": "string",
+                  "description": "指向 cases[].subjects[].subject_id"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "object",
+                  "properties": {
+                    "start_ms": {
+                      "type": "number"
+                    },
+                    "end_ms": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "frame_index": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "evidence": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "frames": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "source": {
+                      "enum": [
+                        "visual",
+                        "ocr",
+                        "asr",
+                        "title_metadata"
+                      ]
+                    },
+                    "quote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "target_brand": {
+                  "type": "string"
+                },
+                "gold_violation": {
+                  "enum": [
+                    "有",
+                    "无",
+                    "unclear"
+                  ]
+                },
+                "gold_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "summary_claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": [
+                    "visual",
+                    "ocr",
+                    "asr",
+                    "title_metadata",
+                    "unknown"
+                  ]
+                },
+                "verifiable": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "attribution": {
+            "enum": [
+              "规则能解决",
+              "分析链路缺信息",
+              "信息本身拿不到",
+              "信息不足-人工也认不出"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

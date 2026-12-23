@@ -48,3 +48,18 @@ _smoke/
 _exp_ab_cases.json
 ann-jetour.json
 eval/kg-cache.json
+
+# 会话/Cookie 与浏览器数据（绝不入库）
+*cookie*.json
+*cookie*.db
+_cookies*.db
+*_cookies_*.json
+_feishu_cookies*.json
+
+# 一次性临时脚本
+_t_*.py
+_tmp_*.py
+_mk_*.py
+_k_*.json
+_feishu_*detail.txt
+_feishu_*.txt

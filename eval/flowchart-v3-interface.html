@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box} html,body{margin:0;background:#fff;color:#182230;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}
+.canvas{width:2700px;height:2320px;padding:54px 64px 46px;background:linear-gradient(#fff,#fbfcff)}
+h1{font-size:54px;margin:0 0 10px;letter-spacing:1px} .sub{font-size:25px;color:#526071;margin:0 0 18px}
+.legend{display:flex;gap:14px;align-items:center;font-size:20px;color:#526071;margin-bottom:22px}.pill{border-radius:999px;padding:7px 16px;border:2px solid}
+.blue{background:#eef5ff;border-color:#78a6ef;color:#165dff}.green{background:#f1fbf5;border-color:#67ba91;color:#237804}.purple{background:#f8f2ff;border-color:#a98adf;color:#722ed1}.orange{background:#fff8e8;border-color:#dfae57;color:#ad6800}
+.lane{position:relative;border:3px solid #cad5e6;border-radius:26px;padding:18px 24px 24px;margin:0 0 20px;background:#fff}
+.lane.blueLane{background:#f7faff;border-color:#8fb2ec}.lane.greenLane{background:#f6fcf8;border-color:#83c69f}.lane.purpleLane{background:#faf8ff;border-color:#b39ad8}
+.laneHead{display:flex;align-items:center;gap:16px;margin:0 0 16px}.laneNo{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:800;background:#26364b;color:#fff}.laneTitle{font-size:33px;font-weight:800}.laneNote{font-size:20px;color:#617084;margin-left:12px}
+.row{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr 48px 1fr 48px 1fr;gap:0;align-items:stretch}.row.four{grid-template-columns:1fr 48px 1fr 48px 1fr 48px 1fr}
+.card{min-height:255px;background:#fff;border:2px solid #b8c5d8;border-radius:18px;padding:18px 20px;box-shadow:0 3px 0 rgba(30,45,70,.05)}
+.card h3{font-size:27px;margin:0 0 8px;line-height:1.25}.card p{font-size:20px;line-height:1.45;margin:8px 0;color:#334155}.card .muted{color:#64748b}
+.tag{display:inline-block;font-size:17px;padding:3px 9px;border-radius:7px;margin-right:7px;font-weight:700}.tag.http{background:#e8f0ff;color:#165dff}.tag.fn{background:#eaf8f0;color:#237804}.tag.file{background:#f6edff;color:#722ed1}.tag.env{background:#fff4dc;color:#ad6800}
+.mono{font-family:Consolas,"Courier New",monospace;font-size:19px;line-height:1.45;color:#1f3b63;word-break:break-all}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:44px;color:#708197;font-weight:700}
+.down{display:flex;align-items:center;justify-content:center;gap:14px;margin:-6px 0 4px;color:#526071;font-size:21px;font-weight:700}.down span{font-size:48px;line-height:1}
+.callout{background:#fffef5;border:2px solid #e6c875;border-radius:16px;padding:15px 20px;font-size:21px;color:#5b4a20;margin-top:14px}
+.foot{margin-top:14px;background:#eef4ff;border:2px solid #a8c0ff;border-radius:18px;padding:15px 22px;font-size:24px;font-weight:800;color:#172033}
+.small{font-size:17px;color:#64748b}.kbd{font-family:Consolas,monospace;background:#f2f4f7;border:1px solid #d6dce6;border-radius:6px;padding:1px 6px}
+</style></head><body><div class="canvas">
+<h1>carvlm v3：摘要主出口 + 判定支路（含接口落点）</h1>
+<p class="sub">目标：读摘要 ≈ 直接看视频。摘要无条件产出；判定只回答能否自动处置；两套指标分开验收。</p>
+<div class="legend"><span class="pill blue">摘要主出口</span><span class="pill green">判定支路</span><span class="pill purple">落盘 / 评测</span><span class="pill orange">接口 / 兜底</span></div>
+<section class="lane"><div class="laneHead"><div class="laneNo">A</div><div class="laneTitle">数据入口与接口</div><div class="laneNote">样本清单 → MaaS 详情 API → 拉帧/视频 → 统一帧表示</div></div>
+<div class="row four">
+<div class="card"><h3>① 样本清单</h3><p><span class="tag file">FILE</span><span class="mono">cases*.json</span></p><p>每条包含 <b>id</b>、<b>maas_task</b>、标题/正文、本地视频路径或复用帧目录。</p><p class="muted">入口命令：<span class="mono">python eval/run.py --cases ...</span></p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>② MaaS 任务详情</h3><p><span class="tag http">HTTP</span><span class="mono">GET {MAAS_BASE}/api/v1/tasks/{task_id}</span></p><p><span class="tag env">AUTH</span><span class="mono">Authorization: Bearer $MAAS_AK</span></p><p>返回 <span class="mono">source_media.video_urls</span>、<span class="mono">frames[]</span>、<span class="mono">media[]</span>。</p><p class="small">代码：eval/fetch.py :: from_maas / maas_frames</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>③ 取帧 / 取视频</h3><p><span class="tag fn">FN</span><span class="mono">fetch.maas_frames(task, ak, outdir)</span></p><p><span class="tag fn">FN</span><span class="mono">fetch.fetch(case, videos_dir, ak)</span></p><p>优先下载 MaaS 已抽帧；不足则拉原视频，本地 <span class="mono">ffmpeg</span> 重抽。</p><p class="small">兜底：直链 / 抖音分享页 / yt-dlp。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>④ 统一帧表示</h3><p><span class="mono">(frame_no, time_s, image_path)</span></p><p><b>摘要侧：</b>12–16 帧全程低密度，按镜头 1–2 帧。</p><p><b>判定侧：</b>均匀 6 帧原生，长视频事件窗 7–8 帧。</p><p class="small">代码：run.py :: summary_frames_for / frames_from_*</p></div>
+</div></section>
+<div class="down"><span>↓</span> 两套帧各自进入独立出口；摘要不等待判定 <span>↓</span></div>
+<section class="lane blueLane"><div class="laneHead"><div class="laneNo">B</div><div class="laneTitle">摘要主出口（无条件）</div><div class="laneNote">判不出违规、证据不足、进复核，也必须产出摘要</div></div>
+<div class="row">
+<div class="card"><h3>⑤ 路由</h3><p><span class="tag fn">FN</span><span class="mono">classify_frame_path()</span></p><p><b>同条帧全相同</b> → <span class="mono">single_image_summary</span></p><p><b>跨条重复</b> → <span class="mono">reuse_summary</span>，标 <span class="mono">duplicate_of</span></p><p><b>否则</b> → <span class="mono">video_multimodal</span></p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑥ 组摘要 Prompt</h3><p><span class="tag fn">FN</span><span class="mono">prompts.build_summary_messages()</span></p><p>视觉 facts + OCR + 音频旁路 + 标题元数据。</p><p>标题只标 <span class="mono">title_metadata</span>，不冒充画面证据。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑦ 模型调用</h3><p><span class="tag http">HTTP</span><span class="mono">POST {ARK_BASE_URL}/chat/completions</span></p><p><span class="tag env">ENV</span><span class="mono">ARK_API_KEY</span> · <span class="mono">ARK_MODEL</span></p><p>统一走 <span class="mono">model.py :: call()</span>；thinking disabled，temperature=0。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑧ 摘要结构</h3><p><span class="mono">slots.what_happened</span><br><span class="mono">slots.brands_models</span><br><span class="mono">slots.location</span><br><span class="mono">slots.disposition</span></p><p>另出 <span class="mono">machine_facts</span> 与 <span class="mono">human_summary</span>。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑨ 校验与出口</h3><p><span class="tag fn">FN</span><span class="mono">validate_summary_packet()</span></p><p>缺失写「画面未呈现」+ <span class="mono">source=none</span>；人读摘要禁帧号/quote/内部字段。</p><p><b>人工标：</b>covered / wrong，单独算信息要素召回。</p></div>
+</div>
+<div class="callout"><b>接口落点：</b>摘要事实以 <span class="mono">{slot, text, source, frame, time_s}</span> 落盘；视觉、OCR、音频、标题四类来源必须保留，规则层只读机器判定，不读摘要。</div>
+</section>
+<section class="lane greenLane"><div class="laneHead"><div class="laneNo">C</div><div class="laneTitle">判定支路（只回答能不能自动处置）</div><div class="laneNote">失败只影响处置，不阻断摘要</div></div>
+<div class="row">
+<div class="card"><h3>⑩ 判定取帧</h3><p><span class="mono">--uniform-frames 6</span></p><p>长视频事件窗 7–8 帧；复用缓存或本地原片。</p><p class="small">代码：frames_from_maas / frames_from_video / frames_from_cached</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑪ 硬门 + 泄露审计</h3><p><b>帧数 &lt; 2</b> → 不可判 / 复核。</p><p>标题、标签、正文不得进入画面提示；<span class="mono">leakcheck.py</span> 命中即阻断。</p><p>不通过仍保留摘要。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑫ 视觉证据模型</h3><p>同一模型接口只输出：</p><p><span class="mono">facts / wheel_line / brand</span></p><p>不直接输出违规结论；品牌看不清时 <span class="mono">unknown</span>，弃权优于乱认。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑬ 冻结规则层</h3><p><span class="tag file">FILE</span><span class="mono">eval/violations.py</span></p><p>三条闸门 + 他牌门 + 品牌门：<b>brand ≠ 理想 → 不下违规结论</b>。</p><p>规则变更须重算基线并重锁开工门。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑭ 处置出口</h3><p><b>证据充分：</b>输出违规类型 + 证据帧/依据 → 自动处置。</p><p><b>证据不足/低置信：</b>review queue → 人工。</p><p>摘要始终独立保留。</p></div>
+</div>
+<div class="callout"><b>三跑接口：</b><span class="mono">python eval/run.py ... --vote 3 --vote-threads 3</span> → 每案 3 个 run_types → 逐类型多数票；单跑/单次规则重放只能作诊断。</div>
+</section>
+<section class="lane purpleLane"><div class="laneHead"><div class="laneNo">D</div><div class="laneTitle">落盘、验收与可视化</div><div class="laneNote">模型结果 → 合并评测 → 抽检页面 → 开工门</div></div>
+<div class="row">
+<div class="card"><h3>⑮ 结果落盘</h3><p><span class="tag file">FILE</span><span class="mono">results/{case}/result.json</span></p><p>关键字段：<span class="mono">summary</span>、<span class="mono">answer</span>、<span class="mono">run_types</span>、<span class="mono">review</span>。</p><p class="small">合并后：<span class="mono">_exp_v3_all.jsonl</span></p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑯ 三跑汇总</h3><p><span class="tag fn">FN</span><span class="mono">build_v3_eval.py</span></p><p>presence / 类型多数票；输出 P、R、TP/FP/FN/TN 和摘要结构统计。</p><p class="small">缺 3 跑 → 评测阻断。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑰ 人工指标</h3><p><span class="tag file">FILE</span><span class="mono">信息要素标注-20261222.json</span></p><p>四槽 covered / wrong → <span class="mono">info_element_progress.py</span>。</p><p>判定 P/R 与信息要素召回分列。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑱ 可抽检页面</h3><p><span class="mono">build_compare_table.py</span><br><span class="mono">build_review_v2.py</span><br><span class="mono">build_demo.py</span></p><p>原文 / 旧摘要 / 新摘要 / 原判定 / 新判定 / 依据 / MaaS / 人工标注。</p></div>
+<div class="arrow">→</div>
+<div class="card"><h3>⑲ 开工门</h3><p><span class="tag fn">FN</span><span class="mono">eval/gate_check.py</span></p><p>金标=人工裁决；指纹；下架剔除；规则冻结；三跑缺失或摘要不合规 → <b>exit 2</b>。</p></div>
+</div>
+<div class="callout"><b>接口去向：</b>MaaS 原任务链接 → 每条卡片的「MaaS」按钮；本地 HTML → 149 条前后对照表 / 验收抽检 / Demo；JSONL + Markdown → 对内外报告的可复现数据层。</div>
+</section>
+<div class="foot">最小闭环：<span class="mono">cases*.json → GET /api/v1/tasks/{id} → frames → /chat/completions → summary + answer → run_types(3跑) → build_v3_eval → HTML/标注/开工门</span></div>
+</div></body></html>

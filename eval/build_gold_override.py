@@ -33,7 +33,8 @@ for cid, v in sorted(total.items()):
         rec = {'has': act, 'type': typ, 'source': '标注', 'old_has': str(g.get('has') or ''), 'old_type': str(g.get('type') or '')}
     elif dec == 'unclear':
         rec = {'has': '', 'type': '', 'source': '不可判', 'old_has': str(g.get('has') or ''), 'old_type': str(g.get('type') or '')}
-    elif act in ('有', '无') and not g:
+    elif act in ('有', '无') and not str(g.get('has') or '').strip():
+        # 原金标文件里有行但 has 为空 → 也算「未标」（`not g` 会漏掉：一条空壳 dict 为真）
         rec = {'has': act, 'type': typ, 'source': '标注(原金标未标)', 'old_has': '', 'old_type': ''}
     if rec:
         out[cid] = rec

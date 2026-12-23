@@ -1,0 +1,12 @@
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+t = open('_report3.html', encoding='utf-8').read()
+i = t.find('<h2>3. 前后对比')
+print('=== SEC3 START ===')
+print(t[i:i+1400])
+j = t.find('<h2>6. 完善情况')
+print('=== SEC6 ===')
+print(t[j:j+1400])
+k = t.find('<h2>8. 下一步优先级')
+print('=== SEC8 ===')
+print(t[k:k+1600])

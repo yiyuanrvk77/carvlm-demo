@@ -3,9 +3,9 @@
 
 硬约束：
   1. 模板是静态的，不含任何用例数据（标题、摘要、子类型、标注结论）；
-  2. 运行时只拼三样东西：帧图、帧时间点、本视频的画面 OCR 文本（来自像素，可接受）；
-  3. 严禁把 title / summary / subtype / expect / review_note 作为参数传进来——
-     构建函数只接受 frames 与 ocr，签名上就堵死了。
+  2. 判定链只拼帧图、帧时间点、画面 OCR；标题绝不能进判定视觉提示词；
+  3. 摘要链可以用标题/平台元数据，但必须标为 title_metadata / platform_metadata，
+     不得伪装成画面证据；人工标题也不进判定规则。
 
 模板改动请同步改 TEMPLATE_VERSION，报告里会记录版本号与 sha256，便于回溯。
 """
@@ -216,6 +216,71 @@ def build_describe_messages(frames, subject_hint: str = "") -> list:
         content.append({"type": "image_url", "image_url": {"url": data_url}})
     return [
         {"role": "system", "content": DESCRIBE_SYSTEM},
+        {"role": "user", "content": content},
+    ]
+
+
+SUMMARY_SYSTEM = """你是视频内容摘要员，不是违规审核员。
+目标：让人读摘要约等于直接看视频。先说发生了什么，再说涉及哪些品牌/型号、在哪、
+是否需要投诉或处置。不得把标题或平台标签伪装成画面证据，不得因为主体不是理想就省略描述。
+严格输出 JSON。"""
+
+SUMMARY_USER = """这是同一段内容的 {n} 个叙事帧（按时间顺序）。
+{frame_lines}
+
+画面 OCR（来自像素，可能有错字）：
+{ocr_text}
+
+音频转写/事件（时间戳来自平台，可以为空）：
+{audio_text}
+
+发布者标题（只是元数据，不是画面证据）：
+{title_text}
+
+平台元数据（发布时间/地点/账号等，可以为空）：
+{platform_meta}
+
+{hint_block}
+
+请严格输出下面这个扁平 JSON（不要在槽位里再嵌 value/sources）：
+{{"what_happened": "按时间顺序说清发生了什么；不写违规定性",
+ "brands_models": "主体车、他车、门店、产品分别是什么品牌/型号；看不清写 unknown",
+ "location": "道路/停车场/出入口/店铺/城市等",
+ "disposition": "是否需要投诉或处置；只给建议，不替代规则判定",
+ "sources": {{"what_happened": ["visual"], "brands_models": ["visual"], "location": ["visual"], "disposition": ["visual"]}},
+ "machine_facts": [
+  {{"slot": "what_happened", "text": "一条事实", "source": "visual", "frame": 1, "time_s": 0.0}}
+ ],
+ "human_summary": "给人读的自然语言摘要，不带帧号、不出现内部字段名"}}
+
+规则：
+1. 四槽位不能留空；画面确实没有的信息，value 写「画面未呈现」，sources 写 ["none"]，不要猜。
+2. 标题中的信息可以用，但对应 fact 的 source 必须是 title_metadata，且 human_summary 要标「发布者写到」。
+3. 品牌/型号要罗列画面里所有可辨认对象，不只目标车；看不清写 unknown，不要用车形猜。
+4. 发生了什么要分时段叙述；有音频/OCR/标题补充时合并成一条时间线。
+5. 机器事实必须带来源；视觉/OCR/音频事实尽量带 frame 或 time_s。人读摘要不得出现帧号、quote、JSON 字段名。
+6. 不做违规结论、不判责任、不评价作者动机。"""
+
+
+def build_summary_messages(frames, ocr_text: str = "", audio_text: str = "", title_text: str = "",
+                           platform_meta: str = "", subject_hint: str = "") -> list:
+    """摘要链：帧、OCR、音频、标题/平台元数据都进同一事实集，但来源分开标注。"""
+    frame_lines = "\n".join(
+        f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
+    )
+    text = SUMMARY_USER.format(
+        n=len(frames), frame_lines=frame_lines,
+        ocr_text=(ocr_text or "（无）")[:1600],
+        audio_text=(audio_text or "（无）")[:1600],
+        title_text=(title_text or "（无）")[:500],
+        platform_meta=(platform_meta or "（无）")[:500],
+        hint_block=_hint_block(subject_hint),
+    )
+    content = [{"type": "text", "text": text}]
+    for _, _, data_url in frames:
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+    return [
+        {"role": "system", "content": SUMMARY_SYSTEM},
         {"role": "user", "content": content},
     ]
 

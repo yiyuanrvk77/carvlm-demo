@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#172033;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}
+.canvas{width:1600px;height:1840px;padding:38px 46px;background:#fff}
+h1{font-size:46px;margin:0 0 6px}.sub{font-size:23px;color:#526071;margin:0 0 12px}
+.legend{display:flex;gap:10px;font-size:18px;margin-bottom:18px}.pill{padding:5px 12px;border:2px solid;border-radius:999px}.blue{background:#eef5ff;border-color:#78a6ef;color:#165dff}.green{background:#f1fbf5;border-color:#67ba91;color:#237804}.purple{background:#f8f2ff;border-color:#a98adf;color:#722ed1}.orange{background:#fff8e8;border-color:#dfae57;color:#ad6800}
+.sec{border:3px solid #cbd6e6;border-radius:22px;padding:14px 18px;margin:0 0 12px;background:#fbfcff}.sec h2{font-size:27px;margin:0 0 10px}.sec h2 span{display:inline-block;background:#24364f;color:#fff;border-radius:8px;padding:2px 10px;margin-right:9px;font-size:22px}
+.row{display:grid;align-items:stretch;gap:8px}.three{grid-template-columns:1fr 42px 1fr 42px 1fr}.four{grid-template-columns:1fr 32px 1fr 32px 1fr 32px 1fr}
+.card{background:#fff;border:2px solid #aebed4;border-radius:14px;padding:11px 14px}.card h3{font-size:23px;margin:0 0 4px}.card p{font-size:20px;line-height:1.38;margin:4px 0;color:#36475d}.mono{font-family:Consolas,monospace;font-size:18px;color:#194b84;word-break:break-all}.arrow{display:flex;align-items:center;justify-content:center;font-size:34px;color:#728397;font-weight:700}.down{text-align:center;font-size:32px;color:#5f7188;height:26px;line-height:26px;margin:2px 0}
+.branchWrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}.branch{border-radius:18px;padding:12px;border:3px solid}.summary{background:#f7faff;border-color:#8fb2ec}.decision{background:#f6fcf8;border-color:#83c69f}.branch h2{font-size:26px;margin:0 0 9px;color:#165dff}.decision h2{color:#237804}
+.step{background:#fff;border:2px solid #b7c5d8;border-radius:14px;padding:10px 13px;margin:0}.step h3{font-size:22px;margin:0 0 4px}.step p{font-size:19px;line-height:1.35;margin:4px 0;color:#3c4d62}.small{font-size:17px;color:#64748b}.callout{margin-top:8px;border:2px solid #e5c46f;background:#fffaf0;border-radius:12px;padding:9px 12px;font-size:18px;color:#5b4a20}.foot{background:#eef4ff;border:2px solid #a8c0ff;border-radius:14px;padding:11px 15px;font-size:22px;font-weight:700;margin-top:10px}
+</style></head><body><div class="canvas">
+<h1>carvlm v3 主流程（清晰版）</h1><p class="sub">摘要先产出、判定独立跑；接口和数据落点标在流程下面。</p>
+<div class="legend"><span class="pill blue">摘要链</span><span class="pill green">判定链</span><span class="pill purple">落盘/评测</span><span class="pill orange">接口/兜底</span></div>
+<section class="sec"><h2><span>A</span>输入与分流</h2><div class="row three">
+<div class="card"><h3>① 输入</h3><p>cases*.json<br>每条含 id / maas_task / url</p><p class="mono">eval/run.py --cases ...</p></div><div class="arrow">→</div>
+<div class="card"><h3>② MaaS 任务</h3><p class="mono">GET /api/v1/tasks/{id}</p><p><span class="mono">Authorization: Bearer $MAAS_AK</span></p><p class="small">取 source_media / frames / media</p></div><div class="arrow">→</div>
+<div class="card"><h3>③ 取帧 / 取视频</h3><p class="mono">fetch.maas_frames()</p><p class="mono">fetch.fetch()</p><p class="small">MaaS 帧优先；不足再拉原视频，ffmpeg 重抽</p></div>
+</div><div class="callout"><b>分流：</b>同条帧全相同 → 单图摘要；跨条重复 → 复用摘要（duplicate_of）；其余 → 视频多模态。摘要 12–16 帧低密度；判定 6 帧/事件窗 7–8 帧。</div></section>
+<div class="down">↓</div>
+<div class="branchWrap">
+<section class="branch summary"><h2>B 摘要主出口（无条件）</h2>
+<div class="step"><h3>④ 摘要取帧</h3><p>12–16 帧全程低密度；按镜头 1–2 帧。</p><p class="mono">run.py::summary_frames_for()</p></div><div class="down">↓</div>
+<div class="step"><h3>⑤ 组 Prompt</h3><p>视觉 + OCR + 音频 + 标题元数据；标题只标 title_metadata。</p><p class="mono">prompts.build_summary_messages()</p></div><div class="down">↓</div>
+<div class="step"><h3>⑥ 模型接口</h3><p class="mono">POST {ARK_BASE_URL}/chat/completions</p><p>model.py::call() · ARK_API_KEY / ARK_MODEL</p></div><div class="down">↓</div>
+<div class="step"><h3>⑦ 摘要出口</h3><p>四槽：what_happened / brands_models / location / disposition</p><p>另出 machine_facts + human_summary；缺失写「画面未呈现」+ source=none。</p></div>
+<div class="callout"><b>验收：</b>结构校验通过 ≠ 语义正确；信息要素另标 covered / wrong。</div>
+</section>
+<section class="branch decision"><h2>C 判定支路（只回答能否自动处置）</h2>
+<div class="step"><h3>④′ 判定取帧</h3><p>均匀 6 帧原生；长视频事件窗 7–8 帧。</p><p class="mono">--uniform-frames 6</p></div><div class="down">↓</div>
+<div class="step"><h3>⑤′ 硬门 + 泄露审计</h3><p>帧数 &lt;2 → 不可判/复核；标题/标签不得进画面提示。</p><p class="mono">eval/leakcheck.py</p></div><div class="down">↓</div>
+<div class="step"><h3>⑥′ 证据模型</h3><p>只出 facts / wheel_line / brand；不直接下违规结论。</p><p class="mono">run.py::run_one()</p></div><div class="down">↓</div>
+<div class="step"><h3>⑦′ 冻结规则层</h3><p>三闸门 + 他牌门 + 品牌门；brand≠理想 → 不下违规结论。</p><p class="mono">eval/violations.py</p><p><b>证据充分</b>→自动处置；否则→复核队列。</p></div>
+<div class="callout"><b>三跑：</b>每案 3 次 → 逐类型/presence 多数票；单跑只作诊断。</div>
+</section></div>
+<div class="down">↓ 两链都写结果，再做指标与页面 ↓</div>
+<section class="sec"><h2><span>D</span>落盘、评测与可视化</h2><div class="row four">
+<div class="card"><h3>⑧ 结果落盘</h3><p class="mono">results/*.json</p><p class="small">summary / answer / run_types / review</p><p>合并：<span class="mono">_exp_v3_all.jsonl</span></p></div><div class="arrow">→</div>
+<div class="card"><h3>⑨ 三跑汇总</h3><p class="mono">build_v3_eval.py</p><p>P/R + TP/FP/FN/TN + 摘要结构统计</p></div><div class="arrow">→</div>
+<div class="card"><h3>⑩ 人工指标</h3><p class="mono">信息要素标注-20261222.json</p><p>covered / wrong → <span class="mono">info_element_progress.py</span></p></div><div class="arrow">→</div>
+<div class="card"><h3>⑪ 抽检与开工门</h3><p class="mono">build_compare_table.py · build_review_v2.py · build_demo.py</p><p class="mono">gate_check.py → 不通过 exit 2</p></div>
+</div></section>
+<div class="foot">一句话：描述做宽（摘要无条件、全品牌）｜判定收窄（品牌门 + 规则冻结 + 证据不足挂起）｜指标分开报。</div>
+</div></body></html>

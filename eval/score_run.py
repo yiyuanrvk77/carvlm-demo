@@ -7,7 +7,7 @@
 """
 import argparse, glob, json, os, statistics, sys
 sys.path.insert(0, 'eval'); sys.stdout.reconfigure(encoding='utf-8')
-import metrics as M, violations as VIO
+import metrics as M, violations as VIO, eval_policy as EP
 
 def load_rows(path):
     if os.path.isdir(path):
@@ -32,10 +32,23 @@ def main(argv=None):
     v2 = json.load(open('回归集-20261221-v2.json', encoding='utf-8'))
     tp=fp=fn=tn=typed=type_ok=silent=judged=labeled=0
     facts_n, toks, secs = [], [], []
+    metric_ids = [str(c['id']) for c in v2['cases'] if str(c['id']) in rows and c.get('gold_has') in ('有','无')]
+    try:
+        EP.assert_three_run_majority(rows, metric_ids, context='score_run 对外指标')
+    except EP.PolicyViolation as e:
+        print('口径阻断：' + str(e), file=sys.stderr)
+        print('单跑结果只能当探索；请用 --vote 3 重跑后再出指标。', file=sys.stderr)
+        return 2
     for c in v2['cases']:
         cid = str(c['id']); r = rows.get(cid)
         ans = M.parse_answer((r or {}).get('answer') or '') if r else {}
-        types = VIO.types(ans)
+        per_run = (r or {}).get('run_types')
+        if not per_run:
+            per_run = ((r or {}).get('whole_vote') or {}).get('types_per_run') or []
+        if c.get('gold_has') in ('有','无') and len(per_run) < EP.MIN_RUNS:
+            print('口径阻断：%s 缺少每次跑的现行规则抽取结果' % cid, file=sys.stderr)
+            return 2
+        types = EP.majority_types(per_run) if per_run else VIO.types(ans)
         facts = ans.get('facts') or []; wl = (ans.get('geometry') or {}).get('wheel_line') or []
         if not r: continue
         facts_n.append(len(facts)); judged += 1 if types else 0

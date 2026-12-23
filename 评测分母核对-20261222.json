@@ -1,0 +1,26 @@
+{
+ "active": 149,
+ "unit_type": {
+  "video": 82,
+  "article": 3,
+  "mixed": 64
+ },
+ "frame_count_zero": 3,
+ "frame_count_1": 0,
+ "all_frames_same": 3,
+ "article_ids": [
+  "b5-91",
+  "b5-252",
+  "b5-265"
+ ],
+ "mixed_count": 64,
+ "video_count": 82,
+ "nonempty_duplicate_groups": 0,
+ "nonempty_duplicate_ids": [],
+ "evaluator_denominator": {
+  "video_multimodal": 82,
+  "single_image_summary": 0,
+  "reuse_summary": 0
+ },
+ "note": "149活跃样本中 article=3、mixed=64、video=82；single_image_summary/reuse_summary 在现有评测路径中无确认样本；mixed 是多图/图文混合，不能拼进单图或视频分母。"
+}

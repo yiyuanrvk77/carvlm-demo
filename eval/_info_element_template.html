@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>信息要素标注 · 第1批 26 条 · 2026-12-22</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;font:14px/1.6 -apple-system,"Microsoft YaHei",sans-serif;color:#1d2129}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dfe5ee;padding:10px 18px}
+.top h1{margin:0 0 4px;font-size:19px}
+.top p{margin:2px 0;font-size:13px;color:#4e5969}
+.top button{border:1px solid #165dff;background:#165dff;color:#fff;border-radius:6px;padding:4px 12px;cursor:pointer;margin-right:6px;font-size:13px}
+.top button.ghost{background:#fff;color:#165dff}
+#stat{font-weight:700;color:#165dff}
+.wrap{padding:14px 18px 80px;max-width:1500px}
+.case{background:#fff;border:1px solid #dfe5ee;border-radius:10px;margin-bottom:16px;padding:12px 16px}
+.case h2{font-size:17px;margin:0 0 2px}
+.case .t{color:#4e5969;font-size:13px;margin-bottom:6px}
+.route{font-size:12px;color:#86909c;font-weight:400;margin-left:6px}
+.frames{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.frames img{height:110px;border-radius:6px;cursor:zoom-in;border:1px solid #e5e6eb}
+.slot{margin:6px 0 0;border-left:3px solid #165dff;padding-left:8px;font-size:13.5px}
+.slot .sn{font-weight:700}
+.human{margin-top:8px;background:#f7f9fc;border:1px solid #eef1f6;border-radius:8px;padding:6px 10px;font-size:13.5px}
+.human b{color:#165dff}
+.anno{border-top:1px dashed #dfe5ee;margin-top:10px;padding-top:8px}
+.anno h4{margin:8px 0 4px;font-size:14px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.row input.tx{flex:1;min-width:300px;padding:4px 8px;border:1px solid #c9cdd4;border-radius:5px;font-size:13px}
+.row label{font-size:12.5px;color:#4e5969;white-space:nowrap}
+.row button.del{border:0;background:transparent;color:#c9cdd4;cursor:pointer}
+.add{border:1px dashed #c9cdd4;background:#fff;color:#4e5969;border-radius:5px;padding:2px 10px;font-size:12.5px;cursor:pointer}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99}
+.zoom img{max-width:95vw;max-height:95vh}
+.badge{display:inline-block;background:#eef3ff;color:#165dff;border-radius:10px;padding:0 8px;font-size:12px;margin-left:6px}
+</style></head><body>
+<div class="top">
+<h1>信息要素标注 · 第1批 26 条 <span class="badge">信息要素召回 · 与违规 P/R 分开报</span></h1>
+<p>做法：看帧 → 在每个槽位里写「从视频里看到/该知道的要素」→ 再对照摘要，逐条勾 <b>摘要覆盖</b> / <b>摘要写错</b>。已按摘要句子预填候选要素，按视频改成你看到的，不对的勾「写错」。</p>
+<p>进度 <span id="stat">0/26 已填</span>　<button id="export">导出标注 JSON</button><button id="importbtn" class="ghost">导入已有 JSON</button><input type="file" id="file" accept=".json" style="display:none"><button id="reset" class="ghost">清空重来</button><span id="msg"></span></p>
+</div>
+<div class="wrap" id="wrap"></div>
+<div class="zoom" id="zoom"><img id="zimg"></div>
+<script>
+const SLOTNAMES = {what_happened:'① 发生了什么', brands_models:'② 涉及哪些品牌 / 型号', location:'③ 在哪', disposition:'④ 是否需投诉处置'};
+const DATA = __DATA__;
+const KEY = 'info_element_annotation_v1';
+const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+const snap = () => localStorage.setItem(KEY, JSON.stringify(state));
+function splitSlot(v){ return (v||'').split(/[。；;\n]+/).map(s=>s.trim()).filter(s=>s.length>=3); }
+function ensure(cid){
+  if (state[cid]) return state[cid];
+  const d = DATA.find(x=>x.id===cid);
+  state[cid] = {path: d.route};
+  for (const k of Object.keys(SLOTNAMES)) state[cid][k] = splitSlot(d.slots[k]).map(t=>({text:t, covered:true, wrong:false}));
+  return state[cid];
+}
+function stat(){
+  let n=0; for (const d of DATA){ const s=state[d.id]; if (s && Object.keys(SLOTNAMES).some(k=>(s[k]||[]).length)) n++; }
+  document.getElementById('stat').textContent = n + '/' + DATA.length + ' 已填';
+}
+function rowEl(cid,k,i){ const s=state[cid][k][i];
+  const div=document.createElement('div'); div.className='row';
+  div.innerHTML = '<input class="tx" type="text"> <label><input type="checkbox" class="cv"> 摘要覆盖</label> <label><input type="checkbox" class="wr"> 摘要写错</label> <button class="del">✕</button>';
+  const tx=div.querySelector('.tx'); tx.value=s.text; tx.oninput=()=>{s.text=tx.value; snap(); stat();};
+  const cv=div.querySelector('.cv'); cv.checked=!!s.covered; cv.onchange=()=>{s.covered=cv.checked; snap();};
+  const wr=div.querySelector('.wr'); wr.checked=!!s.wrong; wr.onchange=()=>{s.wrong=wr.checked; snap();};
+  div.querySelector('.del').onclick=()=>{state[cid][k].splice(i,1); snap(); build();};
+  return div;
+}
+function build(){
+  const wrap=document.getElementById('wrap'); wrap.innerHTML='';
+  for (const d of DATA){
+    const s=ensure(d.id);
+    const c=document.createElement('div'); c.className='case';
+    c.innerHTML = '<h2>'+d.id+'<span class="route">'+d.route+'</span></h2><div class="t"></div><div class="frames"></div>';
+    c.querySelector('.t').textContent = d.title || '（无标题）';
+    const fr=c.querySelector('.frames');
+    for (const src of d.frames){ const im=document.createElement('img'); im.src=src; im.loading='lazy'; im.onclick=()=>{document.getElementById('zimg').src=src; document.getElementById('zoom').style.display='flex';}; fr.appendChild(im); }
+    if (!d.frames.length) fr.innerHTML = '<span style="color:#86909c">（无帧）</span>';
+    for (const k of Object.keys(SLOTNAMES)){
+      const sl=document.createElement('div'); sl.className='slot';
+      sl.innerHTML='<div class="sn">'+SLOTNAMES[k]+'（摘要）</div><div class="sv"></div>';
+      sl.querySelector('.sv').textContent = d.slots[k] || '（空）';
+      c.appendChild(sl);
+    }
+    const h=document.createElement('div'); h.className='human'; h.innerHTML='<b>人读摘要：</b>'; h.append(d.human||'（空）'); c.appendChild(h);
+    const an=document.createElement('div'); an.className='anno'; c.appendChild(an);
+    for (const k of Object.keys(SLOTNAMES)){
+      const hh=document.createElement('h4'); hh.textContent=SLOTNAMES[k]+' · 要素（人工从视频列）'; an.appendChild(hh);
+      (s[k]||[]).forEach((_,i)=>an.appendChild(rowEl(d.id,k,i)));
+      const add=document.createElement('button'); add.className='add'; add.textContent='＋ 加一条要素';
+      add.onclick=()=>{state[d.id][k].push({text:'',covered:false,wrong:false}); snap(); build();};
+      an.appendChild(add);
+    }
+    wrap.appendChild(c);
+  }
+  stat();
+}
+document.getElementById('zoom').onclick=()=>document.getElementById('zoom').style.display='none';
+document.getElementById('export').onclick=()=>{
+  const out={}; for (const d of DATA){ const s=state[d.id]||{}; out[d.id]={path:d.route}; for (const k of Object.keys(SLOTNAMES)) out[d.id][k]=(s[k]||[]).filter(x=>x.text.trim()).map(x=>({text:x.text.trim(), covered:!!x.covered, wrong:!!x.wrong})); }
+  const blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='信息要素标注-第1批-26条-20261222.json'; a.click();
+  document.getElementById('msg').textContent=' 已导出（覆盖同名文件即可；跑 python eval/info_element_progress.py）';
+};
+document.getElementById('importbtn').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=(e)=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ const j=JSON.parse(rd.result); for(const id in j){ state[id]={path:j[id].path||'video_multimodal', ...j[id]}; } snap(); build(); document.getElementById('msg').textContent=' 已导入'; }catch(err){ alert('JSON 读不了: '+err); } }; rd.readAsText(f); };
+document.getElementById('reset').onclick=()=>{ if(confirm('清空本地标注？')){ localStorage.removeItem(KEY); location.reload(); } };
+build();
+</script></body></html>

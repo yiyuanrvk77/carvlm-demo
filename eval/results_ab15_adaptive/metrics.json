@@ -1,0 +1,54 @@
+{
+ "label": "",
+ "n_rows": 15,
+ "dup": {
+  "dup_ids": 0,
+  "dup_rows": 0
+ },
+ "evidence": {
+  "n": 13,
+  "brand": 6,
+  "brand_rate": 46.2,
+  "facts": 11,
+  "facts_rate": 84.6,
+  "wheel_line": 4,
+  "wheel_line_rate": 30.8,
+  "any": 11,
+  "any_rate": 84.6,
+  "silent": 2,
+  "silent_rate": 15.4,
+  "brand_top": [
+   [
+    "unknown",
+    7
+   ],
+   [
+    "理想",
+    6
+   ]
+  ]
+ },
+ "verdict": {
+  "n": 15,
+  "ok": 13,
+  "has": 5,
+  "none": 8,
+  "undecidable": 2,
+  "unavailable": 0,
+  "blocked": 0,
+  "error": 0
+ },
+ "cost": {
+  "n": 13,
+  "s_p50": 12.5,
+  "s_p90": 17.0,
+  "s_max": 17.68,
+  "tok_p50": 9781,
+  "tok_p90": 9878,
+  "tok_max": 9911,
+  "tok_sum": 126514,
+  "within_30": 13,
+  "within_90": 13,
+  "frames_p50": 6
+ }
+}

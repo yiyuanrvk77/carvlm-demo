@@ -1,0 +1,486 @@
+{
+ "schema": "double_label_pack_v1",
+ "seed": 20261223,
+ "n": 20,
+ "fields": [
+  "what_happened",
+  "brands_models",
+  "should_act",
+  "attribution"
+ ],
+ "attribution_choices": [
+  "规则能解决",
+  "分析链路缺信息",
+  "信息本身拿不到",
+  "信息不足-人工也认不出"
+ ],
+ "rules": [
+  "先各自独立标，不许看对方答案；",
+  "brands_models 必须区分 主体车 / 他车 / 门店 / 产品，不许只写一个品牌；",
+  "should_act 三档：要 / 不要 / 不确定；不确定必须写原因；",
+  "attribution 必填，它是下一版工作清单的来源；",
+  "标完用 kappa_agreement.py 算 kappa，>=0.6 才扩到 112 条。"
+ ],
+ "items": [
+  {
+   "id": "b5-36",
+   "task_url": "MaaS",
+   "maas_task_id": "43fce3b8-d461-4fa7-9f5e-1f2940e9cad0",
+   "title": "车主吐槽连续被两辆理想加塞还有一辆直接停路上堵着不走了",
+   "media_url": "https://www.toutiao.com/video/7719523868506866204/",
+   "frame_count": 15,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-165",
+   "task_url": "MaaS",
+   "maas_task_id": "8d60518c-02e2-4048-8e99-a7d175a0f972",
+   "title": "理想车主素质低？百闻不如一见，为全国180万理想车主正名，把",
+   "media_url": "http://www.toutiao.com/i7718304831101730852/",
+   "frame_count": null,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-172",
+   "task_url": "MaaS",
+   "maas_task_id": "883f38a7-4ad6-47eb-9ba0-656c79521825",
+   "title": "理想遇理想，以后礼貌点PS：后面车友群看出来是i8#理想i6 #理想i8 #隧道变道 #理想 #公路之王",
+   "media_url": "https://www.toutiao.com/video/7719898304787612203/",
+   "frame_count": 24,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-47",
+   "task_url": "MaaS",
+   "maas_task_id": "b3daac9c-eea3-48fd-b6ed-a2349b292c84",
+   "title": "正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现｜正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现场 #车主注意 #全网寻找车主 #车内视角记录",
+   "media_url": "https://www.douyin.com/video/7720616285323740836",
+   "frame_count": 16,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-134",
+   "task_url": "MaaS",
+   "maas_task_id": "c7b1ef02-ada7-4c3e-84d4-4a88fcb4a427",
+   "title": "理想照进现实，这就是口碑。#理想车主 #理想口碑 #理想",
+   "media_url": "http://www.toutiao.com/i7720211427928097280/",
+   "frame_count": null,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-48",
+   "task_url": "MaaS",
+   "maas_task_id": "83e7643a-8758-47f0-80ac-3f588016abf6",
+   "title": "理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安 陕西省-西安市-长安区-西部大道与东｜理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安",
+   "media_url": "https://www.douyin.com/video/7720581394867069651",
+   "frame_count": 13,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-72",
+   "task_url": "MaaS",
+   "maas_task_id": "12ee6f76-6f82-4c15-9717-c2a7c9ad6712",
+   "title": "你身边的理想车主都是什么样的🤔 #理想车主 #理想 #压线 #停车 #趣事",
+   "media_url": "https://www.douyin.com/video/7715305567225616475",
+   "frame_count": 16,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-46",
+   "task_url": "MaaS",
+   "maas_task_id": "df727309-4c37-403f-b15e-5acc726e09e1",
+   "title": "也是让我用上这个BGM了#理想进行曲｜年少有为开理想，走哪都是停车场！ 小曲一响，理想登场！也是让我用上这个BGM了#理想进行曲",
+   "media_url": "https://www.douyin.com/video/7720618262707904867",
+   "frame_count": 4,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-16",
+   "task_url": "MaaS",
+   "maas_task_id": "cb3c9ab9-fa29-452a-a1f1-3402106f9046",
+   "title": "#城市随拍 #理想进行曲",
+   "media_url": "http://www.iesdouyin.com/share/video/7713123730847225585",
+   "frame_count": 16,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-93",
+   "task_url": "MaaS",
+   "maas_task_id": "622d817f-71b5-4af5-b82d-5c0e1a1c77de",
+   "title": "理想车主的正常操作而已",
+   "media_url": "http://www.toutiao.com/i7719952328392000026/",
+   "frame_count": null,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-41",
+   "task_url": "MaaS",
+   "maas_task_id": "e87a1791-e33f-4960-ae0f-666684f81c66",
+   "title": "我对不同车主的刻板印象 #汽车 #路虎 #比亚迪",
+   "media_url": "http://www.douyin.com/share/video/7720202027120332047",
+   "frame_count": 25,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-6",
+   "task_url": "MaaS",
+   "maas_task_id": "e85138b4-8d6b-49e0-8399-b4af16ddcab7",
+   "title": "都说理想车主没素质，男子不信亲自测试！结果：嗯！确实没素质",
+   "media_url": "http://www.toutiao.com/video/7720356565185724962/",
+   "frame_count": 17,
+   "stratum": "违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-21",
+   "task_url": "MaaS",
+   "maas_task_id": "b882a42e-3804-4b9c-bf4b-0fa8b19c4378",
+   "title": "#理想进行曲 #我的理想 走它的路 让别人无路可走！",
+   "media_url": "http://www.iesdouyin.com/share/video/7716559933445552051",
+   "frame_count": 15,
+   "stratum": "无违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-34",
+   "task_url": "MaaS",
+   "maas_task_id": "edd76a0d-5dc4-4524-9231-407220a5c9aa",
+   "title": "#论文明行车的重要性 原来现实中真有这种人的，龟速行驶行驶两边车道随时准备碰瓷，开平的理想车主",
+   "media_url": "https://www.douyin.com/video/7719571897029967594",
+   "frame_count": 13,
+   "stratum": "无违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-39",
+   "task_url": "MaaS",
+   "maas_task_id": "5d37ca8f-600b-42d1-af6c-bdc82220c06b",
+   "title": "打到一辆理想，有安全到家风险吗？ #理想进行曲",
+   "media_url": "http://www.iesdouyin.com/share/video/7719905391278313969",
+   "frame_count": 13,
+   "stratum": "无违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-55",
+   "task_url": "MaaS",
+   "maas_task_id": "20f1df52-4921-46ed-8dde-a6ebc988b493",
+   "title": "#全网寻人  我想问问旁边那俩美女是对我有意见还是有意思，更想问问对面那排逗比岚图车主是想干嘛 团伙欺负人吗这不是 #当｜#全网寻人 我想问问旁边那俩美女是对我有意见还是有意思，更想问问对面那排逗比岚图车主是想干嘛 团伙欺负人吗这不是 #当理想车主遇到一群显眼包 #这届岚图车主精神状态领先十年 #理想进行曲",
+   "media_url": "http://www.iesdouyin.com/share/video/7712075572502891819",
+   "frame_count": 16,
+   "stratum": "无违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-54",
+   "task_url": "MaaS",
+   "maas_task_id": "69269470-bf71-4476-b471-ab3e8c2bd530",
+   "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+   "media_url": "http://www.iesdouyin.com/share/video/7711710125175053275",
+   "frame_count": 15,
+   "stratum": "无违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-22",
+   "task_url": "MaaS",
+   "maas_task_id": "0f585651-cea8-4201-b0e6-694215b23153",
+   "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+   "media_url": "http://www.iesdouyin.com/share/video/7716858432125216938",
+   "frame_count": 17,
+   "stratum": "无违规",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-30",
+   "task_url": "MaaS",
+   "maas_task_id": "260575b2-286c-463d-97f8-3da3dcfdcd1f",
+   "title": "早晨6点的理想充电桩 尽显人性本能#充电桩那些事 #电车充电日常 #电车车主真实感受 #理想车主真实用车感受 #理想车主",
+   "media_url": "http://www.douyin.com/video/7718551843034682363",
+   "frame_count": 17,
+   "stratum": "看不清",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  },
+  {
+   "id": "b5-45",
+   "task_url": "MaaS",
+   "maas_task_id": "d2c7f3be-b181-4625-b753-199e2d42ae5b",
+   "title": "真不是故意的，实在太堵了，回不去了🤷 嗯，情况就是这样的  #理想 #理想汽车 #理想进行曲 江苏省-苏州市-虎丘区-旭｜真不是故意的，实在太堵了，回不去了🤷 嗯，情况就是这样的 #理想 #理想汽车 #理想进行曲",
+   "media_url": "http://www.iesdouyin.com/share/video/7720643614091686646",
+   "frame_count": 17,
+   "stratum": "看不清",
+   "annotator_a": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "annotator_b": {
+    "what_happened": null,
+    "brands_models": null,
+    "should_act": null,
+    "attribution": null
+   },
+   "arbiter": null,
+   "arbiter_note": null
+  }
+ ]
+}

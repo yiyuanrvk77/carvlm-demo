@@ -1,0 +1,50 @@
+{
+ "label": "",
+ "n_rows": 1,
+ "dup": {
+  "dup_ids": 0,
+  "dup_rows": 0
+ },
+ "evidence": {
+  "n": 1,
+  "brand": 0,
+  "brand_rate": 0.0,
+  "facts": 0,
+  "facts_rate": 0.0,
+  "wheel_line": 0,
+  "wheel_line_rate": 0.0,
+  "any": 0,
+  "any_rate": 0.0,
+  "silent": 1,
+  "silent_rate": 100.0,
+  "brand_top": [
+   [
+    "unknown",
+    1
+   ]
+  ]
+ },
+ "verdict": {
+  "n": 1,
+  "ok": 1,
+  "has": 0,
+  "none": 1,
+  "undecidable": 0,
+  "unavailable": 0,
+  "blocked": 0,
+  "error": 0
+ },
+ "cost": {
+  "n": 1,
+  "s_p50": 11.66,
+  "s_p90": 11.66,
+  "s_max": 11.66,
+  "tok_p50": 22925,
+  "tok_p90": 22925,
+  "tok_max": 22925,
+  "tok_sum": 22925,
+  "within_30": 1,
+  "within_90": 1,
+  "frames_p50": 16
+ }
+}

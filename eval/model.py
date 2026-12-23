@@ -38,11 +38,11 @@ def data_url(path: str, max_side: int = 0) -> str:
 
 
 def call(messages, model: str = DEFAULT_MODEL, api_key: str = "", base_url: str = DEFAULT_BASE,
-         timeout: int = 120, thinking_disabled: bool = True) -> dict:
+         timeout: int = 120, thinking_disabled: bool = True, max_tokens: int = 1200) -> dict:
     key = api_key or os.environ.get("ARK_API_KEY", "")
     if not key:
         raise RuntimeError("缺少 ARK_API_KEY（或用 --mock）")
-    payload = {"model": model, "messages": messages, "temperature": 0, "max_tokens": 1200}
+    payload = {"model": model, "messages": messages, "temperature": 0, "max_tokens": int(max_tokens or 1200)}
     if thinking_disabled:
         payload["thinking"] = {"type": "disabled"}
     body = json.dumps(payload, ensure_ascii=False).encode()
@@ -61,7 +61,8 @@ def call(messages, model: str = DEFAULT_MODEL, api_key: str = "", base_url: str 
     return {"text": text, "latency_s": round(latency, 2),
             "prompt_tokens": usage.get("prompt_tokens"),
             "completion_tokens": usage.get("completion_tokens"),
-            "total_tokens": usage.get("total_tokens")}
+            "total_tokens": usage.get("total_tokens"),
+            "finish_reason": payload["choices"][0].get("finish_reason")}
 
 
 def mock(frames_count: int, ocr_chars: int = 0) -> dict:

@@ -78,6 +78,13 @@
    "old_has": "",
    "old_type": ""
   },
+  "b5-218": {
+   "has": "有",
+   "type": "堵通道",
+   "source": "标注(原金标未标)",
+   "old_has": "",
+   "old_type": ""
+  },
   "b5-22": {
    "has": "无",
    "type": "",
@@ -218,9 +225,23 @@
    "old_has": "",
    "old_type": ""
   },
+  "b5-6": {
+   "has": "有",
+   "type": "占两个车位",
+   "source": "标注(原金标未标)",
+   "old_has": "",
+   "old_type": ""
+  },
   "b5-72": {
    "has": "有",
    "type": "压线",
+   "source": "标注(原金标未标)",
+   "old_has": "",
+   "old_type": ""
+  },
+  "b5-91": {
+   "has": "无",
+   "type": "",
    "source": "标注(原金标未标)",
    "old_has": "",
    "old_type": ""
