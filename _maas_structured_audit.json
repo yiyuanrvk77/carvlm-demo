@@ -1,0 +1,2073 @@
+{
+ "stat": {
+  "down_skipped": 33,
+  "checked": 149,
+  "asr_empty": 99,
+  "asr_seg_empty": 99,
+  "scenes_nonempty": 147,
+  "scene_no_range": 66,
+  "multi_brand": 64,
+  "has_model_text": 87,
+  "viol_with_subject": 99,
+  "timeline_nonempty": 144,
+  "asr_nonempty": 50,
+  "asr_seg_nonempty": 50,
+  "scene_frame_range": 83,
+  "no_brand": 13,
+  "no_model_text": 62,
+  "one_brand": 72,
+  "viol_no_subject": 50,
+  "scenes_empty": 2,
+  "timeline_empty": 5
+ },
+ "rows": [
+  {
+   "id": "b3-010",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 2,
+   "model_text": [
+    "MEGA",
+    "问界M5"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "b3-018",
+   "asr_chars": 7,
+   "asr_seg": 1,
+   "scenes": 7,
+   "brands": 0,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 10,
+   "frame_count": 16
+  },
+  {
+   "id": "b3-035",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 17,
+   "frame_count": 17
+  },
+  {
+   "id": "b3-043",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "L9",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "b3-059",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 0,
+   "brands": 0,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 0,
+   "frame_count": 8
+  },
+  {
+   "id": "b5-134",
+   "asr_chars": 106,
+   "asr_seg": 9,
+   "scenes": 2,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 9,
+   "viol_subject": 9,
+   "timeline": 12,
+   "frame_count": 25
+  },
+  {
+   "id": "b5-16",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 4,
+   "model_text": [],
+   "viol": 7,
+   "viol_subject": 7,
+   "timeline": 11,
+   "frame_count": 16
+  },
+  {
+   "id": "b5-161",
+   "asr_chars": 2,
+   "asr_seg": 1,
+   "scenes": 5,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "MEGA",
+    "理想L系列",
+    "理想MEGA"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 14,
+   "frame_count": 16
+  },
+  {
+   "id": "b5-165",
+   "asr_chars": 126,
+   "asr_seg": 7,
+   "scenes": 6,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "MEGA",
+    "理想L系列",
+    "理想MEGA"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 8,
+   "frame_count": 17
+  },
+  {
+   "id": "b5-172",
+   "asr_chars": 78,
+   "asr_seg": 8,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "i6",
+    "i8"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 11,
+   "frame_count": 24
+  },
+  {
+   "id": "b5-18",
+   "asr_chars": 36,
+   "asr_seg": 2,
+   "scenes": 4,
+   "brands": 2,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 17,
+   "frame_count": 17
+  },
+  {
+   "id": "b5-19",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 7,
+   "frame_count": 10
+  },
+  {
+   "id": "b5-21",
+   "asr_chars": 11,
+   "asr_seg": 1,
+   "scenes": 2,
+   "brands": 0,
+   "model_text": [],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 4,
+   "frame_count": 15
+  },
+  {
+   "id": "b5-218",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 7,
+   "frame_count": 14
+  },
+  {
+   "id": "b5-22",
+   "asr_chars": 22,
+   "asr_seg": 2,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "L6"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 6,
+   "frame_count": 17
+  },
+  {
+   "id": "b5-226",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [
+    "L7"
+   ],
+   "viol": 6,
+   "viol_subject": 6,
+   "timeline": 11,
+   "frame_count": 16
+  },
+  {
+   "id": "b5-252",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 0,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 0,
+   "frame_count": null
+  },
+  {
+   "id": "b5-265",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 0,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 0,
+   "frame_count": null
+  },
+  {
+   "id": "b5-30",
+   "asr_chars": 49,
+   "asr_seg": 4,
+   "scenes": 4,
+   "brands": 3,
+   "model_text": [],
+   "viol": 4,
+   "viol_subject": 4,
+   "timeline": 9,
+   "frame_count": 17
+  },
+  {
+   "id": "b5-34",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 7,
+   "frame_count": 13
+  },
+  {
+   "id": "b5-35",
+   "asr_chars": 53,
+   "asr_seg": 2,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 5,
+   "frame_count": 9
+  },
+  {
+   "id": "b5-36",
+   "asr_chars": 37,
+   "asr_seg": 2,
+   "scenes": 4,
+   "brands": 4,
+   "model_text": [
+    "MEGA",
+    "理想MEGA"
+   ],
+   "viol": 16,
+   "viol_subject": 16,
+   "timeline": 15,
+   "frame_count": 15
+  },
+  {
+   "id": "b5-38",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 0,
+   "model_text": [],
+   "viol": 11,
+   "viol_subject": 11,
+   "timeline": 11,
+   "frame_count": 15
+  },
+  {
+   "id": "b5-39",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 7,
+   "frame_count": 13
+  },
+  {
+   "id": "b5-40",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 6,
+   "frame_count": 16
+  },
+  {
+   "id": "b5-41",
+   "asr_chars": 293,
+   "asr_seg": 23,
+   "scenes": 5,
+   "brands": 5,
+   "model_text": [],
+   "viol": 4,
+   "viol_subject": 4,
+   "timeline": 21,
+   "frame_count": 25
+  },
+  {
+   "id": "b5-45",
+   "asr_chars": 80,
+   "asr_seg": 1,
+   "scenes": 4,
+   "brands": 4,
+   "model_text": [
+    "L系列",
+    "i6",
+    "理想L系列"
+   ],
+   "viol": 7,
+   "viol_subject": 7,
+   "timeline": 15,
+   "frame_count": 17
+  },
+  {
+   "id": "b5-46",
+   "asr_chars": 2,
+   "asr_seg": 1,
+   "scenes": 4,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 6,
+   "frame_count": 4
+  },
+  {
+   "id": "b5-47",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 12,
+   "frame_count": 16
+  },
+  {
+   "id": "b5-48",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 4,
+   "frame_count": 13
+  },
+  {
+   "id": "b5-49",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 7,
+   "viol_subject": 7,
+   "timeline": 8,
+   "frame_count": 12
+  },
+  {
+   "id": "b5-53",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 2,
+   "model_text": [],
+   "viol": 5,
+   "viol_subject": 5,
+   "timeline": 5,
+   "frame_count": 10
+  },
+  {
+   "id": "b5-54",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 3,
+   "model_text": [],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 13,
+   "frame_count": 15
+  },
+  {
+   "id": "b5-55",
+   "asr_chars": 55,
+   "asr_seg": 4,
+   "scenes": 4,
+   "brands": 2,
+   "model_text": [],
+   "viol": 7,
+   "viol_subject": 7,
+   "timeline": 9,
+   "frame_count": 16
+  },
+  {
+   "id": "b5-6",
+   "asr_chars": 92,
+   "asr_seg": 4,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 5,
+   "viol_subject": 5,
+   "timeline": 10,
+   "frame_count": 17
+  },
+  {
+   "id": "b5-72",
+   "asr_chars": 216,
+   "asr_seg": 9,
+   "scenes": 6,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 11,
+   "viol_subject": 11,
+   "timeline": 12,
+   "frame_count": 16
+  },
+  {
+   "id": "b5-91",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 0,
+   "frame_count": null
+  },
+  {
+   "id": "b5-93",
+   "asr_chars": 83,
+   "asr_seg": 3,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 4,
+   "viol_subject": 4,
+   "timeline": 7,
+   "frame_count": 16
+  },
+  {
+   "id": "i-00be55cd",
+   "asr_chars": 743,
+   "asr_seg": 67,
+   "scenes": 7,
+   "brands": 3,
+   "model_text": [
+    "极氪001"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 29,
+   "frame_count": 25
+  },
+  {
+   "id": "i-02344e8c",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-066a0856",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 8,
+   "frame_count": 17
+  },
+  {
+   "id": "i-09aa6436",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 5,
+   "frame_count": 6
+  },
+  {
+   "id": "i-09eaf80f",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 1,
+   "frame_count": 2
+  },
+  {
+   "id": "i-0c1d950a",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 1,
+   "frame_count": 2
+  },
+  {
+   "id": "i-0c902d8d",
+   "asr_chars": 1045,
+   "asr_seg": 90,
+   "scenes": 4,
+   "brands": 5,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 16,
+   "frame_count": 32
+  },
+  {
+   "id": "i-0dedc01f",
+   "asr_chars": 24,
+   "asr_seg": 3,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "L9"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 6,
+   "frame_count": 16
+  },
+  {
+   "id": "i-11195482",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 1,
+   "frame_count": 2
+  },
+  {
+   "id": "i-128137af",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 4,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 5,
+   "frame_count": 2
+  },
+  {
+   "id": "i-1452e97c",
+   "asr_chars": 72,
+   "asr_seg": 4,
+   "scenes": 3,
+   "brands": 3,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 8,
+   "frame_count": 17
+  },
+  {
+   "id": "i-146fe171",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "L8",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 7,
+   "frame_count": 6
+  },
+  {
+   "id": "i-14a12885",
+   "asr_chars": 1107,
+   "asr_seg": 56,
+   "scenes": 10,
+   "brands": 2,
+   "model_text": [
+    "MEGA",
+    "i6",
+    "理想MEGA"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 9,
+   "frame_count": 25
+  },
+  {
+   "id": "i-1547ca84",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 8,
+   "frame_count": 17
+  },
+  {
+   "id": "i-1b26c1de",
+   "asr_chars": 5,
+   "asr_seg": 1,
+   "scenes": 4,
+   "brands": 4,
+   "model_text": [
+    "L系列",
+    "MEGA",
+    "理想L系列",
+    "理想MEGA"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 8,
+   "frame_count": 17
+  },
+  {
+   "id": "i-1b6d5ad1",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 5,
+   "frame_count": 5
+  },
+  {
+   "id": "i-1c3d1794",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 2,
+   "model_text": [
+    "MEGA",
+    "理想MEGA"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 12,
+   "frame_count": 17
+  },
+  {
+   "id": "i-2056f729",
+   "asr_chars": 89,
+   "asr_seg": 5,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 9,
+   "frame_count": 12
+  },
+  {
+   "id": "i-250681d7",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 2,
+   "frame_count": 3
+  },
+  {
+   "id": "i-271b9ea2",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 0,
+   "brands": 0,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 0,
+   "frame_count": 8
+  },
+  {
+   "id": "i-27261a05",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 2,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 3,
+   "frame_count": 3
+  },
+  {
+   "id": "i-2f59af3a",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 3,
+   "frame_count": 4
+  },
+  {
+   "id": "i-34a7fe6a",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 16,
+   "frame_count": 16
+  },
+  {
+   "id": "i-383babc7",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 9,
+   "frame_count": 12
+  },
+  {
+   "id": "i-39f11a32",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-3e258b29",
+   "asr_chars": 2,
+   "asr_seg": 1,
+   "scenes": 3,
+   "brands": 3,
+   "model_text": [
+    "L7",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 7,
+   "frame_count": 14
+  },
+  {
+   "id": "i-4182c234",
+   "asr_chars": 45,
+   "asr_seg": 2,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 4,
+   "viol_subject": 4,
+   "timeline": 7,
+   "frame_count": 14
+  },
+  {
+   "id": "i-42163c3c",
+   "asr_chars": 3,
+   "asr_seg": 1,
+   "scenes": 4,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 10,
+   "frame_count": 17
+  },
+  {
+   "id": "i-4254e28c",
+   "asr_chars": 60,
+   "asr_seg": 5,
+   "scenes": 3,
+   "brands": 5,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 7,
+   "frame_count": 16
+  },
+  {
+   "id": "i-43d4c9de",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 3,
+   "frame_count": 2
+  },
+  {
+   "id": "i-4aba55a4",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 3,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 9,
+   "frame_count": 15
+  },
+  {
+   "id": "i-4c4b0a57",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 8,
+   "frame_count": 9
+  },
+  {
+   "id": "i-4ca68c64",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 2,
+   "frame_count": 3
+  },
+  {
+   "id": "i-4ee171da",
+   "asr_chars": 212,
+   "asr_seg": 9,
+   "scenes": 5,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "MEGA",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 6,
+   "frame_count": 17
+  },
+  {
+   "id": "i-511197b2",
+   "asr_chars": 17,
+   "asr_seg": 1,
+   "scenes": 2,
+   "brands": 0,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 4,
+   "frame_count": 3
+  },
+  {
+   "id": "i-5125a5e1",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-52d809b8",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 3,
+   "frame_count": 3
+  },
+  {
+   "id": "i-534c58c0",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 1,
+   "frame_count": 2
+  },
+  {
+   "id": "i-53e551c8",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "L8",
+    "L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-54c93911",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 1,
+   "frame_count": 2
+  },
+  {
+   "id": "i-55a9b65d",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 2,
+   "model_text": [
+    "L6",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 4,
+   "viol_subject": 4,
+   "timeline": 4,
+   "frame_count": 2
+  },
+  {
+   "id": "i-5609d7ed",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 1,
+   "frame_count": 2
+  },
+  {
+   "id": "i-5b9cc751",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 4,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 3,
+   "frame_count": 2
+  },
+  {
+   "id": "i-5c36aa7f",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 11,
+   "frame_count": 13
+  },
+  {
+   "id": "i-5d4374c4",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-5e5edddb",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 6,
+   "brands": 2,
+   "model_text": [
+    "L7",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 7,
+   "frame_count": 7
+  },
+  {
+   "id": "i-5ebcc74b",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 5,
+   "frame_count": 5
+  },
+  {
+   "id": "i-5f453f2b",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-5f975f0c",
+   "asr_chars": 111,
+   "asr_seg": 6,
+   "scenes": 1,
+   "brands": 0,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 11,
+   "frame_count": 5
+  },
+  {
+   "id": "i-60a14d82",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-642d9c55",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 5,
+   "brands": 1,
+   "model_text": [
+    "L8",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 6,
+   "frame_count": 6
+  },
+  {
+   "id": "i-65d54b2e",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-6d7b8fde",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 3,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 6,
+   "frame_count": 4
+  },
+  {
+   "id": "i-6d851a6e",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 7,
+   "frame_count": 14
+  },
+  {
+   "id": "i-7637e181",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 4,
+   "model_text": [
+    "L6",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 4,
+   "viol_subject": 4,
+   "timeline": 9,
+   "frame_count": 5
+  },
+  {
+   "id": "i-765d60f8",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 5,
+   "frame_count": 5
+  },
+  {
+   "id": "i-7b0de87d",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 6,
+   "brands": 4,
+   "model_text": [
+    "MEGA",
+    "理想MEGA"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 12,
+   "frame_count": 12
+  },
+  {
+   "id": "i-81729ecf",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 3,
+   "model_text": [],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 3,
+   "frame_count": 12
+  },
+  {
+   "id": "i-86f7bde8",
+   "asr_chars": 20,
+   "asr_seg": 2,
+   "scenes": 6,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 10,
+   "frame_count": 24
+  },
+  {
+   "id": "i-89dbf45e",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 2,
+   "model_text": [
+    "L7",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 5,
+   "viol_subject": 5,
+   "timeline": 8,
+   "frame_count": 6
+  },
+  {
+   "id": "i-972ee625",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 5,
+   "brands": 4,
+   "model_text": [
+    "L8",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 4,
+   "viol_subject": 4,
+   "timeline": 9,
+   "frame_count": 8
+  },
+  {
+   "id": "i-97963914",
+   "asr_chars": 37,
+   "asr_seg": 1,
+   "scenes": 5,
+   "brands": 3,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 5,
+   "frame_count": 13
+  },
+  {
+   "id": "i-9b787a78",
+   "asr_chars": 148,
+   "asr_seg": 6,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 8,
+   "frame_count": 15
+  },
+  {
+   "id": "i-9be21b53",
+   "asr_chars": 398,
+   "asr_seg": 18,
+   "scenes": 4,
+   "brands": 3,
+   "model_text": [
+    "L8",
+    "L系列",
+    "i8",
+    "理想L系列"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 11,
+   "frame_count": 25
+  },
+  {
+   "id": "i-9d096c6e",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 3,
+   "model_text": [
+    "L9"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 6,
+   "frame_count": 5
+  },
+  {
+   "id": "i-9e154a25",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 12,
+   "frame_count": 6
+  },
+  {
+   "id": "i-9e4f21c8",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "MEGA",
+    "i6",
+    "理想MEGA"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 6,
+   "frame_count": 6
+  },
+  {
+   "id": "i-a215457d",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-a4760465",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 3,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 6,
+   "frame_count": 5
+  },
+  {
+   "id": "i-a537a2a6",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 4,
+   "frame_count": 5
+  },
+  {
+   "id": "i-a7565668",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 2,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 9,
+   "frame_count": 16
+  },
+  {
+   "id": "i-a99b8721",
+   "asr_chars": 190,
+   "asr_seg": 6,
+   "scenes": 6,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 7,
+   "frame_count": 16
+  },
+  {
+   "id": "i-ac1fa0de",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 0,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-acab34dc",
+   "asr_chars": 64,
+   "asr_seg": 4,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 5,
+   "frame_count": 4
+  },
+  {
+   "id": "i-adede67a",
+   "asr_chars": 14,
+   "asr_seg": 1,
+   "scenes": 1,
+   "brands": 0,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 7,
+   "frame_count": 12
+  },
+  {
+   "id": "i-b005e891",
+   "asr_chars": 14,
+   "asr_seg": 1,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 6,
+   "frame_count": 9
+  },
+  {
+   "id": "i-b12ceaef",
+   "asr_chars": 170,
+   "asr_seg": 7,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [
+    "L7"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 11,
+   "frame_count": 17
+  },
+  {
+   "id": "i-b42da35f",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 3,
+   "frame_count": 3
+  },
+  {
+   "id": "i-b7aee6af",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 6,
+   "frame_count": 4
+  },
+  {
+   "id": "i-c0bb3dbf",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 4,
+   "viol_subject": 4,
+   "timeline": 3,
+   "frame_count": 3
+  },
+  {
+   "id": "i-c2134b03",
+   "asr_chars": 63,
+   "asr_seg": 6,
+   "scenes": 4,
+   "brands": 3,
+   "model_text": [],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 7,
+   "frame_count": 17
+  },
+  {
+   "id": "i-c32feed9",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 1,
+   "frame_count": 2
+  },
+  {
+   "id": "i-c39d5bb6",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 3,
+   "frame_count": 3
+  },
+  {
+   "id": "i-c576588a",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 8,
+   "frame_count": 9
+  },
+  {
+   "id": "i-c94dc6a1",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 2,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 5,
+   "frame_count": 5
+  },
+  {
+   "id": "i-cb10e218",
+   "asr_chars": 328,
+   "asr_seg": 9,
+   "scenes": 5,
+   "brands": 2,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 11,
+   "frame_count": 15
+  },
+  {
+   "id": "i-cc3520fa",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 7,
+   "frame_count": 6
+  },
+  {
+   "id": "i-cc3c47ea",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 3,
+   "frame_count": 2
+  },
+  {
+   "id": "i-d4ebaef5",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 6,
+   "frame_count": 4
+  },
+  {
+   "id": "i-d57cf171",
+   "asr_chars": 44,
+   "asr_seg": 3,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 7,
+   "frame_count": 15
+  },
+  {
+   "id": "i-d6bcb9f5",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [],
+   "viol": 5,
+   "viol_subject": 5,
+   "timeline": 8,
+   "frame_count": 5
+  },
+  {
+   "id": "i-de9a2149",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 2,
+   "model_text": [
+    "L6",
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 6,
+   "frame_count": 4
+  },
+  {
+   "id": "i-dfc6d231",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 2,
+   "brands": 2,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 6,
+   "frame_count": 6
+  },
+  {
+   "id": "i-e352a82f",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-e599bf81",
+   "asr_chars": 85,
+   "asr_seg": 1,
+   "scenes": 3,
+   "brands": 0,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 6,
+   "frame_count": 22
+  },
+  {
+   "id": "i-e759df2e",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 8,
+   "frame_count": 7
+  },
+  {
+   "id": "i-e8ef1746",
+   "asr_chars": 14,
+   "asr_seg": 1,
+   "scenes": 4,
+   "brands": 2,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 15,
+   "frame_count": 15
+  },
+  {
+   "id": "i-eb026ccc",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 1,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 5,
+   "frame_count": 5
+  },
+  {
+   "id": "i-eb3d46cd",
+   "asr_chars": 200,
+   "asr_seg": 11,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 9,
+   "frame_count": 25
+  },
+  {
+   "id": "i-f381ee37",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 2,
+   "frame_count": 2
+  },
+  {
+   "id": "i-f391dd7c",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 5,
+   "frame_count": 5
+  },
+  {
+   "id": "i-f97a9839",
+   "asr_chars": 67,
+   "asr_seg": 4,
+   "scenes": 1,
+   "brands": 0,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 6,
+   "frame_count": 25
+  },
+  {
+   "id": "i-fb0173a4",
+   "asr_chars": 62,
+   "asr_seg": 6,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [],
+   "viol": 2,
+   "viol_subject": 2,
+   "timeline": 12,
+   "frame_count": 17
+  },
+  {
+   "id": "i-fb2a64b1",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 1,
+   "model_text": [],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 6,
+   "frame_count": 11
+  },
+  {
+   "id": "i-fb9b1287",
+   "asr_chars": 126,
+   "asr_seg": 7,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [
+    "MEGA",
+    "理想MEGA"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 5,
+   "frame_count": 17
+  },
+  {
+   "id": "i-fbeab223",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 4,
+   "brands": 2,
+   "model_text": [],
+   "viol": 3,
+   "viol_subject": 3,
+   "timeline": 5,
+   "frame_count": 5
+  },
+  {
+   "id": "i-fc31638d",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 5,
+   "brands": 3,
+   "model_text": [
+    "i6"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 16,
+   "frame_count": 17
+  },
+  {
+   "id": "i-fc9bf531",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 3,
+   "model_text": [],
+   "viol": 4,
+   "viol_subject": 4,
+   "timeline": 10,
+   "frame_count": 14
+  },
+  {
+   "id": "i-fcf4fdbb",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 3,
+   "model_text": [],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 3,
+   "frame_count": 2
+  },
+  {
+   "id": "i-fd8866e8",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 3,
+   "brands": 2,
+   "model_text": [
+    "MEGA",
+    "i6",
+    "i8",
+    "理想MEGA"
+   ],
+   "viol": 1,
+   "viol_subject": 1,
+   "timeline": 8,
+   "frame_count": 8
+  },
+  {
+   "id": "i-fefd8936",
+   "asr_chars": 0,
+   "asr_seg": 0,
+   "scenes": 1,
+   "brands": 4,
+   "model_text": [
+    "L系列",
+    "理想L系列"
+   ],
+   "viol": 0,
+   "viol_subject": 0,
+   "timeline": 7,
+   "frame_count": 17
+  }
+ ]
+}
