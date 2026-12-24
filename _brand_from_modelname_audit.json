@@ -2,18 +2,19 @@
  "stat": {
   "down": 33,
   "total": 149,
-  "visual_brand_yes": 81,
-  "title_brand_yes": 41,
+  "visual_brand_yes": 119,
+  "title_brand_yes": 85,
   "gold_rows": 37,
   "gold_unidentifiable": 8,
-  "visual_brand_no": 68,
-  "title_only": 4,
+  "visual_brand_no": 30,
+  "visual_only": 39,
+  "title_only": 5,
   "gold_brand_known": 18,
-  "gold_brand_miss_visual": 12,
-  "visual_only": 44,
-  "visual_multi": 9,
-  "gold_brand_hit_visual": 6,
-  "gold_brand_hit_title": 2
+  "gold_brand_miss_visual": 10,
+  "gold_brand_hit_title": 10,
+  "visual_multi": 17,
+  "gold_brand_hit_visual": 8,
+  "gold_multibrand_visual": 2
  },
  "rows": [
   {
@@ -40,7 +41,9 @@
   },
   {
    "id": "b3-035",
-   "visual_brands": [],
+   "visual_brands": [
+    "理想"
+   ],
    "title_brands": [],
    "n_facts": 5,
    "human_brand": "看不清 / 认对",
@@ -63,7 +66,9 @@
   {
    "id": "b5-134",
    "visual_brands": [],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 0,
    "human_brand": "理想 / 认对",
    "human_status": "confirmed_target",
@@ -135,8 +140,12 @@
   },
   {
    "id": "b5-21",
-   "visual_brands": [],
-   "title_brands": [],
+   "visual_brands": [
+    "理想"
+   ],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 5,
    "human_brand": "看不清 / 认对",
    "human_status": "待人工确认",
@@ -145,13 +154,16 @@
   {
    "id": "b5-218",
    "visual_brands": [
+    "理想",
     "奔驰"
    ],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 7,
    "human_brand": "理想 / 认对",
    "human_status": "confirmed_target",
-   "hit_visual": false
+   "hit_visual": true
   },
   {
    "id": "b5-22",
@@ -169,7 +181,9 @@
   {
    "id": "b5-226",
    "visual_brands": [],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 0,
    "human_brand": "理想 / 认对",
    "human_status": "confirmed_target",
@@ -186,7 +200,9 @@
   },
   {
    "id": "b5-265",
-   "visual_brands": [],
+   "visual_brands": [
+    "理想"
+   ],
    "title_brands": [],
    "n_facts": 3,
    "human_brand": "看不清 / 认对",
@@ -195,8 +211,12 @@
   },
   {
    "id": "b5-30",
-   "visual_brands": [],
-   "title_brands": [],
+   "visual_brands": [
+    "理想"
+   ],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 8,
    "human_brand": "看不清 / 认错",
    "human_status": "待人工确认",
@@ -225,7 +245,9 @@
    "visual_brands": [
     "理想"
    ],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 7,
    "human_brand": "理想 / 认对",
    "human_status": "confirmed_target",
@@ -245,7 +267,9 @@
    "visual_brands": [
     "理想"
    ],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 6,
    "human_brand": "看不清 / 认对",
    "human_status": "待人工确认",
@@ -281,11 +305,13 @@
   {
    "id": "b5-45",
    "visual_brands": [
+    "理想",
     "奥迪",
-    "奔驰",
+    "奔驰"
+   ],
+   "title_brands": [
     "理想"
    ],
-   "title_brands": [],
    "n_facts": 9,
    "human_brand": "看不清 / 认对",
    "human_status": "待人工确认",
@@ -296,7 +322,9 @@
    "visual_brands": [
     "理想"
    ],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 5,
    "human_brand": "理想 / 认错",
    "human_status": "confirmed_target",
@@ -307,7 +335,9 @@
    "visual_brands": [
     "理想"
    ],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 5,
    "human_brand": "理想 / 认错",
    "human_status": "confirmed_target",
@@ -316,9 +346,12 @@
   {
    "id": "b5-48",
    "visual_brands": [
-    "大众"
+    "大众",
+    "理想"
    ],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 5,
    "human_brand": "看不清 / 认对",
    "human_status": "unidentifiable",
@@ -329,7 +362,9 @@
    "visual_brands": [
     "理想"
    ],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 6,
    "human_brand": "理想 / 认错",
    "human_status": "confirmed_target",
@@ -337,8 +372,12 @@
   },
   {
    "id": "b5-53",
-   "visual_brands": [],
-   "title_brands": [],
+   "visual_brands": [
+    "理想"
+   ],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 7,
    "human_brand": "看不清 / 认错",
    "human_status": "待人工确认",
@@ -359,7 +398,9 @@
   },
   {
    "id": "b5-55",
-   "visual_brands": [],
+   "visual_brands": [
+    "理想"
+   ],
    "title_brands": [],
    "n_facts": 6,
    "human_brand": "看不清 / 认对",
@@ -378,19 +419,23 @@
   {
    "id": "b5-72",
    "visual_brands": [
+    "理想",
     "丰田"
    ],
-   "title_brands": [],
+   "title_brands": [
+    "理想"
+   ],
    "n_facts": 7,
    "human_brand": "理想 / 认错",
    "human_status": "confirmed_target",
-   "hit_visual": false
+   "hit_visual": true
   },
   {
    "id": "b5-91",
    "visual_brands": [],
    "title_brands": [
-    "长安"
+    "长安",
+    "理想"
    ],
    "n_facts": 0,
    "human_brand": "看不清 / 认对",

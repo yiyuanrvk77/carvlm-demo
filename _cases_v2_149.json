@@ -4,9 +4,9 @@
   "multi_car": 60,
   "has_car": 137,
   "has_event": 99,
-  "all_events_mapped": 59,
+  "all_events_mapped": 61,
   "events_total": 265,
-  "events_mapped": 173,
+  "events_mapped": 186,
   "subjects_total": 458,
   "primary_ok": 149
  },
@@ -173,8 +173,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "视频拍摄载体为理想品牌车辆，依据为所有帧车机状态栏显示「理想 VLA 2.0 Thor-U | OTA 8.7.0」标识 博主发布内容的标题",
      "bbox_first_frame": null,
      "description": "视频拍摄载体为理想品牌车辆，依据为所有帧车机状态栏显示「理想 VLA 2.0 Thor-U | OTA 8.7.0」标识"
     },
@@ -311,10 +311,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "主口碑，实际暗示理想车主口碑差，将路怒、危险驾驶行为绑定理想车主群体 视频中疑似理想L系列SUV的认定依据为：方正大尺寸SUV轮廓+车尾细长贯穿式尾灯外观特征，叠加画面字",
+     "brand_evidence_text": "标题带「#理想口碑」标签，结合图谱语义属于反讽玩梗，表面指理想车主口碑，实际暗示理想车主口碑差",
      "bbox_first_frame": null,
      "description": "标题带「#理想口碑」标签，结合图谱语义属于反讽玩梗，表面指理想车主口碑，实际暗示理想车主口碑差，将路怒、危险驾驶行为绑定理想车主群体"
     },
@@ -453,7 +453,7 @@
     },
     {
      "event_id": "E5",
-     "subject_id": "S2",
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 34000,
@@ -976,8 +976,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "点 视频叠加固定文字“为理想车主正名”，核心主张为理想车主停车素质合格 存在白色理想SUV压占黄色盲道铺装的违停事实，画面可直接指认 博主口播质疑“黑理想汽车”的群",
      "bbox_first_frame": null,
      "description": "视频叠加固定文字“为理想车主正名”，核心主张为理想车主停车素质合格"
     },
@@ -1011,7 +1011,7 @@
    "events": [
     {
      "event_id": "E1",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类违规（占用盲道）",
      "time": {
       "start_ms": 9200,
@@ -1034,7 +1034,7 @@
     },
     {
      "event_id": "E2",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类违规（占用盲道）",
      "time": {
       "start_ms": 18000,
@@ -1092,10 +1092,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "i8",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "备水滴形流线车身、贯穿式尾灯的理想车型外观特征，结合标题、标签指向，被博主认定为理想i8 拍摄车全程沿江南大道隧道同向直行车道行驶，车速最高达到97km/h 回放画面显",
+     "brand_evidence_text": "拍摄车辆为理想品牌，依据为画面底部车载系统全程标注“理想 VLA 2.0 Thor-U | OTA 8.7.0”信息 画面中出现的白色M",
      "bbox_first_frame": null,
      "description": "拍摄车辆为理想品牌，依据为画面底部车载系统全程标注“理想 VLA 2.0 Thor-U | OTA 8.7.0”信息"
     }
@@ -1417,8 +1417,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "车头理想品牌车标、方正SUV轮廓与贯穿式日行灯带外观特征可确认品牌归属 该银灰色理想SUV悬挂绿色新能源车牌，完整可辨为晋K·D75506，车身斜向停放，未完全停入",
      "bbox_first_frame": null,
      "description": "画面核心主体为银灰色理想品牌SUV，依据车头理想品牌车标、方正SUV轮廓与贯穿式日行灯带外观特征可确认品牌归属"
     }
@@ -1619,10 +1619,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L7",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "说法」，使用「有点说法」反讽句式贬损理想车主群体。 画面中黑色SUV被识别为疑似理想L7，依据为贯穿式红色尾灯、方正大尺寸SUV轮廓，且标题点名理想汽车。 黑色SUV在",
+     "brand_evidence_text": "视频标题为「大清早的让人血压高，理想车指定都有点说法」，使用「有点说法」反讽句式贬损理想车主群体。 画面中黑色SUV",
      "bbox_first_frame": null,
      "description": "视频标题为「大清早的让人血压高，理想车指定都有点说法」，使用「有点说法」反讽句式贬损理想车主群体。"
     },
@@ -1689,7 +1689,7 @@
     },
     {
      "event_id": "E3",
-     "subject_id": null,
+     "subject_id": "S2",
      "action": "道路交通类",
      "time": {
       "start_ms": 3800,
@@ -1882,8 +1882,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "视频标题为“早晨6点的理想充电桩 尽显人性本能”，附带#充电桩那些事 #电车充电日常 #电车车主真实感受",
      "bbox_first_frame": null,
      "description": "视频标题为“早晨6点的理想充电桩 尽显人性本能”，附带#充电桩那些事 #电车充电日常 #电车车主真实感受 #理想车主真实用车感受 #理想车主 话题标签"
     },
@@ -1999,7 +1999,7 @@
     },
     {
      "event_id": "E4",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 19700,
@@ -2059,8 +2059,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "逐项核查，未见违规停放形态 行车记录仪视角拍摄夜间城市道路跟拍场景，被拍摄的疑似理想深色SUV沿同向车道低速行驶，全程未跨线、未占道，两侧为临街商铺与路侧停放的社会",
      "bbox_first_frame": null,
      "description": "被拍摄车辆为疑似理想品牌深色SUV（依据：车尾贯穿式红色星环尾灯、方正SUV轮廓，叠加标题指向），悬挂不可辨识的绿色新能源车牌"
     },
@@ -2141,8 +2141,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "情包，底部持续显示吐槽字幕，主体为夜间湿滑城市道路的行车记录仪第一视角，深色疑似理想SUV在前方车道行驶，过程中出现对向远光灯眩光、车辆跨双黄线行驶的疑似违法画面，",
      "bbox_first_frame": null,
      "description": "视频画面顶部叠加带火焰特效的卡通表情包，底部全程显示固定字幕：「这位理想车主 既然你开车这么嚣张 我就不得不把你挂网上看看了 半夜开车你想吓死谁？」"
     },
@@ -3052,10 +3052,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "用「理想进行曲」梗标签 拍摄车辆内饰为米黄色皮质座椅、搭载贯穿式中控双联屏，符合理想L系列典型内饰特征，结合文案指向判定为疑似理想L系列 视频全程拍摄车辆在夜间高架同向车",
+     "brand_evidence_text": "标题原文为「打到一辆理想，有安全到家风险吗？ #理想进行曲」，明确提及理想品牌并使用「理想进行曲」梗标签",
      "bbox_first_frame": null,
      "description": "标题原文为「打到一辆理想，有安全到家风险吗？ #理想进行曲」，明确提及理想品牌并使用「理想进行曲」梗标签"
     },
@@ -3579,10 +3579,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "i6",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "电SUV、车头贯穿式日行灯带、悬挂绿色新能源车牌的外观特征，结合文案标签指向疑似理想i6（来自画面）。 帧10、帧12中白色SUV具备星环灯带+方正大尺寸SUV轮廓的外",
+     "brand_evidence_text": ":26（来自正文）。 标题原文为「真不是故意的，实在太堵了，回不去了🤷」，搭配#理想 #理想汽车 #理想进行曲话题标签（来自正文）。 「理想进行曲」为短视频平台中配",
      "bbox_first_frame": null,
      "description": "标题原文为「真不是故意的，实在太堵了，回不去了🤷」，搭配#理想 #理想汽车 #理想进行曲话题标签（来自正文）。"
     },
@@ -3877,10 +3877,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "文） 视频画面叠加文字“随地大小停”，为谐音改造的违停调侃造词（画面文字） 疑似理想L系列白色SUV（依据：车尾细长贯穿式尾灯、方正大尺寸SUV轮廓+文案指向）静止停放在",
+     "brand_evidence_text": "视频标题与正文完整使用“年少有为开理想，走哪都是停车场！ 小曲一响，理想登场！也是让我用上这个BGM了#理想进行曲”表",
      "bbox_first_frame": null,
      "description": "视频标题与正文完整使用“年少有为开理想，走哪都是停车场！ 小曲一响，理想登场！也是让我用上这个BGM了#理想进行曲”表述，明确绑定理想汽车品牌指向（标题/正文）"
     },
@@ -4209,10 +4209,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "M代称，通常配套理想车主违停、违规画面使用 画面中出现的白色新能源SUV外观符合理想L系列特征，结合#理想标签指向，判定为疑似理想L系列车型 白色疑似理想L系列SUV行驶",
+     "brand_evidence_text": "26年12月18日11:45，配文为「这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲」 「理想进行曲」为理想汽车相关负面叙事的固定BGM代称，通常配套",
      "bbox_first_frame": null,
      "description": "视频发布者为抖音博主leahbaby，发布时间为2026年12月18日11:45，配文为「这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲」"
     }
@@ -4289,7 +4289,7 @@
     },
     {
      "event_id": "E4",
-     "subject_id": null,
+     "subject_id": "S2",
      "action": "道路交通类",
      "time": {
       "start_ms": 4000,
@@ -4786,8 +4786,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "整停放在白色车位标线内，未跨线、未占用通道，无违规停放形态 相邻银色SUV（疑似理想，依据：车顶激光雷达、隐藏式车门拉手+话题标签指向）内两名女性看向拍摄方向，一人",
      "bbox_first_frame": null,
      "description": "相邻银色SUV（疑似理想，依据：车顶激光雷达、隐藏式车门拉手+话题标签指向）内两名女性看向拍摄方向，一人持手机拍摄，一人双手合十举在脸前"
     },
@@ -5094,7 +5094,7 @@
     },
     {
      "event_id": "E3",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 17300,
@@ -5117,7 +5117,7 @@
     },
     {
      "event_id": "E4",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 22300,
@@ -5140,7 +5140,7 @@
     },
     {
      "event_id": "E5",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 28000,
@@ -5200,8 +5200,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "作者为「闽A小新」，发布于2026-12-04 12:46:01。 画面中的黑色理想SUV依据车头贯穿式星环LED日行灯带、方正大尺寸SUV轮廓、Li字标外观特征可",
      "bbox_first_frame": null,
      "description": "画面中的黑色理想SUV依据车头贯穿式星环LED日行灯带、方正大尺寸SUV轮廓、Li字标外观特征可识别，结合话题标签#理想#指向，为理想品牌车辆。"
     },
@@ -5465,7 +5465,7 @@
     },
     {
      "event_id": "E11",
-     "subject_id": "S2",
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 14500,
@@ -5525,8 +5525,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "辩、只做实事、以公益行动回应质疑的态度 提及理想车友会、长安理车友会、理想汽车、理想公益相关主体 @了李想与理想汽车官方账号 附带对应的微博视频 正文核心内容为“流",
      "bbox_first_frame": null,
      "description": "发布方为陕西理想车友会-刘萧"
     },
@@ -5581,10 +5581,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "环日行灯带 白色五菱宏光MINI EV车身骑跨相邻两个充电车位的白色分界线，黑色理想L系列SUV斜向停放碾压车位入口白色实线，两车车身间距极窄 口播讲述：“我的车充电没有",
+     "brand_evidence_text": "中心”类文字标识 画面中白色五菱宏光MINI EV车尾带有清晰五菱品牌车标，黑色理想SUV车头带有清晰理想品牌Li字标与贯穿式星环日行灯带 白色五菱宏光MINI E",
      "bbox_first_frame": null,
      "description": "画面中白色五菱宏光MINI EV车尾带有清晰五菱品牌车标，黑色理想SUV车头带有清晰理想品牌Li字标与贯穿式星环日行灯带"
     },
@@ -5773,8 +5773,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "录。 博主先后将车机唤醒词修改为雷军、雷军呢、余承东不行、王传福、李斌、何小鹏、理想呢等名称，测试车机的语音识别与执行规则。 车机界面显示正在播放QQ音乐歌曲《Ar",
      "bbox_first_frame": null,
      "description": "博主先后将车机唤醒词修改为雷军、雷军呢、余承东不行、王传福、李斌、何小鹏、理想呢等名称，测试车机的语音识别与执行规则。"
     },
@@ -6023,8 +6023,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "画面中浅色MPV疑似理想车型，依据为MPV类外观特征叠加#理想停车位话题标签的指向 该浅色MPV横跨D204、D2046两个相邻车位的白色分隔",
      "bbox_first_frame": null,
      "description": "画面中浅色MPV疑似理想车型，依据为MPV类外观特征叠加#理想停车位话题标签的指向"
     }
@@ -6075,8 +6075,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "博主发布图文称自己的相关视频被理想方面下架（标题/正文） 被下架的原作品在平台显示未通过审核、暂时不能评论（画面文",
      "bbox_first_frame": null,
      "description": "博主发布图文称自己的相关视频被理想方面下架（标题/正文）"
     },
@@ -6339,8 +6339,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "，被石家庄市公安交通管理局长安交通管理大队开具违法停车告知单 发布文案为「我说提理想的时候咋没给我这个，原来得停路边激活」，话题标签为#理想 #理想进行曲 「理想进",
      "bbox_first_frame": null,
      "description": "涉事车辆为疑似理想品牌小型汽车，悬挂蓝色机动车号牌"
     },
@@ -6417,8 +6417,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "想车主名不虚传为反讽式素质评价标签，常搭配理想车主违停、违规画面使用，本条无对应理想相关画面支撑 截图展示移动端短视频平台的评论区界面，顶部嵌入夜间第一视角的汽车驾",
      "bbox_first_frame": null,
      "description": "#理想车主名不虚传为反讽式素质评价标签，常搭配理想车主违停、违规画面使用，本条无对应理想相关画面支撑"
     },
@@ -6734,10 +6734,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "MEGA",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "款待交付理想车型，标题标注#理想汽车 #理想mega #汽车贴膜 #龙膜。 白色理想MEGA停放在地下车库03号车位，车身完全处于车位标线内，未跨线、未占用通道。 银灰色理",
+     "brand_evidence_text": "视频为义乌博强龙膜官方金标店发布的理想提车记录，画面展示三款待交付理想车型，标题标注#理想汽车 #理想mega #汽车",
      "bbox_first_frame": null,
      "description": "视频为义乌博强龙膜官方金标店发布的理想提车记录，画面展示三款待交付理想车型，标题标注#理想汽车 #理想mega #汽车贴膜 #龙膜。"
     },
@@ -7084,10 +7084,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "为理想汽车交付中心室内场地，佩戴墨镜的女士席地坐在装饰有大红色缎面蝴蝶结的银灰色理想L系列SUV车头前方，手捧向日葵花束比出剪刀手，车辆周边摆放理想品牌毛绒公仔与花艺装饰",
+     "brand_evidence_text": "画面中的银灰色理想车辆具备Li字标、无传统进气格栅、贯穿式日行灯带、车顶激光雷达等典型理想车型外观",
      "bbox_first_frame": null,
      "description": "画面中的银灰色理想车辆具备Li字标、无传统进气格栅、贯穿式日行灯带、车顶激光雷达等典型理想车型外观特征。"
     },
@@ -7313,10 +7313,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "i6",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "脸清晰可辨，未做面部打码模糊处理 发布者正文配文「她说的对啊！」，附带#理想 #理想i6 #理想车主 #理想进行曲话题标签 已逐项核查：画面未展示室外道路、车位与通行场",
+     "brand_evidence_text": "拍摄载体为理想汽车，依据为中控UI布局符合理想车机特征，副驾安全气囊区域可见理想品牌金属车标 车辆处于静止驻车充电状态，副驾屏",
      "bbox_first_frame": null,
      "description": "拍摄载体为理想汽车，依据为中控UI布局符合理想车机特征，副驾安全气囊区域可见理想品牌金属车标"
     },
@@ -7482,8 +7482,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "画面车辆带有理想Li字标识、无传统进气格栅、车头配备贯穿式LED日行灯带，确认为理想品牌SUV，",
      "bbox_first_frame": null,
      "description": "画面车辆带有理想Li字标识、无传统进气格栅、车头配备贯穿式LED日行灯带，确认为理想品牌SUV，车牌被遮挡不可辨识。"
     },
@@ -7579,8 +7579,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "画面） 发布者配文为“其实是本田🤣”，附带#防御性驾驶 #本田 #理想进行曲 #理想话题标签（标题/话题标签） #理想进行曲属于跨品牌借梗标签嫁接，画面中无理想车型",
      "bbox_first_frame": null,
      "description": "画面拍摄载体为理想汽车中控大屏，依据为中控屏行车记录仪界面、左侧后备箱开启控制界面，符合理想车型车机界面特征（画面）"
     },
@@ -7629,10 +7629,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "想车主」，附带#理想车主 #理想 #理想进行曲三个话题标签（标题） 摆拍车辆具备理想L系列SUV典型外观：方正大尺寸轮廓、贯穿式尾灯、星环日行灯带，车头可见「Li」字标，",
+     "brand_evidence_text": "正文文案为「理想是老婆开心。鄙视理想车主，成为理想车主，超越理想车主」，附带#理想车主 #理想",
      "bbox_first_frame": null,
      "description": "正文文案为「理想是老婆开心。鄙视理想车主，成为理想车主，超越理想车主」，附带#理想车主 #理想 #理想进行曲三个话题标签（标题）"
     },
@@ -7728,8 +7728,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "ife.」 视频全程为自然风光搭配理想品牌标识光影勾勒的创意动画，未出现可辨识的理想实体车辆 帧15（22.2s）画面纯黑背景中央显示白色实心理想品牌「ᒪI」标识",
      "bbox_first_frame": null,
      "description": "视频标题与正文均为「致敬经典，成为经典 #理想进行曲」，来自标题与正文"
     }
@@ -7773,8 +7773,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "拍摄者所乘车辆为理想品牌汽车，依据是方向盘中央清晰可见的理想Li品牌标识（帧0、帧2、帧8、帧10、帧11） 车辆全程处于同向城市直行车道的",
      "bbox_first_frame": null,
      "description": "拍摄者所乘车辆为理想品牌汽车，依据是方向盘中央清晰可见的理想Li品牌标识（帧0、帧2、帧8、帧10、帧11）"
     },
@@ -7868,10 +7868,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "见文字为“LI 理想”“www.lixiang.com”。 后续画面展示香槟金色理想L系列SUV在城市道路正常行驶，未压越道路标线；白色2024款理想L7停在路面，旁侧可",
+     "brand_evidence_text": "、右前、右后等参数。 视频中段插入纯黑背景的理想官方品牌标识，可见文字为“LI 理想”“www.lixiang.com”。 后续画面展示香槟金色理想L系列SUV在城",
      "bbox_first_frame": null,
      "description": "视频标题配文为“中邪了，有人方便看看这是怎么回事吗”，附带#理想汽车 #理想进行曲两个话题标签。"
     },
@@ -7954,8 +7954,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "画面帧0可见白蓝渐变带哆啦A梦涂装的理想SUV停在小区通行通道的斑马线上，画面叠加文字「理想车主」 该理想SUV车身覆盖",
      "bbox_first_frame": null,
      "description": "画面帧0可见白蓝渐变带哆啦A梦涂装的理想SUV停在小区通行通道的斑马线上，画面叠加文字「理想车主」"
     },
@@ -8250,10 +8250,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "想 VLA 2.0 OrinX | OTA 8.6.0\"字样 画面中出现多台具备理想L系列方正SUV轮廓、车尾细长贯穿尾灯特征的疑似理想车辆 白色起亚轿车存在强行并线加塞",
+     "brand_evidence_text": "车辆为理想品牌智能电动车，依据是帧14、帧15、帧16底部的行车记录仪UI显示\"理想 VLA 2.0 OrinX | OTA 8.6.0\"字样 画面中出现多台具备理",
      "bbox_first_frame": null,
      "description": "拍摄车辆为理想品牌智能电动车，依据是帧14、帧15、帧16底部的行车记录仪UI显示\"理想 VLA 2.0 OrinX | OTA 8.6.0\"字样"
     },
@@ -8621,8 +8621,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "标题文案提到零一年小伙喜提二六年理想汽车 话题标签包含#理想进行曲 #理想 #喜提人生第一辆车 #喜提爱车🚗 #全力倚父喜提爱车 画面车辆带有理想Li品牌",
      "bbox_first_frame": null,
      "description": "标题文案提到零一年小伙喜提二六年理想汽车"
     },
@@ -8666,8 +8666,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "码，理想汽车驾驶位男性乘员正脸也清晰露出未做模糊处理 视频未出现项目图谱中收录的理想相关负面梗、黑称、群体贬损话术或违规BGM 画面为静止停放的棕褐色内饰乘用车后排",
      "bbox_first_frame": null,
      "description": "视频通过口播与画面字幕同步讲解理想汽车的用户群体画像，核心观点为中年男性购车核心是满足家人乘坐需求"
     },
@@ -8977,8 +8977,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "发布者公开发布文案「直接封号得了。#理想 #理想法务部」，表达对自身内容被处置的不满 配图为平台被投诉详情页面截图，投诉",
      "bbox_first_frame": null,
      "description": "发布者公开发布文案「直接封号得了。#理想 #理想法务部」，表达对自身内容被处置的不满"
     },
@@ -9231,7 +9231,7 @@
     },
     {
      "event_id": "E4",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "公共文明与失德类",
      "time": {
       "start_ms": 0,
@@ -9272,10 +9272,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "感受差距如同使用老人机 作者标注话题标签#理想进行曲 画面可见理想Li标识与白色理想L系列SUV，车辆带有车顶激光雷达模块 车辆完全停在编号25的车位范围内，无跨线、占双",
+     "brand_evidence_text": "车后再开自己的车，感受差距如同使用老人机 作者标注话题标签#理想进行曲 画面可见理想Li标识与白色理想L系列SUV，车辆带有车顶激光雷达模块 车辆完全停在编号25的",
      "bbox_first_frame": null,
      "description": "作者标注话题标签#理想进行曲"
     },
@@ -9350,10 +9350,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "女性坐在疑似理想品牌的银灰色方正SUV驾驶位上，手扶方向盘朝向镜头，车辆外观具备理想L系列方正大尺寸SUV的典型特征，车身附着少量浮尘与泥点污渍，周边停放着白色别克等其他",
+     "brand_evidence_text": "正文原文为「我也不知道咋回事儿啊，开油车好好的，一开上漂亮闺蜜的大理想，摸上方向盘就脑袋发昏了」 附带话题标签为#理想汽车、#理想进行曲 画面中银灰色",
      "bbox_first_frame": null,
      "description": "正文原文为「我也不知道咋回事儿啊，开油车好好的，一开上漂亮闺蜜的大理想，摸上方向盘就脑袋发昏了」"
     },
@@ -9456,8 +9456,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "字标+棕黑内饰）的驾驶位驻车视角，车辆处于P挡，无违停或违规驾驶行为 全程未出现理想车辆乱停车、违停的负面画面，#理想进行曲标签未对应实际的负面叙事内容 画面依次展",
      "bbox_first_frame": null,
      "description": "视频由博主「一骑绝尘🙂‍↔️」在抖音平台发布，发布时间为2026-11-30 12:39，正文附带话题标签#骑摩托车的意义是什么、#冬天你封车了吗、#理想进行曲"
     },
@@ -9732,10 +9732,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "i6",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "进行曲了😄 放下个人素质，享受理想人生！梗归梗，我还是会好好停车的！” 画面主体理想i6车头带有Li品牌标识，具备无传统进气格栅的贯穿式前脸设计，与话题标签#理想i6指",
+     "brand_evidence_text": "正文标题写有“提车记录✨。终于轮到我用理想进行曲了😄 放下个人素质，享受理想人生！梗归梗，我还是会好好停车的！” 画面主体理想i6车头带有Li品牌标识，具备",
      "bbox_first_frame": null,
      "description": "正文标题写有“提车记录✨。终于轮到我用理想进行曲了😄 放下个人素质，享受理想人生！梗归梗，我还是会好好停车的！”"
     },
@@ -10004,8 +10004,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "能与体验、售后服务、保值与后续转手、品牌理念与文化 页面顶部搜索栏关联搜索词条为理想I6 发布者配文提及「进行曲已经在脑子里单曲循环了」，对应理想车主乱停车负面内容",
      "bbox_first_frame": null,
      "description": "画面为理想汽车选车顾虑调研问卷截图，题目为询问消费者选购理想汽车时产生犹豫的考量维度"
     }
@@ -10164,10 +10164,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "i6",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "画面中车辆带有理想Li品牌标识，外观匹配理想i6特征，与话题标签指向一致 文案正文包含「理他们干什么 想怎么开就怎么开」的群体调",
+     "brand_evidence_text": "画面中车辆带有理想Li品牌标识，外观匹配理想i6特征，与话题标签指向一致 文案正文包含「理他们干什",
      "bbox_first_frame": null,
      "description": "画面中车辆带有理想Li品牌标识，外观匹配理想i6特征，与话题标签指向一致"
     },
@@ -10235,10 +10235,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "i6",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "吗？够花给姨转点，姨怕你乱花❤️」，配套话题标签包含#理想车主的口碑 #理想 #理想i6 #我的钱不光有用还不够用 #车内视角 #理想车主的口碑标签对应理想口碑相关反讽",
+     "brand_evidence_text": "品牌乘用车，识别依据为帧0至帧13画面中方向盘中央带有理想品牌Li标识，中控屏为理想车机系统界面 拍摄车辆处于P挡驻车充电状态，中控屏显示充电进度从85.78%逐步",
      "bbox_first_frame": null,
      "description": "拍摄车辆为理想品牌乘用车，识别依据为帧0至帧13画面中方向盘中央带有理想品牌Li标识，中控屏为理想车机系统界面"
     },
@@ -10407,7 +10407,7 @@
     },
     {
      "event_id": "E4",
-     "subject_id": "S2",
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 0,
@@ -10710,8 +10710,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "举报重点，且不会再购买该品牌车辆。 视频中转引昆明警方通报画面显示，一台黑色疑似理想SUV（依据：车尾细长贯穿式尾灯、方正SUV轮廓，叠加文字标注「昆明一辆理想汽车",
      "bbox_first_frame": null,
      "description": "投诉详情页面显示，投诉方主张相关内容存在将个别车主不文明停车、驾驶行为泛化为全体理想车主特征，强行将车主个体行为与理想汽车品牌声誉绑定的问题，判定侵权类型为损害企业商誉，涉事视频被采取禁止播放措施。"
     },
@@ -11717,8 +11717,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "住通行半小时 画面仅展示了被偷走中心盖的轮毂特写，未呈现完整车身、停车环境及涉事理想车辆 正文未使用任何项目图谱收录的理想相关黑称、谐音梗或群体贬损话术 该内容为发",
      "bbox_first_frame": null,
      "description": "发布者自述被乱停车的理想车主堵住通行半小时"
     },
@@ -11833,8 +11833,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "面内容，属于纯标签蹭用变体，无贬损意图 待交付车辆未悬挂正式机动车号牌，车头带有理想Li品牌标识，车顶配备激光雷达，具备理想纯电SUV典型外观特征 展厅画面可见“理",
      "bbox_first_frame": null,
      "description": "所有车辆均停放于理想汽车交付展厅内部的施划车位引导线内，经逐项核查不存在违停、跨线、占道等违规停放形态"
     },
@@ -11909,10 +11909,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "拍摄者手持镜头向前移动，依次扫过地下停车场内多台停放车辆，先后出现黑白双色符合理想L系列方正大尺寸SUV特征的车辆、车尾带银色Li字标的浅灰色理想MPV、相邻车位的白色",
+     "brand_evidence_text": "尾灯 画面中可见一辆白色奥迪SUV，画面文字显示奥迪品牌标识为AUDI 所有疑似理想车辆均停放在车位范围内，未出现违规停放形态 视频全程无语音口播内容 画面近距离拍",
      "bbox_first_frame": null,
      "description": "视频正文附带话题标签#地库停车那些事 #理想汽车#乱停车"
     },
@@ -12228,8 +12228,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "为「我能不能买车？买个der！」，与画面叠加的字幕内容完全对应 画面中出现的白色理想SUV停放在4S店室内展厅，车头系有红色交车蝴蝶结，处于待交付状态，不存在违规停",
      "bbox_first_frame": null,
      "description": "视频标题与正文均附带话题标签「#理想进行曲」，该标签为项目图谱收录的理想车主乱停车负面叙事代理符号"
     },
@@ -12554,8 +12554,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "内容标题原文为「我的理想就是带娃 #理想进行曲」 画面中可确认的理想品牌车辆车头带有专属Li形标识，其余",
      "bbox_first_frame": null,
      "description": "内容标题原文为「我的理想就是带娃 #理想进行曲」"
     },
@@ -13016,10 +13016,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "i6",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "声”等文字 内容标题配文为“突然想起这首歌我笑得不行了哈哈哈哈”，附带#理想 #理想i6 #理想进行曲 #赵雷 #民谣话题标签 #理想进行曲是配在理想车主乱停车内容下的",
+     "brand_evidence_text": "展车方向盘中央带有理想品牌标识，中控悬浮触控屏显示“理想汽车”“星环剧院音效”“理想之声”等文字 内容标题配文为“突然想起这首歌我笑得不行了哈哈哈哈”，附带#理想",
      "bbox_first_frame": null,
      "description": "画面主体为停放在室内商业展厅内的理想品牌展车，处于P挡静止驻车状态"
     },
@@ -13063,8 +13063,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "车尾饰板带有银色“理想”汉字标识，车身配有细长贯穿式尾灯结构的黑色理想汽车停靠在露天沥青场地上 深色乘",
      "bbox_first_frame": null,
      "description": "车尾饰板带有银色“理想”汉字标识，车身配有细长贯穿式尾灯结构的黑色理想汽车停靠在露天沥青场地上"
     }
@@ -13093,10 +13093,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "i6",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "车辆为理想品牌车型，品牌依据为背景墙发光理想标识、交付立牌理想字样以及车内中控的理想i6字样 标题使用「想停哪就停哪」这一源自项目图谱的调侃理想车主随意停车的梗句，为提",
+     "brand_evidence_text": "待交付车辆为理想品牌车型，品牌依据为背景墙发光理想标识、交付立牌理想字样以及车内中控的理想i6字样 标题使用「想停哪就停哪」这一源",
      "bbox_first_frame": null,
      "description": "待交付车辆为理想品牌车型，品牌依据为背景墙发光理想标识、交付立牌理想字样以及车内中控的理想i6字样"
     },
@@ -13205,8 +13205,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "标题与正文使用文字「理他们干嘛 想怎么开怎么开#理想」，属于理想车主群体贬损自我戏谑话术 画面中理想新车停放在交付展厅施划的车位线内",
      "bbox_first_frame": null,
      "description": "标题与正文使用文字「理他们干嘛 想怎么开怎么开#理想」，属于理想车主群体贬损自我戏谑话术"
     },
@@ -13456,8 +13456,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "角 博主在游泳馆遇到储物柜手牌丢失的小插曲，最终顺利打开柜门取出衣物 全文未出现理想相关的负面梗、黑称或贬损性表述 已逐项核查所有画面内可见车辆的停放状态，未发现跨",
      "bbox_first_frame": null,
      "description": "博主在充电时偶遇对面充电位的理想车主，在零下10度的天气里光着肩膀下车，博主未拍摄对方照片"
     },
@@ -13514,8 +13514,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "画面中黑色理想SUV车头可见Li品牌标识，前牌照位未悬挂机动车号牌，车头装饰有大尺寸红色布艺蝴",
      "bbox_first_frame": null,
      "description": "画面中黑色理想SUV车头可见Li品牌标识，前牌照位未悬挂机动车号牌，车头装饰有大尺寸红色布艺蝴蝶结"
     },
@@ -13609,10 +13609,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "L系列",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "拍摄车辆为疑似理想增程车型，依据是车机双联屏布局、油电混合/公路模式标识与理想L系列内饰特征吻合，结合标题话题#理想进行曲指向理想品牌 视频全程拍摄车内中控与前挡风",
+     "brand_evidence_text": "拍摄车辆为疑似理想增程车型，依据是车机双联屏布局、油电混合/公路模式标识与理想L系列内饰特征吻合，",
      "bbox_first_frame": null,
      "description": "拍摄车辆为疑似理想增程车型，依据是车机双联屏布局、油电混合/公路模式标识与理想L系列内饰特征吻合，结合标题话题#理想进行曲指向理想品牌"
     }
@@ -13656,8 +13656,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "发布者配文吐槽二十岁左右开车违章频繁，疑惑不是说开理想可以随便开，为何仍被多次抓拍处罚 画面共记录4类不同的交通违法场景，对应多张交管",
      "bbox_first_frame": null,
      "description": "发布者配文吐槽二十岁左右开车违章频繁，疑惑不是说开理想可以随便开，为何仍被多次抓拍处罚"
     }
@@ -13703,7 +13703,7 @@
     },
     {
      "event_id": "E3",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 0,
@@ -13722,7 +13722,7 @@
     },
     {
      "event_id": "E4",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 0,
@@ -13741,7 +13741,7 @@
     },
     {
      "event_id": "E5",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类",
      "time": {
       "start_ms": 0,
@@ -13862,8 +13862,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "问题不应该上升为对理想品牌的整体负面评价 网络上存在对理想车主乱停车进行嘲讽的「理想停车」相关玩梗内容 实拍地下停车场B2层的多组画面，记录浅青绿色理想纯电SUV停",
      "bbox_first_frame": null,
      "description": "博主认为车主的个体素质问题不应该上升为对理想品牌的整体负面评价"
     },
@@ -13920,8 +13920,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "实体车辆、违停现场或真实车主行为画面，全部为平台侧投诉处理文本截图 博主配文为“理想太厉害了！”，搭配#理想口碑话题标签，属于反讽式反弹表达 投诉方提出四项投诉事由",
      "bbox_first_frame": null,
      "description": "博主配文为“理想太厉害了！”，搭配#理想口碑话题标签，属于反讽式反弹表达"
     },
@@ -14366,8 +14366,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "午1点左右，吉林敦化市敖东大街一处铁路道口发生理想汽车违停拦停货运列车事件 涉事理想车辆紧挨铁轨停放，导致货运火车无法通行 交警与铁路公安到场处置，报警联系车主后车",
      "bbox_first_frame": null,
      "description": "2026年12月7日中午1点左右，吉林敦化市敖东大街一处铁路道口发生理想汽车违停拦停货运列车事件"
     },
@@ -14452,7 +14452,7 @@
     },
     {
      "event_id": "E3",
-     "subject_id": null,
+     "subject_id": "S1",
      "action": "道路交通类｜将车辆违规停放于铁路通行轨道区域，阻断火车正常通行",
      "time": {
       "start_ms": 0,
@@ -14656,8 +14656,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "注“#理想进行曲”标签 视频场景为理想汽车线下交付门店室内展厅，核心车辆为银灰色理想SUV，停放在编号为08的专属交车车位内，车辆外观具备理想家族化贯穿式LED灯带",
      "bbox_first_frame": null,
      "description": "视频发布者为抖音用户“光落山海”，发布时间为2026-12-08 16:17:54，标题与正文均标注“#理想进行曲”标签"
     },
@@ -14980,10 +14980,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "i6",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "面中方向盘带有理想品牌Li字标、中控屏显示\"欢迎来到 理想空间\"字样，结合话题#理想i6指向，判定主体为白色理想i6纯电SUV，车身定制Hello Kitty主题卡通涂",
+     "brand_evidence_text": "画面中方向盘带有理想品牌Li字标、中控屏显示\"欢迎来到 理想空间\"字样，结合话题#理想i6指向，判定主体为白色理想i6纯电SUV，车身定制H",
      "bbox_first_frame": null,
      "description": "画面中方向盘带有理想品牌Li字标、中控屏显示\"欢迎来到 理想空间\"字样，结合话题#理想i6指向，判定主体为白色理想i6纯电SUV，车身定制Hello Kitty主题卡通涂装"
     },
@@ -15097,8 +15097,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "看到对应的合法改装备案标识。 画面中可见理想品牌充电桩与配套指引牌，牌面文字为“理想 对所有新能源车辆开放 充电操作指引”。 视频标题挂载#理想进行曲标签，属于跨品",
      "bbox_first_frame": null,
      "description": "涉事主体为哑光黑色改装方程豹硬派SUV，依据车头蝙蝠形品牌车标确认品牌，非理想品牌车辆，悬挂可清晰逐字辨认的绿牌新能源号牌川A·G13670。"
     },
@@ -15267,8 +15267,8 @@
      "brand": "理想",
      "series": null,
      "brand_status": "confirmed_target",
-     "brand_evidence": "none",
-     "brand_evidence_text": null,
+     "brand_evidence": "model_text_vlm",
+     "brand_evidence_text": "向公益价值观 画面从上至下拼接三起独立的电车车主助人事件，分别由画面文字标注归属理想、小鹏、蔚来车主 银色乘用轿车后备箱完全翻开，舱内堆叠多袋红白配色捐赠物资 深色",
      "bbox_first_frame": null,
      "description": "画面从上至下拼接三起独立的电车车主助人事件，分别由画面文字标注归属理想、小鹏、蔚来车主"
     },
@@ -15375,10 +15375,10 @@
      "entity_type": "目标车",
      "is_primary": true,
      "brand": "理想",
-     "series": "MEGA",
+     "series": null,
      "brand_status": "confirmed_target",
      "brand_evidence": "model_text_vlm",
-     "brand_evidence_text": "·A79770，来自帧1、帧2、帧7、帧8的OCR识别结果。 银灰色理想MPV为理想MEGA车型，依据为水滴形流线MPV外观、车头贯穿式星环日行灯带的典型理想品牌特征识别，",
+     "brand_evidence_text": "画面可见文字：理想5C超级充电站、开放运营、滴滴充电、30 fps、辽A·A79770，来自帧1、",
      "bbox_first_frame": null,
      "description": "画面可见文字：理想5C超级充电站、开放运营、滴滴充电、30 fps、辽A·A79770，来自帧1、帧2、帧7、帧8的OCR识别结果。"
     },

@@ -1,0 +1,346 @@
+{
+ "old": {
+  "tp": 2,
+  "fp": 0,
+  "fn": 17,
+  "tn": 7,
+  "precision": 100.0,
+  "recall": 10.5,
+  "sensitivity_recall": 18.2,
+  "type_agreement": 50.0,
+  "type_agreement_n": 2,
+  "typed_ok": 1,
+  "denom_pos": 19,
+  "denom_neg": 7,
+  "rows": [
+   {
+    "id": "b5-16",
+    "gold": "有·停禁停区",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-18",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-19",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-21",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-22",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-35",
+    "gold": "有·压线",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-38",
+    "gold": "有·堵通道",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-39",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-40",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-41",
+    "gold": "有·占两个车位",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-46",
+    "gold": "有·堵通道",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-47",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-48",
+    "gold": "有·停人行道或黄线区",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-49",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-72",
+    "gold": "有·压线",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-6",
+    "gold": "有·占两个车位",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-36",
+    "gold": "有·压线",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-91",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-93",
+    "gold": "有·堵通道",
+    "out": "有·压线",
+    "verdict": "TP"
+   },
+   {
+    "id": "b5-134",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-161",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-218",
+    "gold": "有·堵通道",
+    "out": "有·堵通道",
+    "verdict": "TP"
+   },
+   {
+    "id": "b5-265",
+    "gold": "有·逆行",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b3-010",
+    "gold": "有·压线",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b3-018",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b3-035",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   }
+  ]
+ },
+ "new": {
+  "tp": 2,
+  "fp": 0,
+  "fn": 17,
+  "tn": 7,
+  "precision": 100.0,
+  "recall": 10.5,
+  "sensitivity_recall": 18.2,
+  "type_agreement": 100.0,
+  "type_agreement_n": 2,
+  "typed_ok": 2,
+  "denom_pos": 19,
+  "denom_neg": 7,
+  "rows": [
+   {
+    "id": "b5-16",
+    "gold": "有·停禁停区",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-18",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-19",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-21",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-22",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-35",
+    "gold": "有·压线",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-38",
+    "gold": "有·堵通道",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-39",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-40",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-41",
+    "gold": "有·占两个车位",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-46",
+    "gold": "有·堵通道",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-47",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-48",
+    "gold": "有·停人行道或黄线区",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-49",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-72",
+    "gold": "有·压线",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-6",
+    "gold": "有·占两个车位",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-36",
+    "gold": "有·压线",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-91",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-93",
+    "gold": "有·压线",
+    "out": "有·压线",
+    "verdict": "TP"
+   },
+   {
+    "id": "b5-134",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b5-161",
+    "gold": "无",
+    "out": "无",
+    "verdict": "TN"
+   },
+   {
+    "id": "b5-218",
+    "gold": "有·堵通道",
+    "out": "有·堵通道",
+    "verdict": "TP"
+   },
+   {
+    "id": "b5-265",
+    "gold": "有·逆行",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b3-010",
+    "gold": "有·压线",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b3-018",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   },
+   {
+    "id": "b3-035",
+    "gold": "有·变道加塞",
+    "out": "无",
+    "verdict": "FN"
+   }
+  ]
+ }
+}

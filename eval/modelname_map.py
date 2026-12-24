@@ -54,15 +54,28 @@ BRAND_MODELS = {
     "哪吒": [("哪吒", "哪吒")],
 }
 
+# 只写品牌名（没有型号字）也算「品牌提及」，但证据强度低于型号字：',
+# 用于「模型说这是理想SUV」这类描述；仍排除「理想车主」等泛称。',
+'_BARE_BRANDS = tuple(BRAND_MODELS.keys())',
+'',
+# 只写品牌名（没有型号字）也算「品牌提及」，但证据强度低于型号字：
+# 用于「模型说这是理想SUV」这类描述；仍排除「理想车主」等泛称。
+_BARE_BRANDS = tuple(BRAND_MODELS.keys())
+
 # 反向索引：长词优先，避免 "L6" 抢先匹配 "理想L6"
 _INDEX = []
 for _brand, _items in BRAND_MODELS.items():
     for _alias, _series in _items:
         _INDEX.append((_alias, _brand, _series))
+for _b in _BARE_BRANDS:
+    _INDEX.append((_b, _b, None))
 _INDEX.sort(key=lambda x: -len(x[0]))
 
 # 这些词出现在“谁的车”语境里才算型号字命中；避免“理想车主”泛称直接定品牌
 _GENERIC = ("理想车主", "理想车", "理想汽车", "理想品牌", "理想SUV", "理想L系列SUV")
+# 裸品牌名后面跟这些词时只是群体/品牌讨论，不当作画面里的车
+_GENERIC_SUFFIX = ("车主", "车友", "汽车", "品牌", "进行曲", "粉丝", "官方",
+                   "发布会", "车系", "车型", "用户", "车主群", "梗")
 
 
 def match_all(text: str) -> list[dict]:
@@ -75,9 +88,15 @@ def match_all(text: str) -> list[dict]:
         start = text.find(alias)
         while start >= 0:
             end = start + len(alias)
+            _is_bare = (series is None)
+            _tail = text[end:end + 3]
+            if _is_bare and any(_tail.startswith(suf) for suf in _GENERIC_SUFFIX):
+                start = text.find(alias, start + 1)
+                continue
             if not any(s < end and start < e for s, e in taken):
                 taken.append((start, end))
                 out.append({"alias": alias, "brand": brand, "series": series,
+                            "kind": "model" if series else "brand_name",
                             "span": [start, end]})
                 break
             start = text.find(alias, start + 1)
