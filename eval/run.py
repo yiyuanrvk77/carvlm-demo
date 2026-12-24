@@ -43,6 +43,7 @@ import wheelvote as WHEELVOTE  # noqa: E402
 import review as REVIEW  # noqa: E402
 import classify as CLS  # noqa: E402
 import eval_policy as EP  # noqa: E402
+import platform_enrich as PE  # noqa: E402
 import roi as ROI  # noqa: E402
 import detector as DET  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -593,7 +594,18 @@ def run_one(case, args):
     _max_side = int(getattr(args, "max_side", 0) or 0)
     frames = [(no, t, data_url(p, _max_side)) for no, t, p in got]
     _compact = bool(getattr(args, "compact_prompt", False))
-    msgs = P.build_messages(frames, case.get("ocr", ""), hint, ignore_text, compact=_compact,
+    _ocr = case.get("ocr", "") or ""
+    if getattr(args, "use_asr", False):
+        try:
+            _ev = PE.evidence(case.get("maas_task") or "", args.maas_ak) if case.get("maas_task") else {}
+            _asr = (_ev or {}).get("asr_text") or ""
+            if _asr.strip():
+                _ocr = (_ocr + "\n\n音频转写（平台 ASR，带时间戳，source=asr）：\n" + _asr[:1500]).strip()
+                rec["asr_used"] = len(_asr)
+            rec["platform_shots"] = len((_ev or {}).get("shots") or [])
+        except Exception as _e:
+            rec["asr_error"] = str(_e)[:80]
+    msgs = P.build_messages(frames, _ocr, hint, ignore_text, compact=_compact,
                             dense=bool(getattr(args, "facts_dense", False)))
     _describe_after = bool(getattr(args, "describe_pass", False))
 
@@ -976,6 +988,8 @@ def main():
     ap.add_argument("--frames-mode", choices=["event", "even", "mixed"], default="event",
                     help="取帧策略：event=两遍式事件窗（现状）；even=全片均匀帧；mixed=事件窗+均匀")
     ap.add_argument("--uniform-frames", type=int, default=6, help="even/mixed 模式的均匀帧数")
+    ap.add_argument("--use-asr", action="store_true",
+                    help="把平台 ASR 转写（带时间戳）作为音频证据加进判定提示词")
     ap.add_argument("--prompt-checklist", action="store_true",
                     help="在提示词里追加逐类检查清单（压线/占位/堵通道/加塞/逆行/闯红灯），强制逐类回答")
     ap.add_argument("--facts-dense", action="store_true", help="要求模型多写描述类事实（提高分析结果信息量）")
