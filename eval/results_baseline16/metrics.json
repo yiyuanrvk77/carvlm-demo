@@ -1,0 +1,58 @@
+{
+ "label": "",
+ "n_rows": 16,
+ "dup": {
+  "dup_ids": 0,
+  "dup_rows": 0
+ },
+ "evidence": {
+  "n": 15,
+  "brand": 4,
+  "brand_rate": 26.7,
+  "facts": 10,
+  "facts_rate": 66.7,
+  "wheel_line": 2,
+  "wheel_line_rate": 13.3,
+  "any": 12,
+  "any_rate": 80.0,
+  "silent": 3,
+  "silent_rate": 20.0,
+  "brand_top": [
+   [
+    "unknown",
+    11
+   ],
+   [
+    "理想",
+    3
+   ],
+   [
+    "特斯拉",
+    1
+   ]
+  ]
+ },
+ "verdict": {
+  "n": 16,
+  "ok": 15,
+  "has": 1,
+  "none": 14,
+  "undecidable": 1,
+  "unavailable": 0,
+  "blocked": 0,
+  "error": 0
+ },
+ "cost": {
+  "n": 15,
+  "s_p50": 17.61,
+  "s_p90": 23.04,
+  "s_max": 25.09,
+  "tok_p50": 9741,
+  "tok_p90": 9912,
+  "tok_max": 12346,
+  "tok_sum": 148800,
+  "within_30": 15,
+  "within_90": 15,
+  "frames_p50": 6
+ }
+}

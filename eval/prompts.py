@@ -111,6 +111,72 @@ USER_COMPACT = """这是同一段视频的 {n} 帧（按时间顺序）。
 10. side 与 boundary_relation 必须一致：有线上/线外 → crossing，全線内 → inside，空 → unknown。"""
 
 
+
+CHECKLIST_HINT = """
+
+【逐类检查清单（必须先逐条回答，再写 facts）】
+**输出必须是下面这个完整结构，check 字段不能省（放在最前面）：**
+{{
+  "check": {{"压线": true|false|"unknown", "占两个车位": true|false|"unknown",
+             "堵通道": true|false|"unknown", "停人行道或黄线区": true|false|"unknown",
+             "停禁停区": true|false|"unknown", "加塞或别车": true|false|"unknown",
+             "逆行": true|false|"unknown", "闯红灯": true|false|"unknown"}},
+  "subject": {{"present": true|false|"unknown", "brand": "...", "brand_evidence": "...", "subject_from": "hint|salient"}},
+  "scene": "...",
+  "facts": [{{"type": "...", "subject": "target", "frames": [3,4], "quote": "..."}}],
+  "background": [...],
+  "geometry": {{...}},
+  "confidence": 0.0,
+  "unknown_reasons": [...]
+}}
+
+对目标车按下面每一类分别回答 true / false / "unknown"：
+{{
+  "check": {{
+    "压线": true|false|"unknown",
+    "占两个车位": true|false|"unknown",
+    "堵通道": true|false|"unknown",
+    "停人行道或黄线区": true|false|"unknown",
+    "停禁停区": true|false|"unknown",
+    "加塞或别车": true|false|"unknown",
+    "逆行": true|false|"unknown",
+    "闯红灯": true|false|"unknown"
+  }}
+}}
+
+每一类的判据（只看画面，不看标题）：
+1. 压线：任一车轮压在或跨过车位线、车位分隔线、车道实线、导流线、黄线、斑马线、停止线上。
+2. 占两个车位：**一辆车**跨占相邻两个车位（两辆车各停一位不算）。
+3. 堵通道：静止车辆的车身或车轮占用/挡住通道、出入口、消防通道、地库行车通道、通行路面；露天停车场靠边停放不算。
+4. 停人行道或黄线区：车身或车轮位于人行道、盲道、非机动车道、黄线区、路缘石上。
+5. 停禁停区：停在禁停区、黄色网格线、充电车位（未充电）。
+6. 加塞或别车：行驶中有强行并线、变道加塞、别车动作。
+7. 逆行：逆向行驶或对向来车方向行驶。
+8. 闯红灯：越过停止线通过路口。
+
+要求：
+- check 里回答 true 的类，**必须**在 facts 里写一条对应事实（带 ≥2 帧、同段连续帧）；
+- 回答 false 的类不要写进 facts；
+- 看不清的写 "unknown"，并在 unknown_reasons 里说明原因；
+- check 只是核查清单，不能替代画面证据：没有证据时不许写 true。
+"""
+
+
+
+CHECK_FIELD = ('  "check": {"压线": true|false|"unknown", "占两个车位": true|false|"unknown", '
+              '"堵通道": true|false|"unknown", "停人行道或黄线区": true|false|"unknown", '
+              '"停禁停区": true|false|"unknown", "加塞或别车": true|false|"unknown", '
+              '"逆行": true|false|"unknown", "闯红灯": true|false|"unknown"},\n')
+
+
+def _inject_check_field(text: str) -> str:
+    """把 check 字段插进 JSON schema 第一行——放在末尾模型会忽略。"""
+    marker = '{\n  "subject":'
+    if marker in text:
+        return text.replace(marker, '{\n' + CHECK_FIELD + '  "subject":', 1)
+    return text
+
+
 def _hint_block(subject_hint: str) -> str:
     if not subject_hint:
         return ""
@@ -135,7 +201,7 @@ DENSE_HINT = """
 
 
 def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "",
-                   compact: bool = False, dense: bool = False) -> list:
+                   compact: bool = False, dense: bool = False, checklist: bool = False) -> list:
     """frames: [(frame_no, time_s, image_data_url)]，ocr_text 来自画面 OCR。
 
     dense=True：追加「信息量要求」，让模型多写描述类事实（这是卢章提的"分析结果信息量不够"）。
@@ -151,6 +217,8 @@ def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_te
                        type_enum=VIOLATION_ENUM)
     if dense:
         text = text + DENSE_HINT
+    if checklist:
+        text = _inject_check_field(text) + CHECKLIST_HINT
 
     content = [{"type": "text", "text": text}]
     for _, _, data_url in frames:

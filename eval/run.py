@@ -976,6 +976,8 @@ def main():
     ap.add_argument("--frames-mode", choices=["event", "even", "mixed"], default="event",
                     help="取帧策略：event=两遍式事件窗（现状）；even=全片均匀帧；mixed=事件窗+均匀")
     ap.add_argument("--uniform-frames", type=int, default=6, help="even/mixed 模式的均匀帧数")
+    ap.add_argument("--prompt-checklist", action="store_true",
+                    help="在提示词里追加逐类检查清单（压线/占位/堵通道/加塞/逆行/闯红灯），强制逐类回答")
     ap.add_argument("--facts-dense", action="store_true", help="要求模型多写描述类事实（提高分析结果信息量）")
     ap.add_argument("--summary-pass", dest="summary_pass", action="store_true",
                     help="无条件摘要出口（默认开；不参与判定）")
