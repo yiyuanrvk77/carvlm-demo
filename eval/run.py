@@ -296,6 +296,17 @@ def frames_from_maas(case, args, rec):
     mb = int(getattr(args, "maas_frame_budget", 0) or 0)
     all_got = list(got)
     rec["all_frame_paths"] = [p for _, p in all_got]
+    if mb and getattr(args, "shot_frames", False) and args.maas_ak and task:
+        try:
+            _ev = PE.evidence(task, args.maas_ak)
+            _shots = (_ev or {}).get("shots") or []
+            _idx = PE.pick_shot_frames(_shots, len(all_got), mb)
+            if _idx:
+                got = [all_got[k] for k in _idx if k < len(all_got)]
+                rec["shot_select"] = {"shots": len(_shots), "picked": len(got)}
+                mb = 0
+        except Exception as _e:
+            rec["shot_select_error"] = str(_e)[:80]
     if mb and len(got) > mb:
         if getattr(args, "select_quality", False):
             all_paths = [p for _, p in got]
@@ -988,6 +999,8 @@ def main():
     ap.add_argument("--frames-mode", choices=["event", "even", "mixed"], default="event",
                     help="取帧策略：event=两遍式事件窗（现状）；even=全片均匀帧；mixed=事件窗+均匀")
     ap.add_argument("--uniform-frames", type=int, default=6, help="even/mixed 模式的均匀帧数")
+    ap.add_argument("--shot-frames", action="store_true",
+                    help="用平台 scenes.frame_range 按镜头选帧（替代 PySceneDetect）")
     ap.add_argument("--use-asr", action="store_true",
                     help="把平台 ASR 转写（带时间戳）作为音频证据加进判定提示词")
     ap.add_argument("--prompt-checklist", action="store_true",

@@ -85,3 +85,40 @@ if __name__ == '__main__':
         ev = evidence(t, ak)
         print(cid, json.dumps({k: (v if k != 'asr_text' else v[:120]) for k, v in ev.items()},
                               ensure_ascii=False))
+
+def pick_shot_frames(shots, n_frames, budget, per_shot=2):
+    """按平台 scenes.frame_range 选帧：每镜最多 per_shot 帧，总预算 budget。
+
+    frame_range 是平台 frames 数组的 0-based 下标；返回升序去重下标列表。
+    """
+    if not shots or n_frames <= 0 or budget <= 0:
+        return []
+    ranges = []
+    for sc in shots:
+        fr = sc.get('frame_range') if isinstance(sc, dict) else None
+        if not isinstance(fr, list) or not fr:
+            continue
+        try:
+            lo = max(0, int(fr[0]))
+            hi = min(n_frames - 1, int(fr[-1]))
+        except Exception:
+            continue
+        if hi < lo:
+            lo, hi = hi, lo
+        ranges.append((lo, hi))
+    if not ranges:
+        return []
+    picked = []
+    for rng in ranges:
+        if len(picked) >= budget:
+            break
+        picked.append(rng[0] + (rng[1] - rng[0]) // 2)
+    if len(picked) < budget and per_shot > 1:
+        for idx, rng in enumerate(ranges):
+            if len(picked) >= budget:
+                break
+            extra = rng[0] if (idx % 2 == 0) else rng[1]
+            if extra not in picked:
+                picked.append(extra)
+    return sorted(set(x for x in picked if 0 <= x < n_frames))[:budget]
+
