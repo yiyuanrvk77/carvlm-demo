@@ -62,6 +62,18 @@ def test_two_cars():
     check("单车轮压车位分隔线", types_of("理想SUV右侧车轮压在车位分隔线上"), ["压线"])
 
 
+def test_garage_channel_variants():
+    print('[车库通道写法]')
+    check('地下车库通行通道区域内',
+          types_of('银色理想SUV车头朝向通道，车身位于地下车库通行通道区域内。', '单行道或地库违停'),
+          ['堵通道'])
+    check('地库行车通道内',
+          types_of('银色理想SUV车头朝向通道，车身前部位于地下车库行车通道内。', '单行道或地库违停'),
+          ['堵通道'])
+    check('露天停车场通行通道仍不算',
+          types_of('白色理想SUV停在露天停车场的通行通道内'),
+          [])
+
 def test_model_map():
     print("[型号字映射]")
     check("理想L系列", brands_of("黑色理想L系列SUV斜向停放"), ["理想"])
@@ -77,6 +89,7 @@ def test_model_map():
 def main():
     test_block_channel()
     test_two_cars()
+    test_garage_channel_variants()
     test_model_map()
     print()
     if FAILED:

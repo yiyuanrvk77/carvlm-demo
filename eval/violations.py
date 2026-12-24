@@ -210,7 +210,7 @@ def _type_of(fact: dict, geometry: dict) -> str:
             return "堵通道"
     # 车身/车头“位于车库通道内”（不是开车通过）：地下车库行车通道被占（b5-218）
     # 只认车库/行车通道语境；铁路道口、站台等不算（all-186 曾在这里误报）
-    if (any(k in q for k in ("车库通道", "行车通道", "通道内", "通道区域"))
+    if (any(k in q for k in ("车库通道", "行车通道", "通行通道", "通道内", "通道区域", "通道区域"))
             and any(k in q for k in ("车身", "车头", "车尾", "车轮", "轮"))
             and not any(k in q for k in ("通过", "行驶", "驶过", "经过", "穿过", "道口", "铁轨", "铁路", "站台"))
             and _block_evidence(q)):
@@ -394,7 +394,7 @@ def _extract_raw(answer: dict, strict_segments: bool = False, target_brand: str 
                 k in _q for k in ("停在", "停放在", "停放", "静止", "斜停", "横停", "停着", "停车", "充电")):
             # 例外：车库/行车通道里“车身位于通道内”同样算占道（b5-218），但不是行车通过
             if not (typ == "堵通道"
-                    and any(k in _q for k in ("车库通道", "行车通道", "通道内"))
+                    and any(k in _q for k in ("车库通道", "行车通道", "通行通道", "通道内", "通道区域"))
                     and any(k in _q for k in ("车身", "车头", "车尾"))
                     and not any(k in _q for k in ("通过", "行驶", "驶过", "经过", "穿过"))):
                 continue

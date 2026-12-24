@@ -1,0 +1,160 @@
+[
+ {
+  "id": "b5-16",
+  "want": "停禁停区",
+  "current": [],
+  "raw_types": [],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-19",
+  "want": "变道加塞",
+  "current": [],
+  "raw_types": [],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-35",
+  "want": "压线",
+  "current": [],
+  "raw_types": [],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-38",
+  "want": "堵通道",
+  "current": [],
+  "raw_types": [],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-46",
+  "want": "堵通道",
+  "current": [],
+  "raw_types": [],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-47",
+  "want": "变道加塞",
+  "current": [],
+  "raw_types": [],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-48",
+  "want": "停人行道或黄线区",
+  "current": [],
+  "raw_types": [],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-49",
+  "want": "变道加塞",
+  "current": [],
+  "raw_types": [
+   "压线"
+  ],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-72",
+  "want": "压线",
+  "current": [],
+  "raw_types": [],
+  "brand": "理想",
+  "evidence": "1"
+ },
+ {
+  "id": "b5-6",
+  "want": "占两个车位",
+  "current": [],
+  "raw_types": [],
+  "brand": "理想",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-36",
+  "want": "压线",
+  "current": [],
+  "raw_types": [
+   "压线"
+  ],
+  "brand": "理想",
+  "evidence": "2, 3, 4"
+ },
+ {
+  "id": "b5-134",
+  "want": "变道加塞",
+  "current": [],
+  "raw_types": [],
+  "brand": "理想",
+  "evidence": "1, 6"
+ },
+ {
+  "id": "b5-165",
+  "want": "压线",
+  "current": [
+   "占两个车位"
+  ],
+  "raw_types": [],
+  "brand": "理想",
+  "evidence": "1,5,6"
+ },
+ {
+  "id": "b5-172",
+  "want": "压线",
+  "current": [],
+  "raw_types": [
+   "变道加塞"
+  ],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b5-218",
+  "want": "堵通道",
+  "current": [],
+  "raw_types": [
+   "堵通道"
+  ],
+  "brand": "理想",
+  "evidence": "3"
+ },
+ {
+  "id": "b5-226",
+  "want": "压线",
+  "current": [],
+  "raw_types": [
+   "压线"
+  ],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b3-010",
+  "want": "压线",
+  "current": [],
+  "raw_types": [
+   "压线"
+  ],
+  "brand": "unknown",
+  "evidence": "unknown"
+ },
+ {
+  "id": "b3-035",
+  "want": "变道加塞",
+  "current": [],
+  "raw_types": [],
+  "brand": "unknown",
+  "evidence": "unknown"
+ }
+]
