@@ -44,6 +44,7 @@ import review as REVIEW  # noqa: E402
 import classify as CLS  # noqa: E402
 import eval_policy as EP  # noqa: E402
 import platform_enrich as PE  # noqa: E402
+import twopass_types as TWOPASS_TYPES  # noqa: E402
 import roi as ROI  # noqa: E402
 import detector as DET  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -712,6 +713,20 @@ def run_one(case, args):
     else:
         rec["violations"] = VIO.extract(first, strict_segments=strict)
     rec["violation_types"] = [v["type"] for v in rec["violations"]]
+    if getattr(args, "twopass_types", False) and not args.mock and rec.get("violations") is not None:
+        try:
+            def _tp_call(msgs):
+                return model_call(msgs, model=args.model, api_key=args.api_key,
+                                  base_url=args.base_url, thinking_disabled=not args.thinking)
+            _tv, _traw = TWOPASS_TYPES.classify(first, _tp_call)
+            _have = {v["type"] for v in rec["violations"]}
+            _added = [v for v in _tv if v["type"] not in _have]
+            if _added:
+                rec["violations"] = list(rec["violations"]) + _added
+                rec["violation_types"] = [v["type"] for v in rec["violations"]]
+            rec["twopass"] = {"check": (_traw or {}).get("check"), "added": [v["type"] for v in _added]}
+        except Exception as _e:
+            rec["twopass_error"] = str(_e)[:120]
     rec["review"] = REVIEW.assess(first)
     if rec.get("single_frame"):
         _rv = rec.get("review") or {}
@@ -999,6 +1014,8 @@ def main():
     ap.add_argument("--frames-mode", choices=["event", "even", "mixed"], default="event",
                     help="取帧策略：event=两遍式事件窗（现状）；even=全片均匀帧；mixed=事件窗+均匀")
     ap.add_argument("--uniform-frames", type=int, default=6, help="even/mixed 模式的均匀帧数")
+    ap.add_argument("--twopass-types", action="store_true",
+                    help="第二遍纯文本逐类核查：拿 facts 对 8 类违规逐条回答，只补第一遍漏掉的类")
     ap.add_argument("--shot-frames", action="store_true",
                     help="用平台 scenes.frame_range 按镜头选帧（替代 PySceneDetect）")
     ap.add_argument("--use-asr", action="store_true",
