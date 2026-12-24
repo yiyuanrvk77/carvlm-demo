@@ -1,0 +1,65 @@
+{
+ "all33": {
+  "even": {
+   "pos": 22,
+   "neg": 11,
+   "presence_tp": 2,
+   "presence_fp": 0,
+   "presence_recall": 9.1,
+   "type_tp": 1,
+   "type_fp": 0,
+   "type_recall": 4.5
+  },
+  "adaptive": {
+   "pos": 22,
+   "neg": 11,
+   "presence_tp": 3,
+   "presence_fp": 0,
+   "presence_recall": 13.6,
+   "type_tp": 2,
+   "type_fp": 0,
+   "type_recall": 9.1
+  }
+ },
+ "intersection": {
+  "n": 19,
+  "even": {
+   "pos": 15,
+   "neg": 4,
+   "presence_tp": 2,
+   "presence_fp": 0,
+   "presence_recall": 13.3,
+   "type_tp": 1,
+   "type_fp": 0,
+   "type_recall": 6.7
+  },
+  "adaptive": {
+   "pos": 15,
+   "neg": 4,
+   "presence_tp": 3,
+   "presence_fp": 0,
+   "presence_recall": 20.0,
+   "type_tp": 2,
+   "type_fp": 0,
+   "type_recall": 13.3
+  }
+ },
+ "fallback_split": {
+  "hit_with_fallback": [
+   "b5-72"
+  ],
+  "hit_without_fallback": [
+   "b5-93"
+  ],
+  "fp_with_fallback": [],
+  "fp_without_fallback": [],
+  "fallback_cases": [
+   "b5-161",
+   "b5-218",
+   "b5-38",
+   "b5-41",
+   "b5-48",
+   "b5-72"
+  ]
+ }
+}
