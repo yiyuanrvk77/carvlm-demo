@@ -972,7 +972,7 @@ def main():
     ap.add_argument("--min-frames", type=int, default=6,
                     help="MaaS 帧少于此数时回退到原片两遍式")
     ap.add_argument("--compact-prompt", action="store_true", help="用短提示词（约 1.3k 字符，省 token）")
-    ap.add_argument("--max-side", type=int, default=1280,
+    ap.add_argument("--max-side", type=int, default=0,
                     help="送入模型前把图片长边缩到该值（0=不缩，512/768 可省 token）")
     ap.add_argument("--min-frames-judge", type=int, default=2,
                     help="帧数少于此数标不可判（单图/图文），0 表示关闭")
