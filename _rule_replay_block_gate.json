@@ -10,7 +10,7 @@
   "changed": [
    {
     "id": "b5-93",
-    "human": "有·堵通道",
+    "human": "有·压线",
     "before": [],
     "after": [
      "占两个车位"
@@ -20,8 +20,8 @@
  },
  "results_ab15_vote_adaptive": {
   "n": 15,
-  "before_tp": 3,
-  "after_tp": 3,
+  "before_tp": 4,
+  "after_tp": 4,
   "before_fp": 1,
   "after_fp": 0,
   "pos": 14,
@@ -78,8 +78,8 @@
  },
  "results_vote_adaptive": {
   "n": 6,
-  "before_tp": 0,
-  "after_tp": 0,
+  "before_tp": 1,
+  "after_tp": 1,
   "before_fp": 0,
   "after_fp": 0,
   "pos": 6,
@@ -88,8 +88,8 @@
  },
  "results_ab15_even": {
   "n": 15,
-  "before_tp": 0,
-  "after_tp": 0,
+  "before_tp": 1,
+  "after_tp": 1,
   "before_fp": 0,
   "after_fp": 0,
   "pos": 14,
@@ -98,12 +98,51 @@
  },
  "results_ab15_adaptive": {
   "n": 15,
-  "before_tp": 3,
-  "after_tp": 3,
+  "before_tp": 4,
+  "after_tp": 4,
   "before_fp": 0,
   "after_fp": 0,
   "pos": 14,
   "neg": 1,
+  "changed": []
+ },
+ "results_v3_33_vote_even": {
+  "n": 33,
+  "before_tp": 1,
+  "after_tp": 1,
+  "before_fp": 0,
+  "after_fp": 0,
+  "pos": 22,
+  "neg": 11,
+  "changed": [
+   {
+    "id": "b5-165",
+    "human": "有·压线",
+    "before": [
+     "占两个车位"
+    ],
+    "after": []
+   }
+  ]
+ },
+ "results_v3_33_vote_adaptive": {
+  "n": 33,
+  "before_tp": 2,
+  "after_tp": 2,
+  "before_fp": 0,
+  "after_fp": 0,
+  "pos": 22,
+  "neg": 11,
+  "changed": []
+ },
+ "results_quality14": {
+  "n": 14,
+  "before_tp": 1,
+  "after_tp": 1,
+  "before_fp": 0,
+  "after_fp": 0,
+  "pos": 7,
+  "neg": 7,
   "changed": []
  }
 }

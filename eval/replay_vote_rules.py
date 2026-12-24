@@ -28,7 +28,9 @@ def main():
     tags = ['results_ab15_vote_even', 'results_ab15_vote_adaptive',
             'results_fp_neg_even', 'results_fp_neg_adaptive',
             'results_vote_even', 'results_vote_adaptive',
-            'results_ab15_even', 'results_ab15_adaptive']
+            'results_ab15_even', 'results_ab15_adaptive',
+            'results_v3_33_vote_even', 'results_v3_33_vote_adaptive',
+            'results_quality14']
     report = {}
     for tag in tags:
         rows = load(tag)

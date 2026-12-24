@@ -48,7 +48,8 @@ OTHER_BRAND = ("理想", "捷途", "JETOUR", "问界", "小米", "蔚来", "特�
 # 变道语境：车轮压车道实线/车道线时，用来区分「变道压线」和「随便压线」
 LANE_MOVE = ("相邻车道", "左侧车道", "右侧车道", "车道分隔线", "车道实线", "切入", "驶入",
              "变道", "并线", "加塞", "跨越车道")
-LINE = ("实线", "导流线", "车道线", "标线", "停止线", "黄线", "白线", "边线", "车位线")
+LINE = ("实线", "导流线", "车道线", "标线", "停止线", "黄线", "白线", "边线", "车位线",
+        "车位分隔线", "车位分界线", "车位边线")
 PASS = ("通道", "出入口", "消防通道", "堵住", "堵死", "堵塞")
 # “紧邻/贴近/靠近 通道”只是位置描述，不等于占用；必须出现真正的占用说法
 NEAR = ("紧邻", "靠近", "贴近", "相邻", "旁边", "之间")
@@ -158,6 +159,18 @@ def _from_wheel_line(geom: dict, strict: bool = False):
             "quote": ("wheel_line: " + "; ".join(ev))[:80], "rule": "wheel_line"}
 
 
+# 两辆车各停在一个车位里 不是 一辆车占两个车位（b5-165 误判）
+# 出现 两辆/两台 + 相邻/并排 + 车位 时，SLOT 关键词不算跨位
+_TWO_CARS = ("两辆", "两台", "两车", "2辆", "2台")
+_ADJACENT = ("相邻", "并排", "挨着", "旁边", "毗邻")
+
+
+def _two_cars_two_spaces(q: str) -> bool:
+    return (any(k in q for k in _TWO_CARS)
+            and any(k in q for k in _ADJACENT)
+            and "车位" in q)
+
+
 def _block_evidence(q: str) -> bool:
     """堵通道必须能证明“通行被阻断”，而不是“车停在通道附近”。"""
     if any(k in q for k in DRIVING_PASS):
@@ -174,10 +187,11 @@ def _type_of(fact: dict, geometry: dict) -> str:
     t = str(fact.get("type") or "")
     if _negative(q):
         return ""
-    if any(k in q for k in SLOT):
-        return "占两个车位"
-    if "车位" in q and any(k in q for k in SLOT_SPAN):
-        return "占两个车位"
+    if not _two_cars_two_spaces(q):
+        if any(k in q for k in SLOT):
+            return "占两个车位"
+        if "车位" in q and any(k in q for k in SLOT_SPAN):
+            return "占两个车位"
     if t == "reverse" or "逆行" in q or ("逆向" in q):
         return "逆行"
     if "对向" in q and ("本车道" in q or "同向" in q or "迎面" in q):

@@ -281,12 +281,20 @@ def frames_from_maas(case, args, rec):
     all_got = list(got)
     rec["all_frame_paths"] = [p for _, p in all_got]
     if mb and len(got) > mb:
-        if getattr(args, "select_peaks", False):
+        if getattr(args, "select_quality", False):
+            all_paths = [p for _, p in got]
+            picked, detail = GATE.rank(all_paths, mb)
+            keep = set(picked)
+            by_path = {p: i for i, p in got}
+            got = [(by_path[p], p) for p in picked if p in by_path]
+            rec["quality_from"] = len(all_paths)
+            rec["quality_detail"] = detail
+        elif getattr(args, "select_peaks", False):
             idxs = set(F.pick_peaks([(i, p) for i, p in got], mb, coverage_slots=int(getattr(args, "frame_coverage_slots", 0) or 0)))
             got = [(i, p) for i, p in got if i in idxs]
             rec["peaks_from"] = len(idxs)
             if getattr(args, "frame_quality_fallback", False):
-                g0 = GATE.check([p for _, p in got]) if got else {"ok": False, "reason": "no_frames"}
+                g0 = GATE.check([p for _, p in got], allow_bypass=bool(getattr(args, "gate_bypass", False))) if got else {"ok": False, "reason": "no_frames"}
                 rec["peak_gate"] = g0
                 if not g0.get("ok"):
                     trials = []
@@ -298,7 +306,7 @@ def frames_from_maas(case, args, rec):
                     for label, trial in trials:
                         if not trial:
                             continue
-                        gt = GATE.check([p for _, p in trial])
+                        gt = GATE.check([p for _, p in trial], allow_bypass=bool(getattr(args, "gate_bypass", False)))
                         rec["frame_fallback_" + label] = gt
                         if gt.get("ok"):
                             got = trial
@@ -525,8 +533,30 @@ def run_one(case, args):
 
     # 准入门：车太小/太糊就别浪费 token
     if getattr(args, "gate", False):
-        g = GATE.check([p for _, _, p in got])
+        g = GATE.check([p for _, _, p in got], allow_bypass=bool(getattr(args, "gate_bypass", False)))
         rec["gate"] = g
+        if not g['ok'] and getattr(args, "gate_reselect", False):
+            budget = len(got) or 6
+            all_paths = [p for _, _, p in got] or list(rec.get("all_frame_paths") or [])
+            if len(all_paths) > budget:
+                picked, detail = GATE.rank(all_paths, budget)
+                idx_of = {p: i for i, p in enumerate(all_paths)}
+                keep = set(picked)
+                new_got = [(n, t, p) for n, t, p in got if p in keep]
+                if len(new_got) < budget:
+                    time_of = {p: t for _, t, p in got}
+                    for p in picked:
+                        if p not in keep:
+                            new_got.append((idx_of.get(p, 0), time_of.get(p, 0.0), p))
+                new_got = new_got[:budget]
+                g2 = GATE.check([p for _, _, p in new_got], allow_bypass=bool(getattr(args, "gate_bypass", False)))
+                rec["gate_reselect"] = {"before": g, "after": g2, "frames": len(new_got)}
+                if g2.get("ok"):
+                    got = new_got
+                    g = g2
+                    rec["gate"] = g2
+        if g.get("bypassed"):
+            rec["gate_bypassed"] = g.get("bypass_reason")
         if not g['ok']:
             rec["status"] = "insufficient"
             rec["reason"] = g['reason']
@@ -908,6 +938,12 @@ def main():
     ap.add_argument("--fixed-fps", action="store_true", help="强制 1fps 粗抽，做受控对比用")
     ap.add_argument("--no-hint", dest="hint_from_title", action="store_false",
                     help="关闭标题主体指向（默认开启）")
+    ap.add_argument("--select-quality", action="store_true",
+                    help="按每帧的「车框大小+清晰度」质量排序选帧（从全部帧里挑），用于准入门经常拦掉的内容")
+    ap.add_argument("--gate-reselect", action="store_true",
+                    help="准入门不通过时，从全部帧里按质量重挑预算内帧再判一次（不直接判 insufficient）")
+    ap.add_argument("--gate-bypass", action="store_true",
+                    help="准入门不通过但有 >=2 帧时仍送模型，标记 gate_bypassed（量化降级放行收益/风险）")
     ap.add_argument("--no-gate", dest="gate", action="store_false",
                     help="关闭输入准入（默认开启）")
     ap.add_argument("--track", action="store_true", help="用跨帧跟踪选主体，替代每帧最大框")

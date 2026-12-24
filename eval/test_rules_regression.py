@@ -54,6 +54,14 @@ def test_block_channel():
     check("消防通道", types_of("理想SUV停在消防通道上"), ["堵通道"])
 
 
+def test_two_cars():
+    print("[两车两车位]")
+    # 两辆车各停一个车位，不是一辆车占两个车位（b5-165 误判）
+    check("两辆理想停在相邻两个车位", types_of("两辆白色理想汽车停在相邻的两个车位内，两车之间的通道区域立有充电桩"), [])
+    check("一台车跨占两个车位", types_of("白色理想SUV跨压相邻两个车位的分隔线停放"), ["占两个车位"])
+    check("单车轮压车位分隔线", types_of("理想SUV右侧车轮压在车位分隔线上"), ["压线"])
+
+
 def test_model_map():
     print("[型号字映射]")
     check("理想L系列", brands_of("黑色理想L系列SUV斜向停放"), ["理想"])
@@ -68,6 +76,7 @@ def test_model_map():
 
 def main():
     test_block_channel()
+    test_two_cars()
     test_model_map()
     print()
     if FAILED:

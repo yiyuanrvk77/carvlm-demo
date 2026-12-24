@@ -1,0 +1,180 @@
+[
+ {
+  "id": "b5-18",
+  "human": "无",
+  "frames": 17,
+  "gate": {
+   "ok": false,
+   "reason": "no_car_detected",
+   "max_car_px": 0,
+   "sharp": 0.0,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-19",
+  "human": "有·变道加塞",
+  "frames": 10,
+  "gate": {
+   "ok": true,
+   "reason": "",
+   "max_car_px": 287,
+   "sharp": 52.8,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-21",
+  "human": "无",
+  "frames": 15,
+  "gate": {
+   "ok": false,
+   "reason": "too_blurry",
+   "max_car_px": 997,
+   "sharp": 10.1,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-35",
+  "human": "有·压线",
+  "frames": 9,
+  "gate": {
+   "ok": true,
+   "reason": "",
+   "max_car_px": 219,
+   "sharp": 170.4,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-39",
+  "human": "无",
+  "frames": 13,
+  "gate": {
+   "ok": false,
+   "reason": "too_blurry",
+   "max_car_px": 126,
+   "sharp": 35.9,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-40",
+  "human": "无",
+  "frames": 16,
+  "gate": {
+   "ok": false,
+   "reason": "no_car_detected",
+   "max_car_px": 0,
+   "sharp": 0.0,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-41",
+  "human": "有·占两个车位",
+  "frames": 25,
+  "gate": {
+   "ok": false,
+   "reason": "too_blurry",
+   "max_car_px": 193,
+   "sharp": 12.7,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-54",
+  "human": "无",
+  "frames": 15,
+  "gate": {
+   "ok": false,
+   "reason": "no_car_detected",
+   "max_car_px": 0,
+   "sharp": 0.0,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-91",
+  "human": "无",
+  "frames": 1,
+  "gate": {
+   "ok": false,
+   "reason": "too_few_frames",
+   "max_car_px": 0,
+   "sharp": 0.0,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-172",
+  "human": "有·压线",
+  "frames": 24,
+  "gate": {
+   "ok": true,
+   "reason": "",
+   "max_car_px": 1058,
+   "sharp": 64.2,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-218",
+  "human": "有·堵通道",
+  "frames": 14,
+  "gate": {
+   "ok": true,
+   "reason": "",
+   "max_car_px": 1019,
+   "sharp": 60.2,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ },
+ {
+  "id": "b5-252",
+  "human": "无",
+  "frames": 0,
+  "gate": {
+   "ok": false,
+   "reason": "no_files",
+   "max_car_px": 0,
+   "sharp": 0.0
+  }
+ },
+ {
+  "id": "b5-265",
+  "human": "有·逆行",
+  "frames": 0,
+  "gate": {
+   "ok": false,
+   "reason": "no_files",
+   "max_car_px": 0,
+   "sharp": 0.0
+  }
+ },
+ {
+  "id": "b3-018",
+  "human": "有·变道加塞",
+  "frames": 16,
+  "gate": {
+   "ok": false,
+   "reason": "subject_too_small",
+   "max_car_px": 38,
+   "sharp": 172.9,
+   "bypassed": false,
+   "bypass_reason": ""
+  }
+ }
+]
