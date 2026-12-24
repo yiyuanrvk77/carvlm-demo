@@ -23,12 +23,22 @@ def parse_lab(text):
     return out
 
 
-def compute(gold_map=None):
+def no_visual_ids():
+    """从 _media_audit_37.json 读「没有可用画面」的样本（纯文字帖/占位封面）。"""
+    p = os.path.join(ROOT, "_media_audit_37.json")
+    if not os.path.exists(p):
+        return set()
+    rows = json.load(io.open(p, encoding="utf-8"))
+    return {x["id"] for x in rows if x.get("visual") is False}
+
+
+def compute(gold_map=None, exclude_no_visual=False):
     cells = json.load(io.open(os.path.join(ROOT, "_v3_37_main_cells.json"), encoding="utf-8"))
     hdr = cells[0]
     i_id = hdr.index("用例")
     i_lab = hdr.index("人工标注")
     i_out = hdr.index("对外判定（v3三跑）")
+    skip = no_visual_ids() if exclude_no_visual else set()
     tp = fp = fn = tn = 0
     sens_tp = sens_fn = 0
     typed = typed_ok = 0
@@ -40,6 +50,8 @@ def compute(gold_map=None):
         out = str(r[i_out] or "").strip()
         denom = lab.get("违规召回分母") or ""
         if out == "未计入P/R":
+            continue
+        if cid in skip:
             continue
         out_has = out.startswith("有·")
         if g.startswith("有·"):
@@ -82,10 +94,13 @@ def main():
     old = compute()
     merged = {r["id"]: r for r in json.load(io.open(os.path.join(ROOT, "_merged37_v2.json"), encoding="utf-8"))}
     new = compute({k: (v.get("人工行为类型") or "").strip() for k, v in merged.items()})
+    new_nv = compute({k: (v.get("人工行为类型") or "").strip() for k, v in merged.items()},
+                     exclude_no_visual=True)
     keys = ("tp", "fp", "fn", "tn", "precision", "recall", "sensitivity_recall",
             "type_agreement", "type_agreement_n")
     print("旧金标  ", {k: old[k] for k in keys})
     print("复核之后", {k: new[k] for k in keys})
+    print("剔除无可用画面后", {k: new_nv[k] for k in keys})
     old_by = {r["id"]: r for r in old["rows"]}
     for r in new["rows"]:
         o = old_by.get(r["id"])

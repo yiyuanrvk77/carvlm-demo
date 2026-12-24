@@ -1,0 +1,404 @@
+[
+ {
+  "id": "b5-16",
+  "unit": "video",
+  "frames": 16,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·停禁停区"
+ },
+ {
+  "id": "b5-18",
+  "unit": "video",
+  "frames": 17,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "无"
+ },
+ {
+  "id": "b5-19",
+  "unit": "video",
+  "frames": 10,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·变道加塞"
+ },
+ {
+  "id": "b5-21",
+  "unit": "video",
+  "frames": 15,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "无"
+ },
+ {
+  "id": "b5-22",
+  "unit": "video",
+  "frames": 17,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "无"
+ },
+ {
+  "id": "b5-30",
+  "unit": "video",
+  "frames": 17,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "看不清"
+ },
+ {
+  "id": "b5-34",
+  "unit": "video",
+  "frames": 13,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "无"
+ },
+ {
+  "id": "b5-35",
+  "unit": "video",
+  "frames": 9,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·压线"
+ },
+ {
+  "id": "b5-38",
+  "unit": "video",
+  "frames": 15,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·堵通道"
+ },
+ {
+  "id": "b5-39",
+  "unit": "video",
+  "frames": 13,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "无"
+ },
+ {
+  "id": "b5-40",
+  "unit": "video",
+  "frames": 16,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "无"
+ },
+ {
+  "id": "b5-41",
+  "unit": "video",
+  "frames": 25,
+  "kinds": [
+   "cover",
+   "video",
+   "audio"
+  ],
+  "visual": true,
+  "gold": "有·占两个车位"
+ },
+ {
+  "id": "b5-45",
+  "unit": "video",
+  "frames": 17,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "看不清"
+ },
+ {
+  "id": "b5-46",
+  "unit": "video",
+  "frames": 4,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·堵通道"
+ },
+ {
+  "id": "b5-47",
+  "unit": "video",
+  "frames": 16,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·变道加塞"
+ },
+ {
+  "id": "b5-48",
+  "unit": "video",
+  "frames": 13,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·停人行道或黄线区"
+ },
+ {
+  "id": "b5-49",
+  "unit": "video",
+  "frames": 12,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·变道加塞"
+ },
+ {
+  "id": "b5-53",
+  "unit": "video",
+  "frames": 10,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "看不清"
+ },
+ {
+  "id": "b5-54",
+  "unit": "video",
+  "frames": 15,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "无"
+ },
+ {
+  "id": "b5-55",
+  "unit": "video",
+  "frames": 16,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "无"
+ },
+ {
+  "id": "b5-72",
+  "unit": "video",
+  "frames": 16,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·压线"
+ },
+ {
+  "id": "b5-6",
+  "unit": "video",
+  "frames": 17,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·占两个车位"
+ },
+ {
+  "id": "b5-36",
+  "unit": "video",
+  "frames": 15,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·压线"
+ },
+ {
+  "id": "b5-91",
+  "unit": "article",
+  "frames": 0,
+  "kinds": [
+   "cover"
+  ],
+  "visual": false,
+  "gold": "无"
+ },
+ {
+  "id": "b5-93",
+  "unit": "video",
+  "frames": 16,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·压线"
+ },
+ {
+  "id": "b5-134",
+  "unit": "video",
+  "frames": 25,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·变道加塞"
+ },
+ {
+  "id": "b5-161",
+  "unit": "video",
+  "frames": 16,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "无"
+ },
+ {
+  "id": "b5-165",
+  "unit": "video",
+  "frames": 17,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·压线"
+ },
+ {
+  "id": "b5-172",
+  "unit": "video",
+  "frames": 24,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·压线"
+ },
+ {
+  "id": "b5-218",
+  "unit": "video",
+  "frames": 14,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·堵通道"
+ },
+ {
+  "id": "b5-226",
+  "unit": "video",
+  "frames": 16,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·压线"
+ },
+ {
+  "id": "b5-252",
+  "unit": "article",
+  "frames": 0,
+  "kinds": [],
+  "visual": false,
+  "gold": "无"
+ },
+ {
+  "id": "b5-265",
+  "unit": "article",
+  "frames": 0,
+  "kinds": [],
+  "visual": false,
+  "gold": "有·逆行"
+ },
+ {
+  "id": "b3-010",
+  "unit": "mixed",
+  "frames": 2,
+  "kinds": [
+   "image",
+   "image"
+  ],
+  "visual": true,
+  "gold": "有·压线"
+ },
+ {
+  "id": "b3-018",
+  "unit": "video",
+  "frames": 16,
+  "kinds": [
+   "cover",
+   "video",
+   "audio"
+  ],
+  "visual": true,
+  "gold": "有·变道加塞"
+ },
+ {
+  "id": "b3-035",
+  "unit": "mixed",
+  "frames": 17,
+  "kinds": [
+   "cover",
+   "video"
+  ],
+  "visual": true,
+  "gold": "有·变道加塞"
+ },
+ {
+  "id": "b3-043",
+  "unit": "mixed",
+  "frames": 2,
+  "kinds": [
+   "image",
+   "image"
+  ],
+  "visual": true,
+  "gold": "—"
+ }
+]
