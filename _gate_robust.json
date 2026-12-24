@@ -1,0 +1,82 @@
+[
+ {
+  "id": "b5-18",
+  "human": "无",
+  "ok": true,
+  "reason": "",
+  "px": 387,
+  "sharp": 31.6
+ },
+ {
+  "id": "b5-40",
+  "human": "无",
+  "ok": true,
+  "reason": "",
+  "px": 238,
+  "sharp": 29.8
+ },
+ {
+  "id": "b5-54",
+  "human": "无",
+  "ok": true,
+  "reason": "",
+  "px": 1243,
+  "sharp": 41.0
+ },
+ {
+  "id": "b5-21",
+  "human": "无",
+  "ok": true,
+  "reason": "",
+  "px": 788,
+  "sharp": 31.0
+ },
+ {
+  "id": "b5-39",
+  "human": "无",
+  "ok": true,
+  "reason": "",
+  "px": 277,
+  "sharp": 21.7
+ },
+ {
+  "id": "b5-19",
+  "human": "有·变道加塞",
+  "ok": true,
+  "reason": "",
+  "px": 395,
+  "sharp": 41.3
+ },
+ {
+  "id": "b5-35",
+  "human": "有·压线",
+  "ok": true,
+  "reason": "",
+  "px": 219,
+  "sharp": 170.4
+ },
+ {
+  "id": "b5-172",
+  "human": "有·压线",
+  "ok": true,
+  "reason": "",
+  "px": 1058,
+  "sharp": 64.2
+ },
+ {
+  "id": "b5-218",
+  "human": "有·堵通道",
+  "ok": true,
+  "reason": "",
+  "px": 1019,
+  "sharp": 60.2
+ },
+ {
+  "id": "b3-018",
+  "human": "有·变道加塞",
+  "ok": false,
+  "reason": "subject_too_small",
+  "px": 108,
+  "sharp": 1290.3
+ }
+]

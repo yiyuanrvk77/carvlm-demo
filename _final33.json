@@ -1,0 +1,200 @@
+[
+ {
+  "id": "b5-16",
+  "human": "有·停禁停区",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-18",
+  "human": "无",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-19",
+  "human": "有·变道加塞",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-21",
+  "human": "无",
+  "status": "insufficient",
+  "types": "—"
+ },
+ {
+  "id": "b5-22",
+  "human": "无",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-34",
+  "human": "无",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-35",
+  "human": "有·压线",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-38",
+  "human": "有·堵通道",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-39",
+  "human": "无",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-40",
+  "human": "无",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-41",
+  "human": "有·占两个车位",
+  "status": "insufficient",
+  "types": "—"
+ },
+ {
+  "id": "b5-46",
+  "human": "有·堵通道",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-47",
+  "human": "有·变道加塞",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-48",
+  "human": "有·停人行道或黄线区",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-49",
+  "human": "有·变道加塞",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-54",
+  "human": "无",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-55",
+  "human": "无",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-72",
+  "human": "有·压线",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-6",
+  "human": "有·占两个车位",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-36",
+  "human": "有·压线",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-91",
+  "human": "无",
+  "status": "no_frames",
+  "types": "—"
+ },
+ {
+  "id": "b5-93",
+  "human": "有·压线",
+  "status": "ok",
+  "types": "压线"
+ },
+ {
+  "id": "b5-134",
+  "human": "有·变道加塞",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-161",
+  "human": "无",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-165",
+  "human": "有·压线",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-172",
+  "human": "有·压线",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-218",
+  "human": "有·堵通道",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-226",
+  "human": "有·压线",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b5-252",
+  "human": "无",
+  "status": "no_frames",
+  "types": "—"
+ },
+ {
+  "id": "b5-265",
+  "human": "有·逆行",
+  "status": "no_frames",
+  "types": "—"
+ },
+ {
+  "id": "b3-010",
+  "human": "有·压线",
+  "status": "ok",
+  "types": "—"
+ },
+ {
+  "id": "b3-018",
+  "human": "有·变道加塞",
+  "status": "insufficient",
+  "types": "—"
+ },
+ {
+  "id": "b3-035",
+  "human": "有·变道加塞",
+  "status": "ok",
+  "types": "—"
+ }
+]

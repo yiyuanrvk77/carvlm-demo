@@ -102,3 +102,46 @@ def biggest_car(path, margin=0.18):
     if box[2] - box[0] < 60 or box[3] - box[1] < 60:
         return None, score
     return box, score
+
+def detect_robust(path, conf_low=0.15, tiles=2, tile_conf=0.2):
+    """车框检测的兜底链：整帧 0.35 → 整帧 0.15 → 2x2 切片 0.20。
+
+    动机：远景/遮挡的小车在 640 letterbox 下置信度掉到 0.35 以下（b5-18），
+    或者整车只占画面一小块（b5-40），整帧推理直接漏检。
+    b5-18 实测：0.35→0 个车框；0.15→387px；切片→412px。
+    """
+    got = [d for d in detect(path) if d[5] in ("car", "bus", "truck")]
+    if got:
+        return got
+    global CONF
+    old = CONF
+    try:
+        CONF = conf_low
+        got = [d for d in detect(path) if d[5] in ("car", "bus", "truck")]
+        if got:
+            return got
+        CONF = tile_conf
+        import tempfile
+        from PIL import Image as _Image
+        im = _Image.open(path).convert("RGB")
+        W, H = im.size
+        out = []
+        with tempfile.TemporaryDirectory() as td:
+            for gy in range(tiles):
+                for gx in range(tiles):
+                    pad_x = int(W / tiles * 0.2)
+                    pad_y = int(H / tiles * 0.2)
+                    x0 = max(0, int(gx * W / tiles) - pad_x)
+                    y0 = max(0, int(gy * H / tiles) - pad_y)
+                    x1 = min(W, int((gx + 1) * W / tiles) + pad_x)
+                    y1 = min(H, int((gy + 1) * H / tiles) + pad_y)
+                    if x1 - x0 < 8 or y1 - y0 < 8:
+                        continue
+                    tmp = os.path.join(td, "t_%d_%d.jpg" % (gx, gy))
+                    im.crop((x0, y0, x1, y1)).save(tmp, quality=95)
+                    for bx1, by1, bx2, by2, sc, cls in detect(tmp):
+                        if cls in ("car", "bus", "truck"):
+                            out.append((bx1 + x0, by1 + y0, bx2 + x0, by2 + y0, sc, cls))
+        return out
+    finally:
+        CONF = old

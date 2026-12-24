@@ -21,6 +21,9 @@ MIN_SHARP = 45.0
 # 抽样帧数：原来只取首/中/尾 3 帧，车只在中间某几帧出现时会被误杀。
 # 改成最多看 8 帧（均匀 + 首尾），代价是多跑几次检测（毫秒级）。
 SAMPLE_N = int(os.environ.get("CARVLM_GATE_SAMPLE_N", "8") or 8)
+# 车够大时可以放宽清晰度：387px 的车即使模糊到 31.6，也比 120px 的清晰车更好判
+BIG_CAR_PX = int(os.environ.get("CARVLM_GATE_BIG_CAR_PX", "300") or 300)
+BIG_CAR_SHARP_RATIO = float(os.environ.get("CARVLM_GATE_BIG_CAR_SHARP_RATIO", "0.6") or 0.6)
 
 
 def check(paths, allow_bypass=False, min_car_px=None, min_sharp=None):
@@ -67,7 +70,7 @@ def check(paths, allow_bypass=False, min_car_px=None, min_sharp=None):
         except Exception:
             continue
         W, H = im.size
-        for x1, y1, x2, y2, score, cls in DET.detect(p):
+        for x1, y1, x2, y2, score, cls in DET.detect_robust(p):
             if cls not in ("car", "bus", "truck"):
                 continue
             w = int(x2 - x1)
@@ -79,10 +82,41 @@ def check(paths, allow_bypass=False, min_car_px=None, min_sharp=None):
                 best_px = w
             if sharp > best_sharp:
                 best_sharp = sharp
-            if w >= car_px and sharp >= sharp_min:
+            eff_sharp = sharp if w < BIG_CAR_PX else sharp_min * BIG_CAR_SHARP_RATIO
+            if w >= car_px and sharp >= eff_sharp:
                 any_ok = True
                 if w > best_ok_px:
                     best_ok_px, best_ok_sharp = w, sharp
+    # FULL_SCAN: 抽样帧里没车时，再全量扫一遍：车可能只出现在没被抽到的几帧里
+    # （b5-40：16 帧里只有 m_12 有车，8 帧均匀抽样正好跳过它）
+    if not any_ok and len(paths) > len(sample):
+        for p in paths:
+            if p in sample:
+                continue
+            try:
+                im = Image.open(p).convert("L")
+            except Exception:
+                continue
+            W, H = im.size
+            for x1, y1, x2, y2, score, cls in DET.detect_robust(p):
+                if cls not in ("car", "bus", "truck"):
+                    continue
+                w = int(x2 - x1)
+                box = (max(0, int(x1)), max(0, int(y1)), min(W, int(x2)), min(H, int(y2)))
+                if box[2] - box[0] < 2 or box[3] - box[1] < 2:
+                    continue
+                sharp = sharp_of(im.crop(box))
+                if w > best_px:
+                    best_px = w
+                if sharp > best_sharp:
+                    best_sharp = sharp
+                eff_sharp = sharp if w < BIG_CAR_PX else sharp_min * BIG_CAR_SHARP_RATIO
+                if w >= car_px and sharp >= eff_sharp:
+                    any_ok = True
+                    if w > best_ok_px:
+                        best_ok_px, best_ok_sharp = w, sharp
+        best_sharp = round(best_sharp, 1)
+
     if any_ok:
         return {"ok": True, "reason": "", "max_car_px": best_ok_px,
                 "sharp": round(best_ok_sharp, 1), "bypassed": False, "bypass_reason": ""}
@@ -120,7 +154,7 @@ def score_frame(path):
     lap = (-4 * a[1:-1, 1:-1] + a[:-2, 1:-1] + a[2:, 1:-1] + a[1:-1, :-2] + a[1:-1, 2:])
     full_sharp = float(lap.var())
     best_px, best_sharp = 0, 0.0
-    for x1, y1, x2, y2, score, cls in DET.detect(path):
+    for x1, y1, x2, y2, score, cls in DET.detect_robust(path):
         if cls not in ("car", "bus", "truck"):
             continue
         w = int(x2 - x1)

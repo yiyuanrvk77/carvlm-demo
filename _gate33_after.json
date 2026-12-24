@@ -1,0 +1,260 @@
+[
+ {
+  "id": "b5-16",
+  "ok": true,
+  "reason": "",
+  "px": 646,
+  "sharp": 185.6,
+  "human": "有·停禁停区"
+ },
+ {
+  "id": "b5-18",
+  "ok": true,
+  "reason": "",
+  "px": 387,
+  "sharp": 31.6,
+  "human": "无"
+ },
+ {
+  "id": "b5-19",
+  "ok": true,
+  "reason": "",
+  "px": 395,
+  "sharp": 41.3,
+  "human": "有·变道加塞"
+ },
+ {
+  "id": "b5-21",
+  "ok": true,
+  "reason": "",
+  "px": 788,
+  "sharp": 31.0,
+  "human": "无"
+ },
+ {
+  "id": "b5-22",
+  "ok": true,
+  "reason": "",
+  "px": 430,
+  "sharp": 292.1,
+  "human": "无"
+ },
+ {
+  "id": "b5-34",
+  "ok": true,
+  "reason": "",
+  "px": 391,
+  "sharp": 166.3,
+  "human": "无"
+ },
+ {
+  "id": "b5-35",
+  "ok": true,
+  "reason": "",
+  "px": 219,
+  "sharp": 170.4,
+  "human": "有·压线"
+ },
+ {
+  "id": "b5-38",
+  "ok": true,
+  "reason": "",
+  "px": 222,
+  "sharp": 64.9,
+  "human": "有·堵通道"
+ },
+ {
+  "id": "b5-39",
+  "ok": true,
+  "reason": "",
+  "px": 277,
+  "sharp": 21.7,
+  "human": "无"
+ },
+ {
+  "id": "b5-40",
+  "ok": true,
+  "reason": "",
+  "px": 238,
+  "sharp": 29.8,
+  "human": "无"
+ },
+ {
+  "id": "b5-41",
+  "ok": true,
+  "reason": "",
+  "px": 1294,
+  "sharp": 150.7,
+  "human": "有·占两个车位"
+ },
+ {
+  "id": "b5-46",
+  "ok": true,
+  "reason": "",
+  "px": 448,
+  "sharp": 99.0,
+  "human": "有·堵通道"
+ },
+ {
+  "id": "b5-47",
+  "ok": true,
+  "reason": "",
+  "px": 531,
+  "sharp": 55.4,
+  "human": "有·变道加塞"
+ },
+ {
+  "id": "b5-48",
+  "ok": true,
+  "reason": "",
+  "px": 160,
+  "sharp": 436.6,
+  "human": "有·停人行道或黄线区"
+ },
+ {
+  "id": "b5-49",
+  "ok": true,
+  "reason": "",
+  "px": 442,
+  "sharp": 71.5,
+  "human": "有·变道加塞"
+ },
+ {
+  "id": "b5-54",
+  "ok": true,
+  "reason": "",
+  "px": 1243,
+  "sharp": 41.0,
+  "human": "无"
+ },
+ {
+  "id": "b5-55",
+  "ok": true,
+  "reason": "",
+  "px": 1383,
+  "sharp": 87.4,
+  "human": "无"
+ },
+ {
+  "id": "b5-72",
+  "ok": true,
+  "reason": "",
+  "px": 644,
+  "sharp": 49.2,
+  "human": "有·压线"
+ },
+ {
+  "id": "b5-6",
+  "ok": true,
+  "reason": "",
+  "px": 780,
+  "sharp": 42.8,
+  "human": "有·占两个车位"
+ },
+ {
+  "id": "b5-36",
+  "ok": true,
+  "reason": "",
+  "px": 637,
+  "sharp": 270.6,
+  "human": "有·压线"
+ },
+ {
+  "id": "b5-91",
+  "ok": false,
+  "reason": "too_few_frames",
+  "px": 0,
+  "sharp": 0.0,
+  "human": "无"
+ },
+ {
+  "id": "b5-93",
+  "ok": true,
+  "reason": "",
+  "px": 763,
+  "sharp": 255.6,
+  "human": "有·压线"
+ },
+ {
+  "id": "b5-134",
+  "ok": true,
+  "reason": "",
+  "px": 583,
+  "sharp": 55.0,
+  "human": "有·变道加塞"
+ },
+ {
+  "id": "b5-161",
+  "ok": true,
+  "reason": "",
+  "px": 389,
+  "sharp": 65.9,
+  "human": "无"
+ },
+ {
+  "id": "b5-165",
+  "ok": true,
+  "reason": "",
+  "px": 663,
+  "sharp": 68.9,
+  "human": "有·压线"
+ },
+ {
+  "id": "b5-172",
+  "ok": true,
+  "reason": "",
+  "px": 1058,
+  "sharp": 64.2,
+  "human": "有·压线"
+ },
+ {
+  "id": "b5-218",
+  "ok": true,
+  "reason": "",
+  "px": 1019,
+  "sharp": 60.2,
+  "human": "有·堵通道"
+ },
+ {
+  "id": "b5-226",
+  "ok": true,
+  "reason": "",
+  "px": 466,
+  "sharp": 98.8,
+  "human": "有·压线"
+ },
+ {
+  "id": "b5-252",
+  "ok": false,
+  "reason": "no_files"
+ },
+ {
+  "id": "b5-265",
+  "ok": false,
+  "reason": "no_files"
+ },
+ {
+  "id": "b3-010",
+  "ok": true,
+  "reason": "",
+  "px": 321,
+  "sharp": 2310.2,
+  "human": "有·压线"
+ },
+ {
+  "id": "b3-018",
+  "ok": false,
+  "reason": "subject_too_small",
+  "px": 108,
+  "sharp": 1290.3,
+  "human": "有·变道加塞"
+ },
+ {
+  "id": "b3-035",
+  "ok": true,
+  "reason": "",
+  "px": 371,
+  "sharp": 72.2,
+  "human": "有·变道加塞"
+ }
+]
