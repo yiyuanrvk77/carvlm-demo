@@ -50,11 +50,33 @@ def call(messages, model: str = DEFAULT_MODEL, api_key: str = "", base_url: str 
                                  headers={"Content-Type": "application/json",
                                           "Authorization": "Bearer " + key})
     t0 = time.time()
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            payload = json.loads(r.read().decode())
-    except urllib.error.HTTPError as e:
-        raise RuntimeError("模型调用失败 %s: %s" % (e.code, e.read().decode()[:400]))
+    # 429 / 5xx 退避重试：两遍式把调用量翻倍后 MaaS 侧会出 502 / 限流，
+    # 不重试的话整条样本直接 error，等于白跑。
+    _RETRY_CODES = (429, 500, 502, 503, 504)
+    _RETRIES = int(os.environ.get("CARVLM_HTTP_RETRIES", "4") or 4)
+    _attempt = 0
+    while True:
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                payload = json.loads(r.read().decode())
+            break
+        except urllib.error.HTTPError as e:
+            _body = ""
+            try:
+                _body = e.read().decode()[:200]
+            except Exception:
+                pass
+            if e.code in _RETRY_CODES and _attempt < _RETRIES:
+                _attempt += 1
+                time.sleep(min(2.0 * _attempt, 8.0))
+                continue
+            raise RuntimeError("模型调用失败 %s: %s" % (e.code, _body))
+        except Exception as e:
+            if _attempt < _RETRIES:
+                _attempt += 1
+                time.sleep(min(2.0 * _attempt, 8.0))
+                continue
+            raise RuntimeError("模型调用失败: %s" % (str(e)[:200],))
     latency = time.time() - t0
     usage = payload.get("usage", {}) or {}
     text = payload["choices"][0]["message"]["content"]
