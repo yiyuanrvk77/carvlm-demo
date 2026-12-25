@@ -1,0 +1,722 @@
+[
+ {
+  "id": "b5-16",
+  "src": "bench",
+  "title": "#城市随拍 #理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/cb3c9ab9-fa29-452a-a1f1-3402106f9046",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-16",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "有·停禁停区",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-18",
+  "src": "bench",
+  "title": "#理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/6a171099-bd3a-480d-a47e-e9fe906544cc",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-18",
+  "prefill": {
+   "brand": "理想",
+   "type": "无",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-19",
+  "src": "bench",
+  "title": "邪恶大鼠标的灯光按钮是真牛 对不起  L想借用下你的BGM！！！ #邪恶大鼠标  #行车记录仪下的名场面 #理想进行曲 ",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e82546ff-620b-4e51-9544-b407b9885311",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-19",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-21",
+  "src": "bench",
+  "title": "#理想进行曲 #我的理想 走它的路 让别人无路可走！",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/b882a42e-3804-4b9c-bf4b-0fa8b19c4378",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-21",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "无",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-22",
+  "src": "bench",
+  "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/0f585651-cea8-4201-b0e6-694215b23153",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-22",
+  "prefill": {
+   "brand": "理想 / 认错",
+   "type": "无",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-34",
+  "src": "bench",
+  "title": "#论文明行车的重要性 原来现实中真有这种人的，龟速行驶行驶两边车道随时准备碰瓷，开平的理想车主",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/edd76a0d-5dc4-4524-9231-407220a5c9aa",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-34",
+  "prefill": {
+   "brand": "理想 / 认错",
+   "type": "无",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-35",
+  "src": "bench",
+  "title": "大半夜这是想让我去投胎吗，这位理想车主？@南昌交警  #理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/bbbbef09-1a8f-4ca6-a96a-888d7ca51072",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-35",
+  "prefill": {
+   "brand": "理想 / 认对",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-38",
+  "src": "bench",
+  "title": "专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车 广东省-揭阳市-榕城区-榕东街道厚宅村向东围二巷之",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/628b162e-b1b8-4da0-9133-ae61a508e499",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-38",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "有·堵通道",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-39",
+  "src": "bench",
+  "title": "打到一辆理想，有安全到家风险吗？ #理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/5d37ca8f-600b-42d1-af6c-bdc82220c06b",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-39",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "无",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-40",
+  "src": "bench",
+  "title": "困难不要讲  办法自己想 #理想进行曲 #一直在努力 #夜晚的高速载满的都是生活 #回家的路有多远｜困难不要讲 办法自己",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/2a241464-a706-45aa-9281-7a4dccf21950",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-40",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "无",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-41",
+  "src": "bench",
+  "title": "我对不同车主的刻板印象 #汽车 #路虎 #比亚迪",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e87a1791-e33f-4960-ae0f-666684f81c66",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-41",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "有·占两个车位",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-46",
+  "src": "bench",
+  "title": "也是让我用上这个BGM了#理想进行曲｜年少有为开理想，走哪都是停车场！ 小曲一响，理想登场！也是让我用上这个BGM了#理",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/df727309-4c37-403f-b15e-5acc726e09e1",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-46",
+  "prefill": {
+   "brand": "理想 / 认错",
+   "type": "有·堵通道",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-47",
+  "src": "bench",
+  "title": "正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/b3daac9c-eea3-48fd-b6ed-a2349b292c84",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-47",
+  "prefill": {
+   "brand": "理想 / 认错",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-48",
+  "src": "bench",
+  "title": "理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安 陕西省-西安市-长安区-西部大道与",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/83e7643a-8758-47f0-80ac-3f588016abf6",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-48",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "有·停人行道或黄线区",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-49",
+  "src": "bench",
+  "title": "这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/32b42eae-9cc1-4849-ad89-50ad12f2ccd5",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-49",
+  "prefill": {
+   "brand": "理想 / 认错",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-54",
+  "src": "bench",
+  "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/69269470-bf71-4476-b471-ab3e8c2bd530",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-54",
+  "prefill": {
+   "brand": "他牌 / 认对",
+   "type": "无",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-55",
+  "src": "bench",
+  "title": "#全网寻人  我想问问旁边那俩美女是对我有意见还是有意思，更想问问对面那排逗比岚图车主是想干嘛 团伙欺负人吗这不是 #当",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/20f1df52-4921-46ed-8dde-a6ebc988b493",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-55",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "无",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-72",
+  "src": "bench",
+  "title": "你身边的理想车主都是什么样的🤔 #理想车主 #理想 #压线 #停车 #趣事",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/12ee6f76-6f82-4c15-9717-c2a7c9ad6712",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-72",
+  "prefill": {
+   "brand": "理想 / 认错",
+   "type": "有·压线",
+   "machine_types": "压线",
+   "evidence_frames": "",
+   "disposition": "可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-6",
+  "src": "bench",
+  "title": "都说理想车主没素质，男子不信亲自测试！结果：嗯！确实没素质",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e85138b4-8d6b-49e0-8399-b4af16ddcab7",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-6",
+  "prefill": {
+   "brand": "理想 / 认对",
+   "type": "有·占两个车位",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-36",
+  "src": "bench",
+  "title": "车主吐槽连续被两辆理想加塞还有一辆直接停路上堵着不走了",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/43fce3b8-d461-4fa7-9f5e-1f2940e9cad0",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-36",
+  "prefill": {
+   "brand": "理想 / 认对",
+   "type": "有·压线",
+   "machine_types": "压线",
+   "evidence_frames": "",
+   "disposition": "可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-93",
+  "src": "bench",
+  "title": "理想车主的正常操作而已",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/622d817f-71b5-4af5-b82d-5c0e1a1c77de",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-93",
+  "prefill": {
+   "brand": "理想 / 认错",
+   "type": "有·压线",
+   "machine_types": "压线",
+   "evidence_frames": "",
+   "disposition": "可处置",
+   "alive": "待核",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-134",
+  "src": "bench",
+  "title": "理想照进现实，这就是口碑。#理想车主 #理想口碑 #理想",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/c7b1ef02-ada7-4c3e-84d4-4a88fcb4a427",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-134",
+  "prefill": {
+   "brand": "理想 / 认对",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "待核",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-161",
+  "src": "bench",
+  "title": "这位理想车主素质还行，没有纠缠，主动让路拒绝路怒",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/fcbb261c-18ca-4535-ac43-5b64afa0cd6f",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-161",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "无",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-165",
+  "src": "bench",
+  "title": "理想车主素质低？百闻不如一见，为全国180万理想车主正名，把",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/8d60518c-02e2-4048-8e99-a7d175a0f972",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-165",
+  "prefill": {
+   "brand": "理想 / 认对",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "待核",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-172",
+  "src": "bench",
+  "title": "理想遇理想，以后礼貌点PS：后面车友群看出来是i8#理想i6 #理想i8 #隧道变道 #理想 #公路之王",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/883f38a7-4ad6-47eb-9ba0-656c79521825",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-172",
+  "prefill": {
+   "brand": "理想 / 认错",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-218",
+  "src": "bench",
+  "title": "这就是口碑 买理想 想怎么停就怎么停 #理想汽车口碑 #地下停车场 #流量",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/290c077b-190b-4070-99b8-bc080ac6b690",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-218",
+  "prefill": {
+   "brand": "理想 / 认对",
+   "type": "有·堵通道",
+   "machine_types": "堵通道",
+   "evidence_frames": "",
+   "disposition": "可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b5-226",
+  "src": "bench",
+  "title": "大清早的让人血压高，理想车指定都有点说法｜-",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/12daa444-c3fc-457f-ba27-95a2d3cab6e7",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-226",
+  "prefill": {
+   "brand": "理想 / 认对",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "待核",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-010",
+  "src": "bench",
+  "title": "前海前海hop，停车场素质大赏｜吃完饭准备回家，发现被前面问界堵住[生气R] 真把车🚗堵的死死的[生气R][生气R] ",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e24fc588-197a-4ea2-8130-2ff9ef0a2047",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b3-010",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-018",
+  "src": "bench",
+  "title": "理想进行曲 @襄阳公安 @汉水襄阳 对理想车主刻板印象+1，希望襄阳交警👮🏻♂️重拳出击！👊🏻守护道路交通安全底",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/25b9659a-1459-4dcb-aa2a-056564676fff",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b3-018",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-035",
+  "src": "bench",
+  "title": "高速错过路过直接停车，这个够喝一壶不？｜#高速停车",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/2d063b8c-f3e7-4cc8-b67d-c1067eb01226",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b3-035",
+  "prefill": {
+   "brand": "看不清 / 认对",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "i-b42da35f",
+  "src": "candidate",
+  "title": "笑死，刚提就开始瞎停了，有点说法…",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/b42da35f-4ee5-4587-962f-b8849c5738bd",
+  "frames_dir": "eval/results_neg30/frames/i-b42da35f",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "停禁停区",
+   "evidence_frames": "",
+   "disposition": "可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-007",
+  "src": "candidate",
+  "title": "#理想进行曲 #问界",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/f668c504-4c03-4e31-9e2c-185b1998e16b",
+  "frames_dir": "eval/results_neg30/frames/b3-007",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-009",
+  "src": "candidate",
+  "title": "#新能源汽车 #停车位 #理想进行曲 小曲一开谁都不爱",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/8d46b14e-2886-40f2-8a1d-4e9b678d3adb",
+  "frames_dir": "eval/results_neg30/frames/b3-009",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-032",
+  "src": "candidate",
+  "title": "为什么都说理想车主素质低？",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/340c1730-16aa-4e86-b948-129a88e5a3ae",
+  "frames_dir": "eval/results_neg30/frames/b3-032",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-057",
+  "src": "candidate",
+  "title": "#路况随手拍 #遥遥领先 #理想进行曲 #金寨",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/c4fc0abb-3f6f-4f9a-8a65-d5b95ad1cc3e",
+  "frames_dir": "eval/results_neg30/frames/b3-057",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-059",
+  "src": "candidate",
+  "title": "放下个人素质，开启理想人生",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/4b78c264-9f6e-45d7-8e5b-0bcba9f067f3",
+  "frames_dir": "eval/results_neg30/frames/b3-059",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "停人行道或黄线区",
+   "evidence_frames": "",
+   "disposition": "可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-044",
+  "src": "candidate",
+  "title": "理他们干嘛！想怎么停就怎么停！#理想汽车 #理想汽车 #理想停车位 #理想停车 #理想口碑",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/42f9a042-4628-442e-88c1-eebe41489c69",
+  "frames_dir": "eval/results_neg30/frames/b3-044",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-036",
+  "src": "candidate",
+  "title": "物以类聚，人以群分，理想车主是出了名的素质低！",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e5b2b136-71ca-4a61-8f75-c2dcbf01b6df",
+  "frames_dir": "eval/results_neg30/frames/b3-036",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "占两个车位",
+   "evidence_frames": "",
+   "disposition": "可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "i-7637e181",
+  "src": "candidate",
+  "title": "小曲一响，理想登场 喜提新车报到！本来是去定小米n70的，半道被L6截胡了。\n以前随便，现在有包袱了😂\n规范停车，不乱",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/7637e181-ed45-413d-a62a-f7f829eee7c4",
+  "frames_dir": "eval/results_neg30/frames/i-7637e181",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "停人行道或黄线区",
+   "evidence_frames": "",
+   "disposition": "可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-063",
+  "src": "candidate",
+  "title": "@@X 哈哈哈哈哈哈，被理想夺舍成功！不枉我经常给你发视频！",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/97ec6f00-1276-4005-9964-b544a5bfb512",
+  "frames_dir": "eval/results_neg30/frames/b3-063",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "压线",
+   "evidence_frames": "",
+   "disposition": "可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-003",
+  "src": "candidate",
+  "title": "#理想进行曲 诶盆友 哪冒出来的吗",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/06c49fa9-b0a5-4830-8430-02efd55bab57",
+  "frames_dir": "eval/results_neg30/frames/b3-003",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-028",
+  "src": "candidate",
+  "title": "为什么很多人都觉得开某xiang的车主素质都很差？\n说一说我自己的经历。\n送儿子去上学，刚从小区出来，儿子的水杯不小心从",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/afc1db58-6310-4baa-9ddb-af290460be4b",
+  "frames_dir": "eval/results_neg30/frames/b3-028",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-054",
+  "src": "candidate",
+  "title": "理想车主果然名不虚传😂😂 #论文明行车的重要性",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/d6da4080-4155-4fd9-936e-0f142ae71467",
+  "frames_dir": "eval/results_neg30/frames/b3-054",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "b3-065",
+  "src": "candidate",
+  "title": "某想车主还是有点说法的👍。#小米汽车 #问界",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/4330dbf0-ef24-4175-9559-f5031bcefb65",
+  "frames_dir": "eval/results_neg30/frames/b3-065",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ },
+ {
+  "id": "i-00be55cd",
+  "src": "candidate",
+  "title": "转载#卡脖子#遥遥领先",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/00be55cd-acf1-4769-b37f-fc24ddd65778",
+  "frames_dir": "eval/results_neg30/frames/i-00be55cd",
+  "prefill": {
+   "brand": "",
+   "type": "",
+   "machine_types": "",
+   "evidence_frames": "",
+   "disposition": "不可处置",
+   "alive": "有效",
+   "cause": ""
+  }
+ }
+]
