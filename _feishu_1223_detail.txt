@@ -670,3 +670,52 @@ MaaS 上有 24 个模型，其中 chat 12 个，全部声明 supports_vision=tru
 ① 先补一个「视觉能力体检」基线：拿到合同单价后，用 30 条含标准答案的小样本，一次跑完 5 个候选模型，同时记 token、耗时、命中率——不要再用 8 条 1 跑下结论
 ② 体检再决定是否上 pro / glm / 外部模型
 ③ 若预算不够，维持 doubao-seed-2-1-lite + 明确标注「类型感知是已知短板」，不要假装已经解决
+五十、视觉能力体检集（30 条）+ 记分卡（2026-12-24）
+
+目的：给「换模型」一个可复跑的基线，而不是靠 8 条 1 跑拍脑袋。
+
+一、体检集怎么来的
+从 37 条人工标注样本里筛：
+· 剔除 3 条「看不清」（b5-30 / b5-45 / b5-53）
+· 剔除 1 条无标签（b3-043）
+· 剔除 3 条无可用画面：b5-252（纯文字帖）、b5-265（采集缺帧）、b5-91（只有 42×42 占位封面）
+· 剩 30 条：21 条正例（人工=有·某类型）+ 9 条负例（人工=无）
+文件 eval/vision_bench_30.json（version v1-20261224），字段 id / gold_label / gold_type / note / title / maas_task。
+
+二、跑法与评分
+跑体检：python eval/run.py --cases _vb_cases.json --frames-source maas --model <模型名> --out eval/results_vb_<模型名> --maas-frame-budget 6 --vote 1 --vote-threads 2 --no-summary-pass --no-prefilter --no-review-queue
+打分：python eval/vision_bench_score.py eval/results_vb_模型A eval/results_vb_模型B
+评分器输出：类型命中/命中率/presence/误报/误报率/tokens 每条/秒每条/M token 每千条/小时每千条，并逐条列未命中与误报，写 vision_bench_scorecard.md + .json。
+
+三、基线结果（doubao-seed-2-1-lite，2026-12-24）
+· 计分样本 28/30（2 条被质量门拦：b5-21 太糊、b3-018 车太小）
+· 类型命中 4/21 = 20.0%（b5-72、b5-36、b5-93 压线；b5-218 堵通道）
+· presence 4/21（等于类型命中，没有判对存在但类型错的）
+· 误报 0/9 = 0.0%
+· tokens 每条 9,671；秒每条 14.9；M token 每千条 9.67；单线程 4.1 小时每千条
+
+这组数说明什么：
+1) 类型命中 20% 是当前基线真实水平，比之前「33 条上 R 10.5%」高，因为这里分母是「可判正例」不是全部
+2) 误报 0 在 9 条负例上成立，说明规则层误报门有效
+3) 命中的 4 条里 3 条压线、1 条堵通道——静态占道类看得见，动态类（变道加塞 6 条）一条都没中
+4) 21 条正例里 17 条未命中，与之前 FN 归因一致
+
+四、下一步：用这张卡跑 5 个候选
+· doubao-seed-2-1-lite：已跑基线
+· doubao-seed-2-0-lite：待跑
+· doubao-seed-2-1-pro：待跑
+· glm-5.3-flash：待跑，需把 max_tokens 调高（reasoning 会吃光输出）
+· deepseek-v4-flash / pro：不参评（图片未进模型，191 tokens）
+· SenseNova-6.8-Flash-Lite：不参评（3/3 报错）
+
+五、注意（不要踩的坑）
+· vote 1 只测单跑能力，不测多数票稳定性；测稳定性要 vote 3，成本×3
+· 单跑方差大，同一模型两次结果可能差 2–3 条，同模型重跑两次取平均才稳
+· 不要只比命中率：误报率、tokens 每千条、小时每千条三个一起看，否则会选出「又贵又瞎」的
+· deepseek 系列的 191 tokens 是图片没进去，不是便宜
+
+六、产物
+· eval/vision_bench_30.json —— 30 条体检集
+· eval/vision_bench_score.py —— 评分器（可多模型对比）
+· vision_bench_scorecard.md —— 记分卡（当前只有基线）
+· eval/results_vb_doubao-seed-2-1-lite/ —— 基线原始结果
