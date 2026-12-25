@@ -53,6 +53,13 @@ from model import call as model_call, mock as model_mock, data_url  # noqa: E402
 ROOT = os.path.dirname(HERE)
 
 
+
+
+def _mt() -> int:
+    """模型输出上限：reasoning 模型（如 glm）需要更大，否则输出被思考吃光。"""
+    return int(os.environ.get("CARVLM_MAX_TOKENS", "3000") or 3000)
+
+
 def pct(values, p):
     if not values:
         return None
@@ -422,7 +429,8 @@ def run_summary_pass(case, args, frames, subject_hint=""):
         tok = 0
     else:
         r = model_call(msgs, model=args.model, api_key=args.api_key, base_url=args.base_url,
-                       thinking_disabled=not args.thinking, max_tokens=3000)
+                       thinking_disabled=not args.thinking,
+                       max_tokens=_mt())
         tok = int(r.get("total_tokens") or 0)
         raw_text = r.get("text") or ""
         ans = _parse_json(raw_text)
@@ -634,7 +642,7 @@ def run_one(case, args):
     else:
         t2 = time.time()
         res = model_call(msgs, model=args.model, api_key=args.api_key, base_url=args.base_url,
-                         thinking_disabled=not args.thinking)
+                         thinking_disabled=not args.thinking, max_tokens=_mt())
         model_s = time.time() - t2
 
     calls = [res]
@@ -667,7 +675,7 @@ def run_one(case, args):
 
             def _one(_i):
                 return model_call(msgs, model=args.model, api_key=args.api_key,
-                                  base_url=args.base_url, thinking_disabled=not args.thinking)
+                                  base_url=args.base_url, thinking_disabled=not args.thinking, max_tokens=_mt())
 
             with ThreadPoolExecutor(max_workers=vote_n - 1) as ex:
                 calls.extend(ex.map(_one, range(vote_n - 1)))
@@ -685,7 +693,7 @@ def run_one(case, args):
         t4 = time.time()
         def _vone(_i):
             return model_call(msgs, model=args.model, api_key=args.api_key,
-                              base_url=args.base_url, thinking_disabled=not args.thinking)
+                              base_url=args.base_url, thinking_disabled=not args.thinking, max_tokens=_mt())
         extra = []
         with ThreadPoolExecutor(max_workers=int(getattr(args, "vote_threads", 3))) as ex:
             extra = list(ex.map(_vone, range(whole_n - 1)))
@@ -717,7 +725,7 @@ def run_one(case, args):
         try:
             def _tp_call(msgs):
                 return model_call(msgs, model=args.model, api_key=args.api_key,
-                                  base_url=args.base_url, thinking_disabled=not args.thinking)
+                                  base_url=args.base_url, thinking_disabled=not args.thinking, max_tokens=_mt())
             _tv, _traw = TWOPASS_TYPES.classify(first, _tp_call)
             _have = {v["type"] for v in rec["violations"]}
             _added = [v for v in _tv if v["type"] not in _have]
@@ -886,7 +894,7 @@ def silent_retry(case, args, rec, first, res, brand1):
                             compact=bool(getattr(args, "compact_prompt", False)))
     try:
         res2 = model_call(msgs, model=args.model, api_key=args.api_key, base_url=args.base_url,
-                          thinking_disabled=not args.thinking)
+                          thinking_disabled=not args.thinking, max_tokens=_mt())
     except Exception as e:
         rec["silent_retry"] = {"ok": False, "error": str(e)[:120]}
         return rec
