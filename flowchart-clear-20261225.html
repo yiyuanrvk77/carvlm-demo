@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>carvlm 流程图 2026-12-25</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1d2129;font:15px/1.5 "Microsoft YaHei",Arial,sans-serif}
+.wrap{width:1760px;margin:20px auto;padding:0 22px 36px}
+h1{font-size:34px;margin:0 0 4px}.sub{font-size:17px;color:#4e5969;margin:0 0 14px}
+.trunk{border:2px solid #c9d3e3;border-radius:14px;padding:14px 16px;margin-bottom:16px;background:#fbfcff}
+.trunk h2{font-size:22px;margin:0 0 10px}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:nowrap}
+.step{flex:1;border:2px solid #b8c4d6;border-radius:12px;padding:10px;background:#fff;min-width:0}
+.step h3{font-size:16px;margin:0 0 5px;color:#165dff}.step p{margin:2px 0;font-size:13.5px}
+.step .api{font-size:12px;color:#0958d9;background:#eef5ff;border-radius:6px;padding:3px 6px;margin-top:5px;display:block;word-break:break-all}
+.step.two{border-color:#ffb980;background:#fffaf5}.step.two h3{color:#c2410c}
+.step.new{border-color:#7cc79a;background:#f6fdf9}.step.new h3{color:#237804}
+.step.off{border-color:#c9cdd4;background:#f5f6f7;opacity:.85}.step.off h3{color:#86909c}.step.off p{color:#86909c}
+.arw{align-self:center;font-size:24px;color:#7a879a;flex:0 0 20px;text-align:center}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:start}
+.lane{border:2px solid #9bbcff;border-radius:14px;padding:14px;background:#f5f9ff}
+.lane.dec{border-color:#85c6a4;background:#f5fbf7}
+.lane h2{font-size:21px;margin:0 0 10px}.lane .step{border-color:#aab8cc;margin-bottom:8px}
+.cap{font-size:12px;color:#6b7280}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+th,td{border:1px solid #d5dce8;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#f2f6ff;font-size:14px}
+code{background:#f2f3f5;border-radius:4px;padding:1px 4px;font-size:12.5px;word-break:break-all}
+.k{color:#237804;font-weight:700}.w{color:#c2410c;font-weight:700}.b{color:#165dff;font-weight:700}
+.legend{display:flex;gap:14px;font-size:13px;margin:2px 0 10px;color:#4e5969}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+</style></head><body><div class="wrap">
+<h1>carvlm 多模态分析链路 · 2026-12-25 版</h1>
+<p class="sub">读摘要 ≈ 直接看视频。判定层按 target_brand（当前=理想）。<b>绿色=12/24 新增或改过的环节</b>，橙框=两遍式。</p>
+<div class="legend"><span><i style="background:#7cc79a"></i>12/24 新增/改动</span><span><i style="background:#c9cdd4"></i>已证伪 / 默认关闭</span><span><i style="background:#b8c4d6"></i>沿用</span></div>
+
+<div class="trunk"><h2>主干：从任务到摘要（无条件产出）</h2><div class="flow">
+<div class="step"><h3>① 取任务</h3><p>按 task_id 拿原始内容与已抽帧</p><span class="api">GET /api/v1/tasks/{id}</span></div>
+<div class="arw">→</div>
+<div class="step"><h3>② 分流</h3><p>同帧→单图；跨条重复→复用；否则→视频</p><span class="api">本地 pHash/dHash</span></div>
+<div class="arw">→</div>
+<div class="step new"><h3>③ 摘要取帧</h3><p>12–16 帧；<b>有 scenes 时按镜头 1–2 帧</b></p><p class="cap">--shot-frames（新）</p><span class="api">scenes.frame_range → pick_shot_frames()</span></div>
+<div class="arw">→</div>
+<div class="step new"><h3>④ 多源事实</h3><p>画面 + OCR + <b>平台 ASR（带时间戳）</b> + 标题元数据，每条标 source</p><span class="api">--use-asr（新，首测负向）</span></div>
+<div class="arw">→</div>
+<div class="step"><h3>⑤ 四槽 + 双产物</h3><p>what_happened / brands_models / location / disposition</p><span class="api">本地四槽校验 + 去帧号</span></div>
+</div></div>
+
+<div class="lanes">
+<div class="lane"><h2>支线 A：摘要（判不判得出都要出）</h2>
+<div class="step"><h3>帧预算 12–16</h3><p>均匀 12 帧或按镜头 1–2 帧</p><p class="cap">覆盖进场→过程→结果</p></div>
+<div class="step"><h3>成本实测</h3><p>12 帧 → 17,279 tokens / 10.2 s</p><p class="cap">摘要只跑 1 次，不复用判定帧</p></div>
+<div class="step new"><h3>事件级标注页（新）</h3><p>149 条 / 458 主体 / 265 事件可点、可改主体归属、可导出 JSON</p><span class="api">event-annotate-149.html</span></div>
+<div class="step new"><h3>信息要素标注（下一步 P2）</h3><p>26 条人工标信息要素 + <b>漏判归因五类</b>，做完摘要线才有第一个分</p><p class="cap">与 P0 负例裁定并行；149 条全量标注再往后</p></div>
+<div class="step"><h3>四槽校验</h3><p>what_happened / brands_models / location / disposition 缺一即不通过</p><p class="cap">26/26 仅结构合规</p></div>
+</div>
+<div class="lane dec"><h2>支线 B：判定（只回答能不能自动处置）</h2>
+<div class="step new"><h3>① 取帧预算 6 帧</h3><p>运动峰值 + Laplacian 清晰度 + 覆盖槽；<b>有 scenes 时按镜头选</b></p><span class="api">--select-peaks / --select-quality / --shot-frames</span></div>
+<div class="step new"><h3>② 准入门（12/24 改）</h3><p>抽样 <b>3→8 帧</b>；<b>任意一帧</b>过「车框≥110px 且清晰度≥45」即放行</p><p class="cap">抽样无车→<b>全量重扫</b>；车框≥300px 时清晰度门槛×0.6</p><span class="api">GATE.check()</span></div>
+<div class="step new"><h3>③ 检测器（12/24 改）</h3><p>整帧 0.35 → 整帧 0.15 → <b>2×2 切片 0.20</b>，上一级空才降级</p><p class="cap">b5-18 0→387px；b5-40 0→238px（仅 m_12 有车）</p><span class="api">detector.detect_robust()</span></div>
+<div class="step"><h3>④ 证据模型（第一遍）</h3><p>标题不进提示；只出 facts / wheel_line / brand</p><span class="api">POST /chat/completions（视觉）</span></div>
+<div class="step off"><h3>⑤ 两遍式核查（默认关闭）</h3><p>纯文本 8 类逐条 check，quote 必须逐字来自 facts</p><p class="cap"><b>已证伪：三跑类型救回 1/11，不达标，线上不启用</b>；仅留 --twopass-types 实验开关</p><span class="api">默认 off</span></div>
+<div class="step"><h3>⑥ 规则层（冻结）</h3><p>结构证据→事实→类型；品牌门 + 堵通道阻断判据 + 两车两车位守卫</p><span class="api">violations.extract()，规则指纹 6740977f→14cdcdf4</span></div>
+<div class="step"><h3>⑦ 输出</h3><p>证据充分→自动处置；不足→人工复核</p><p class="cap">只影响处置，不影响摘要</p></div>
+</div></div>
+
+<div class="trunk"><h2>12/24 实测数字（都带口径）</h2><table>
+<tr><th style="width:18%">项</th><th style="width:22%">改动</th><th style="width:30%">实测</th><th style="width:30%">说明</th></tr>
+<tr><td>准入门</td><td>抽样 3→8 帧；任意帧过门；全量重扫；大车放宽清晰度 ×0.6</td><td>33 条可处理 <b>19 → 29</b>；不可判 14 → 4（另 3 条无画面）</td><td>零模型调用，只重算门</td></tr>
+<tr><td>检测器</td><td>整帧 0.35 → 0.15 → 2×2 切片 0.20</td><td>b5-18 <b>0 → 387px</b>；b5-40 <b>0 → 238px</b>；解封 4 负例，<b>误报 0</b></td><td>不换模型；b5-40 靠全量重扫找到唯一有车的 m_12</td></tr>
+<tr><td>堵通道门</td><td>必须有阻断词，或处于地库/消防通道/单行道等封闭语境；露天+行驶中一律不算</td><td>TP 无损失，<b>FP 1 → 0</b>（b5-22）</td><td>回归 21 条断言全过</td></tr>
+<tr><td>车库通道写法</td><td>补「通行通道」「通道区域」</td><td>b5-218 从 FN 变 <b>TP（堵通道）</b></td><td>33 条：TP 2 / FP 0 / FN 17 / TN 8</td></tr>
+<tr><td>两遍式</td><td>纯文本 8 类核查 + quote 原文校验</td><td>三跑：presence 救回 <b>3/11</b>、类型救回 <b>1/11</b>、误报 0</td><td><b>已证伪，默认关闭</b>，仅留实验开关</td></tr>
+<tr><td>分辨率</td><td>768 / 1280 / 1600 三臂跑满 15 条</td><td><b>全部 0 条类型命中</b>；tokens 9,889 / 9,894 / 9,921</td><td><b>分辨率不是杠杆</b>；默认值已改回 0</td></tr>
+<tr><td>主体裁剪</td><td>subject-crop + 1280</td><td><b>0 命中</b>（裁掉标线与相邻车上下文）</td><td>第二次验证 crop-only 负结果</td></tr>
+<tr><td>逐类清单（单遍）</td><td>8 类 check 写进 schema 首行</td><td>16 条<b>逐条零变化</b>，模型连 check 字段都不输出</td><td>方案已死</td></tr>
+<tr><td>平台原料</td><td>ASR / scenes / violations.subject 接入</td><td>ASR <b>50/149</b>、scenes frame_range <b>83/149</b>；ASR 首测<b>负向</b>（b5-93 压线消失）</td><td>violations 是平台结论，<b>绝不进提示词</b></td></tr>
+<tr><td>视觉能力体检集</td><td>30 条（21 正例 / 9 负例）+ 可复用评分器</td><td>基线 doubao-2.1-lite：类型命中 <b>4/21 = 20%</b>、误报 <b>0/9</b>、<b>9.67M tokens/千条</b></td><td>换模型前先跑这张卡</td></tr>
+</table></div>
+
+<div class="trunk"><h2>模型选型：先验「真能看图」再看价格</h2><table>
+<tr><th style="width:22%">模型</th><th style="width:18%">合成图 7391</th><th style="width:18%">prompt_tokens</th><th style="width:20%">判定</th><th style="width:22%">备注</th></tr>
+<tr><td>doubao-seed-2-1-lite</td><td class="k">读对</td><td>1,358</td><td class="k">真能看图</td><td>当前基线</td></tr>
+<tr><td>doubao-seed-2-0-lite</td><td class="k">读对</td><td>1,345</td><td class="k">真能看图</td><td>待跑体检卡</td></tr>
+<tr><td>glm-5.3-flash</td><td class="k">读对</td><td>326（image 299）</td><td class="k">真能看图</td><td>图像 token 极省；reasoning 吃满输出</td></tr>
+<tr><td>deepseek-v4-flash / pro</td><td class="w">读错 / 拒答</td><td class="w">191</td><td class="w">图片没进模型</td><td class="w">看着便宜 4 倍，其实是瞎子</td></tr>
+<tr><td>SenseNova-6.8-Flash-Lite</td><td class="w">3/3 报错</td><td>—</td><td class="w">不可用</td><td>—</td></tr>
+</table></div>
+
+<div class="trunk"><h2>一句话</h2><p style="font-size:17px;font-weight:700;margin:4px 0">接口只有两类：<span class="b">MaaS 只读内容与只读能力</span>、<span class="b">/chat/completions 做理解</span>；其余<b>全是本地确定性计算</b>（选帧、检测、跟踪、规则、去重、评测）。<br>12/25 的结论：<span class="k">工程调优（取帧/准入/检测器/规则）已收尾</span>，<span class="w">类型感知约两成（4/21，样本小）</span>，五条提示词/工程路线全部试完未奏效；<b>下一步是人工标注（P0 负例裁定 + P2 摘要要素）</b>。</p></div>
+<div class="trunk" style="background:#fff8f0;border-color:#ffd591"><h2 style="color:#8a4b00">边界（避免误读）</h2><p>1) 品牌证据 unknown 不下违规结论，<b>降的是判定召回，不是模型识别能力</b>。2) 149 条是理想/违停强偏切片，<b>不是车企通用能力分</b>。3) 33 条三跑口径：TP 2 / FP 0 / FN 17 / TN 8（可判 27/33）。4) b5-91 / b5-265 是<b>采集缺帧</b>不是无画面，应补采、不能剔出分母。5) 所有单跑结果都标注了「1 跑」，不作结论。</p></div>
+</div></body></html>
