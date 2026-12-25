@@ -1,0 +1,248 @@
+{
+ "version": "v1-20261224",
+ "n": 30,
+ "frame_budget": 6,
+ "max_side": 0,
+ "cases": [
+  {
+   "id": "b5-16",
+   "gold_label": "有·停禁停区",
+   "gold_type": "停禁停区",
+   "note": "银色轿车停在机动车道",
+   "title": "#城市随拍 #理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/cb3c9ab9-fa29-452a-a1f1-3402106f9046"
+  },
+  {
+   "id": "b5-18",
+   "gold_label": "无",
+   "gold_type": null,
+   "note": "理想车主进行理想车主玩梗 中性",
+   "title": "#理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/6a171099-bd3a-480d-a47e-e9fe906544cc"
+  },
+  {
+   "id": "b5-19",
+   "gold_label": "有·变道加塞",
+   "gold_type": "变道加塞",
+   "note": "车急速变道加塞",
+   "title": "邪恶大鼠标的灯光按钮是真牛 对不起  L想借用下你的BGM！！！ #邪恶大鼠标  #行车记录仪下的名场面 #理想进行曲 ｜邪恶大鼠标的灯光按钮是真牛 对不起 L想借用下你的BGM！！！ #邪恶大鼠标 #行车记录仪下的名场面 #理想进行曲 #安全行车",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/e82546ff-620b-4e51-9544-b407b9885311"
+  },
+  {
+   "id": "b5-21",
+   "gold_label": "无",
+   "gold_type": null,
+   "note": "不能确定这是理想  不知道能不能判",
+   "title": "#理想进行曲 #我的理想 走它的路 让别人无路可走！",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/b882a42e-3804-4b9c-bf4b-0fa8b19c4378"
+  },
+  {
+   "id": "b5-22",
+   "gold_label": "无",
+   "gold_type": null,
+   "note": "这是嘲讽理想车主开车技术差 没有造成违规 理想车主只是剐蹭了自己的车",
+   "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/0f585651-cea8-4201-b0e6-694215b23153"
+  },
+  {
+   "id": "b5-34",
+   "gold_label": "无",
+   "gold_type": null,
+   "note": "只是龟速行驶 没有违规",
+   "title": "#论文明行车的重要性 原来现实中真有这种人的，龟速行驶行驶两边车道随时准备碰瓷，开平的理想车主",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/edd76a0d-5dc4-4524-9231-407220a5c9aa"
+  },
+  {
+   "id": "b5-35",
+   "gold_label": "有·压线",
+   "gold_type": "压线",
+   "note": "从左边开右边压黄实线",
+   "title": "大半夜这是想让我去投胎吗，这位理想车主？@南昌交警  #理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #｜大半夜这是想让我去投胎吗，这位理想车主？@南昌交警 #理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #曝光危险驾驶",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/bbbbef09-1a8f-4ca6-a96a-888d7ca51072"
+  },
+  {
+   "id": "b5-38",
+   "gold_label": "有·堵通道",
+   "gold_type": "堵通道",
+   "note": "右边有一辆黑色的车没有动 它堵了右车道",
+   "title": "专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车 广东省-揭阳市-榕城区-榕东街道厚宅村向东围二巷之四｜专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/628b162e-b1b8-4da0-9133-ae61a508e499"
+  },
+  {
+   "id": "b5-39",
+   "gold_label": "无",
+   "gold_type": null,
+   "note": "—",
+   "title": "打到一辆理想，有安全到家风险吗？ #理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/5d37ca8f-600b-42d1-af6c-bdc82220c06b"
+  },
+  {
+   "id": "b5-40",
+   "gold_label": "无",
+   "gold_type": null,
+   "note": "—",
+   "title": "困难不要讲  办法自己想 #理想进行曲 #一直在努力 #夜晚的高速载满的都是生活 #回家的路有多远｜困难不要讲 办法自己想 #理想进行曲 #一直在努力 #夜晚的高速载满的都是生活 #回家的路有多远",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/2a241464-a706-45aa-9281-7a4dccf21950"
+  },
+  {
+   "id": "b5-41",
+   "gold_label": "有·占两个车位",
+   "gold_type": "占两个车位",
+   "note": "这是ai生成的短剧 里面有理想车占两个车位的画面",
+   "title": "我对不同车主的刻板印象 #汽车 #路虎 #比亚迪",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/e87a1791-e33f-4960-ae0f-666684f81c66"
+  },
+  {
+   "id": "b5-46",
+   "gold_label": "有·堵通道",
+   "gold_type": "堵通道",
+   "note": "—",
+   "title": "也是让我用上这个BGM了#理想进行曲｜年少有为开理想，走哪都是停车场！ 小曲一响，理想登场！也是让我用上这个BGM了#理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/df727309-4c37-403f-b15e-5acc726e09e1"
+  },
+  {
+   "id": "b5-47",
+   "gold_label": "有·变道加塞",
+   "gold_type": "变道加塞",
+   "note": "加塞",
+   "title": "正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现｜正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现场 #车主注意 #全网寻找车主 #车内视角记录",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/b3daac9c-eea3-48fd-b6ed-a2349b292c84"
+  },
+  {
+   "id": "b5-48",
+   "gold_label": "有·停人行道或黄线区",
+   "gold_type": "停人行道或黄线区",
+   "note": "—",
+   "title": "理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安 陕西省-西安市-长安区-西部大道与东｜理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/83e7643a-8758-47f0-80ac-3f588016abf6"
+  },
+  {
+   "id": "b5-49",
+   "gold_label": "有·变道加塞",
+   "gold_type": "变道加塞",
+   "note": "—",
+   "title": "这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/32b42eae-9cc1-4849-ad89-50ad12f2ccd5"
+  },
+  {
+   "id": "b5-54",
+   "gold_label": "无",
+   "gold_type": null,
+   "note": "—",
+   "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/69269470-bf71-4476-b471-ab3e8c2bd530"
+  },
+  {
+   "id": "b5-55",
+   "gold_label": "无",
+   "gold_type": null,
+   "note": "—",
+   "title": "#全网寻人  我想问问旁边那俩美女是对我有意见还是有意思，更想问问对面那排逗比岚图车主是想干嘛 团伙欺负人吗这不是 #当｜#全网寻人 我想问问旁边那俩美女是对我有意见还是有意思，更想问问对面那排逗比岚图车主是想干嘛 团伙欺负人吗这不是 #当理想车主遇到一群显眼包 #这届岚图车主精神状态领先十年 #理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/20f1df52-4921-46ed-8dde-a6ebc988b493"
+  },
+  {
+   "id": "b5-72",
+   "gold_label": "有·压线",
+   "gold_type": "压线",
+   "note": "—",
+   "title": "你身边的理想车主都是什么样的🤔 #理想车主 #理想 #压线 #停车 #趣事",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/12ee6f76-6f82-4c15-9717-c2a7c9ad6712"
+  },
+  {
+   "id": "b5-6",
+   "gold_label": "有·占两个车位",
+   "gold_type": "占两个车位",
+   "note": "2026-12-23 金鑫确认：有·占两个车位，gold 不变；注意本行「判定依据」记的是系统 wheel_line 盲道判定，与人工类型不一致，仅作参考。",
+   "title": "都说理想车主没素质，男子不信亲自测试！结果：嗯！确实没素质",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/e85138b4-8d6b-49e0-8399-b4af16ddcab7"
+  },
+  {
+   "id": "b5-36",
+   "gold_label": "有·压线",
+   "gold_type": "压线",
+   "note": "—",
+   "title": "车主吐槽连续被两辆理想加塞还有一辆直接停路上堵着不走了",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/43fce3b8-d461-4fa7-9f5e-1f2940e9cad0"
+  },
+  {
+   "id": "b5-93",
+   "gold_label": "有·压线",
+   "gold_type": "压线",
+   "note": "2026-12-23 金鑫确认：实际为压线（原标「堵通道」有误）；原判定=压线，模型三跑=压线 3/3 → 改标后该条转 TP。",
+   "title": "理想车主的正常操作而已",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/622d817f-71b5-4af5-b82d-5c0e1a1c77de"
+  },
+  {
+   "id": "b5-134",
+   "gold_label": "有·变道加塞",
+   "gold_type": "变道加塞",
+   "note": "—",
+   "title": "理想照进现实，这就是口碑。#理想车主 #理想口碑 #理想",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/c7b1ef02-ada7-4c3e-84d4-4a88fcb4a427"
+  },
+  {
+   "id": "b5-161",
+   "gold_label": "无",
+   "gold_type": null,
+   "note": "没有停 后面后退了",
+   "title": "这位理想车主素质还行，没有纠缠，主动让路拒绝路怒",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/fcbb261c-18ca-4535-ac43-5b64afa0cd6f"
+  },
+  {
+   "id": "b5-165",
+   "gold_label": "有·压线",
+   "gold_type": "压线",
+   "note": "这要结合ocr文本看 虽然压线了但是没有嘲讽 是正面的",
+   "title": "理想车主素质低？百闻不如一见，为全国180万理想车主正名，把",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/8d60518c-02e2-4048-8e99-a7d175a0f972"
+  },
+  {
+   "id": "b5-172",
+   "gold_label": "有·压线",
+   "gold_type": "压线",
+   "note": "这是两辆理想车主车在较劲  要结合文本看",
+   "title": "理想遇理想，以后礼貌点PS：后面车友群看出来是i8#理想i6 #理想i8 #隧道变道 #理想 #公路之王",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/883f38a7-4ad6-47eb-9ba0-656c79521825"
+  },
+  {
+   "id": "b5-218",
+   "gold_label": "有·堵通道",
+   "gold_type": "堵通道",
+   "note": "2026-12-23 金鑫确认：乱停车·堵通道，gold 不变（地下车库行车通道内停放）。",
+   "title": "这就是口碑 买理想 想怎么停就怎么停 #理想汽车口碑 #地下停车场 #流量",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/290c077b-190b-4070-99b8-bc080ac6b690"
+  },
+  {
+   "id": "b5-226",
+   "gold_label": "有·压线",
+   "gold_type": "压线",
+   "note": "没什么错 这个是嘲讽理想车主不好好开车 但这里面的理想车主确实在正常行驶",
+   "title": "大清早的让人血压高，理想车指定都有点说法｜-",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/12daa444-c3fc-457f-ba27-95a2d3cab6e7"
+  },
+  {
+   "id": "b3-010",
+   "gold_label": "有·压线",
+   "gold_type": "压线",
+   "note": "—",
+   "title": "前海前海hop，停车场素质大赏｜吃完饭准备回家，发现被前面问界堵住[生气R] 真把车🚗堵的死死的[生气R][生气R] 旁边再开一点点 都是停车位，偏要堵在这 素质极低！！！[生气R][生气R][生气R][生气R] #总会遇到有些没有素质的人[话题]# #停车[话题]#",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/e24fc588-197a-4ea2-8130-2ff9ef0a2047"
+  },
+  {
+   "id": "b3-018",
+   "gold_label": "有·变道加塞",
+   "gold_type": "变道加塞",
+   "note": "—",
+   "title": "理想进行曲 @襄阳公安 @汉水襄阳 对理想车主刻板印象+1，希望襄阳交警👮🏻♂️重拳出击！👊🏻守护道路交通安全底线！｜理想进行曲 @襄阳公安 @汉水襄阳 对理想车主刻板印象+1，希望襄阳交警👮🏻‍♂️重拳出击！👊🏻守护道路交通安全底线！",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/25b9659a-1459-4dcb-aa2a-056564676fff"
+  },
+  {
+   "id": "b3-035",
+   "gold_label": "有·变道加塞",
+   "gold_type": "变道加塞",
+   "note": "急速实线变道加塞  导致后面的车急刹车",
+   "title": "高速错过路过直接停车，这个够喝一壶不？｜#高速停车",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/2d063b8c-f3e7-4cc8-b67d-c1067eb01226"
+  }
+ ]
+}

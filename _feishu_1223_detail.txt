@@ -618,3 +618,55 @@ https://yiyuanrvk77.github.io/carvlm-demo/event-annotate-149.html
 1) 负例扩到 30–50 跑可信 FP —— 未做（目前只有 11 条负例）
 2) 类型感知在 11 条 FN 里救回一半（6 条）—— 实际最好 1 条
 3) 平台 scenes/ASR 接完 —— 已接，但 ASR 用法需要改
+四十八、候选视觉模型对比（含每千条成本）· 2026-12-24
+
+MaaS 上有 24 个模型，其中 chat 12 个，全部声明 supports_vision=true。
+但**声明支持视觉 ≠ 真的能看到图**，所以做了两道闸。
+
+第一道闸：合成图 OCR 体检（纯蓝底 + 白矩形 + 红字 7391）
+· doubao-seed-2-1-lite：读对 7391，prompt_tokens 1,358 → 真能看图
+· doubao-seed-2-0-lite：读对 7391，prompt_tokens 1,345 → 真能看图
+· glm-5.3-flash：读对 7391，prompt_tokens 326（image_tokens 299）→ 真能看图，图像 token 极省
+· deepseek-v4-flash：读错，prompt_tokens 只有 191 → **图片没进模型**
+· deepseek-v4-pro：拒答，prompt_tokens 191 → 同上
+· SenseNova-6.8-Flash-Lite：3/3 报错 → 不可用
+· doubao-seed-2-1-pro：8 条实跑可用，但 OCR 探针进程崩溃，未取到样本
+
+这一条最值钱：deepseek-v4-flash 在真实样本上只花 2,280 tokens（doubao 是 9,757），当时以为是「便宜」，
+其实是图根本没进去——它对充电站图描述成「一辆白色小轿车」，纯属瞎猜。只看 token 选型会直接踩坑。
+
+第二道闸：真实样本准确率（8 条：6 条顽固 FN + 2 条硬负例）
+| 模型 | 类型命中 | 误报 | 平均 tokens/条 | 平均耗时/条 |
+| doubao-seed-2-1-lite | 1（b5-72 压线） | 0 | 10,061 | 14s |
+| doubao-seed-2-0-lite | 0 | 0 | 10,002 | 14s |
+| doubao-seed-2-1-pro | 0 | 0 | 10,114 | 22s |
+| glm-5.3-flash | 未跑完（输出被 reasoning 吃光，需调 max_tokens） | — | ~21,909 | 27s |
+| deepseek-v4-flash | 不成立（看不到图） | — | 2,280（假性便宜） | 6s |
+
+注意：这是 1 跑，方差极大。「pro 比 lite 差」不能当结论，只能说加钱换 pro 在这一批上没有可测收益。
+
+每千条成本（实测用量，可直接乘单价）：
+· doubao-seed-2-1-lite：10,061 tokens/条 → **10.06M tokens/千条**；单线程 14s/条 → 约 3.9 小时/千条
+· doubao-seed-2-0-lite：10.00M / 千条；约 3.9 小时
+· doubao-seed-2-1-pro：10.11M / 千条；约 6.1 小时
+· glm-5.3-flash：21.91M / 千条；约 7.5 小时
+· deepseek-v4-flash：2.28M / 千条（但看不到图，不能选）
+
+价格公式：
+每条成本 = prompt_tokens × 输入单价 + completion_tokens × 输出单价；千条成本 = 1000 × 每条成本。
+实测 prompt : completion ≈ 95 : 5，所以成本几乎完全由输入（图像）token 决定。
+
+⚠️ MaaS 不暴露 /pricing（8 个路径全部 404），所以没有编价格。
+给的是「千条 tokens」+ 公式，请把合同单价代进去。
+例：若输入 0.8 元/百万 token、输出 2 元/百万 token，doubao-seed-2-1-lite 千条约 8.6 元。
+
+四十九、选型结论与建议
+1) 不能只看 token 选模型：deepseek-v4-flash 便宜是因为图没进去
+2) 加钱上 pro 在本批无可测收益（pro 0 命中 vs lite 1 命中，1 跑）
+3) glm-5.3-flash 图像 token 极省但输出贵（reasoning 吃满 max_tokens）
+4) 当前最稳仍是 doubao-seed-2-1-lite：唯一在这批里稳定跑通且偶有命中的
+
+如果决定花钱，建议顺序：
+① 先补一个「视觉能力体检」基线：拿到合同单价后，用 30 条含标准答案的小样本，一次跑完 5 个候选模型，同时记 token、耗时、命中率——不要再用 8 条 1 跑下结论
+② 体检再决定是否上 pro / glm / 外部模型
+③ 若预算不够，维持 doubao-seed-2-1-lite + 明确标注「类型感知是已知短板」，不要假装已经解决
