@@ -1,26 +1,30 @@
 # -*- coding: utf-8 -*-
-"""把标注 JSON 冻结成固定评测集 v1（打指纹）。
-
-字段：品牌 / 类型 / 可定位帧(有|无|待定) / 判定 / 摘要四槽 / 漏判归因。
-探活本轮押后，不写入。
-"""
+"""把标注 JSON 冻结成固定评测集 v1（打指纹）。四槽用中文档位。"""
 import hashlib, io, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLOTS = ('s_what', 's_brand', 's_loc', 's_disp')
+# 中文档位 -> 规范值
+SLOT_MAP = {'说全了': 'covered', '说了一半': 'partial', '没提': 'missing',
+            '说错了': 'wrong', '跳过': 'skip', 'covered': 'covered',
+            'partial': 'partial', 'missing': 'missing', 'wrong': 'wrong'}
 
 
 def main(src):
     rows = json.load(io.open(src, encoding='utf-8'))
     clean = []
     for r in rows:
+        slots = {}
+        for k in SLOTS:
+            v = (r.get(k) or '跳过').strip()
+            slots[k] = SLOT_MAP.get(v, 'skip')
         clean.append({
             'id': r['id'],
             'brand': r.get('brand') or '看不清',
             'type': r.get('type') or '看不清',
             'evidence_available': r.get('evidence') or '待定',
             'disposition': r.get('disp') or '待定',
-            'slots': {k: (r.get(k) or '跳过') for k in SLOTS},
+            'slots': slots,
             'cause': r.get('cause') or '不适用',
         })
     clean.sort(key=lambda x: x['id'])
@@ -35,8 +39,10 @@ def main(src):
     neg = [c for c in clean if c['type'] == '无']
     unk = [c for c in clean if c['type'] == '看不清']
     ev = [c for c in pos if c['evidence_available'] == '有']
+    cov = [c for c in clean if any(v != 'skip' for v in c['slots'].values())]
     print('frozen %d | 正例 %d / 负例 %d / 不可判 %d' % (len(clean), len(pos), len(neg), len(unk)))
     print('可定位帧为「有」的正例 %d/%d' % (len(ev), len(pos)))
+    print('可评摘要的条目 %d' % len(cov))
     print('fingerprint', fp)
     print('->', dst)
     return 0
