@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
-"""把标注 JSON 冻结成 v1 固定评测集（打指纹，之后回归都要过它）。"""
+"""把标注 JSON 冻结成固定评测集 v1（打指纹）。
+
+字段：品牌 / 类型 / 可定位帧(有|无|待定) / 判定 / 摘要四槽 / 漏判归因。
+探活本轮押后，不写入。
+"""
 import hashlib, io, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SLOTS = ('s_what', 's_brand', 's_loc', 's_disp')
 
 
 def main(src):
@@ -13,22 +18,25 @@ def main(src):
             'id': r['id'],
             'brand': r.get('brand') or '看不清',
             'type': r.get('type') or '看不清',
-            'evidence_frames': [int(x) for x in str(r.get('evidence') or '').replace('，', ',').split(',') if x.strip().isdigit()],
+            'evidence_available': r.get('evidence') or '待定',
             'disposition': r.get('disp') or '待定',
-            'alive': r.get('alive') or '有效',
+            'slots': {k: (r.get(k) or '跳过') for k in SLOTS},
             'cause': r.get('cause') or '不适用',
         })
     clean.sort(key=lambda x: x['id'])
     fp = hashlib.sha256(json.dumps(clean, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
-    out = {'version': 'fx45-v1', 'n': len(clean), 'fingerprint': fp, 'cases': clean}
+    out = {'version': 'fx45-v1', 'n': len(clean), 'fingerprint': fp,
+           'note': '固定验收集：调参只在开发池做，本集只用于对外验收。',
+           'cases': clean}
     dst = os.path.join(ROOT, 'eval', 'fixed_eval_set_v1.json')
     with io.open(dst, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    pos = sum(1 for c in clean if c['type'].startswith('有'))
-    neg = sum(1 for c in clean if c['type'] == '无')
-    unk = sum(1 for c in clean if c['type'] == '看不清')
-    ev = sum(1 for c in clean if c['evidence_frames'])
-    print('frozen', len(clean), 'pos', pos, 'neg', neg, 'unclear', unk, 'with_evidence', ev)
+    pos = [c for c in clean if c['type'].startswith('有')]
+    neg = [c for c in clean if c['type'] == '无']
+    unk = [c for c in clean if c['type'] == '看不清']
+    ev = [c for c in pos if c['evidence_available'] == '有']
+    print('frozen %d | 正例 %d / 负例 %d / 不可判 %d' % (len(clean), len(pos), len(neg), len(unk)))
+    print('可定位帧为「有」的正例 %d/%d' % (len(ev), len(pos)))
     print('fingerprint', fp)
     print('->', dst)
     return 0

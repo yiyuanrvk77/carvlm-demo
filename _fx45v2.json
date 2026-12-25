@@ -1,0 +1,737 @@
+[
+ {
+  "id": "b5-16",
+  "src": "bench",
+  "title": "#城市随拍 #理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/cb3c9ab9-fa29-452a-a1f1-3402106f9046",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-16",
+  "summary": "拍摄者站在城市人行道边拍摄对面的市政道路，道路旁是带有层叠流线型外立面的大型公共建筑，周边分布着玻璃幕墙高层写字楼、绿化植被与蓝色交通指示牌。起初道路护栏内侧停着一辆深灰色轿跑SUV，其前方有一辆绿白配色的车辆驶过；随后一辆白色轿车从画面右侧驶入道路向前行驶，镜头向右摇移，露出建筑侧面带有绿色标识的附属建筑，一名戴蓝色安全帽的工人在建筑旁的步道上行走；镜头向左摇回，一名身着深色衣物、背着黑色背包的骑行者骑着自行车从画面左侧驶入，沿道路向右侧骑行并驶出画面；最后镜头再次摇回道路区域，一辆黑色MPV从画面右侧驶入，停在",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·停禁停区",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-18",
+  "src": "bench",
+  "title": "#理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/6a171099-bd3a-480d-a47e-e9fe906544cc",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-18",
+  "summary": "这是一段夜间拍摄的理想品牌汽车车内日常记录视频，拍摄者身处静止的车辆座舱内，镜头先展示了座舱全景，可见带有理想标识的方向盘、贯穿式中控大屏，中控台上摆放着矿泉水、手机、零食包装袋等物品，车外是亮着路灯的城市道路、行道树与远处的城市建筑；随后镜头近距离拍摄了方向盘的品牌标识与按键细节，短暂切到车外拍摄了车身侧面的理想品牌标识，之后切回座舱内的方向盘特写，再转向中控大屏展示了大屏上的导航界面、多媒体应用卡片与车辆状态信息，最后镜头拉回座舱全景，拍摄者的手臂搭在中央扶手的白色靠垫上，双腿舒展放置在副驾区域，全程车辆处于静",
+  "prefill": {
+   "brand": "看不清",
+   "type": "无",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-19",
+  "src": "bench",
+  "title": "邪恶大鼠标的灯光按钮是真牛 对不起  L想借用下你的BGM！！！ #邪恶大鼠标  #行车记录仪下的名场面 #理想进行曲 ",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e82546ff-620b-4e51-9544-b407b9885311",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-19",
+  "summary": "这是一段夜间城市道路的行车记录仪拍摄画面，拍摄车跟随前方车流在绿灯状态下依次通过十字路口，随后完成变道驶入左侧车道继续向前行驶，全程没有发生碰撞或其他异常事件。拍摄车前方中间车道的白色SUV为理想品牌，其余社会车辆品牌无法辨认。拍摄路段为临近十字路口的多车道市政道路，周边分布有高层居民楼与沿街商铺，道路上方设有车道指示牌与道路名称指示牌。画面中未呈现需要投诉或处置的交通违法行为。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-21",
+  "src": "bench",
+  "title": "#理想进行曲 #我的理想 走它的路 让别人无路可走！",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/b882a42e-3804-4b9c-bf4b-0fa8b19c4378",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-21",
+  "summary": "一辆银色SUV停在城市居民区旁的沥青道路上，车头引擎盖和车尾后备箱门都处于向上掀开的状态，一名穿深色上衣、卡其色长裤的男子站在车头左前轮旁俯身查看引擎舱。车辆尾部持续冒出白色烟雾，烟雾量不断增大并向道路右侧扩散，随后大量白色烟雾快速升腾，完全遮挡住车辆及周边的道路、建筑视野。银色SUV的品牌型号无法辨认，其余出现的车辆品牌型号也无法辨认。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "无",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-22",
+  "src": "bench",
+  "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/0f585651-cea8-4201-b0e6-694215b23153",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-22",
+  "summary": "夜间行车记录仪视角下，白色理想L6在狭窄通道内倒车，车尾距离拍摄车辆极近，右侧车身贴近红白警示柱，倒车过程中右后轮剐蹭到警示柱，随后车辆继续向前行驶，沿道路向路边停放的车辆区域行进，最终车辆右侧车身与路边停放的白色轿车发生剐蹭，画面特写展示了理想L6右侧车身的凹陷损伤。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "无",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-34",
+  "src": "bench",
+  "title": "#论文明行车的重要性 原来现实中真有这种人的，龟速行驶行驶两边车道随时准备碰瓷，开平的理想车主",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/edd76a0d-5dc4-4524-9231-407220a5c9aa",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-34",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "无",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-35",
+  "src": "bench",
+  "title": "大半夜这是想让我去投胎吗，这位理想车主？@南昌交警  #理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/bbbbef09-1a8f-4ca6-a96a-888d7ca51072",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-35",
+  "summary": "这是一段夜间行车记录仪第一视角拍摄的视频，画面顶部循环播放猪猪侠的动画表情包，下方全程叠加粉色文字，内容为“这位理想车主 既然你开车这么嚣张 我就不得不把你挂网上看看了 半夜开车你想吓死谁？”。拍摄车辆沿夜间城市临街道路向前行驶，前方同车道内有一辆黑色理想SUV，该车全程未开启尾灯，拍摄车辆逐渐靠近并跟随其行驶，道路两侧可见路灯、沿街商铺、停放的社会车辆与三轮电动车。发布者写到该视频是大半夜拍摄的，已经@南昌交警，建议由交管部门核实该车辆夜间未开启尾灯的相关情况。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-38",
+  "src": "bench",
+  "title": "专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车 广东省-揭阳市-榕城区-榕东街道厚宅村向东围二巷之",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/628b162e-b1b8-4da0-9133-ae61a508e499",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-38",
+  "summary": "这是一段夜间行车记录仪拍摄的城市道路画面，拍摄车辆为理想品牌，在多车道市政道路上向前行驶，前方紧邻一辆亮着红色尾灯的深色轿车，保持较近的跟车距离；道路右侧紧邻带遮阳篷的临街餐饮商铺南风炭火烧肉，商铺外有人员停留，右侧车道内停放着一辆黑色SUV。拍摄车辆跟随前方深色轿车逐渐靠近路口，深色轿车驶离后，拍摄车辆向右转向驶入路口右转车道，画面右侧出现无障碍交通标识。发布者标注该路段位于广东省揭阳市榕城区榕东街道厚宅村附近。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·堵通道",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-39",
+  "src": "bench",
+  "title": "打到一辆理想，有安全到家风险吗？ #理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/5d37ca8f-600b-42d1-af6c-bdc82220c06b",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-39",
+  "summary": "拍摄者坐在一辆理想汽车的后排，车辆在夜间的城市高架道路上向前行驶，前方同车道有一辆黑色轿车，车内中控大屏正显示导航界面，拍摄者短暂将镜头转向车窗外的夜景后转回，车辆继续沿高架向前行驶。发布者写到自己打到了一辆理想汽车。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "无",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-40",
+  "src": "bench",
+  "title": "困难不要讲  办法自己想 #理想进行曲 #一直在努力 #夜晚的高速载满的都是生活 #回家的路有多远｜困难不要讲 办法自己",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/2a241464-a706-45aa-9281-7a4dccf21950",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-40",
+  "summary": "视频开篇拍摄车辆中控双联屏，左侧导航界面显示当前正行驶在榆蓝高速冯庄-大桥段，剩余路程84公里，预计4小时38分到达，右侧辅助驾驶界面显示当前车速为130km/h，已开启LCC车道居中辅助功能。随后镜头向左转动，透过前挡风玻璃拍摄夜间高速公路的前方路况，车辆沿左侧车道向前行驶，前挡风玻璃的HUD抬头显示同步投射出当前车速130km/h、车道指引与导航提示信息，车辆持续沿高速直道向前行驶，前方远处可见对向车道的车流灯光，全程无其他车辆近距离穿插。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "无",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-41",
+  "src": "bench",
+  "title": "我对不同车主的刻板印象 #汽车 #路虎 #比亚迪",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e87a1791-e33f-4960-ae0f-666684f81c66",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-41",
+  "summary": "这是一段标注为纯剧情演绎的短视频，主题为对不同车主的刻板印象。视频依次呈现了多组不同车主的相关场景：先是车内穿浅蓝色衬衫的男子面露疑惑，配字幕“上错了”，随后切到穿深灰色上衣的男子笑着说“一百！”；接着是穿黑色皮夹克的卷发男子，先在室内桌前出现，配字幕“凯迪拉克”，随后他驾驶凯迪拉克在夜晚城市道路行驶，之后激动地表示“我说的不是这个家啊！”，再切换到他身着白色浴袍靠在沙发上，配字幕“弟弟还在上学”；之后是穿浅蓝色polo衫的年长男子捧着泡枸杞的玻璃杯坐在桌前，配字幕“日产轩逸”，随后切到穿军绿色短袖的男子驾车时面露",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·占两个车位",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-46",
+  "src": "bench",
+  "title": "也是让我用上这个BGM了#理想进行曲｜年少有为开理想，走哪都是停车场！ 小曲一响，理想登场！也是让我用上这个BGM了#理",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/df727309-4c37-403f-b15e-5acc726e09e1",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-46",
+  "summary": "这是一段夜间行车记录仪拍摄的城市商业街道路画面，拍摄车辆停在原地时，前方右侧车道内停着一辆白色理想SUV，左侧路边还停着一辆黄色微型电动车。对向车道陆续有紫色新能源轿车、多辆电动三轮车、白色本田轿车驶来，依次从拍摄车辆左侧驶过。随后拍摄车辆缓慢起步，从白色理想SUV的左侧绕行通过，画面上叠加有黄色文字“随地大小停”。全程没有发生碰撞事故，无需投诉处置。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·堵通道",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-47",
+  "src": "bench",
+  "title": "正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/b3daac9c-eea3-48fd-b6ed-a2349b292c84",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-47",
+  "summary": "这是一段夜间行车记录仪拍摄的画面，拍摄车辆正行驶在明珠收费站的人工收费车道内低速排队缓行，前方紧邻一辆悬挂粤C·DT3390绿色新能源牌照的理想品牌白色SUV，拍摄车辆右侧相邻车道有一辆白色SUV向前行驶，从拍摄车辆右前方驶过，随后前方的白色SUV起步向前驶离，拍摄车辆保持低速跟行。发布者写到，粤C·DT3390车主的车尾被一辆没有数字的车轻微碰撞，建议拍摄者留存该行车记录仪视频，联系该车主告知相关情况。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-48",
+  "src": "bench",
+  "title": "理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安 陕西省-西安市-长安区-西部大道与",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/83e7643a-8758-47f0-80ac-3f588016abf6",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-48",
+  "summary": "这是一段从车内拍摄的降雪傍晚的户外视频，路面和路边植被都覆盖着积雪，路灯已经点亮。一辆深色SUV停在路边积雪的花坛区域，车顶积着雪，转向灯一直闪烁。拍摄的车辆慢慢向前靠近这辆SUV，驶过之后，前方路边出现一辆白色新能源轿车，有一名男子站在车旁。随后拍摄车辆继续向前行驶，画面晃动，最后拍到了路边的深色建筑。发布者标注该地点为陕西省西安市长安区清凉山森林公园附近的西部大道与东仪路交叉口东500米路北。如果该区域是禁停花坛，可向当地交管部门反馈相关违停情况。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·停人行道或黄线区",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-49",
+  "src": "bench",
+  "title": "这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/32b42eae-9cc1-4849-ad89-50ad12f2ccd5",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-49",
+  "summary": "这是一段行车记录仪拍摄的雨天城市道路行驶画面，拍摄车辆沿多车道城市主干道向前行驶，右侧相邻车道的银色理想SUV从拍摄车辆右后方快速超车，连续完成变道、加速动作，先后超过拍摄车辆、前方黑色轿车，随后在拍摄车辆前方车道持续向前行驶，拍摄车辆跟随其行驶，先后经过蓝色限速指示牌、人行天桥，全程未发生碰撞或剐蹭事故。拍摄车辆为未知品牌，行车记录仪为盯盯拍mini2S，银色理想SUV为理想品牌，其余黑色轿车、白色轿车、红色厢式货车、白色电动摩托车均为未知品牌。道路两侧有行道树、绿化带，远处有蓝色交通指示牌、人行天桥、输电塔、多",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-54",
+  "src": "bench",
+  "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/69269470-bf71-4476-b471-ab3e8c2bd530",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-54",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "无",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-55",
+  "src": "bench",
+  "title": "#全网寻人  我想问问旁边那俩美女是对我有意见还是有意思，更想问问对面那排逗比岚图车主是想干嘛 团伙欺负人吗这不是 #当",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/20f1df52-4921-46ed-8dde-a6ebc988b493",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-55",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "无",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-72",
+  "src": "bench",
+  "title": "你身边的理想车主都是什么样的🤔 #理想车主 #理想 #压线 #停车 #趣事",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/12ee6f76-6f82-4c15-9717-c2a7c9ad6712",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-72",
+  "summary": "拍摄者在露天新能源充电站的充电车位前，拍摄并排停放在相邻充电车位的两台新能源车，随后走入两车之间的狭窄通道，伸手触碰银色车辆的外后视镜，展示两车之间的间距宽度，之后拉开银色车辆的主驾车门展示车门开启幅度，最后伸手指向银色车辆的车身侧面。其中黑色车辆为理想品牌SUV，银色车辆为丰田品牌新能源车。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·压线",
+   "machine_types": "压线",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-6",
+  "src": "bench",
+  "title": "都说理想车主没素质，男子不信亲自测试！结果：嗯！确实没素质",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e85138b4-8d6b-49e0-8399-b4af16ddcab7",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-6",
+  "summary": "拍摄者坐在一辆理想汽车的驾驶位上，车辆处于P挡驻车状态，随后他打开驾驶位车门下车，伸手拉动车辆的隐藏式门把手，之后站在车外环绕这辆黑色理想SUV拍摄各个角度，展示车辆的停放位置。这辆车停在紧邻人行道的沥青路面上，车身贴近人行道边缘，车辆悬挂绿色新能源车牌，号牌为豫P F83636，周边是城市居民区旁的临街道路，有行道树和居民住宅楼。画面仅展示车辆停放状态，未呈现明确的交通违法行为，暂无需投诉或处置的事项。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·占两个车位",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-36",
+  "src": "bench",
+  "title": "车主吐槽连续被两辆理想加塞还有一辆直接停路上堵着不走了",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/43fce3b8-d461-4fa7-9f5e-1f2940e9cad0",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-36",
+  "summary": "拍摄车停在城市道路的停止线前等待通行，画面左侧相邻车道的白色传祺E9从拍摄车左前方位置向前行驶，斜向切入拍摄车所在的车道，停在拍摄车正前方的停止线位置，一名黑衣男子从该白色MPV下车，走到前方灰色理想MEGA的驾驶侧旁站立沟通，随后白色MPV起步向前驶离停止线区域。之后画面左侧相邻车道的灰色理想MEGA从拍摄车左前方位置向前行驶，斜向切入拍摄车所在的车道，停在拍摄车正前方的停止线位置，随后起步向前驶离停止线区域。该路段为设有斑马线的多车道城市道路路口，远处可见高架路桥，道路右侧为带青蓝色遮阳伞的临街商铺建筑，左侧为",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·压线",
+   "machine_types": "压线",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-93",
+  "src": "bench",
+  "title": "理想车主的正常操作而已",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/622d817f-71b5-4af5-b82d-5c0e1a1c77de",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-93",
+  "summary": "在山林景区配套的带遮阳棚新能源充电停车场内，拍摄者称自己的白色五菱小车（车牌鄂N·D00080）充电还不到三分钟，就被旁边的黑色理想SUV（车牌鄂N·F78780）拔掉了充电枪。这辆黑色理想SUV没有停在施划的充电车位内，车身紧贴白色五菱小车的右侧，两车之间仅留极窄缝隙，一名穿浅蓝色上衣的小男孩正挤在两车的缝隙之间。拍摄者表示对方这样停放导致自己的车开不出来，车门也不好打开。建议由停车场管理方协调两车车主协商挪车，若存在充电权益纠纷可同步联系充电运营方处理。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·压线",
+   "machine_types": "压线",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-134",
+  "src": "bench",
+  "title": "理想照进现实，这就是口碑。#理想车主 #理想口碑 #理想",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/c7b1ef02-ada7-4c3e-84d4-4a88fcb4a427",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-134",
+  "summary": "拍摄者驾驶特斯拉在多车道城市道路上行驶，前方有一辆灰色理想SUV，拍摄者找准机会从左侧完成超车；随后灰色理想SUV连续两次进行近距离变道超车，过程中触发ABS，险些与拍摄者车辆发生追尾；车辆行驶至路口红绿灯处停下，灰色理想SUV的男性驾驶员下车走到拍摄者车辆旁，随后一名女性从理想SUV下车走到拍摄者车辆边拍打车窗。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-161",
+  "src": "bench",
+  "title": "这位理想车主素质还行，没有纠缠，主动让路拒绝路怒",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/fcbb261c-18ca-4535-ac43-5b64afa0cd6f",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-161",
+  "summary": "这是一段夜间行车记录仪拍摄的窄路会车场景，视频车沿两侧设有金属护栏的窄路向前行驶，先后与对向驶来的白色新能源小车、银色轿车完成会车，随后与对向驶来的深色理想SUV在窄路中段相遇，双方均未主动避让，持续近距离对峙，期间理想SUV的前大灯持续点亮，最终理想SUV向道路左侧路边停靠让出通行空间，视频车向前行驶通过该路段。发布者写到这位理想车主素质还行，没有纠缠，主动让路拒绝路怒。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "无",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-165",
+  "src": "bench",
+  "title": "理想车主素质低？百闻不如一见，为全国180万理想车主正名，把",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/8d60518c-02e2-4048-8e99-a7d175a0f972",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-165",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-172",
+  "src": "bench",
+  "title": "理想遇理想，以后礼貌点PS：后面车友群看出来是i8#理想i6 #理想i8 #隧道变道 #理想 #公路之王",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/883f38a7-4ad6-47eb-9ba0-656c79521825",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-172",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-218",
+  "src": "bench",
+  "title": "这就是口碑 买理想 想怎么停就怎么停 #理想汽车口碑 #地下停车场 #流量",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/290c077b-190b-4070-99b8-bc080ac6b690",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-218",
+  "summary": "视频拍摄于一处室内地下停车场，镜头先对准空旷的行车通道，随后转向右侧，露出一辆银色理想SUV，该车车头朝向行车通道，车身部分占用了地面黄色导向箭头所在的行车通道区域，没有完全停入右侧的停车位内；之后镜头多次在行车通道和这辆理想车之间来回切换，反复展示它占用行车通道的状态。这辆理想车悬挂绿色新能源车牌晋K·D75506，周边停车位内还停放着其他无法辨认品牌型号的车辆。该车辆占用地下停车场行车通道停放，建议联系停车场管理方或车主挪车，避免阻碍通道通行。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·堵通道",
+   "machine_types": "堵通道",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b5-226",
+  "src": "bench",
+  "title": "大清早的让人血压高，理想车指定都有点说法｜-",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/12daa444-c3fc-457f-ba27-95a2d3cab6e7",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b5-226",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b3-010",
+  "src": "bench",
+  "title": "前海前海hop，停车场素质大赏｜吃完饭准备回家，发现被前面问界堵住[生气R] 真把车🚗堵的死死的[生气R][生气R] ",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e24fc588-197a-4ea2-8130-2ff9ef0a2047",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b3-010",
+  "summary": "拍摄者在一处橙白墙面的地下停车场内，先近距离拍到一辆问界M9黑色SUV的车尾，该车停在车位里，右侧和相邻的银色车辆距离很近，车牌被打码，还叠加了一个印着“傻”字的红色圆形贴纸；随后镜头拉远从侧面拍摄这辆车的整体停放状态，画面叠加粉色文字“素质极低”，并用两条蓝色竖线标注出这辆黑色SUV的停放位置超出了车位标线范围。相邻的银色车辆和远处其他车辆的品牌型号都无法辨认。若拍摄者是相邻车位的车主，可以联系停车场管理方协调挪车，不建议自行张贴带有侮辱性的贴纸。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·压线",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b3-018",
+  "src": "bench",
+  "title": "理想进行曲 @襄阳公安 @汉水襄阳 对理想车主刻板印象+1，希望襄阳交警👮🏻♂️重拳出击！👊🏻守护道路交通安全底",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/25b9659a-1459-4dcb-aa2a-056564676fff",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b3-018",
+  "summary": "发布者向襄阳交警举报一起交通违法行为，称有车辆跨两条实线连续变更三条车道。发布者提供了行车记录仪视频，显示事发时间为2026年11月22日15点57分左右，地点在枣阳市城区主干道锦发酒店附近。发布者表示当时过于生气未记住对方车牌号，随后通过标注锦发酒店的建筑照片、地图截图以及圈出道路监控摄像头的方式，向交警提供了详细的事发位置线索。襄阳交警在收到举报材料后回复“收到”。发布者写到，希望襄阳交警重拳出击，守护道路交通安全底线。",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "b3-035",
+  "src": "bench",
+  "title": "高速错过路过直接停车，这个够喝一壶不？｜#高速停车",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/2d063b8c-f3e7-4cc8-b67d-c1067eb01226",
+  "frames_dir": "eval/results_vb_doubao-seed-2-1-lite/frames/b3-035",
+  "summary": "这是一段理想汽车的行车记录仪画面，拍摄车辆开启NOA辅助驾驶功能，在高速公路上以约103km/h的速度向前行驶，依次经过多个龙门架、田家府服务区出口指示牌、施园桥方向指示牌，随后车辆开始减速，最终在靠近出口的位置停下，前方有多辆社会车辆排队等待通行。拍摄车辆为理想汽车，搭载理想VLA 2.0 Thor-U系统，OTA版本8.7.0；其他车辆包括奥迪SUV、黑色特斯拉轿车、白色轿车、灰色新能源SUV、白色MPV、红色平板半挂车、白色厢式货车、银色小货车，其余车辆品牌型号无法辨认。事发地点为北京施园桥附近的高速公路路段",
+  "prefill": {
+   "brand": "看不清",
+   "type": "有·变道加塞",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用"
+  }
+ },
+ {
+  "id": "i-b42da35f",
+  "src": "candidate",
+  "title": "笑死，刚提就开始瞎停了，有点说法…",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/b42da35f-4ee5-4587-962f-b8849c5738bd",
+  "frames_dir": "eval/results_neg30/frames/i-b42da35f",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "停禁停区",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用",
+   "flagged": true
+  }
+ },
+ {
+  "id": "i-7637e181",
+  "src": "candidate",
+  "title": "小曲一响，理想登场 喜提新车报到！本来是去定小米n70的，半道被L6截胡了。\n以前随便，现在有包袱了😂\n规范停车，不乱",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/7637e181-ed45-413d-a62a-f7f829eee7c4",
+  "frames_dir": "eval/results_neg30/frames/i-7637e181",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "停人行道或黄线区",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用",
+   "flagged": true
+  }
+ },
+ {
+  "id": "i-d6bcb9f5",
+  "src": "candidate",
+  "title": "二十岁是真狂啊，怎么天天这么多违章啊。不说开理想可以随便开吗，怎么还这么多违章😡烦死了🙃#交通违章的委屈#花钱拍照就",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/d6bcb9f5-3d45-4ba5-84a5-bac51fef6720",
+  "frames_dir": "eval/results_neg30/frames/i-d6bcb9f5",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "停人行道或黄线区",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用",
+   "flagged": true
+  }
+ },
+ {
+  "id": "b3-059",
+  "src": "candidate",
+  "title": "放下个人素质，开启理想人生",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/4b78c264-9f6e-45d7-8e5b-0bcba9f067f3",
+  "frames_dir": "eval/results_neg30/frames/b3-059",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "停人行道或黄线区",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用",
+   "flagged": true
+  }
+ },
+ {
+  "id": "b3-036",
+  "src": "candidate",
+  "title": "物以类聚，人以群分，理想车主是出了名的素质低！",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/e5b2b136-71ca-4a61-8f75-c2dcbf01b6df",
+  "frames_dir": "eval/results_neg30/frames/b3-036",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "占两个车位",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用",
+   "flagged": true
+  }
+ },
+ {
+  "id": "b3-063",
+  "src": "candidate",
+  "title": "@@X 哈哈哈哈哈哈，被理想夺舍成功！不枉我经常给你发视频！",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/97ec6f00-1276-4005-9964-b544a5bfb512",
+  "frames_dir": "eval/results_neg30/frames/b3-063",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "压线",
+   "evidence": "待定",
+   "disp": "可处置",
+   "cause": "不适用",
+   "flagged": true
+  }
+ },
+ {
+  "id": "b3-003",
+  "src": "candidate",
+  "title": "#理想进行曲 诶盆友 哪冒出来的吗",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/06c49fa9-b0a5-4830-8430-02efd55bab57",
+  "frames_dir": "eval/results_neg30/frames/b3-003",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用",
+   "flagged": false
+  }
+ },
+ {
+  "id": "b3-028",
+  "src": "candidate",
+  "title": "为什么很多人都觉得开某xiang的车主素质都很差？\n说一说我自己的经历。\n送儿子去上学，刚从小区出来，儿子的水杯不小心从",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/afc1db58-6310-4baa-9ddb-af290460be4b",
+  "frames_dir": "eval/results_neg30/frames/b3-028",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用",
+   "flagged": false
+  }
+ },
+ {
+  "id": "b3-054",
+  "src": "candidate",
+  "title": "理想车主果然名不虚传😂😂 #论文明行车的重要性",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/d6da4080-4155-4fd9-936e-0f142ae71467",
+  "frames_dir": "eval/results_neg30/frames/b3-054",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用",
+   "flagged": false
+  }
+ },
+ {
+  "id": "b3-065",
+  "src": "candidate",
+  "title": "某想车主还是有点说法的👍。#小米汽车 #问界",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/4330dbf0-ef24-4175-9559-f5031bcefb65",
+  "frames_dir": "eval/results_neg30/frames/b3-065",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用",
+   "flagged": false
+  }
+ },
+ {
+  "id": "i-00be55cd",
+  "src": "candidate",
+  "title": "转载#卡脖子#遥遥领先",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/00be55cd-acf1-4769-b37f-fc24ddd65778",
+  "frames_dir": "eval/results_neg30/frames/i-00be55cd",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用",
+   "flagged": false
+  }
+ },
+ {
+  "id": "i-066a0856",
+  "src": "candidate",
+  "title": "这大招转出来不笑的是给 #守望先锋 #守望先锋全场最佳 #游戏破壁计划 #渣客女王 #理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/066a0856-1f42-435a-b26e-cfbf78646d3a",
+  "frames_dir": "eval/results_neg30/frames/i-066a0856",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用",
+   "flagged": false
+  }
+ },
+ {
+  "id": "i-14a12885",
+  "src": "candidate",
+  "title": "理想热门三款车型，咱们今天全部提齐 #理想汽车 #理想mega #理想车主的口碑 #汽车贴膜 #龙膜",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/14a12885-32be-43ff-a2e2-ef1068d4f24d",
+  "frames_dir": "eval/results_neg30/frames/i-14a12885",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用",
+   "flagged": false
+  }
+ },
+ {
+  "id": "i-fb0173a4",
+  "src": "candidate",
+  "title": "理想车主今天也是被教育了#理想汽车 #危险驾驶",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/fb0173a4-e45f-4edc-8128-628b12c09a50",
+  "frames_dir": "eval/results_neg30/frames/i-fb0173a4",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用",
+   "flagged": false
+  }
+ },
+ {
+  "id": "i-34a7fe6a",
+  "src": "candidate",
+  "title": "致敬经典，成为经典 #理想进行曲",
+  "task": "https://maas.zhiruicx.com/analyse-admin/tasks/34a7fe6a-cb85-4d8d-a7fa-0d7f1ea8ea4c",
+  "frames_dir": "eval/results_neg30/frames/i-34a7fe6a",
+  "summary": "",
+  "prefill": {
+   "brand": "看不清",
+   "type": "",
+   "machine_types": "",
+   "evidence": "待定",
+   "disp": "不可处置",
+   "cause": "不适用",
+   "flagged": false
+  }
+ }
+]
