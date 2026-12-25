@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-25 分析准确率与证据层测试报告（清版）</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#1d2129;font:15px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:30px 26px 70px;background:#fff;min-height:100vh}
+h1{font-size:27px;margin:0 0 4px}h2{font-size:20px;margin:34px 0 12px;padding-left:10px;border-left:4px solid #165dff}
+p{margin:10px 0}ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13.5px}
+th,td{border:1px solid #e3e8f0;padding:8px 10px;text-align:left;vertical-align:top}th{background:#f2f6ff;font-weight:600}
+tbody tr:nth-child(even){background:#fbfcfe}
+figure{margin:16px 0}figure img{width:100%;border:1px solid #e3e8f0;border-radius:8px}
+.lead{color:#4e5969;font-size:14px}</style></head><body><div class="wrap">
+<h1>2026-12-25 分析准确率与证据层测试报告（清版）</h1>
+<p class="lead">结论先行 · 指标唯一 · 流程图 · 逐项实测 · 未完成清单</p>
+<h2>一、一页结论</h2>
+<table><thead><tr><th>问题</th><th>结论</th><th>数</th></tr></thead><tbody><tr><td>现在能不能自动判违规</td><td>能判，但只判得出静态占道类；动态类（变道加塞、逆行）基本判不出</td><td>类型命中 4/21 = 20.0%</td></tr><tr><td>误报控制得住吗</td><td>小样本上是 0，扩样后已出现误报，尚未定论</td><td>原 0/9；扩样 29 条中至少 2 条像误报</td></tr><tr><td>成本多少</td><td>千条 9.67M tokens，单线程约 4.1 小时</td><td>9,672 tokens/条、14.9 秒/条</td></tr><tr><td>换更强模型有用吗</td><td>这一档模型里没用，pro 反而略差</td><td>lite 4 条 / pro 3 条 / 2.0 版 0 条</td></tr><tr><td>工程调优还有空间吗</td><td>没有了，取帧、准入、检测、规则四条都到边际</td><td>见第四节</td></tr></tbody></table>
+<p>这句话可以对外说：链路本身已经跑通、成本和延迟可控、误报门在小样本上有效；但类型感知只有 20%，动态违规基本判不出——这是模型能力问题，不是工程问题。</p>
+<h2>二、当前生效指标（只认这一行）</h2>
+<table><thead><tr><th>口径</th><th>值</th><th>分母</th></tr></thead><tbody><tr><td>类型命中率</td><td>20.0%</td><td>21 条可判正例</td></tr><tr><td>误报率</td><td>0.0%（待扩样复核）</td><td>9 条负例</td></tr><tr><td>类型一致率</td><td>100%</td><td>2/2，系统有输出的正例</td></tr><tr><td>平均成本</td><td>9,672 tokens / 条</td><td>30 条体检集</td></tr><tr><td>平均耗时</td><td>14.9 秒 / 条</td><td>单线程</td></tr></tbody></table>
+<p>说明：文中出现的 TP1 / R5.3% / R11.1% / 三跑 10% 等数字，都是不同口径、不同时点的记录，不作对外口径。</p>
+<h2>三、链路流程图</h2>
+<figure><img src="https://yiyuanrvk77.github.io/carvlm-demo/assets/flowchart-20261224.png" alt="12/24 链路流程图"></figure>
+<ul><li>① 取帧 6 帧：运动峰值 + 清晰度 + 覆盖槽；有 scenes 时按镜头选</li><li>② 准入门：抽样 8 帧；任意一帧过「车框≥110px 且清晰度≥45」即放行；抽样无车则全量重扫；车框≥300px 时清晰度门槛 ×0.6</li><li>③ 检测器：整帧 0.35 → 整帧 0.15 → 2×2 切片 0.20，上一级空才降级</li><li>④ 证据模型第一遍：只出 facts / wheel_line / brand</li><li>⑤ 两遍式核查：纯文本喂 facts+几何，8 类逐条 check，quote 必须逐字来自 facts</li><li>⑥ 规则层：品牌门 + 堵通道阻断判据 + 两车两车位守卫</li><li>⑦ 输出：证据充分→自动处置；不足→人工复核</li></ul>
+<p>图片：https://yiyuanrvk77.github.io/carvlm-demo/assets/flowchart-20261224.png</p>
+<p>可交互版：https://yiyuanrvk77.github.io/carvlm-demo/flowchart-clear-20261224.html</p>
+<p>主干：取任务 → 分流 → 摘要取帧 → 多源事实 → 四槽 + 双产物</p>
+<p>支线 A（摘要，判不判得出都要出）：帧预算 12–16 → 成本实测 → 事件级标注页 → 摘要线指标 → 四槽校验</p>
+<p>支线 B（判定，只回答能不能自动处置）：</p>
+<p>接口只有两类：MaaS 只读内容与只读能力、/chat/completions 做理解；其余全部是本地确定性计算（选帧、检测、跟踪、规则、去重、评测）。</p>
+<h2>四、12/23–12/24 做了什么、实测多少</h2>
+<table><thead><tr><th>改动</th><th>为什么改</th><th>实测</th><th>结论</th></tr></thead><tbody><tr><td>堵通道误报规则</td><td>露天停车场靠边停放被判堵通道</td><td>TP 无损失、FP 1→0（b5-22）</td><td>有效，已冻结</td></tr><tr><td>两车两车位守卫</td><td>两辆车各停一位被判一台车占两位</td><td>b5-165 不再输出错误类型</td><td>有效</td></tr><tr><td>质量门：抽样 3→8 帧、任意帧过门、全量重扫、大车放宽清晰度</td><td>14/33 被门拦死，必然 FN</td><td>可处理 19→29，不可判 14→4</td><td>有效</td></tr><tr><td>检测器三级兜底</td><td>b5-18 / b5-40 报 no_car_detected</td><td>b5-18 0→387px；b5-40 0→238px；解封 4 负例，FP 0</td><td>有效</td></tr><tr><td>车库通道写法（补通行通道 / 通道区域）</td><td>模型写法与规则字面不符</td><td>b5-218 从 FN 变 TP</td><td>有效</td></tr><tr><td>平台原料接入（ASR / scenes / violations.subject）</td><td>平台白给的料没接</td><td>ASR 50/149；scenes 带 frame_range 83/149；ASR 首测负向</td><td>已接，用法待改</td></tr><tr><td>按镜头选帧（scenes.frame_range）</td><td>替代 PySceneDetect</td><td>15 条中 14 条选出，零 token 增量</td><td>可用，价值在摘要链</td></tr><tr><td>事件级标注页</td><td>schema 有页面没有</td><td>149 条 / 458 主体 / 265 事件可点可导出</td><td>已交付</td></tr><tr><td>视觉能力体检集 + 评分器</td><td>换模型前要有基线</td><td>30 条（21 正例 / 9 负例），基线 20%、误报 0%</td><td>已交付</td></tr><tr><td>模型 HTTP 429/5xx 退避重试</td><td>两遍式把失败率打到 6/16</td><td>同批失败 6→0</td><td>有效</td></tr></tbody></table>
+<h2>五、试过但证伪的路线（不要再做）</h2>
+<ul><li>逐类检查清单（单遍）：16 条逐条零变化，模型连 check 字段都不输出。</li><li>两遍式类型感知：三跑 presence 救回 3/11、类型救回 1/11，未达「救回一半」。</li><li>提高分辨率（768 / 1280 / 1600 三臂跑满 15 条）：全部 0 条类型命中；tokens 9,889 / 9,894 / 9,921。分辨率不花 token，但也没用。</li><li>主体裁剪（subject-crop + 1280）：0 命中，裁掉标线与相邻车上下文。</li><li>换更强模型（doubao-2.1-pro / 2.0-lite / glm-5.3-flash）：pro 3 条 &lt; lite 4 条；2.0 版 0 条；glm 输出被 reasoning 吃光或极慢，不可用。</li><li>只看 token 选模型：deepseek-v4-flash 只花 2,280 tokens，其实是图片没进模型（合成图 OCR 读错，prompt_tokens 191 vs doubao 1,358）。</li></ul>
+<h2>六、真误报长什么样（扩样后才暴露）</h2>
+<ul><li>i-b42da35f → 停禁停区 → 真违规（车停在黄色网格线上）</li><li>i-7637e181 → 停人行道 → 像误报（提车/贴膜场景，字幕写「这不是乱停车，在等贴膜」）</li><li>i-d6bcb9f5 → 停人行道 → 像误报（内容是手机「违法处理」App 录屏，画面里是截图不是现场车辆）</li><li>b3-059 / b3-036 / b3-063 → 判不了（遮挡、角度、画面太小）</li></ul>
+<p>从 145 条未标注样本里预筛出 29 条候选负例，系统标了 6 条：</p>
+<p>这批一扩，误报率就从 0/9 变成非 0。29 条已分三堆（1 有违规 / 9 判不了 / 19 像无违规），待人工裁定后重算。</p>
+<p>裁定页：https://yiyuanrvk77.github.io/carvlm-demo/neg-29-triage.html</p>
+<h2>七、未完成（不要写成已完成）</h2>
+<ul><li>负例扩到 30–50 条：只到候选池 29 条，未裁定。</li><li>RapidOCR / RapidVideOCR：未接。</li><li>faster-whisper：未接（平台 ASR 已接但首测负向）。</li><li>crop + context 成对帧：未做（crop-only 已证伪）。</li><li>主体裁剪 / track 产品化：未做。</li><li>摘要信息要素召回：未人工标；可引用性 22.2%，离 50% 目标差一半。</li><li>b5-91 / b5-265 原视频补采：未做（属采集侧，平台 stages 里没有 download）。</li></ul>
+<h2>八、下一步（按杠杆排序）</h2>
+<table><thead><tr><th>优先级</th><th>事项</th><th>预期</th><th>成本</th></tr></thead><tbody><tr><td>P0</td><td>29 条候选负例人工裁定 → 重算误报率</td><td>决定对外口径能否写「误报 0」</td><td>15 分钟人工</td></tr><tr><td>P1</td><td>聚合口径切换测试（任跑 vs 多数票）</td><td>召回 10%→20%，需先确认不涨误报</td><td>零模型调用</td></tr><tr><td>P2</td><td>摘要链补信息要素标注</td><td>摘要才是「读摘要≈看视频」的主指标</td><td>人工标注</td></tr><tr><td>P3</td><td>外部更强视觉模型（GPT-4o / Gemini / Qwen-VL）</td><td>唯一可能突破 20% 的路</td><td>需外部额度</td></tr><tr><td>—</td><td>取帧 / 准入 / 检测 / 规则</td><td>已收尾，不再投入</td><td>—</td></tr></tbody></table>
+<h2>九、边界（避免误读）</h2>
+<ul><li>品牌证据 unknown 不下违规结论，降的是判定召回，不是模型识别能力。</li><li>149 条是理想 / 违停强偏切片，不是车企通用能力分。</li><li>33 条三跑口径：TP 2 / FP 0 / FN 17 / TN 8（可判 27/33）。</li><li>b5-91 / b5-265 是采集缺帧不是无画面，应补采、不能剔出分母。</li><li>所有单跑结果都标了「1 跑」，不作结论。</li><li>负例样本小（原 9 条），「误报 0」的置信区间很宽，不能对外当 0 承诺。</li></ul>
+<h2>十、附录：数据与复现</h2>
+<ul><li>eval/vision_bench_30.json —— 视觉能力体检集（21 正例 / 9 负例）</li><li>eval/vision_bench_score.py —— 体检评分器（可多模型对比）</li><li>neg-29-triage.html —— 29 条负例候选初判分堆页（待人工裁定）</li><li>event-annotate-149.html —— 事件级标注页（149 条 / 458 主体 / 265 事件）</li><li>flowchart-clear-20261224.html —— 12/24 链路流程图</li><li>_merged37_v2.json —— 37 条人工标注金标</li></ul>
+<p>常用命令：</p>
+<p>python eval/vision_bench_score.py eval/results_vb_doubao-seed-2-1-lite</p>
+<p>python eval/run.py --cases _vb_cases.json --frames-source maas --model doubao-seed-2-1-lite --vote 1</p>
+<p>python eval/gate_check.py --init &amp;&amp; python eval/gate_check.py</p>
+<p>python eval/test_rules_regression.py（21 条断言）</p>
+</div></body></html>
