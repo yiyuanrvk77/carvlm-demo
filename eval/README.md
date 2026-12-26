@@ -90,6 +90,7 @@ python eval/run.py --cases eval/cases.json --frames-source video \
 - `eval/fixed_cases_45.json`：45 条固定集 case/task 清单。
 - `eval/eval_suite.py`：标注校验、冻结、三跑多数票聚合、分层评分。
 - `eval/P0-验收操作手册.md`：从导出标注到出分的完整步骤。
+- `carvlm-人工标注-45条-20261226.xlsx`：45 条带缩略图/下拉框的人工标注表，`eval/import_label_workbook.py` 可转回 `label-45.json`。
 - 当前 `label-45.json` 和 `eval/fixed_eval_set_v1.json` 尚未生成，`ready` 会失败，这是预期门禁。
 
 ```powershell
