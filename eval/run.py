@@ -60,6 +60,17 @@ def _mt() -> int:
     return int(os.environ.get("CARVLM_MAX_TOKENS", "3000") or 3000)
 
 
+def _strip_surrogates(o):
+    """去掉孤立代理字符（emoji 被截断时会出现），否则 json.dumps 写文件会炸。"""
+    if isinstance(o, str):
+        return o.encode('utf-8', 'ignore').decode('utf-8', 'ignore')
+    if isinstance(o, list):
+        return [_strip_surrogates(x) for x in o]
+    if isinstance(o, dict):
+        return {k: _strip_surrogates(v) for k, v in o.items()}
+    return o
+
+
 def pct(values, p):
     if not values:
         return None
@@ -1088,7 +1099,7 @@ def main():
                 rec = {"id": c["id"], "title": c.get("title", ""),
                        "status": "error", "reason": str(e)[:200]}
             recs.append(rec)
-            pf.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            pf.write(json.dumps(_strip_surrogates(rec), ensure_ascii=False) + "\n")
             pf.flush()
     s = summarize(recs)
     with open(os.path.join(args.out, "results.jsonl"), "w", encoding="utf-8") as f:
