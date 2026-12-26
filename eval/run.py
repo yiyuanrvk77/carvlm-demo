@@ -47,6 +47,7 @@ import platform_enrich as PE  # noqa: E402
 import twopass_types as TWOPASS_TYPES  # noqa: E402
 import roi as ROI  # noqa: E402
 import detector as DET  # noqa: E402
+import evidence_contract as ECON  # noqa: E402
 from PIL import Image  # noqa: E402
 from model import call as model_call, mock as model_mock, data_url  # noqa: E402
 
@@ -751,6 +752,31 @@ def run_one(case, args):
         _rv = rec.get("review") or {}
         rec["review"] = {"uncertain": True,
                          "reasons": sorted(set((_rv.get("reasons") or []) + ["single_frame"]))}
+    try:
+        _target_brand = str(os.environ.get("CARVLM_TARGET_BRAND") or "理想")
+        _contract = ECON.validate_answer(
+            first,
+            violations=rec.get("violations") or [],
+            max_frames=len(got) if got else None,
+            target_brand=_target_brand,
+        )
+        rec["evidence_contract"] = _contract
+        if rec.get("violations"):
+            rec["auto_disposition_allowed"] = bool(_contract.get("decision_allowed"))
+            if not rec["auto_disposition_allowed"]:
+                _rv = rec.get("review") or {}
+                rec["review"] = {
+                    "uncertain": True,
+                    "reasons": sorted(set((_rv.get("reasons") or []) + ECON.review_reasons(_contract))),
+                }
+    except Exception as _e:
+        rec["evidence_contract"] = {
+            "ok": False,
+            "decision_allowed": False,
+            "issues": [{"code": "contract_error", "message": str(_e)[:160]}],
+        }
+        if rec.get("violations"):
+            rec["auto_disposition_allowed"] = False
     brand1 = ((first.get("subject") or {}).get("brand") or "unknown")
     rec["brand_first"] = brand1
     brand_s, brand_tok = 0.0, 0

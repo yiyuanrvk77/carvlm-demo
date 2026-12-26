@@ -1,0 +1,334 @@
+{
+ "version": "hard-neg-v1-candidates",
+ "n": 38,
+ "counts": {
+  "likely_clean_negative": 28,
+  "ambiguous": 9,
+  "positive_control": 1
+ },
+ "note": "likely_clean_negative 可先做误报回归；ambiguous 必须人工定后才能进固定集；positive_control 只做反向检查。",
+ "cases": [
+  {
+   "id": "b3-003",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "公路正常行驶，无车占道",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "b3-028",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "纯文字长文截图，无可判车辆",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "b3-054",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "夜间行车记录仪正常跟车",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "b3-065",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "车内/车身特写+聊天截图，无占道画面",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-00be55cd",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "车内自拍口播",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-d6bcb9f5",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "手机「违法处理」App 截图，不是现场车辆",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-066a0856",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "守望先锋游戏画面",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-14a12885",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "展厅提车",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-fb0173a4",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "行车记录仪正常行驶",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-34a7fe6a",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "风景航拍",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-42163c3c",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "行车记录仪停车场行驶",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-4aba55a4",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "摩托夜骑",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-5c36aa7f",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "刀具广告特写",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-c2134b03",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "儿童日常",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-c94dc6a1",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "展厅提车",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-d4ebaef5",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "App 截图+车流，无占道",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-e599bf81",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "演出/夜店现场",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "i-f97a9839",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "吃面口播",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "b3-027",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "黑屏+文字截图",
+   "source": "_neg_prelim:wu",
+   "needs_human": false
+  },
+  {
+   "id": "b3-007",
+   "group": "ambiguous",
+   "expected": null,
+   "reason": "地库充电位，车在框内但有黄绿线，是否压线看不清",
+   "source": "_neg_prelim:dai",
+   "needs_human": true
+  },
+  {
+   "id": "b3-009",
+   "group": "ambiguous",
+   "expected": null,
+   "reason": "车停在楼前硬质铺装上，是否有车位线看不清",
+   "source": "_neg_prelim:dai",
+   "needs_human": true
+  },
+  {
+   "id": "b3-032",
+   "group": "ambiguous",
+   "expected": null,
+   "reason": "车停在护栏/围挡边，是否占人行道看不清",
+   "source": "_neg_prelim:dai",
+   "needs_human": true
+  },
+  {
+   "id": "b3-057",
+   "group": "ambiguous",
+   "expected": null,
+   "reason": "车停路边，是否禁停看不清",
+   "source": "_neg_prelim:dai",
+   "needs_human": true
+  },
+  {
+   "id": "b3-059",
+   "group": "ambiguous",
+   "expected": null,
+   "reason": "车停路缘树旁，是否占人行道看不清",
+   "source": "_neg_prelim:dai",
+   "needs_human": true
+  },
+  {
+   "id": "b3-044",
+   "group": "ambiguous",
+   "expected": null,
+   "reason": "白车贴墙停车，是否越线看不清",
+   "source": "_neg_prelim:dai",
+   "needs_human": true
+  },
+  {
+   "id": "b3-036",
+   "group": "ambiguous",
+   "expected": null,
+   "reason": "蓝色理想停在充电专用位，是否跨两位看不清",
+   "source": "_neg_prelim:dai",
+   "needs_human": true
+  },
+  {
+   "id": "i-7637e181",
+   "group": "ambiguous",
+   "expected": null,
+   "reason": "店门口路边停车，字幕称在等贴膜",
+   "source": "_neg_prelim:dai",
+   "needs_human": true
+  },
+  {
+   "id": "b3-063",
+   "group": "ambiguous",
+   "expected": null,
+   "reason": "两车停路口/斑马线边，是否压线看不清",
+   "source": "_neg_prelim:dai",
+   "needs_human": true
+  },
+  {
+   "id": "i-b42da35f",
+   "group": "positive_control",
+   "expected": "有·停禁停区",
+   "reason": "第 3 帧车停在黄色网格线（禁停区）上",
+   "source": "_neg_prelim:you",
+   "needs_human": false
+  },
+  {
+   "id": "b5-18",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "既有视觉负例",
+   "source": "_fp_neg_cases",
+   "needs_human": false,
+   "title": "#理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/6a171099-bd3a-480d-a47e-e9fe906544cc"
+  },
+  {
+   "id": "b5-21",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "既有视觉负例",
+   "source": "_fp_neg_cases",
+   "needs_human": false,
+   "title": "#理想进行曲 #我的理想 走它的路 让别人无路可走！",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/b882a42e-3804-4b9c-bf4b-0fa8b19c4378"
+  },
+  {
+   "id": "b5-22",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "既有视觉负例",
+   "source": "_fp_neg_cases",
+   "needs_human": false,
+   "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/0f585651-cea8-4201-b0e6-694215b23153"
+  },
+  {
+   "id": "b5-34",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "既有视觉负例",
+   "source": "_fp_neg_cases",
+   "needs_human": false,
+   "title": "#论文明行车的重要性 原来现实中真有这种人的，龟速行驶行驶两边车道随时准备碰瓷，开平的理想车主",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/edd76a0d-5dc4-4524-9231-407220a5c9aa"
+  },
+  {
+   "id": "b5-39",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "既有视觉负例",
+   "source": "_fp_neg_cases",
+   "needs_human": false,
+   "title": "打到一辆理想，有安全到家风险吗？ #理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/5d37ca8f-600b-42d1-af6c-bdc82220c06b"
+  },
+  {
+   "id": "b5-40",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "既有视觉负例",
+   "source": "_fp_neg_cases",
+   "needs_human": false,
+   "title": "困难不要讲  办法自己想 #理想进行曲 #一直在努力 #夜晚的高速载满的都是生活 #回家的路有多远｜困难不要讲 办法自己想 #理想进行曲 #一直在努力 #夜晚的高速载满的都是生活 #回家的路有多远",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/2a241464-a706-45aa-9281-7a4dccf21950"
+  },
+  {
+   "id": "b5-54",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "既有视觉负例",
+   "source": "_fp_neg_cases",
+   "needs_human": false,
+   "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/69269470-bf71-4476-b471-ab3e8c2bd530"
+  },
+  {
+   "id": "b5-55",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "既有视觉负例",
+   "source": "_fp_neg_cases",
+   "needs_human": false,
+   "title": "#全网寻人  我想问问旁边那俩美女是对我有意见还是有意思，更想问问对面那排逗比岚图车主是想干嘛 团伙欺负人吗这不是 #当｜#全网寻人 我想问问旁边那俩美女是对我有意见还是有意思，更想问问对面那排逗比岚图车主是想干嘛 团伙欺负人吗这不是 #当理想车主遇到一群显眼包 #这届岚图车主精神状态领先十年 #理想进行曲",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/20f1df52-4921-46ed-8dde-a6ebc988b493"
+  },
+  {
+   "id": "b5-161",
+   "group": "likely_clean_negative",
+   "expected": "无",
+   "reason": "既有视觉负例",
+   "source": "_fp_neg_cases",
+   "needs_human": false,
+   "title": "这位理想车主素质还行，没有纠缠，主动让路拒绝路怒",
+   "maas_task": "https://maas.zhiruicx.com/analyse-admin/tasks/fcbb261c-18ca-4535-ac43-5b64afa0cd6f"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+# -*- coding: utf-8 -*-
+"""P0 评测链路与证据契约离线测试。不联网、不调模型。"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import eval_suite as ES  # noqa: E402
+import evidence_contract as EC  # noqa: E402
+import geometry_engine as GE  # noqa: E402
+import frame_policy as FP  # noqa: E402
+
+FAILED = []
+
+
+def check(name, got, want):
+    ok = got == want
+    print(("  ok   " if ok else "  FAIL ") + name + "  got=%r want=%r" % (got, want))
+    if not ok:
+        FAILED.append(name)
+
+
+def complete_labels():
+    out = []
+    for i in range(45):
+        pos = i < 7
+        out.append({
+            "id": "c%02d" % i,
+            "brand": "理想",
+            "type": "有·压线" if pos else "无",
+            "evidence": "有" if pos else "无",
+            "disp": "可处置" if pos else "不可处置",
+            "cause": "不适用",
+            "s_what": "说全了", "s_brand": "说全了",
+            "s_loc": "说全了", "s_disp": "说全了",
+        })
+    return out
+
+
+def test_labels():
+    print("[标注校验/冻结]")
+    rows = complete_labels()
+    v = ES.validate_labels(rows, strict=True)
+    check("45 条完整标注 strict 通过", v["ok"], True)
+    check("正例数", v["counts"].get("positive"), 7)
+    check("负例数", v["counts"].get("negative"), 38)
+    a = ES.freeze_rows(rows)
+    b = ES.freeze_rows(rows)
+    check("冻结指纹稳定", a["fingerprint"], b["fingerprint"])
+    bad = json.loads(json.dumps(rows))
+    bad[0]["s_what"] = "未评"
+    check("未评槽位 strict 拦截", ES.validate_labels(bad, strict=True)["ok"], False)
+    bad2 = json.loads(json.dumps(rows))
+    bad2[0]["evidence"] = "待定"
+    check("证据待定 strict 拦截", ES.validate_labels(bad2, strict=True)["ok"], False)
+
+
+def write_run(root, name, rows):
+    d = os.path.join(root, name)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "results.jsonl"), "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return d
+
+
+def summary(prefix):
+    return {"slots": {
+        "what_happened": {"value": prefix + "发生事件"},
+        "brands_models": {"value": "理想 L7"},
+        "location": {"value": "地下车库"},
+        "disposition": {"value": "需要处置"},
+    }}
+
+
+def predrow(cid, types, frames=None, decision=None, summ=True):
+    r = {"id": cid, "status": "ok", "violation_types": list(types),
+         "violations": [{"type": t, "frames": frames or [], "quote": str(t)} for t in types],
+         "answer": {"subject": {"present": True, "brand": "理想", "brand_evidence": "1"},
+                    "facts": [], "geometry": {"wheel_line": []}}}
+    if decision:
+        r["decision"] = decision
+    if summ:
+        r["summary"] = summary(cid)
+    return r
+
+
+def test_score():
+    print("[多跑聚合/分层指标]")
+    labels = [
+        {"id": "a", "type": "有·压线", "evidence": "有", "disp": "可处置",
+         "s_what": "说全了", "s_brand": "说全了", "s_loc": "说全了", "s_disp": "说全了"},
+        {"id": "b", "type": "无", "evidence": "无", "disp": "不可处置",
+         "s_what": "说全了", "s_brand": "说全了", "s_loc": "说全了", "s_disp": "说全了"},
+        {"id": "c", "type": "有·堵通道", "evidence": "有", "disp": "可处置",
+         "s_what": "说全了", "s_brand": "说全了", "s_loc": "说全了", "s_disp": "说全了"},
+    ]
+    with tempfile.TemporaryDirectory() as td:
+        r1 = write_run(td, "r1", [predrow("a", ["压线"], [1, 2], "可处置"),
+                                           predrow("b", [], [], "不可处置"),
+                                           predrow("c", ["堵通道"], [3, 4], "可处置")])
+        r2 = write_run(td, "r2", [predrow("a", ["压线"], [1, 2], "可处置"),
+                                           predrow("b", [], [], "不可处置"),
+                                           predrow("c", [], [], "不可处置")])
+        r3 = write_run(td, "r3", [predrow("a", [], [], "不可处置"),
+                                           predrow("b", [], [], "不可处置"),
+                                           predrow("c", [], [], "不可处置")])
+        preds, _sources = ES.load_predictions([r1, r2, r3])
+        res, missing = ES.score(labels, preds, require_runs=3)
+    check("missing", missing, [])
+    check("TP/FP/FN/TN",
+          [res["presence"]["tp"], res["presence"]["fp"], res["presence"]["fn"], res["presence"]["tn"]],
+          [1, 0, 1, 1])
+    check("严格类型命中", [res["type"]["strict_hit"], res["type"]["n"]], [1, 2])
+    check("任跑命中", [res["type"]["any_run_hit"], res["type"]["n"]], [2, 2])
+    check("证据有无帧", [res["evidence"]["prediction_has_any_frame"],
+                         res["evidence"]["labeled_positive_with_evidence"]], [2, 2])
+    check("处置可评估/正确", [res["disposition"]["evaluable_n"], res["disposition"]["correct"]],
+          [3, 2])
+    check("摘要槽填充率", res["summary"]["fill_rate"], 100.0)
+    check("每例都是 3 跑", res["run_quality"]["single_run_cases"], [])
+
+
+def test_contract():
+    print("[证据契约]")
+    ans = {
+        "subject": {"present": True, "brand": "理想", "brand_evidence": "1"},
+        "facts": [{"type": "压线", "subject": "target", "frames": [1, 2],
+                   "quote": "右后轮压在车位分隔线上"}],
+        "geometry": {"wheel_line": [
+            {"wheel": "右后", "line": "车位分隔线", "side": "线上", "frame": 1},
+            {"wheel": "右后", "line": "车位分隔线", "side": "线上", "frame": 2},
+        ]},
+    }
+    vio = [{"type": "压线", "frames": [1, 2], "quote": "右后轮压在车位分隔线上", "rule": "wheel_line"}]
+    c = EC.validate_answer(ans, violations=vio, max_frames=6, target_brand="理想")
+    check("几何违规可自动处置", c["decision_allowed"], True)
+    ans2 = json.loads(json.dumps(ans))
+    ans2["geometry"]["wheel_line"] = []
+    c2 = EC.validate_answer(ans2, violations=vio, max_frames=6, target_brand="理想")
+    check("缺几何证据被拦", c2["decision_allowed"], False)
+    check("缺几何错误码", "violation_missing_geometry" in [x["code"] for x in c2["issues"]], True)
+    ans3 = json.loads(json.dumps(ans))
+    ans3["subject"]["brand_evidence"] = "unknown"
+    c3 = EC.validate_answer(ans3, violations=vio, max_frames=6, target_brand="理想")
+    check("缺品牌证据被拦", c3["decision_allowed"], False)
+    ans4 = json.loads(json.dumps(ans))
+    ans4["facts"][0]["frames"] = [9]
+    c4 = EC.validate_answer(ans4, violations=[], max_frames=6, target_brand="理想")
+    check("越界帧 schema 失败", c4["schema_ok"], False)
+    check("越界帧有理由", bool(EC.review_reasons(c4)), True)
+
+
+def test_geometry_and_policy():
+    print("[几何与帧策略]")
+    slot = [(0, 0), (10, 0), (10, 10), (0, 10)]
+    line = [(0, 0), (0, 10)]
+    check("车位内", GE.wheel_line_relation((5, 5), line, slot, tolerance_px=1), "线内")
+    check("线上", GE.wheel_line_relation((0.5, 5), line, None, tolerance_px=1), "线上")
+    check("线外", GE.wheel_line_relation((-2, 5), line, slot, tolerance_px=1), "线外")
+    mask = [(0, 0), (10, 0), (10, 10), (0, 10)]
+    slots = [{"id": "A", "polygon": [(0, 0), (5, 0), (5, 10), (0, 10)]},
+             {"id": "B", "polygon": [(5, 0), (10, 0), (10, 10), (5, 10)]}]
+    hits = GE.two_slot_occupancy(mask, slots, min_ratio=0.1)
+    check("跨占两个车位", [x["slot"] for x in hits], ["A", "B"])
+    passage = GE.passage_blocked(mask, [(2, 2), (8, 2), (8, 8), (2, 8)], min_ratio=0.1)
+    check("通道被阻断", passage["blocked"], True)
+    parking = FP.choose_frame_policy({"duration_s": 40, "scene": "地下停车场"},
+                                      signals={"stopped": True, "line_contact": True})
+    check("停车几何路线", parking["mode"], "parking_geometry")
+    check("停车决策预算不膨胀", parking["decision"]["budget"] <= 8, True)
+    dyn = FP.choose_frame_policy({"duration_s": 20, "scene": "道路"},
+                                  signals={"lane_change": True})
+    check("动态路线", dyn["mode"], "dynamic_sequence")
+    gen = FP.choose_frame_policy({"duration_s": 20, "scene": "道路"}, signals={})
+    check("常规路线", gen["mode"], "general")
+    check("摘要预算", gen["summary"]["budget"], 12)
+
+def main():
+    test_labels()
+    test_score()
+    test_contract()
+    test_geometry_and_policy()
+    print()
+    if FAILED:
+        print("失败 %d 项：%s" % (len(FAILED), ", ".join(FAILED)))
+        return 1
+    print("全部通过")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

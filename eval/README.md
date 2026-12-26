@@ -83,3 +83,32 @@ python eval/run.py --cases eval/cases.json --frames-source video \
 - 长尾集：`python eval/longtail.py` → `longtail-set.json`；`python eval/collect_longtail.py` 只下载抖音直链。
 
 注意：两遍式只对 `--frames-source video` 生效；MaaS 只有 3–17 帧，没有按时间重新抽帧的接口。
+## 固定验收集与证据契约（2026-12-26 新增）
+
+### 固定集 P0
+
+- `eval/fixed_cases_45.json`：45 条固定集 case/task 清单。
+- `eval/eval_suite.py`：标注校验、冻结、三跑多数票聚合、分层评分。
+- `eval/P0-验收操作手册.md`：从导出标注到出分的完整步骤。
+- 当前 `label-45.json` 和 `eval/fixed_eval_set_v1.json` 尚未生成，`ready` 会失败，这是预期门禁。
+
+```powershell
+python eval/eval_suite.py validate --labels label-45.json --strict
+python eval/eval_suite.py freeze --labels label-45.json
+python eval/eval_suite.py ready
+python eval/eval_suite.py score --labels label-45.json --pred <results_dir> --require-runs 3
+```
+
+### 证据契约
+
+- `eval/evidence_contract.py`：结论必须带帧；几何类必须有 wheel/line/side/frame；不满足时 `auto_disposition_allowed=false` 并进复核，不把“没证据的自信结论”送自动处置。
+- `eval/geometry_engine.py`：纯 Python 停车几何计算，接受后续 detector/SAM2 adapter 输出的 mask、车位 polygon 和轮位点。
+- `eval/frame_policy.py`：按停车几何、动态事件、常规场景分配帧，不全局加帧。
+- `eval/build_hard_negative_manifest.py`：汇总现有 38 条负例候选。
+
+```powershell
+python eval/test_eval_suite.py
+python eval/build_hard_negative_manifest.py
+```
+
+`run.py` 已接入证据契约：每条结果新增 `evidence_contract` 和 `auto_disposition_allowed`，原先的 `violation_types` 仍保留，方便把“发现”与“自动处置”分开评估。
