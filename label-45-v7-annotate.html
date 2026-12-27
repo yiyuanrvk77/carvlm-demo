@@ -43,8 +43,8 @@ textarea{width:100%;height:150px;margin-top:8px;font-family:Consolas,monospace;f
 .note-row{margin-top:5px;font-size:12px;display:flex;gap:8px;align-items:flex-start}.note-row label{color:#4e5969;white-space:nowrap;padding-top:4px}.note-row textarea{width:100%;height:34px;resize:vertical;border:1px solid #cfd6e4;border-radius:4px;padding:5px 7px;font:inherit}
 .unsaved{color:#ad6800!important}.saved{color:#237804!important}
 </style></head><body><div class="wrap">
-<h1>carvlm 固定评测集 · 45 条标注页（v6）</h1>
-<p class="lead">30 条已有金标 + 15 条候选。摘要已补齐全 45 条全文；候选的「该不该处置」不再预填。</p>
+<h1>carvlm 固定评测集 · 45 条标注页（v7 可标注版）</h1>
+<p class="lead">30 条已有金标 + 15 条候选。摘要已补齐全 45 条全文；候选的「该不该处置」不再预填。<br><b>摘要来源已逐条标注：</b>24 条为历史人工参考摘要，21 条为模型摘要补跑批次；只用于判断摘要覆盖，不是摘要金标。</p>
 <div class="note">
 <b>四槽四档（基准＝你刚看完的画面）</b>
 <div class="legend">
@@ -58,7 +58,7 @@ textarea{width:100%;height:150px;margin-top:8px;font-family:Consolas,monospace;f
 · <b>该不该处置默认待定</b>，机器判定只读放右边，不预填<br>
 · <b>探活押后</b>；<b>可定位帧只标 有/无/待定</b>
 </div>
-<div class="bar"><button type="button" onclick="downloadJSON()">下载 label-45.json</button><button type="button" class="secondary" onclick="saveNow()">保存草稿</button><label class="import-wrap">导入草稿<input type="file" id="importFile" accept="application/json,.json" onchange="importJSON(event)"></label><button type="button" class="danger" onclick="resetAll()">清空本地草稿</button><span id="cnt" class="progress"></span><span id="saveState" class="status">未保存</span><span class="status">只有下载 JSON 或复制导出文本才算交付</span><button type="button" class="filter active" data-filter="all" onclick="setFilter("all")">全部</button><button type="button" class="filter" data-filter="todo" onclick="setFilter("todo")">未完成</button><button type="button" class="filter" data-filter="candidate" onclick="setFilter("candidate")">15条候选</button><button type="button" class="filter" data-filter="done" onclick="setFilter("done")">已完成</button></div>
+<div class="bar"><button type="button" onclick="downloadJSON()">下载 label-45.json</button><button type="button" class="secondary" onclick="saveNow()">保存草稿</button><label class="import-wrap">导入草稿<input type="file" id="importFile" accept="application/json,.json" onchange="importJSON(event)"></label><button type="button" class="danger" onclick="resetAll()">清空本地草稿</button><span id="cnt" class="progress"></span><span id="saveState" class="status">未保存</span><span class="status">只有下载 JSON 或复制导出文本才算交付</span><button type="button" class="filter active" data-filter="all" onclick="setFilter('all')">全部</button><button type="button" class="filter" data-filter="todo" onclick="setFilter('todo')">未完成</button><button type="button" class="filter" data-filter="candidate" onclick="setFilter('candidate')">15条候选</button><button type="button" class="filter" data-filter="done" onclick="setFilter('done')">已完成</button></div>
 <div class="card" data-id="b5-16">
   <div class="hd"><span class="idx">1</span><b>b5-16</b>
     <span class="tag bench">已有金标</span>
@@ -877,6 +877,8 @@ textarea{width:100%;height:150px;margin-top:8px;font-family:Consolas,monospace;f
 </div><script>
 const STORAGE_KEY="carvlm_label45_v7_20261227";
 const REQUIRED=["brand","type","evidence","disp","s_what","s_brand","s_loc","s_disp"];
+const SUMMARY_HUMAN_IDS=new Set(["b5-16","b5-18","b5-19","b5-21","b5-22","b5-35","b5-38","b5-39","b5-40","b5-41","b5-46","b5-47","b5-48","b5-49","b5-72","b5-6","b5-36","b5-93","b5-134","b5-161","b5-218","b3-010","b3-018","b3-035"]);
+const SUMMARY_MODEL_IDS=new Set(["i-d6bcb9f5","b3-059","b3-036","b3-063","b3-003","b3-028","b3-054","b3-065","i-00be55cd","i-066a0856","i-14a12885","i-fb0173a4","i-34a7fe6a","b5-34","b5-54","b5-55","b5-165","b5-172","b5-226","i-b42da35f","i-7637e181"]);
 let currentFilter="all";
 function cards(){return [...document.querySelectorAll(".card[data-id]")];}
 function validValue(k,v){
@@ -934,6 +936,7 @@ function setFilter(f){currentFilter=f;document.querySelectorAll(".filter[data-fi
 function init(){
   cards().forEach(c=>{
     c.dataset.isCandidate=c.querySelector(".tag.candidate")?"1":"0";
+    const sumTitle=c.querySelector(".sum > b");if(sumTitle){const src=SUMMARY_HUMAN_IDS.has(c.dataset.id)?"历史人工参考摘要":(SUMMARY_MODEL_IDS.has(c.dataset.id)?"模型摘要 · 补跑批次":"参考摘要");sumTitle.textContent=`参考摘要（${src}，判覆盖用，全文）：`;}
     if(!c.querySelector("[data-f=note]")){const wrap=document.createElement("div");wrap.className="note-row";wrap.innerHTML="<label>人工备注</label><textarea data-f=\"note\" placeholder=\"写你看片后的疑问、证据或其他说明\"></textarea>";c.appendChild(wrap);}
   });
   document.querySelectorAll(".card[data-id] [data-f]").forEach(e=>{e.addEventListener("change",()=>{updateUI();saveNow();});e.addEventListener("input",()=>{if(e.tagName==="TEXTAREA"){updateUI();saveNow();}});});
