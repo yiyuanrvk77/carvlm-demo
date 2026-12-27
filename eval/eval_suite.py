@@ -228,6 +228,93 @@ def _aggregate_types(run_types):
     }
 
 
+def _input_audit_for_rows(rows):
+    """汇总一例的输入运输/帧完整性证据；只观察，不改业务预测。"""
+    transports = []
+    integrities = []
+    summary_integrities = []
+    for row in rows:
+        tx = row.get("input_transport")
+        if isinstance(tx, dict):
+            transports.append(tx)
+        ii = row.get("input_integrity")
+        if isinstance(ii, dict):
+            integrities.append(ii)
+        summ = row.get("summary")
+        if isinstance(summ, dict) and isinstance(summ.get("input_integrity"), dict):
+            summary_integrities.append(summ.get("input_integrity"))
+    expected = len(rows)
+    transport_complete = len(transports) == expected
+    integrity_complete = len(integrities) == expected
+    transport_safe = bool(transports) and transport_complete and all(
+        bool(x.get("safe")) for x in transports)
+    transport_mode_ok = bool(transports) and transport_complete and all(
+        str(x.get("transport") or "") == "independent_image_blocks" for x in transports)
+    transport_images_ok = bool(transports) and transport_complete and all(
+        int(x.get("image_blocks") or 0) >= 2 for x in transports)
+    integrity_ok = bool(integrities) and integrity_complete and all(
+        x.get("ok") is True for x in integrities)
+    frame_counts = []
+    risky_pair_total = 0
+    exact_duplicate_pair_total = 0
+    for x in integrities:
+        try:
+            frame_counts.append(int(x.get("frame_count") or 0))
+        except Exception:
+            pass
+        try:
+            risky_pair_total += int(x.get("risky_pair_count") or 0)
+        except Exception:
+            pass
+        try:
+            exact_duplicate_pair_total += int(x.get("exact_duplicate_pair_count") or 0)
+        except Exception:
+            pass
+    return {
+        "expected_rows": expected,
+        "transport_covered": bool(transports),
+        "transport_complete": transport_complete,
+        "transport_safe": transport_safe,
+        "transport_mode_ok": transport_mode_ok,
+        "transport_images_ok": transport_images_ok,
+        "integrity_covered": bool(integrities),
+        "integrity_complete": integrity_complete,
+        "integrity_ok": integrity_ok,
+        "integrity_frame_counts": frame_counts,
+        "summary_integrity_covered": bool(summary_integrities),
+        "risky_pair_total": risky_pair_total,
+        "exact_duplicate_pair_total": exact_duplicate_pair_total,
+    }
+
+
+def _input_audit_failures(audit, require_input_integrity=True):
+    """返回输入门失败码。允许 legacy 缺字段时，已出现的坏证据仍必须拦截。"""
+    reasons = []
+    if not audit.get("transport_covered"):
+        if require_input_integrity:
+            reasons.append("transport_missing")
+    else:
+        if not audit.get("transport_complete"):
+            reasons.append("transport_incomplete")
+        if not audit.get("transport_safe"):
+            reasons.append("transport_unsafe")
+        if not audit.get("transport_mode_ok"):
+            reasons.append("transport_not_independent_image_blocks")
+        if not audit.get("transport_images_ok"):
+            reasons.append("transport_fewer_than_2_images")
+    if not audit.get("integrity_covered"):
+        if require_input_integrity:
+            reasons.append("input_integrity_missing")
+    else:
+        if not audit.get("integrity_complete"):
+            reasons.append("input_integrity_incomplete")
+        if not audit.get("integrity_ok"):
+            reasons.append("input_integrity_failed")
+        if audit.get("integrity_frame_counts") and any(n < 2 for n in audit["integrity_frame_counts"]):
+            reasons.append("input_integrity_fewer_than_2_frames")
+    return reasons
+
+
 def load_predictions(targets):
     """按 id 聚合多个预测目录/文件。一个目录视为一次跑批；目录内 run_types 可再展开。"""
     by_id = collections.defaultdict(list)
@@ -267,6 +354,7 @@ def load_predictions(targets):
             "decision": _majority_decision(decisions),
             "statuses": statuses,
             "n_result_rows": len(rows),
+            "input_audit": _input_audit_for_rows(rows),
         }
     return out, sources
 
@@ -387,7 +475,7 @@ def _type_matches(gold_type, pred_types):
     return METRICS.type_hit(gold_type, pred_types, strict=True)
 
 
-def score(labels, preds, require_runs: int = 3):
+def score(labels, preds, require_runs: int = 3, require_input_integrity: bool = True):
     rows = []
     missing = []
     cases = []
@@ -397,6 +485,11 @@ def score(labels, preds, require_runs: int = 3):
     disp_den = disp_hit = 0
     summary_labeled = summary_filled = 0
     single_run_cases = []
+    input_conf = collections.Counter()
+    input_invalid_cases = []
+    risky_pair_total = 0
+    exact_duplicate_pair_total = 0
+    summary_integrity_covered = 0
     for gold in labels:
         cid = str(gold.get("id") or "").strip()
         kind, gold_type = _norm_type(gold.get("type"))
@@ -412,10 +505,26 @@ def score(labels, preds, require_runs: int = 3):
         pred_types = agg["majority_types"]
         pred_any = agg["any_types"]
         has_pred = agg["has_violation"]
+        audit = p.get("input_audit") or {}
+        input_failures = _input_audit_failures(audit, require_input_integrity=require_input_integrity)
+        input_conf["predicted_cases"] += 1
+        input_conf["transport_covered_cases"] += int(bool(audit.get("transport_covered")))
+        input_conf["transport_safe_cases"] += int(bool(audit.get("transport_safe")))
+        input_conf["integrity_covered_cases"] += int(bool(audit.get("integrity_covered")))
+        input_conf["integrity_ok_cases"] += int(bool(audit.get("integrity_ok")))
+        input_conf["valid_cases"] += int(not input_failures)
+        if audit.get("summary_integrity_covered"):
+            summary_integrity_covered += 1
+        risky_pair_total += int(audit.get("risky_pair_total") or 0)
+        exact_duplicate_pair_total += int(audit.get("exact_duplicate_pair_total") or 0)
+        if input_failures:
+            input_invalid_cases.append({"id": cid, "reasons": input_failures})
         rec = {"id": cid, "gold": gold.get("type"), "kind": kind,
                "runs": agg["runs"], "pred_majority": pred_types,
                "pred_any": pred_any, "evidence_frames": p["evidence_frames"],
-               "decision": p["decision"], "summary_filled": {}}
+               "decision": p["decision"], "summary_filled": {},
+               "input_integrity_status": "valid" if not input_failures else "invalid",
+               "input_integrity_failures": input_failures}
         if kind == "positive":
             if has_pred:
                 conf["tp"] += 1
@@ -464,6 +573,36 @@ def score(labels, preds, require_runs: int = 3):
         f1 = round(2 * precision * recall / (precision + recall), 1)
     exact = sum(1 for c in type_cases if c["strict_hit"])
     any_hit = sum(1 for c in type_cases if c["any_hit"])
+    input_n = input_conf["predicted_cases"]
+    input_gate_ok = not input_invalid_cases
+    input_integrity = {
+        "required": bool(require_input_integrity),
+        "gate_ok": input_gate_ok,
+        "gate_mode": "required" if require_input_integrity else "allow_missing_legacy_input_audit",
+        "n_predicted_cases": input_n,
+        "transport_covered_cases": input_conf["transport_covered_cases"],
+        "transport_safe_cases": input_conf["transport_safe_cases"],
+        "integrity_covered_cases": input_conf["integrity_covered_cases"],
+        "integrity_ok_cases": input_conf["integrity_ok_cases"],
+        "valid_cases": input_conf["valid_cases"],
+        "invalid_cases": input_invalid_cases,
+        "transport_coverage_rate": _pct(input_conf["transport_covered_cases"], input_n),
+        "integrity_coverage_rate": _pct(input_conf["integrity_covered_cases"], input_n),
+        "gate_pass_rate": _pct(input_conf["valid_cases"], input_n),
+        "summary_integrity_covered_cases": summary_integrity_covered,
+        "risky_pair_total": risky_pair_total,
+        "exact_duplicate_pair_total": exact_duplicate_pair_total,
+        "required_fields": [
+            "input_transport.safe=true",
+            "input_transport.transport=independent_image_blocks",
+            "input_transport.image_blocks>=2",
+            "input_integrity.ok=true",
+            "input_integrity.frame_count>=2",
+        ],
+        "note": ("高风险近似帧对只作输入诊断，不自动判业务错；"
+                 "缺失/视频块/非独立图片运输才阻断对外计分。"),
+    }
+
     return {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "n_labels": len(labels),
@@ -508,7 +647,9 @@ def score(labels, preds, require_runs: int = 3):
         "run_quality": {
             "required_runs": int(require_runs or 1),
             "single_run_cases": single_run_cases,
+            "input_integrity_gate_ok": input_gate_ok,
         },
+        "input_integrity": input_integrity,
         "type_cases": type_cases,
         "cases": cases,
     }, missing
@@ -520,6 +661,7 @@ def render_markdown(result, sources=None, label_path=""):
     e = result["evidence"]
     d = result["disposition"]
     s = result["summary"]
+    ii = result.get("input_integrity") or {}
     L = []
     L.append("# carvlm 固定集验收报告")
     L.append("")
@@ -562,6 +704,22 @@ def render_markdown(result, sources=None, label_path=""):
     L.append("- 已评槽位：%d；非空：%d；填充率：%s%%" % (s["labeled_slots"], s["filled_slots"], s["fill_rate"]))
     L.append("- 语义质量：%s" % s["quality_metric"])
     L.append("- %s" % s["note"])
+    L.append("")
+    L.append("## 输入完整性")
+    L.append("")
+    L.append("| 项 | 值 |")
+    L.append("|---|---:|")
+    L.append("| 输入门模式 | %s |" % ii.get("gate_mode", "-"))
+    L.append("| 输入门结果 | %s |" % ("通过" if ii.get("gate_ok") else "不通过"))
+    L.append("| 有输入运输审计的样本 | %s/%s |" % (ii.get("transport_covered_cases", 0), ii.get("n_predicted_cases", 0)))
+    L.append("| 有帧完整性审计的样本 | %s/%s |" % (ii.get("integrity_covered_cases", 0), ii.get("n_predicted_cases", 0)))
+    L.append("| 输入门通过率 | %s%% |" % (ii.get("gate_pass_rate") if ii.get("gate_pass_rate") is not None else "-"))
+    L.append("| 高风险近似帧对 | %s |" % ii.get("risky_pair_total", 0))
+    L.append("| 完全相同帧对 | %s |" % ii.get("exact_duplicate_pair_total", 0))
+    L.append("- 高风险近似帧对只作诊断，不自动判业务错。")
+    if ii.get("invalid_cases"):
+        names = ", ".join("%s(%s)" % (x["id"], "/".join(x["reasons"])) for x in ii["invalid_cases"][:20])
+        L.append("- **输入门不通过样本 %d 条**：%s" % (len(ii["invalid_cases"]), names))
     L.append("")
     L.append("## 跑次合规")
     L.append("")
@@ -674,7 +832,9 @@ def cmd_score(args):
         print(json.dumps(val, ensure_ascii=False, indent=1), file=sys.stderr)
         return 2
     preds, sources = load_predictions(args.pred)
-    res, missing = score(labels, preds, require_runs=args.require_runs)
+    require_ii = not bool(getattr(args, "allow_missing_input_integrity", False))
+    res, missing = score(labels, preds, require_runs=args.require_runs,
+                         require_input_integrity=require_ii)
     res["label_file"] = args.labels
     res["sources"] = sources
     if args.out_json:
@@ -683,14 +843,19 @@ def cmd_score(args):
     if args.out_md:
         with io.open(args.out_md, "w", encoding="utf-8") as f:
             f.write(render_markdown(res, sources, args.labels))
-    print("presence TP/FP/FN/TN = %d/%d/%d/%d | type %d/%d | missing %d | single-run cases %d" % (
+    ii = res["input_integrity"]
+    print("presence TP/FP/FN/TN = %d/%d/%d/%d | type %d/%d | missing %d | single-run cases %d | input gate %s (%d/%d)" % (
           res["presence"]["tp"], res["presence"]["fp"], res["presence"]["fn"], res["presence"]["tn"],
           res["type"]["strict_hit"], res["type"]["n"], res["n_missing"],
-          len(res["run_quality"]["single_run_cases"])))
+          len(res["run_quality"]["single_run_cases"]),
+          "PASS" if ii.get("gate_ok") else "FAIL", ii.get("valid_cases", 0), ii.get("n_predicted_cases", 0)))
     if args.out_md:
         print("->", args.out_md)
     if args.out_json:
         print("->", args.out_json)
+    if not ii.get("gate_ok"):
+        print("错误：输入完整性门不通过，对外指标不可用；仅 legacy 诊断可用 --allow-missing-input-integrity", file=sys.stderr)
+        return 4
     if res["run_quality"]["single_run_cases"] and args.require_runs > 1:
         print("警告：存在少于 %d 跑的样本，对外指标不可用" % args.require_runs, file=sys.stderr)
         return 3
@@ -719,6 +884,8 @@ def main(argv=None):
     ps.add_argument("--require-runs", type=int, default=3)
     ps.add_argument("--out-json", default="")
     ps.add_argument("--out-md", default="")
+    ps.add_argument("--allow-missing-input-integrity", action="store_true",
+                    help="仅用于旧结果诊断：允许历史结果缺少输入审计；已存在的不安全运输仍会拦截")
     ps.set_defaults(func=cmd_score)
     args = ap.parse_args(argv)
     return args.func(args)

@@ -78,15 +78,26 @@ def summary(prefix):
     }}
 
 
-def predrow(cid, types, frames=None, decision=None, summ=True):
+def predrow(cid, types, frames=None, decision=None, summ=True, audit=True, risky_pairs=0):
     r = {"id": cid, "status": "ok", "violation_types": list(types),
          "violations": [{"type": t, "frames": frames or [], "quote": str(t)} for t in types],
          "answer": {"subject": {"present": True, "brand": "理想", "brand_evidence": "1"},
                     "facts": [], "geometry": {"wheel_line": []}}}
+    if audit:
+        r["input_transport"] = {"safe": True, "transport": "independent_image_blocks",
+                                "image_blocks": max(2, len(frames or [])),
+                                "video_blocks": 0}
+        r["input_integrity"] = {"ok": True, "frame_count": max(2, len(frames or [])),
+                                "risky_pair_count": int(risky_pairs),
+                                "exact_duplicate_pair_count": 0,
+                                "transport": "independent_image_urls"}
     if decision:
         r["decision"] = decision
     if summ:
         r["summary"] = summary(cid)
+        r["summary"]["input_integrity"] = {"ok": True, "frame_count": 4,
+                                            "risky_pair_count": 0,
+                                            "exact_duplicate_pair_count": 0}
     return r
 
 
@@ -124,6 +135,57 @@ def test_score():
           [3, 2])
     check("摘要槽填充率", res["summary"]["fill_rate"], 100.0)
     check("每例都是 3 跑", res["run_quality"]["single_run_cases"], [])
+
+
+def test_input_integrity_gate():
+    print("[输入完整性门]")
+    labels = [
+        {"id": "a", "type": "有·压线", "evidence": "有", "disp": "可处置",
+         "s_what": "说全了", "s_brand": "说全了", "s_loc": "说全了", "s_disp": "说全了"},
+        {"id": "b", "type": "无", "evidence": "无", "disp": "不可处置",
+         "s_what": "说全了", "s_brand": "说全了", "s_loc": "说全了", "s_disp": "说全了"},
+    ]
+    with tempfile.TemporaryDirectory() as td:
+        runs = []
+        for k in range(3):
+            runs.append(write_run(td, "ok%d" % k, [
+                predrow("a", ["压线"], [1, 2], "可处置", risky_pairs=1),
+                predrow("b", [], [], "不可处置"),
+            ]))
+        preds, _ = ES.load_predictions(runs)
+        res, _ = ES.score(labels, preds, require_runs=3)
+        check("合法输入门通过", res["input_integrity"]["gate_ok"], True)
+        check("输入门通过数", res["input_integrity"]["valid_cases"], 2)
+        check("高风险帧不误伤业务门", res["input_integrity"]["risky_pair_total"], 3)
+
+        bad = predrow("a", ["压线"], [1, 2], "可处置")
+        bad["input_transport"] = {"safe": False, "transport": "video_blocks_detected",
+                                  "image_blocks": 0, "video_blocks": 1}
+        runs_bad = []
+        for k in range(3):
+            rows = [bad, predrow("b", [], [], "不可处置")]
+            runs_bad.append(write_run(td, "bad%d" % k, rows))
+        preds_bad, _ = ES.load_predictions(runs_bad)
+        res_bad, _ = ES.score(labels, preds_bad, require_runs=3)
+        reason_sets = [set(x["reasons"]) for x in res_bad["input_integrity"]["invalid_cases"]]
+        check("视频输入被拦", res_bad["input_integrity"]["gate_ok"], False)
+        check("视频输入失败码", "transport_unsafe" in reason_sets[0], True)
+
+        runs_legacy = []
+        for k in range(3):
+            runs_legacy.append(write_run(td, "legacy%d" % k, [
+                predrow("a", ["压线"], [1, 2], "可处置", audit=False),
+                predrow("b", [], [], "不可处置", audit=False),
+            ]))
+        preds_legacy, _ = ES.load_predictions(runs_legacy)
+        strict_legacy, _ = ES.score(labels, preds_legacy, require_runs=3)
+        legacy_ok, _ = ES.score(labels, preds_legacy, require_runs=3,
+                                require_input_integrity=False)
+        check("缺输入审计默认拦截", strict_legacy["input_integrity"]["gate_ok"], False)
+        check("legacy 开关允许旧结果诊断", legacy_ok["input_integrity"]["gate_ok"], True)
+        md = ES.render_markdown(res)
+        check("报告含输入完整性节", "## 输入完整性" in md, True)
+        check("报告注明高风险不判错", "高风险近似帧对只作诊断" in md, True)
 
 
 def test_contract():
@@ -184,6 +246,7 @@ def test_geometry_and_policy():
 def main():
     test_labels()
     test_score()
+    test_input_integrity_gate()
     test_contract()
     test_geometry_and_policy()
     print()
