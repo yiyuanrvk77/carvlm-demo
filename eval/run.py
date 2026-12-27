@@ -48,6 +48,7 @@ import twopass_types as TWOPASS_TYPES  # noqa: E402
 import roi as ROI  # noqa: E402
 import detector as DET  # noqa: E402
 import evidence_contract as ECON  # noqa: E402
+import video_integrity as VINT  # noqa: E402
 from PIL import Image  # noqa: E402
 from model import call as model_call, mock as model_mock, data_url  # noqa: E402
 
@@ -427,6 +428,10 @@ def run_summary_pass(case, args, frames, subject_hint=""):
     t0 = time.time()
     max_side = int(getattr(args, "max_side", 0) or 0)
     payload_frames = [(no, t, data_url(p, max_side)) for no, t, p in frames]
+    try:
+        frame_audit = VINT.audit_frame_sequence([p for _, _, p in frames])
+    except Exception as _e:
+        frame_audit = {"ok": False, "error": str(_e)[:200]}
     msgs = P.build_summary_messages(
         payload_frames,
         ocr_text=str(case.get("ocr") or ""),
@@ -478,6 +483,7 @@ def run_summary_pass(case, args, frames, subject_hint=""):
         "tokens": tok,
         "finish_reason": (r.get("finish_reason") if not getattr(args, "mock", False) else "mock"),
         "raw_text": (raw_text[:8000] if not getattr(args, "mock", False) else ""),
+        "input_integrity": frame_audit,
     }
 
 
@@ -622,6 +628,11 @@ def run_one(case, args):
             got = [(n, time_of.get(n, 0.0), p) for n, p in crops]
         else:
             rec["subject_crop"] = {"skipped": True, "count": len(crops)}
+
+    try:
+        rec["input_integrity"] = VINT.audit_frame_sequence([p for _, _, p in got])
+    except Exception as _e:
+        rec["input_integrity"] = {"ok": False, "error": str(_e)[:200]}
 
     _max_side = int(getattr(args, "max_side", 0) or 0)
     frames = [(no, t, data_url(p, _max_side)) for no, t, p in got]
@@ -846,6 +857,7 @@ def run_one(case, args):
         "completion_tokens": res.get("completion_tokens"),
         "total_tokens": sum((c.get("total_tokens") or 0) for c in calls) + brand_tok + desc_tok + summary_tok,
         "summary_tokens": summary_tok,
+        "input_transport": res.get("input_transport"),
         "answer": (res.get("text") or "")[:6000],
         "mock": bool(res.get("mock")),
     })

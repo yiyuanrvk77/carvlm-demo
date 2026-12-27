@@ -13,6 +13,8 @@ import time
 import urllib.error
 import urllib.request
 
+import video_integrity as VINT
+
 DEFAULT_BASE = os.environ.get("ARK_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
 DEFAULT_MODEL = os.environ.get("ARK_MODEL", "doubao-seed-2-1-lite")
 
@@ -39,6 +41,8 @@ def data_url(path: str, max_side: int = 0) -> str:
 
 def call(messages, model: str = DEFAULT_MODEL, api_key: str = "", base_url: str = DEFAULT_BASE,
          timeout: int = 120, thinking_disabled: bool = True, max_tokens: int = 1200) -> dict:
+    # 硬门：当前验收链只允许独立图片块，禁止误走视频帧压缩通路。
+    input_transport = VINT.enforce_safe_frame_transport(messages)
     key = api_key or os.environ.get("ARK_API_KEY", "")
     if not key:
         raise RuntimeError("缺少 ARK_API_KEY（或用 --mock）")
@@ -84,7 +88,8 @@ def call(messages, model: str = DEFAULT_MODEL, api_key: str = "", base_url: str 
             "prompt_tokens": usage.get("prompt_tokens"),
             "completion_tokens": usage.get("completion_tokens"),
             "total_tokens": usage.get("total_tokens"),
-            "finish_reason": payload["choices"][0].get("finish_reason")}
+            "finish_reason": payload["choices"][0].get("finish_reason"),
+            "input_transport": input_transport}
 
 
 def mock(frames_count: int, ocr_chars: int = 0) -> dict:
