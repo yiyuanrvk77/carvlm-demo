@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import base64
 import io
 import json
@@ -17,8 +18,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "_fx45v4.json")
-OUT = os.path.join(ROOT, "carvlm-人工标注-45条-20261226.xlsx")
+SRC = os.path.join(ROOT, "_fx45v5.json")
+OUT = os.path.join(ROOT, "carvlm-人工标注-45条-20261227-新摘要.xlsx")
 
 TYPE_OPTIONS = [
     "有·压线", "有·占两个车位", "有·堵通道", "有·停禁停区",
@@ -56,8 +57,12 @@ def thumb_from_data_url(data_url):
         return None
 
 
-def main():
-    with open(SRC, encoding="utf-8") as f:
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="生成 45 条人工标注工作簿")
+    ap.add_argument("--src", default=SRC)
+    ap.add_argument("--out", default=OUT)
+    args = ap.parse_args(argv)
+    with open(args.src, encoding="utf-8") as f:
         rows = json.load(f)
     wb = Workbook()
     ws = wb.active
@@ -135,7 +140,7 @@ def main():
         ("说了一半", "提到了但关键信息缺失", "例如只说“停车场”没说城市/地库/路边"),
         ("没提", "摘要完全没提这个槽位", "只描述不给处置结论也算没提"),
         ("说错了", "提了但与画面矛盾", "地库说成露天、白车说成黑车"),
-        ("导出", "最好用 label-45.html 导出的 label-45.json 作为唯一候选来源", "Excel 用来离线核对/备份"),
+        ("导出", "最好用 label-45-v8-annotate.html 导出的 label-45.json 作为唯一候选来源", "Excel 用来离线核对/备份"),
     ]
     for row in notes:
         info.append(list(row))
@@ -149,8 +154,8 @@ def main():
         for cell in row:
             cell.alignment = Alignment(vertical="top", wrap_text=True)
     info.freeze_panes = "A2"
-    wb.save(OUT)
-    print("wrote", OUT)
+    wb.save(args.out)
+    print("wrote", args.out)
     print("rows", len(rows))
     return 0
 

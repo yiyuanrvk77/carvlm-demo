@@ -545,6 +545,12 @@ def run_one(case, args):
         rec["total_tokens"] = summary_tok
         rec["model_s"] = round(summary_s, 2)
         return rec
+    if getattr(args, "summary_only", False):
+        rec["stage"] = "summary_only"
+        rec["total_s"] = round(time.time() - t0, 2)
+        rec["total_tokens"] = summary_tok
+        rec["model_s"] = round(summary_s, 2)
+        return rec
     # 单图/图文也判，但标 single_frame、强制进复核
     min_judge = int(getattr(args, "min_frames_judge", 2) or 0)
     rec["single_frame"] = bool(min_judge > 1 and len(got) < min_judge)
@@ -1086,6 +1092,8 @@ def main():
                     help="仅调试时关闭摘要出口（对外发布禁止）")
     ap.add_argument("--summary-frames", type=int, default=12,
                     help="摘要侧全程低密度帧数（默认 12）")
+    ap.add_argument("--summary-only", action="store_true",
+                    help="只生成摘要，不做违规判定；用于刷新摘要参考文本")
     ap.add_argument("--summary-frame-source", choices=["video", "decision"], default="video",
                     help="video=摘要单独取全程帧；decision=回退判定帧")
     ap.add_argument("--describe-pass", action="store_true",
