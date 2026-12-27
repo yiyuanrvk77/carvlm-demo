@@ -1,0 +1,515 @@
+{
+ "source": "C:\\Users\\jinxi\\Documents\\deepseek-harness\\default-workspace\\carvlm-demo\\label-45-page-defaults-20261227.json",
+ "missing": [
+  {
+   "id": "b5-16",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-18",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-19",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-21",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-22",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-34",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-35",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-38",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-39",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-40",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-41",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-46",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-47",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-48",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-49",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-54",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-55",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-72",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-6",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-36",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-93",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-134",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-161",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-165",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-172",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-218",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b5-226",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-010",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-018",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-035",
+   "missing": [
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "i-b42da35f",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "i-7637e181",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "i-d6bcb9f5",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-059",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-036",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-063",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-003",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-028",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-054",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "b3-065",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "i-00be55cd",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "i-066a0856",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "i-14a12885",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "i-fb0173a4",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  },
+  {
+   "id": "i-34a7fe6a",
+   "missing": [
+    "type",
+    "evidence",
+    "disp",
+    "s_what",
+    "s_brand",
+    "s_loc",
+    "s_disp"
+   ]
+  }
+ ]
+}
