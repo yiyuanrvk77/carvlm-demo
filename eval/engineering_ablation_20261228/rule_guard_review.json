@@ -1,0 +1,68 @@
+{
+  "purpose": "engineering ablation 4: rule guard replay",
+  "scopes": [
+    "results_ab15_vote_even",
+    "results_ab15_vote_adaptive",
+    "results_fp_neg_even",
+    "results_fp_neg_adaptive",
+    "results_vote_even",
+    "results_vote_adaptive",
+    "results_ab15_even",
+    "results_ab15_adaptive",
+    "results_v3_33_vote_even",
+    "results_v3_33_vote_adaptive",
+    "results_quality14"
+  ],
+  "changed_n": 4,
+  "blocked_n": 3,
+  "direct_negative_blocks_n": 2,
+  "wrong_type_removed_but_still_fn_n": 1,
+  "correct_type_removed_n": 0,
+  "added_wrong_type_n": 1,
+  "rows": [
+    {
+      "run_set": "results_ab15_vote_even",
+      "id": "b5-93",
+      "human_gold": "有·压线",
+      "expected_type": "压线",
+      "before": "-",
+      "after": "占两个车位",
+      "change_kind": "added",
+      "assessment": "新增错型",
+      "review_status": "对照既有金标，待业务签字"
+    },
+    {
+      "run_set": "results_ab15_vote_adaptive",
+      "id": "b5-22",
+      "human_gold": "无",
+      "expected_type": "",
+      "before": "堵通道",
+      "after": "-",
+      "change_kind": "removed",
+      "assessment": "拦对：金标为无",
+      "review_status": "对照既有金标，待业务签字"
+    },
+    {
+      "run_set": "results_fp_neg_adaptive",
+      "id": "b5-22",
+      "human_gold": "无",
+      "expected_type": "",
+      "before": "堵通道",
+      "after": "-",
+      "change_kind": "removed",
+      "assessment": "拦对：金标为无",
+      "review_status": "对照既有金标，待业务签字"
+    },
+    {
+      "run_set": "results_v3_33_vote_even",
+      "id": "b5-165",
+      "human_gold": "有·压线",
+      "expected_type": "压线",
+      "before": "占两个车位",
+      "after": "-",
+      "change_kind": "removed",
+      "assessment": "拦掉错型：但真类型仍缺失（仍 FN）",
+      "review_status": "对照既有金标，待业务签字"
+    }
+  ]
+}

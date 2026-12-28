@@ -1,0 +1,940 @@
+{
+  "purpose": "engineering ablation 1: uniform frames vs shot-aware frames",
+  "source": {
+    "uniform": "C:\\Users\\jinxi\\Documents\\deepseek-harness\\default-workspace\\carvlm-demo\\eval\\results_sum45_v11_smoke15\\results.jsonl",
+    "shot_aware": "C:\\Users\\jinxi\\Documents\\deepseek-harness\\default-workspace\\carvlm-demo\\eval\\results_sum45_v11_eng15\\results.jsonl"
+  },
+  "evaluable": {
+    "positive": 9,
+    "negative": 3,
+    "excluded_unclear": 3
+  },
+  "summary": {
+    "uniform": {
+      "type_hits": 6,
+      "type_n": 9,
+      "type_rate_pct": 66.7,
+      "loc_facts": 126,
+      "loc_valid": 108,
+      "loc_rate_pct": 85.7,
+      "chars_p50": 1151,
+      "tokens_p50": 36106,
+      "tokens_sum": 503466
+    },
+    "shot_aware": {
+      "type_hits": 7,
+      "type_n": 9,
+      "type_rate_pct": 77.8,
+      "loc_facts": 122,
+      "loc_valid": 113,
+      "loc_rate_pct": 92.6,
+      "chars_p50": 824,
+      "tokens_p50": 45264,
+      "tokens_sum": 619390
+    },
+    "win_loss": {
+      "shot_only": [
+        "b5-35",
+        "b5-48"
+      ],
+      "uniform_only": [
+        "b5-47"
+      ],
+      "both": [
+        "b3-010",
+        "b5-16",
+        "b5-218",
+        "b5-38",
+        "b5-49"
+      ],
+      "neither": [
+        "b5-41"
+      ]
+    },
+    "negative_lexical_hits": {
+      "uniform": [],
+      "shot_aware": []
+    },
+    "same_frame_budget": 15,
+    "n": 15
+  },
+  "rows": [
+    {
+      "id": "b3-010",
+      "gold_type": "有·压线",
+      "expected_type": "压线",
+      "uniform": {
+        "chars": 1017,
+        "tokens": 17762,
+        "frames": 2,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1
+        ],
+        "locatable": {
+          "facts": 9,
+          "with_frame": 9,
+          "valid_selected_frame": 9,
+          "selected_n": 2,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": true
+      },
+      "shot_aware": {
+        "chars": 874,
+        "tokens": 22063,
+        "frames": 2,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1
+        ],
+        "locatable": {
+          "facts": 5,
+          "with_frame": 5,
+          "valid_selected_frame": 5,
+          "selected_n": 2,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": true
+      }
+    },
+    {
+      "id": "b3-065",
+      "gold_type": "看不清",
+      "expected_type": "",
+      "uniform": {
+        "chars": 1151,
+        "tokens": 14016,
+        "frames": 6,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "locatable": {
+          "facts": 7,
+          "with_frame": 7,
+          "valid_selected_frame": 7,
+          "selected_n": 6,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": null
+      },
+      "shot_aware": {
+        "chars": 926,
+        "tokens": 15936,
+        "frames": 6,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "locatable": {
+          "facts": 8,
+          "with_frame": 8,
+          "valid_selected_frame": 8,
+          "selected_n": 6,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": null
+      }
+    },
+    {
+      "id": "b5-16",
+      "gold_type": "有·停禁停区",
+      "expected_type": "停禁停区",
+      "uniform": {
+        "chars": 1394,
+        "tokens": 38562,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          14,
+          15
+        ],
+        "locatable": {
+          "facts": 6,
+          "with_frame": 6,
+          "valid_selected_frame": 5,
+          "selected_n": 12,
+          "rate_pct": 83.3
+        },
+        "type_evidence_hit": true
+      },
+      "shot_aware": {
+        "chars": 835,
+        "tokens": 46472,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          14,
+          15
+        ],
+        "locatable": {
+          "facts": 6,
+          "with_frame": 6,
+          "valid_selected_frame": 5,
+          "selected_n": 12,
+          "rate_pct": 83.3
+        },
+        "type_evidence_hit": true
+      }
+    },
+    {
+      "id": "b5-18",
+      "gold_type": "无",
+      "expected_type": "",
+      "uniform": {
+        "chars": 994,
+        "tokens": 33371,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16
+        ],
+        "locatable": {
+          "facts": 9,
+          "with_frame": 9,
+          "valid_selected_frame": 7,
+          "selected_n": 12,
+          "rate_pct": 77.8
+        },
+        "type_evidence_hit": null
+      },
+      "shot_aware": {
+        "chars": 736,
+        "tokens": 40630,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          10,
+          11,
+          13,
+          14,
+          16
+        ],
+        "locatable": {
+          "facts": 5,
+          "with_frame": 5,
+          "valid_selected_frame": 5,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": null
+      }
+    },
+    {
+      "id": "b5-218",
+      "gold_type": "有·堵通道",
+      "expected_type": "堵通道",
+      "uniform": {
+        "chars": 810,
+        "tokens": 36106,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13
+        ],
+        "locatable": {
+          "facts": 9,
+          "with_frame": 9,
+          "valid_selected_frame": 9,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": true
+      },
+      "shot_aware": {
+        "chars": 641,
+        "tokens": 44220,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13
+        ],
+        "locatable": {
+          "facts": 11,
+          "with_frame": 11,
+          "valid_selected_frame": 11,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": true
+      }
+    },
+    {
+      "id": "b5-22",
+      "gold_type": "无",
+      "expected_type": "",
+      "uniform": {
+        "chars": 1059,
+        "tokens": 37829,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16
+        ],
+        "locatable": {
+          "facts": 7,
+          "with_frame": 7,
+          "valid_selected_frame": 7,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": null
+      },
+      "shot_aware": {
+        "chars": 960,
+        "tokens": 46657,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          11,
+          14,
+          16
+        ],
+        "locatable": {
+          "facts": 10,
+          "with_frame": 10,
+          "valid_selected_frame": 9,
+          "selected_n": 12,
+          "rate_pct": 90.0
+        },
+        "type_evidence_hit": null
+      }
+    },
+    {
+      "id": "b5-35",
+      "gold_type": "有·压线",
+      "expected_type": "压线",
+      "uniform": {
+        "chars": 1128,
+        "tokens": 30835,
+        "frames": 9,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "locatable": {
+          "facts": 10,
+          "with_frame": 7,
+          "valid_selected_frame": 7,
+          "selected_n": 9,
+          "rate_pct": 70.0
+        },
+        "type_evidence_hit": false
+      },
+      "shot_aware": {
+        "chars": 719,
+        "tokens": 37543,
+        "frames": 9,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "locatable": {
+          "facts": 7,
+          "with_frame": 7,
+          "valid_selected_frame": 7,
+          "selected_n": 9,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": true
+      }
+    },
+    {
+      "id": "b5-38",
+      "gold_type": "有·堵通道",
+      "expected_type": "堵通道",
+      "uniform": {
+        "chars": 1190,
+        "tokens": 38783,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "locatable": {
+          "facts": 7,
+          "with_frame": 7,
+          "valid_selected_frame": 5,
+          "selected_n": 12,
+          "rate_pct": 71.4
+        },
+        "type_evidence_hit": true
+      },
+      "shot_aware": {
+        "chars": 584,
+        "tokens": 47761,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14
+        ],
+        "locatable": {
+          "facts": 8,
+          "with_frame": 8,
+          "valid_selected_frame": 8,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": true
+      }
+    },
+    {
+      "id": "b5-41",
+      "gold_type": "有·占两个车位",
+      "expected_type": "占两个车位",
+      "uniform": {
+        "chars": 1214,
+        "tokens": 38078,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          2,
+          4,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          20,
+          22,
+          24
+        ],
+        "locatable": {
+          "facts": 5,
+          "with_frame": 5,
+          "valid_selected_frame": 3,
+          "selected_n": 12,
+          "rate_pct": 60.0
+        },
+        "type_evidence_hit": false
+      },
+      "shot_aware": {
+        "chars": 1451,
+        "tokens": 48680,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          4,
+          7,
+          8,
+          11,
+          12,
+          17,
+          19,
+          20,
+          22,
+          24
+        ],
+        "locatable": {
+          "facts": 8,
+          "with_frame": 8,
+          "valid_selected_frame": 7,
+          "selected_n": 12,
+          "rate_pct": 87.5
+        },
+        "type_evidence_hit": false
+      }
+    },
+    {
+      "id": "b5-47",
+      "gold_type": "有·变道加塞",
+      "expected_type": "变道加塞",
+      "uniform": {
+        "chars": 1328,
+        "tokens": 39092,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          14,
+          15
+        ],
+        "locatable": {
+          "facts": 6,
+          "with_frame": 6,
+          "valid_selected_frame": 5,
+          "selected_n": 12,
+          "rate_pct": 83.3
+        },
+        "type_evidence_hit": true
+      },
+      "shot_aware": {
+        "chars": 824,
+        "tokens": 48513,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          11,
+          13,
+          15
+        ],
+        "locatable": {
+          "facts": 7,
+          "with_frame": 7,
+          "valid_selected_frame": 7,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": false
+      }
+    },
+    {
+      "id": "b5-48",
+      "gold_type": "有·停人行道或黄线区",
+      "expected_type": "停人行道或黄线区",
+      "uniform": {
+        "chars": 921,
+        "tokens": 33829,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "locatable": {
+          "facts": 10,
+          "with_frame": 10,
+          "valid_selected_frame": 10,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": false
+      },
+      "shot_aware": {
+        "chars": 569,
+        "tokens": 40739,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12
+        ],
+        "locatable": {
+          "facts": 6,
+          "with_frame": 6,
+          "valid_selected_frame": 6,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": true
+      }
+    },
+    {
+      "id": "b5-49",
+      "gold_type": "有·变道加塞",
+      "expected_type": "变道加塞",
+      "uniform": {
+        "chars": 1504,
+        "tokens": 40884,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "locatable": {
+          "facts": 15,
+          "with_frame": 12,
+          "valid_selected_frame": 12,
+          "selected_n": 12,
+          "rate_pct": 80.0
+        },
+        "type_evidence_hit": true
+      },
+      "shot_aware": {
+        "chars": 1133,
+        "tokens": 49275,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "locatable": {
+          "facts": 8,
+          "with_frame": 8,
+          "valid_selected_frame": 8,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": true
+      }
+    },
+    {
+      "id": "b5-54",
+      "gold_type": "无",
+      "expected_type": "",
+      "uniform": {
+        "chars": 1265,
+        "tokens": 36249,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "locatable": {
+          "facts": 9,
+          "with_frame": 9,
+          "valid_selected_frame": 9,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": null
+      },
+      "shot_aware": {
+        "chars": 544,
+        "tokens": 46234,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          13,
+          14
+        ],
+        "locatable": {
+          "facts": 12,
+          "with_frame": 12,
+          "valid_selected_frame": 9,
+          "selected_n": 12,
+          "rate_pct": 75.0
+        },
+        "type_evidence_hit": null
+      }
+    },
+    {
+      "id": "i-14a12885",
+      "gold_type": "看不清",
+      "expected_type": "",
+      "uniform": {
+        "chars": 1249,
+        "tokens": 34746,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          2,
+          4,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          20,
+          22,
+          24
+        ],
+        "locatable": {
+          "facts": 5,
+          "with_frame": 5,
+          "valid_selected_frame": 4,
+          "selected_n": 12,
+          "rate_pct": 80.0
+        },
+        "type_evidence_hit": null
+      },
+      "shot_aware": {
+        "chars": 898,
+        "tokens": 45264,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          9,
+          10,
+          13,
+          15,
+          17,
+          20,
+          23
+        ],
+        "locatable": {
+          "facts": 6,
+          "with_frame": 6,
+          "valid_selected_frame": 6,
+          "selected_n": 12,
+          "rate_pct": 100.0
+        },
+        "type_evidence_hit": null
+      }
+    },
+    {
+      "id": "i-34a7fe6a",
+      "gold_type": "看不清",
+      "expected_type": "",
+      "uniform": {
+        "chars": 722,
+        "tokens": 33324,
+        "frames": 12,
+        "frame_strategy": "cached_even",
+        "selected_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          14,
+          15
+        ],
+        "locatable": {
+          "facts": 12,
+          "with_frame": 12,
+          "valid_selected_frame": 9,
+          "selected_n": 12,
+          "rate_pct": 75.0
+        },
+        "type_evidence_hit": null
+      },
+      "shot_aware": {
+        "chars": 615,
+        "tokens": 39403,
+        "frames": 12,
+        "frame_strategy": "cached",
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          15
+        ],
+        "locatable": {
+          "facts": 15,
+          "with_frame": 15,
+          "valid_selected_frame": 12,
+          "selected_n": 12,
+          "rate_pct": 80.0
+        },
+        "type_evidence_hit": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+﻿run_set,id,human_gold,expected_type,before,after,change_kind,assessment,review_status
+results_ab15_vote_even,b5-93,有·压线,压线,-,占两个车位,added,新增错型,对照既有金标，待业务签字
+results_ab15_vote_adaptive,b5-22,无,,堵通道,-,removed,拦对：金标为无,对照既有金标，待业务签字
+results_fp_neg_adaptive,b5-22,无,,堵通道,-,removed,拦对：金标为无,对照既有金标，待业务签字
+results_v3_33_vote_even,b5-165,有·压线,压线,占两个车位,-,removed,拦掉错型：但真类型仍缺失（仍 FN）,对照既有金标，待业务签字
