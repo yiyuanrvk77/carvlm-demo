@@ -12,11 +12,13 @@ REPORT = os.path.join(ROOT, "v11-ab15.json")
 RESULTS = os.path.join(HERE, "results_sum45_v11_eng15", "results.jsonl")
 OUT = os.path.join(ROOT, "v11-ab15.html")
 ACCEPT = os.path.join(ROOT, "v11-imagerec-acceptance.json")
+JUDGE_ACCEPT = os.path.join(ROOT, "v11-judgements-acceptance.json")
 
 
 def main():
     report = json.load(open(REPORT, encoding="utf-8"))
     accept = json.load(open(ACCEPT, encoding="utf-8")) if os.path.exists(ACCEPT) else {}
+    judge = json.load(open(JUDGE_ACCEPT, encoding="utf-8")) if os.path.exists(JUDGE_ACCEPT) else {}
     if accept:
         ir = accept.get("image_recognition") or {}
         mt = (ir.get("matches") or [{}])[0]
@@ -29,6 +31,14 @@ def main():
             mt.get("score"), html.escape(str(mt.get("verdict") or "")), html.escape(str(accept.get("frame_index_semantics") or "")))
     else:
         accept_html = ""
+    if judge:
+        jr = judge.get("sample_result") or {}
+        accept_html += ("<div class=\"accept\"><b>judgements/batch 实测：通过</b>"
+                        "<span>batch=%s</span><span>%s/%s completed</span><span>费用 %s 分</span>"
+                        "<span>重放命中=%s</span><span>结果=%s</span></div>") % (
+            html.escape(str(judge.get("batch_id") or "")), (judge.get("stats") or {}).get("completed"),
+            (judge.get("stats") or {}).get("total"), (judge.get("billing") or {}).get("cost_cents"),
+            judge.get("reused"), html.escape(str(jr.get("td_prob") or "")))
     rows = {r["id"]: r for r in [json.loads(x) for x in open(RESULTS, encoding="utf-8") if x.strip()]}
     cards = []
     for x in report["cases"]:

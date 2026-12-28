@@ -1,0 +1,48 @@
+{
+ "ok": true,
+ "generated_at": "2026-12-28T08:51:22.307Z",
+ "endpoint": "POST /api/v1/judgements/batch",
+ "query_endpoint": "GET /api/v1/judgements/{batch_id}",
+ "batch_id": "ee93eade-c5e0-4bde-85a4-de7950d7d128",
+ "link": "https://zhidao.baidu.com/question/642046666601847124.html",
+ "billing": {
+  "cost_cents": 20,
+  "items": 1,
+  "per_item_cents": 20,
+  "note": "reused existing judgement item; platform reported 20 cents"
+ },
+ "stats": {
+  "total": 1,
+  "completed": 1,
+  "processing": 0,
+  "failed": 0
+ },
+ "schema": {
+  "fields": [
+   {
+    "name": "td_prob",
+    "type": "string",
+    "label": "下架概率",
+    "required": true
+   },
+   {
+    "name": "jdg_reason",
+    "type": "string",
+    "label": "判定理由",
+    "required": true
+   },
+   {
+    "name": "infringe_tip",
+    "type": "string",
+    "label": "侵权角度提示",
+    "required": true
+   }
+  ]
+ },
+ "sample_result": {
+  "td_prob": "无下架概率",
+  "jdg_reason": "当前提供的正文素材为空，无有效判定内容基础，无法识别任何针对被侵权主体的负面表述与指向，符合无下架概率的判定条件。",
+  "infringe_tip": "可补充完整的正文内容后再开展判定？"
+ },
+ "reused": true
+}
