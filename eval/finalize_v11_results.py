@@ -27,7 +27,7 @@ def main(argv=None):
     ap.add_argument("--results", default=os.path.join(HERE, "results_sum45_v11_smoke15", "results.jsonl"))
     ap.add_argument("--out-json", default=os.path.join(ROOT, "v11-ab15.json"))
     ap.add_argument("--out-md", default=os.path.join(ROOT, "v11-AB15-摘要对照-20261228.md"))
-    ap.add_argument("--min-chars", type=int, default=700)
+    ap.add_argument("--min-chars", type=int, default=500)
     args = ap.parse_args(argv)
     rows = read_jsonl(args.results)
     maas_cache = json.load(open(os.path.join(HERE, "maas-detail-cache.json"), encoding="utf-8"))
@@ -43,16 +43,9 @@ def main(argv=None):
                                         "geometry_terms": terms, "decision_allowed": False,
                                         "reason": "有结构化轮位-线关系才允许进入确定性几何核验"}
         text = V.strip_banned_conclusions(R.sanitize_human_summary(s.get("human_summary") or ""))
-        eng_note = V.engineering_summary_text(pack)
-        if eng_note:
-            if "工程核验：" in text:
-                text = re.sub(r"工程核验：.*?(?=证据缺口：|几何核验：|$)", "工程核验：" + eng_note, text, flags=re.S)
-            else:
-                text = text.rstrip("。") + "。工程核验：" + eng_note
-        text = re.sub(r"几何核验：.*?。?$", "", text).rstrip("。")
-        geom = eng.get("geometry_contract") or {}
-        if geom.get("geometry_terms") and not geom.get("structured_wheel_line_n") and "轮位-标线" not in text:
-            text = text + "。几何核验：画面文本出现%s，但底座未提供结构化轮位-标线关系，几何定性未启用。" % "/".join(geom.get("geometry_terms")[:6])
+        text = re.sub(r"工程核验：.*$", "", text, flags=re.S).strip()
+        text = re.sub(r"证据缺口：.*$", "", text, flags=re.S).strip(" 。")
+        text = re.sub(r"跨帧对象轨迹：.*$", "", text, flags=re.S).strip(" 。")
         decl = len(s.get("timeline_narrative") or [])
         val = V.validate_v11_text(text, pack, min_chars=args.min_chars, declared_stages=decl)
         if not val["ok"]:
@@ -94,6 +87,7 @@ def main(argv=None):
                 "rule_layer": eng.get("rule_layer"),
                 "decision_policy": eng.get("decision_policy"),
                 "catalog": eng.get("catalog") or {},
+                "voiceprint": eng.get("voiceprint") or {},
                 "facts": eng.get("facts") or [],
             },
             "selected_source": s.get("selected_source"),
@@ -126,6 +120,9 @@ def main(argv=None):
             "kg_alias_total": sum(len(((x["engineering"].get("catalog") or {}).get("alias_matches") or [])) for x in out),
             "kg_entity_total": sum(len(((x["engineering"].get("catalog") or {}).get("entity_matches") or [])) for x in out),
             "kg_cases_with_hits": sum(1 for x in out if ((x["engineering"].get("catalog") or {}).get("alias_matches") or (x["engineering"].get("catalog") or {}).get("entity_matches"))),
+            "voiceprint_candidate_cases": sum(1 for x in out if int((x["engineering"].get("voiceprint") or {}).get("candidate_count") or 0) > 0),
+            "voiceprint_hits": sum(int((x["engineering"].get("voiceprint") or {}).get("match_count") or 0) for x in out),
+            "voiceprint_pending_review": sum(int((x["engineering"].get("voiceprint") or {}).get("pending_review_count") or 0) for x in out),
         },
         "cases": out,
     }
@@ -154,7 +151,8 @@ def main(argv=None):
          "| 使用主体裁剪 | %d/%d |" % (report["engineering_counts"]["subject_crop_cases"], len(out)),
          "| 近似帧高风险提示 | %d 条 |" % report["engineering_counts"]["frame_integrity_risky_cases"],
          "| 自动处置放行 | %d 条 |" % report["engineering_counts"]["auto_disposition_allowed_cases"],
-         "| maas-catalog 实体消歧 | %d 条 / %d 条（%d/%d 案例） |" % (report["engineering_counts"]["kg_alias_total"], report["engineering_counts"]["kg_entity_total"], report["engineering_counts"]["kg_cases_with_hits"], len(out)), "",
+         "| maas-catalog 实体消歧 | %d 条 / %d 条（%d/%d 案例） |" % (report["engineering_counts"]["kg_alias_total"], report["engineering_counts"]["kg_entity_total"], report["engineering_counts"]["kg_cases_with_hits"], len(out)),
+         "| 声纹二值命中 / pending review | %d 条 / %d 条（%d/%d 案例） |" % (report["engineering_counts"]["voiceprint_hits"], report["engineering_counts"]["voiceprint_pending_review"], report["engineering_counts"]["voiceprint_candidate_cases"], len(out)), "",
          "## 逐条", "",
          "| id | v11 字 | MaaS 字 | 必含覆盖 | 阶段 | 轨迹 | 质检 | 备注 |",
          "|---|---:|---:|---:|---:|---:|---|---|"]

@@ -57,6 +57,8 @@ BANNED_CONCLUSIONS = [
     "未占用机动车道通行空间", "未占用", "停放规范", "不存在违规",
     "未呈现任何可指认的道路交通违规行为", "未呈现违规行为", "未出现违规行为",
     "不存在违规行为", "未发现违规行为", "没有违规行为",
+    "现有画面不足以确认是否违规", "现有画面不足以确认是否存在违规", "需结合现场禁停标识",
+    "需结合禁停标识", "需人工复核", "需结合现场道路通行规则", "不构成最终结论",
 ]
 
 BANNED_PATTERNS = [
@@ -88,24 +90,23 @@ def normalize_conclusion_text(text):
     s = str(text or "").strip()
     gaps = []
     replacements = [
-        (r"[，,；;]?\s*(?:画面|视频|摘要)?(?:中)?(?:未发现|没有发现|未见|无可见)[^。；;，,]{0,60}?(?:违规|压线|占道|违停|异常)(?:形态|行为|特征)?", "，是否构成违规需结合现场标识和完整画面人工复核"),
-        (r"[，,；;]?\s*(?:未发现|没有发现|未见|无可见)[^。；;，,]{0,50}?(?:压线|占道|违停|违规)[^。；;，,]{0,40}", "，是否构成违规需结合现场标识和完整画面人工复核"),
-        (r"(?:画面|视频|现有证据)?[^。；;，,]{0,30}不构成(?:可[^。；;，,]{0,50})?(?:违停|违规)(?:证据|举报材料)?", "现有画面不足以直接确认是否构成违停，需人工复核"),
-        (r"(?:暂|目前)?无需(?:向交管部门)?(?:投诉|处置|举报|处理)", "是否需投诉或处置需人工复核"),
+        (r"[，,；;]?\s*(?:画面|视频|摘要)?(?:中)?(?:未发现|没有发现|未见|无可见)[^。；;，,]{0,60}?(?:违规|压线|占道|违停|异常)(?:形态|行为|特征)?", ""),
+        (r"[，,；;]?\s*(?:未发现|没有发现|未见|无可见)[^。；;，,]{0,50}?(?:压线|占道|违停|违规)[^。；;，,]{0,40}", ""),
+        (r"(?:画面|视频|现有证据)?[^。；;，,]{0,30}不构成(?:可[^。；;，,]{0,50})?(?:违停|违规)(?:证据|举报材料)?", ""),
+        (r"(?:暂|目前)?无需(?:向交管部门)?(?:投诉|处置|举报|处理)", ""),
         (r"无可见压线、占道违规特征", "暂未看到完整车位线和禁停标识，是否违规需复核"),
         (r"未占用机动车道通行空间", "位于道路旁积雪路肩附近，是否属于允许停车区域需复核"),
         (r"未占用[^。；;，,]{0,35}", "是否占用相关区域需复核"),
-        (r"无违规", "是否违规需人工复核"),
-        (r"未发现违规", "是否违规需人工复核"),
-        (r"未见违规", "是否违规需人工复核"),
-        (r"不存在违规", "是否违规需人工复核"),
+        (r"无违规", ""),
+        (r"未发现违规", ""),
+        (r"未见违规", ""),
+        (r"不存在违规", ""),
     ]
     for pat, repl in replacements:
         if re.search(pat, s):
             gaps.append("画面未提供足以确认违规的完整证据，需结合禁停标识、车位线和完整车牌复核")
             s = re.sub(pat, repl, s)
-    s = s.replace("是否构成违规需结合现场标识和完整画面人工复核、占道违规特征", "是否构成违规需结合现场标识和完整画面人工复核")
-    s = re.sub(r"(是否构成违规需结合现场标识和完整画面人工复核)[、,，]\s*(?:占道)?违规(?:形态|特征)?", r"\1", s)
+    s = re.sub(r"\s*[，,；;]\s*([。！？])", r"\1", s)
     s = re.sub(r"([，,；;]\s*){2,}", "，", s)
     s = re.sub(r"\s+", " ", s).strip(" ，,；;")
     return s, sorted(set(gaps))
@@ -384,7 +385,7 @@ def engineering_audit(bundle, frame_records, detections, tracks, *, crop_dir="")
     elif geometry_terms: facts.append("几何契约：画面文本出现 %s，但底座未提供结构化轮位-标线关系，不自动做几何定性。" % "/".join(geometry_terms[:6]))
     vp = bundle.get("voiceprint") or {}
     if vp.get("items"):
-        facts.append("声纹辅助：命中 %d 条（pending review %d），只作指定人物/BGM 二值辅助，不是 ASR。" % (len(vp.get("items") or []), int(vp.get("pending_review_count") or 0)))
+        facts.append("声纹辅助：二值命中 %d 条、候选 %d 条、review_state=pending %d 条；needs_review 只表示需人工核，不代表复核状态，声纹不是 ASR。" % (int(vp.get("match_count") or 0), int(vp.get("candidate_count") or len(vp.get("items") or [])), int(vp.get("pending_review_count") or 0)))
     cat = bundle.get("catalog") or {}
     if cat.get("alias_matches") or cat.get("entity_matches"):
         facts.append("平台知识图谱：完成 %d 个查询，得到 %d 条别称线索、%d 条实体线索；只作内部实体消歧，不写内部背景/黑称。" % (len(cat.get("queries") or []), len(cat.get("alias_matches") or []), len(cat.get("entity_matches") or [])))
@@ -405,7 +406,7 @@ def engineering_audit(bundle, frame_records, detections, tracks, *, crop_dir="")
         "evidence_contract":{"available":True,"summary_is_decision_evidence":False,"auto_disposition_allowed":False,"review_required":True},
         "image_recognition":{"task_level_merged":bool((bundle.get("image_recognition") or {}).get("task_level")),"match_count":len((bundle.get("image_recognition") or {}).get("matches") or []),"frame_hit_count":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0),"hit_count":len((bundle.get("image_recognition") or {}).get("items") or [])},
         "catalog":cat,
-        "voiceprint":{"task_level_merged":bool(vp.get("task_level")),"match_count":len(vp.get("items") or []),"pending_review_count":int(vp.get("pending_review_count") or 0),"items":vp.get("items") or []},
+        "voiceprint":{"task_level_merged":bool(vp.get("task_level")),"query_key":vp.get("query_key"),"match_count":int(vp.get("match_count") or 0),"candidate_count":int(vp.get("candidate_count") or len(vp.get("items") or [])),"pending_review_count":int(vp.get("pending_review_count") or 0),"items":vp.get("items") or [],"note":vp.get("note")},
         "rule_layer":{"platform_violation_n":len(violations),"platform_violation_frames":sorted(set(v_frames)),"out_of_range_frames":sorted(set(out_of_range)),"auto_disposition_allowed":False,"review_required":True,"reason":"平台违规线索/摘要理解均不等于可自动处置的规则结论"},
         "decision_policy":{"summary_decision_independent":True,"auto_disposition_allowed":False,"review_required":True,"majority_vote_policy":"only_for_auto_disposition_3_runs","any_run_policy":"review_queue_only","two_pass_policy":"bypass_or_review_default_off"},
         "facts":facts}
@@ -527,7 +528,7 @@ def build_event_pack(bundle, frame_records, *, use_yolo=True, crop_dir=""):
         raw=str(b.get("raw") or ""); status="suspected" if re.search(r"疑似|可能|推测|或是",raw) else ("confirmed" if b.get("evidence") else "unclear")
         ev=str(b.get("evidence") or "") or ("标题/平台品牌提及" if ("title" in raw or "body" in raw) else "未提供可见依据")
         brand_candidates.append({"brands":b.get("brands") or [],"status":status,"evidence":ev,"raw":raw})
-    return {"version":"v11-event-pack-20261228","task_id":bundle.get("task_id"),"duration_s":bundle.get("duration_sec"),"metadata":{k:meta.get(k) for k in ("title","digest","body","platform_name","published_at","ip_location","author") if meta.get(k)},"timeline":timeline,"ledger":ledger,"tracks":tracks,"brand_candidates":brand_candidates,"engineering":engineering,"engineering_facts":engineering.get("facts") or [],"required_terms":required_terms[:18],"evidence_gaps":list(dict.fromkeys(gaps))[:12],"stats":{"timeline_n":len(timeline),"ledger_n":len(ledger),"track_n":len(tracks),"visual_n":len(bundle.get("visual") or []),"ocr_n":len(bundle.get("ocr") or []),"frame_ocr_n":len(bundle.get("frame_ocr") or []),"asr_n":len(bundle.get("asr") or []),"scene_n":len(bundle.get("scenes") or []),"event_n":len(bundle.get("event_timeline") or []),"violation_n":len(bundle.get("violations") or []),"claim_n":len(bundle.get("claims_without_visual_evidence") or []),"image_match_n":len((bundle.get("image_recognition") or {}).get("matches") or []),"image_frame_hit_n":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0),"kg_alias_n":len((bundle.get("catalog") or {}).get("alias_matches") or []),"kg_entity_n":len((bundle.get("catalog") or {}).get("entity_matches") or []),"voiceprint_n":len((bundle.get("voiceprint") or {}).get("items") or [])}}
+    return {"version":"v11-event-pack-20261228","task_id":bundle.get("task_id"),"duration_s":bundle.get("duration_sec"),"metadata":{k:meta.get(k) for k in ("title","digest","body","platform_name","published_at","ip_location","author") if meta.get(k)},"timeline":timeline,"ledger":ledger,"tracks":tracks,"brand_candidates":brand_candidates,"engineering":engineering,"engineering_facts":engineering.get("facts") or [],"required_terms":required_terms[:18],"evidence_gaps":list(dict.fromkeys(gaps))[:12],"stats":{"timeline_n":len(timeline),"ledger_n":len(ledger),"track_n":len(tracks),"visual_n":len(bundle.get("visual") or []),"ocr_n":len(bundle.get("ocr") or []),"frame_ocr_n":len(bundle.get("frame_ocr") or []),"asr_n":len(bundle.get("asr") or []),"scene_n":len(bundle.get("scenes") or []),"event_n":len(bundle.get("event_timeline") or []),"violation_n":len(bundle.get("violations") or []),"claim_n":len(bundle.get("claims_without_visual_evidence") or []),"image_match_n":len((bundle.get("image_recognition") or {}).get("matches") or []),"image_frame_hit_n":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0),"kg_alias_n":len((bundle.get("catalog") or {}).get("alias_matches") or []),"kg_entity_n":len((bundle.get("catalog") or {}).get("entity_matches") or []),"voiceprint_n":int((bundle.get("voiceprint") or {}).get("candidate_count") or 0),"voiceprint_hit_n":int((bundle.get("voiceprint") or {}).get("match_count") or 0),"voiceprint_pending_review_n":int((bundle.get("voiceprint") or {}).get("pending_review_count") or 0)}}
 
 
 def format_event_pack(pack, max_items=30):
@@ -542,13 +543,27 @@ def banned_hits(text):
 
 def strip_banned_conclusions(text):
     s=str(text or "")
-    for pat in BANNED_PATTERNS: s=re.sub(pat,"现有画面不足以确认是否存在违规，需人工复核",s)
+    # 删除模板免责/法律结论整句，不替换成另一句空话。
+    cleanup_patterns = [
+        r"[^。！？\n]*(?:现有画面不足以确认|现有证据不足以确认|现有画面仅能确认|现有画面仅能呈现)[^。！？\n]*[。！？]?",
+        r"[^。！？\n]*(?:需结合|需人工|应结合)[^。！？\n]*(?:复核|判定)[^。！？\n]*[。！？]?",
+        r"[^。！？\n]*(?:不得仅凭|不构成最终结论)[^。！？\n]*[。！？]?",
+        r"[^。！？\n]*(?:无违规|未发现违规|未见违规|不构成违规|不构成违停|无需处置|无需投诉|暂无需|未发现压线|无可见压线|未占用|停放规范)[^。！？\n]*[。！？]?",
+        r"[^。！？\n]*(?:需补充|需要补充|由人工|人工进一步)[^。！？\n]*(?:复核|核实)[^。！？\n]*[。！？]?",
+        r"[^。！？\n]*(?:不足以|无法)[^。！？\n]*(?:判定|确认)[^。！？\n]*(?:责任|违规|违法)[^。！？\n]*[。！？]?",
+        r"证据缺口：[^\n]*",
+        r"工程核验：[^\n]*",
+    ]
+    for pat in cleanup_patterns:
+        s = re.sub(pat, "", s)
+    for pat in BANNED_PATTERNS:
+        s = re.sub(pat, "", s)
     for x in sorted(BANNED_CONCLUSIONS,key=len,reverse=True):
         if x in s: s=s.replace(x,"是否构成违规需人工复核")
     s=s.replace("需人工复核工复核","需人工复核")
     s=s.replace("也现有画面不足以确认","，现有画面不足以确认")
     s=re.sub(r"也(是否构成违规|是否违规)",r"\1",s)
-    s=re.sub(r"(是否构成违规需人工复核[，,。；;]?){2,}","是否构成违规需人工复核。",s)
+    s=re.sub(r"([，,；;]\s*){2,}","，",s)
     s=re.sub(r"([，,；;]\s*){2,}","，",s)
     return s.strip()
 
@@ -611,8 +626,8 @@ def engineering_summary_text(pack):
     fc=eng.get("frame_contract") or {}
     if fc.get("invalid_platform_refs"):
         bits.append("平台模型有 %s 个越界帧引用已丢弃，不进入视觉证据" % len(fc.get("invalid_platform_refs")))
-    if (eng.get("voiceprint") or {}).get("match_count"):
-        bits.append("平台声纹命中 %s 条（pending review %s），只作指定人物/BGM 二值辅助" % ((eng.get("voiceprint") or {}).get("match_count"), (eng.get("voiceprint") or {}).get("pending_review_count")))
+    if (eng.get("voiceprint") or {}).get("candidate_count"):
+        bits.append("平台声纹二值命中 %s 条、pending review_state %s 条，只作指定人物/BGM 辅助" % ((eng.get("voiceprint") or {}).get("match_count"), (eng.get("voiceprint") or {}).get("pending_review_count")))
     if (eng.get("image_recognition") or {}).get("match_count"):
         bits.append("任务级图像识别命中 %s 帧 / %s 条 entry match，已由 demo 合并进证据" % ((eng.get("image_recognition") or {}).get("frame_hit_count"), (eng.get("image_recognition") or {}).get("match_count")))
     geom=eng.get("geometry_contract") or {}
@@ -636,12 +651,7 @@ def compose_fallback_summary(pack, ans):
                 if t and all(t[:30] not in y for y in facts): facts.append(t)
             if len(facts)>=6: break
         if facts: parts.append("按时间顺序补充画面事实："+"；".join(x[:260] for x in facts))
-    if pack.get("tracks"):
-        track_bits=["同一车辆在多个连续画面中出现，%s，%s；镜头自身在移动，不能仅凭框位判断车辆物理运动"%(t.get("frame_motion") or "框位有变化",t.get("area_trend") or "面积有变化") for t in pack["tracks"][:2]]
-        parts.append("跨帧对象轨迹："+"；".join(track_bits))
-    eng_note=engineering_summary_text(pack)
-    if eng_note: parts.append("工程核验："+eng_note)
-    if pack.get("evidence_gaps"): parts.append("证据缺口："+"；".join(pack["evidence_gaps"][:5]))
+    # 工程核验和证据缺口保留在页面/结构化字段，不塞进人读摘要。
     s="。".join(x.rstrip("。；;") for x in parts if x)+"。"
     return strip_banned_conclusions(s)
 

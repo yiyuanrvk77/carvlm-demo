@@ -46,9 +46,9 @@ def get_stages(task_url, ak):
     return api_get("/api/v1/tasks/" + urllib.parse.quote(tid) + "/stages", ak)
 
 
-def get_voiceprint_matches(task_id, ak):
-    tid = task_id_from_url(task_id)
-    return api_get("/api/v1/voiceprint/matches?task_id=" + urllib.parse.quote(tid), ak)
+def get_voiceprint_matches(news_uuid, ak):
+    # 接口参数虽然叫 task_id，但存的是 news_uuid；调用方必须传内容 news_uuid。
+    return api_get("/api/v1/voiceprint/matches?task_id=" + urllib.parse.quote(str(news_uuid)), ak)
 
 
 def get_image_recognition(task_id, ak):
@@ -222,20 +222,57 @@ def build_evidence_bundle(task_url, ak):
     voiceprint = None
     try:
         if result_stages.get("voiceprint") == "done":
-            raw_vp = get_voiceprint_matches(detail.get("task_id") or task_id_from_url(task_url), ak)
+            news_uuid = detail.get("news_uuid") or result.get("news_uuid") or ""
+            vp_result = _jsonish(result.get("voiceprint"))
+            review_items = []
+            if news_uuid:
+                try:
+                    review_items = (get_voiceprint_matches(news_uuid, ak).get("items") or [])
+                except Exception as e:
+                    review_items = []
+            review_by_entry = {str(x.get("entry_id")): x for x in review_items if isinstance(x, dict)}
             vp_items = []
-            for x in raw_vp.get("items") or []:
-                if not isinstance(x, dict):
-                    continue
-                state = str(x.get("review_state") or "")
+            bgm = vp_result.get("bgm_match") if isinstance(vp_result.get("bgm_match"), dict) else None
+            if bgm:
+                eid = str(bgm.get("id") or "")
+                rv = review_by_entry.get(eid) or {}
                 vp_items.append({
-                    "entry_id": x.get("entry_id"), "entry_name": x.get("entry_name"),
-                    "kind": x.get("kind"), "score": x.get("score"), "verdict": x.get("verdict"),
-                    "review_state": state or None, "needs_review": bool(x.get("needs_review") or state == "pending"),
-                    "reviewed_at": x.get("reviewed_at"), "task_id": x.get("task_id") or detail.get("task_id"),
+                    "kind": "bgm", "entry_id": bgm.get("id"), "entry_name": bgm.get("name"),
+                    "score": bgm.get("score"), "needs_review": bgm.get("needs_review"),
+                    "below_threshold": bgm.get("below_threshold"),
+                    "review_state": rv.get("review_state"), "reviewed_at": rv.get("reviewed_at"),
+                    "verdict": rv.get("verdict"),
                 })
-            voiceprint = {"task_level": True, "items": vp_items, "match_count": len(vp_items),
-                          "pending_review_count": sum(1 for x in vp_items if x.get("needs_review"))}
+            for sm in vp_result.get("speaker_matches") or []:
+                if not isinstance(sm, dict):
+                    continue
+                eid = str(sm.get("id") or sm.get("entry_id") or "")
+                rv = review_by_entry.get(eid) or {}
+                vp_items.append({
+                    "kind": "speaker", "entry_id": sm.get("id") or sm.get("entry_id"),
+                    "entry_name": sm.get("name") or sm.get("entry_name"), "score": sm.get("score"),
+                    "needs_review": sm.get("needs_review"), "below_threshold": sm.get("below_threshold"),
+                    "review_state": rv.get("review_state"), "reviewed_at": rv.get("reviewed_at"),
+                    "verdict": rv.get("verdict"),
+                })
+            seen = {str(x.get("entry_id")) for x in vp_items if x.get("entry_id") is not None}
+            for x in review_items:
+                if not isinstance(x, dict) or str(x.get("entry_id")) in seen:
+                    continue
+                vp_items.append({
+                    "kind": x.get("kind"), "entry_id": x.get("entry_id"), "entry_name": x.get("entry_name"),
+                    "score": x.get("score"), "needs_review": None, "below_threshold": None,
+                    "review_state": x.get("review_state"), "reviewed_at": x.get("reviewed_at"),
+                    "verdict": x.get("verdict"),
+                })
+            voiceprint = {
+                "task_level": True, "query_key": "news_uuid", "query_param": "task_id",
+                "news_uuid": news_uuid, "items": vp_items,
+                "match_count": sum(1 for x in vp_items if x.get("needs_review") is True),
+                "candidate_count": len(vp_items),
+                "pending_review_count": sum(1 for x in vp_items if x.get("review_state") == "pending"),
+                "note": "needs_review 来自任务结果对象，表示二值确认需人工核；review_state 来自 matches 留痕，表示复核做没做",
+            }
     except Exception as e:
         voiceprint = {"error": str(e)[:200]}
     platform_facts = []
@@ -353,8 +390,8 @@ def format_evidence_block(bundle, max_visual=12, max_ocr=20, max_asr=12):
     vp = bundle.get("voiceprint")
     if isinstance(vp, dict) and vp.get("items"):
         for x in vp.get("items")[:12]:
-            lines.append("[voiceprint] kind=%s entry=%s score=%s verdict=%s review_state=%s needs_review=%s" % (
-                x.get("kind"), x.get("entry_name"), x.get("score"), x.get("verdict"), x.get("review_state"), x.get("needs_review")))
+            lines.append("[voiceprint] kind=%s entry=%s score=%s verdict=%s review_state=%s needs_review=%s below_threshold=%s" % (
+                x.get("kind"), x.get("entry_name"), x.get("score"), x.get("verdict"), x.get("review_state"), x.get("needs_review"), x.get("below_threshold")))
     return "\n".join(lines)
 
 

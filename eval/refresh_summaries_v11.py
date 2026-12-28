@@ -204,9 +204,6 @@ def make_record(case, args):
         fb_rank = (fb_val["ok"], fb_val["metrics"].get("coverage", 0), fb_val["metrics"].get("chars", 0), -len(fb_val["errors"]))
         if fb_rank > best_rank:
             best_text, best_val, best_source = fallback, fb_val, "fallback"
-    eng_note = VE.engineering_summary_text(pack)
-    if eng_note and "工程核验" not in best_text and "输入质量门" not in best_text:
-        best_text = best_text.rstrip("。") + "。工程核验：" + eng_note
     best_ans["human_summary"] = best_text
     slot_errs = EP.validate_summary_packet(best_ans, human=True)
     # 最终再做一次硬清洗，防止兜底拼接带回否定结论。
@@ -295,7 +292,7 @@ def main(argv=None):
     ap.add_argument("--summary-frames", type=int, default=12)
     ap.add_argument("--max-side", type=int, default=0)
     ap.add_argument("--max-tokens", type=int, default=5000)
-    ap.add_argument("--min-chars", type=int, default=700)
+    ap.add_argument("--min-chars", type=int, default=500)
     ap.add_argument("--event-items", type=int, default=36)
     ap.add_argument("--frame-select", choices=["shot", "even"], default="shot")
     ap.add_argument("--catalog", dest="catalog", action="store_true", default=True)

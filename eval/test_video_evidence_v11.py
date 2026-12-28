@@ -52,7 +52,7 @@ def main():
     pack_c = {"timeline": [{"source": "visual", "text": "车辆出现", "time_s": 1.0}], "tracks": [{"frame_motion": "框位向左", "area_trend": "面积增大"}], "evidence_gaps": ["缺车位线"]}
     fb = V.compose_fallback_summary(pack_c, {"slots": {}})
     check("兜底不含帧号", "帧1" in fb or "帧2" in fb, False)
-    check("兜底含轨迹说明", "镜头自身在移动" in fb, True)
+    check("兜底不含轨迹技术句", "跨帧对象轨迹" in fb or "镜头自身在移动" in fb, False)
 
     print("[v11 shot-aware selection]")
     recs = [(i, i * 0.5, "/tmp/f%d.jpg" % i) for i in range(20)]
