@@ -354,6 +354,20 @@ def engineering_audit(bundle, frame_records, detections, tracks, *, crop_dir="")
     wheel_lines = _find_wheel_lines(bundle.get("stages") or [])
     geometry_terms = [x for x in ("车轮","轮位","车位线","分隔线","黄线","实线","通道","出入口","盲道","斑马线") if x in all_text]
     violations = bundle.get("violations") or []; returned = sorted({int(r["frame_index"]) for r in recs if r.get("frame_index") is not None})
+    valid_frame_set = set(returned)
+    valid_frame_set.update(int(x) for x in (bundle.get("returned_frame_indices") or []) if x is not None)
+    platform_refs = []
+    for sc in bundle.get("scenes") or []:
+        for x in (sc.get("frame_range") or []):
+            try: platform_refs.append(("scene", int(x)))
+            except Exception: pass
+    for ev in bundle.get("event_timeline") or []:
+        try: platform_refs.append(("event", int(ev.get("frame_index"))))
+        except Exception: pass
+    for v in violations:
+        try: platform_refs.append(("violation", int(v.get("frame_index"))))
+        except Exception: pass
+    invalid_refs = [{"kind":k,"frame":f} for k,f in platform_refs if valid_frame_set and f not in valid_frame_set]
     max_frame = max(returned) if returned else None; v_frames=[]; out_of_range=[]
     for v in violations:
         try: fi = int(v.get("frame_index"))
@@ -368,6 +382,11 @@ def engineering_audit(bundle, frame_records, detections, tracks, *, crop_dir="")
     if subject_crop and subject_crop.get("used"): facts.append("主体裁剪：%s 最佳帧%s，面积占比 %.1f%%，用于核对车标/车轮/标线细节。" % (subject_crop.get("track_id"),subject_crop.get("frame_index"),100*float(subject_crop.get("area_ratio") or 0)))
     if wheel_lines: facts.append("几何契约：收到 %d 条结构化轮位-标线关系，可进入确定性几何核验。" % len(wheel_lines))
     elif geometry_terms: facts.append("几何契约：画面文本出现 %s，但底座未提供结构化轮位-标线关系，不自动做几何定性。" % "/".join(geometry_terms[:6]))
+    ir = bundle.get("image_recognition") or {}
+    if ir.get("matches") or ir.get("items"):
+        facts.append("图像识别：demo 已合并任务级 image_recognition，命中 %d 帧 / %d 条 entry match；这是任务级端点回填，不是底座自动注入摘要。" % (int(ir.get("frame_hit_count") or 0), len(ir.get("matches") or [])))
+    if invalid_refs:
+        facts.append("帧号契约：0=封面、1..N=抽帧号；平台模型 JSON 有 %d 个越界帧引用（示例 %s），已按 frames 数组丢弃/降为线索，不作视觉证据。" % (len(invalid_refs), invalid_refs[:5]))
     facts.append("处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。")
     if out_of_range: facts.append("平台违规线索存在越界帧号 %s，已标为复核线索，不作为视觉确认。" % out_of_range[:6])
     return {"version":"v11-engineering-20261228",
@@ -375,8 +394,10 @@ def engineering_audit(bundle, frame_records, detections, tracks, *, crop_dir="")
         "quality_gate":{"ok":quality_ok,"reason":qreason,"big_car_relaxed":big_relax,"max_car_px":car_px,"best_sharp_car":car_sharp,"thresholds":{"min_car_px":110,"min_sharp":45.0,"big_car_px":300,"big_car_sharp":27.0}},
         "frame_selection":{"actual_n":len(recs),"frame_indices":frames,"shot_coverage":scene_cov,"policy":policy,"same_frame_budget_as_v10":len(recs)==12},
         "frame_integrity":integrity,"subject_crop":subject_crop or {"used":False},
+        "frame_contract":{"index_semantics":"0=cover; 1..N=extracted frame indices","valid_returned_frames":sorted(valid_frame_set),"invalid_platform_refs":invalid_refs,"action":"drop_invalid_refs_from_visual_evidence"},
         "geometry_contract":{"engine_available":True,"structured_wheel_line_n":len(wheel_lines),"geometry_terms":geometry_terms,"decision_allowed":bool(wheel_lines),"reason":"有结构化轮位-线关系才允许进入确定性几何核验"},
         "evidence_contract":{"available":True,"summary_is_decision_evidence":False,"auto_disposition_allowed":False,"review_required":True},
+        "image_recognition":{"task_level_merged":bool((bundle.get("image_recognition") or {}).get("task_level")),"match_count":len((bundle.get("image_recognition") or {}).get("matches") or []),"frame_hit_count":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0),"hit_count":len((bundle.get("image_recognition") or {}).get("items") or [])},
         "rule_layer":{"platform_violation_n":len(violations),"platform_violation_frames":sorted(set(v_frames)),"out_of_range_frames":sorted(set(out_of_range)),"auto_disposition_allowed":False,"review_required":True,"reason":"平台违规线索/摘要理解均不等于可自动处置的规则结论"},
         "decision_policy":{"summary_decision_independent":True,"auto_disposition_allowed":False,"review_required":True,"majority_vote_policy":"only_for_auto_disposition_3_runs","any_run_policy":"review_queue_only","two_pass_policy":"bypass_or_review_default_off"},
         "facts":facts}
@@ -400,8 +421,12 @@ def build_event_pack(bundle, frame_records, *, use_yolo=True, crop_dir=""):
         if fact: ledger.append(fact); timeline.append(fact)
     for item in bundle.get("ocr") or []:
         fi=item.get("frame_index"); ts=_sec(item.get("timestamp_ms"))
-        if any(x.get("frame")==fi and x.get("source")=="visual" and x.get("text")==_compact(item.get("text"),700) for x in ledger): continue
-        fact,g=_source_fact(item.get("text"),"ocr",frame=fi,time_s=ts); gaps.extend(g)
+        fact,g=_source_fact(item.get("text"),"carocr",frame=fi,time_s=ts); gaps.extend(g)
+        if fact: ledger.append(fact); timeline.append(fact)
+    for item in bundle.get("frame_ocr") or []:
+        fi=item.get("frame_index"); ts=_sec(item.get("timestamp_ms"))
+        fact,g=_source_fact(item.get("text"),"frame_ocr_carvlm",frame=fi,time_s=ts,confidence="byproduct")
+        gaps.extend(g)
         if fact: ledger.append(fact); timeline.append(fact)
     for item in bundle.get("asr") or []:
         fact,g=_source_fact(item.get("text"),"asr",time_s=_sec(item.get("start_ms")),evidence="%s-%s ms"%(item.get("start_ms"),item.get("end_ms"))); gaps.extend(g)
@@ -410,9 +435,17 @@ def build_event_pack(bundle, frame_records, *, use_yolo=True, crop_dir=""):
         text=(scene.get("title") or "")+("；"+str(scene.get("description")) if scene.get("description") else "")+("；"+"；".join(str(x) for x in (scene.get("key_events") or [])) if scene.get("key_events") else "")
         fact,g=_source_fact(text,"platform_scene",time_s=_sec(scene.get("start_ms")),confidence="platform_clue",evidence="scene %s-%s ms frames=%s"%(scene.get("start_ms"),scene.get("end_ms"),scene.get("frame_range"))); gaps.extend(g)
         if fact: fact["end_s"]=_sec(scene.get("end_ms")); fact["frame_range"]=scene.get("frame_range"); ledger.append(fact); timeline.append(fact)
+    valid_frames = set(int(x.get("frame_index")) for x in (bundle.get("visual") or []) if x.get("frame_index") is not None)
+    valid_frames.update(int(r["frame_index"]) for r in recs if r.get("frame_index") is not None)
     for ev in bundle.get("event_timeline") or []:
-        fact,g=_source_fact(ev.get("event"),"platform_event",frame=ev.get("frame_index"),time_s=_sec(ev.get("time_ms")),confidence="platform_clue"); gaps.extend(g)
-        if fact: ledger.append(fact); timeline.append(fact)
+        raw_fi = ev.get("frame_index")
+        try: fi = int(raw_fi)
+        except Exception: fi = None
+        frame_ok = fi is not None and (not valid_frames or fi in valid_frames)
+        fact,g=_source_fact(ev.get("event"),"platform_event",frame=(fi if frame_ok else None),time_s=_sec(ev.get("time_ms")),confidence=("platform_clue" if frame_ok else "platform_clue_frame_invalid")); gaps.extend(g)
+        if fact:
+            if fi is not None and not frame_ok: fact["raw_frame_index"] = fi; fact["frame_ref_status"] = "out_of_range"
+            ledger.append(fact); timeline.append(fact)
     for f0 in bundle.get("platform_facts") or []:
         fact,g=_source_fact(f0.get("text"),"platform_analysis",confidence="platform_clue"); gaps.extend(g)
         if fact: ledger.append(fact)
@@ -425,8 +458,12 @@ def build_event_pack(bundle, frame_records, *, use_yolo=True, crop_dir=""):
         if fact: ledger.append(fact); gaps.append("平台存在无视觉证据声明："+fact["text"][:180])
     ir=bundle.get("image_recognition") or {}
     for it in ir.get("items") or []:
-        fact,g=_source_fact(it.get("description") or it.get("ocr_text") or "","image_recognition",frame=it.get("image_index")); gaps.extend(g)
+        fact,g=_source_fact(it.get("description") or it.get("ocr_text") or "","image_recognition",frame=it.get("image_index"),confidence="platform_image_match"); gaps.extend(g)
         if fact: ledger.append(fact)
+    for mt in ir.get("matches") or []:
+        text = "任务级 image_recognition 命中：参考图=%s，image_index=%s，score=%s，verdict=%s，review_state=%s" % (mt.get("entry_name") or mt.get("entry_id"), mt.get("image_index"), mt.get("score"), mt.get("verdict"), mt.get("review_state"))
+        fact,g=_source_fact(text,"image_recognition_match",frame=mt.get("image_index"),confidence="platform_image_match"); gaps.extend(g)
+        if fact: ledger.append(fact); timeline.append(fact)
     det_audit=frame_detection_audit(recs); tracks=yolo_tracks(recs,detections=det_audit) if use_yolo else []
     engineering=engineering_audit(bundle,recs,det_audit,tracks,crop_dir=crop_dir)
     for tr in tracks: ledger.append({"kind":"track","source":"yolo_track","text":tr["fact"],"frame":tr["first_frame"],"time_s":tr.get("start_s"),"confidence":"geometry","track":tr})
@@ -468,7 +505,7 @@ def build_event_pack(bundle, frame_records, *, use_yolo=True, crop_dir=""):
         raw=str(b.get("raw") or ""); status="suspected" if re.search(r"疑似|可能|推测|或是",raw) else ("confirmed" if b.get("evidence") else "unclear")
         ev=str(b.get("evidence") or "") or ("标题/平台品牌提及" if ("title" in raw or "body" in raw) else "未提供可见依据")
         brand_candidates.append({"brands":b.get("brands") or [],"status":status,"evidence":ev,"raw":raw})
-    return {"version":"v11-event-pack-20261228","task_id":bundle.get("task_id"),"duration_s":bundle.get("duration_sec"),"metadata":{k:meta.get(k) for k in ("title","digest","body","platform_name","published_at","ip_location","author") if meta.get(k)},"timeline":timeline,"ledger":ledger,"tracks":tracks,"brand_candidates":brand_candidates,"engineering":engineering,"engineering_facts":engineering.get("facts") or [],"required_terms":required_terms[:18],"evidence_gaps":list(dict.fromkeys(gaps))[:12],"stats":{"timeline_n":len(timeline),"ledger_n":len(ledger),"track_n":len(tracks),"visual_n":len(bundle.get("visual") or []),"ocr_n":len(bundle.get("ocr") or []),"asr_n":len(bundle.get("asr") or []),"scene_n":len(bundle.get("scenes") or []),"event_n":len(bundle.get("event_timeline") or []),"violation_n":len(bundle.get("violations") or []),"claim_n":len(bundle.get("claims_without_visual_evidence") or [])}}
+    return {"version":"v11-event-pack-20261228","task_id":bundle.get("task_id"),"duration_s":bundle.get("duration_sec"),"metadata":{k:meta.get(k) for k in ("title","digest","body","platform_name","published_at","ip_location","author") if meta.get(k)},"timeline":timeline,"ledger":ledger,"tracks":tracks,"brand_candidates":brand_candidates,"engineering":engineering,"engineering_facts":engineering.get("facts") or [],"required_terms":required_terms[:18],"evidence_gaps":list(dict.fromkeys(gaps))[:12],"stats":{"timeline_n":len(timeline),"ledger_n":len(ledger),"track_n":len(tracks),"visual_n":len(bundle.get("visual") or []),"ocr_n":len(bundle.get("ocr") or []),"frame_ocr_n":len(bundle.get("frame_ocr") or []),"asr_n":len(bundle.get("asr") or []),"scene_n":len(bundle.get("scenes") or []),"event_n":len(bundle.get("event_timeline") or []),"violation_n":len(bundle.get("violations") or []),"claim_n":len(bundle.get("claims_without_visual_evidence") or []),"image_match_n":len((bundle.get("image_recognition") or {}).get("matches") or []),"image_frame_hit_n":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0)}}
 
 
 def format_event_pack(pack, max_items=30):
@@ -546,6 +583,11 @@ def engineering_summary_text(pack):
     if integ.get("risky_pair_count"): bits.append("%s 对近似帧进入完整性复核提示"%integ.get("risky_pair_count"))
     elif integ.get("ok"): bits.append("独立图片帧完整性检查通过")
     if (eng.get("subject_crop") or {}).get("used"): bits.append("主体裁剪图用于车标/车轮细节核对")
+    fc=eng.get("frame_contract") or {}
+    if fc.get("invalid_platform_refs"):
+        bits.append("平台模型有 %s 个越界帧引用已丢弃，不进入视觉证据" % len(fc.get("invalid_platform_refs")))
+    if (eng.get("image_recognition") or {}).get("match_count"):
+        bits.append("任务级图像识别命中 %s 帧 / %s 条 entry match，已由 demo 合并进证据" % ((eng.get("image_recognition") or {}).get("frame_hit_count"), (eng.get("image_recognition") or {}).get("match_count")))
     geom=eng.get("geometry_contract") or {}
     if geom.get("geometry_terms") and not geom.get("structured_wheel_line_n"): bits.append("轮位-标线只有文本信号、无结构化几何关系，几何定性未启用")
     dp=eng.get("decision_policy") or {}

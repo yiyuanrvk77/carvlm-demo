@@ -264,7 +264,7 @@ def make_record(case, args):
             "event_timeline_count": len(bundle.get("event_timeline") or []),
             "violation_count": len(bundle.get("violations") or []),
             "claims_count": len(bundle.get("claims_without_visual_evidence") or []),
-            "image_recognition_count": len(((bundle.get("image_recognition") or {}).get("items") or [])),
+            "image_recognition_count": len((bundle.get("image_recognition") or {}).get("matches") or (bundle.get("image_recognition") or {}).get("items") or []),
         },
         "calls": calls,
         "total_s": round(time.time() - t0, 2),

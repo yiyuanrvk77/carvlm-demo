@@ -48,7 +48,8 @@ def get_stages(task_url, ak):
 
 def get_image_recognition(task_id, ak):
     tid = task_id_from_url(task_id)
-    return api_get("/api/v1/image-recognition/results?task_id=" + urllib.parse.quote(tid), ak)
+    # 任务级读接口：任务详情 / stages / image-recognition 鉴权一致。
+    return api_get("/api/v1/tasks/" + urllib.parse.quote(tid) + "/image-recognition", ak)
 
 
 def clean_fact_text(text):
@@ -160,14 +161,15 @@ def build_evidence_bundle(task_url, ak):
         if txt:
             ocr.append({"frame_index": f.get("frame_index"), "timestamp_ms": f.get("timestamp_ms"),
                         "text": txt, "url": f.get("url"), "source": "ocr"})
-    if not ocr:
-        for f in result.get("frames") or []:
-            if not isinstance(f, dict):
-                continue
-            txt = clean_fact_text(f.get("ocr_text") or "")
-            if txt and not re.fullmatch(r"帧\d+（[^）]+）", txt):
-                ocr.append({"frame_index": f.get("frame_index"), "timestamp_ms": f.get("timestamp_ms"),
-                            "text": txt, "url": f.get("url"), "source": "ocr"})
+    # frames[].ocr_text 是 carvlm 副产品，不是 carocr 独立字幕轨道，不能混进 ocr。
+    frame_ocr = []
+    for f in result.get("frames") or []:
+        if not isinstance(f, dict):
+            continue
+        txt = clean_fact_text(f.get("ocr_text") or "")
+        if txt and not re.fullmatch(r"帧\d+（[^）]+）", txt):
+            frame_ocr.append({"frame_index": f.get("frame_index"), "timestamp_ms": f.get("timestamp_ms"),
+                              "text": txt, "url": f.get("url"), "source": "frame_ocr_carvlm"})
 
     asr = []
     for seg in result.get("asr_segments") or []:
@@ -194,7 +196,22 @@ def build_evidence_bundle(task_url, ak):
     image_recognition = None
     try:
         if detail.get("image_recognition_enabled") or result.get("unit_type") in ("image", "image_text"):
-            image_recognition = get_image_recognition(detail.get("task_id") or task_id_from_url(task_url), ak)
+            raw_ir = get_image_recognition(detail.get("task_id") or task_id_from_url(task_url), ak)
+            items_ir = raw_ir.get("results") or raw_ir.get("items") or []
+            matches_ir = raw_ir.get("matches") or []
+            desc_text = "\n".join(str(x.get("description") or "") for x in items_ir if isinstance(x, dict))
+            mhit = re.search(r"命中\s*(\d+)\s*帧", desc_text)
+            frame_hit_count = int(mhit.group(1)) if mhit else len(matches_ir)
+            image_recognition = {
+                "task_level": True,
+                "image_recognition_enabled": bool(raw_ir.get("image_recognition_enabled")),
+                "items": items_ir,
+                "matches": matches_ir,
+                "match_count": len(matches_ir),
+                "entry_match_count": len(matches_ir),
+                "frame_hit_count": frame_hit_count,
+                "hit_count": len(items_ir),
+            }
     except Exception as e:
         image_recognition = {"error": str(e)[:200]}
     platform_facts = []
@@ -238,6 +255,7 @@ def build_evidence_bundle(task_url, ak):
         },
         "visual": frames,
         "ocr": ocr,
+        "frame_ocr": frame_ocr,
         "asr": asr,
         "platform_summary": platform_summary,
         "platform_facts": platform_facts,
@@ -248,18 +266,22 @@ def build_evidence_bundle(task_url, ak):
         "image_recognition": image_recognition,
         "brand_mentions": brand_mentions,
         "returned_frame_count": returned_frames,
+        "returned_frame_indices": [int(f.get("frame_index")) for f in (result.get("frames") or []) if isinstance(f, dict) and f.get("frame_index") is not None],
+        "frame_index_zero_is_cover": True,
+        "frame_index_semantics": "0=cover; 1..N=extracted frame indices",
         "frame_count_reported": result.get("frame_count"),
         "frame_hard_limit": FRAME_HARD_LIMIT,
         "frames_may_be_truncated": returned_frames >= FRAME_HARD_LIMIT,
         "channels": {
             "visual": bool(frames),
             "ocr": bool(ocr),
+            "frame_ocr": bool(frame_ocr),
             "asr": bool(asr),
             "platform_summary": bool(platform_summary),
             "platform_analysis": bool(analysis),
             "platform_violations": bool(violations),
             "claims_without_visual_evidence": bool(claims_without_visual_evidence),
-            "image_recognition": bool(image_recognition and not image_recognition.get("error")),
+            "image_recognition": bool(image_recognition and not image_recognition.get("error") and (image_recognition.get("items") or image_recognition.get("matches"))),
             "media_video": bool(video_media),
         },
     }
@@ -278,7 +300,9 @@ def format_evidence_block(bundle, max_visual=12, max_ocr=20, max_asr=12):
     for f in (bundle.get("visual") or [])[:max_visual]:
         lines.append("[visual] 帧%s t=%sms: %s" % (f.get("frame_index"), f.get("timestamp_ms"), str(f.get("text") or "")[:360]))
     for o in (bundle.get("ocr") or [])[:max_ocr]:
-        lines.append("[ocr] 帧%s t=%sms: %s" % (o.get("frame_index"), o.get("timestamp_ms"), str(o.get("text") or "")[:240]))
+        lines.append("[carocr] frame=%s t=%sms: %s" % (o.get("frame_index"), o.get("timestamp_ms"), str(o.get("text") or "")[:240]))
+    for o in (bundle.get("frame_ocr") or [])[:max_ocr]:
+        lines.append("[frame_ocr_carvlm] frame=%s t=%sms: %s" % (o.get("frame_index"), o.get("timestamp_ms"), str(o.get("text") or "")[:240]))
     for a in (bundle.get("asr") or [])[:max_asr]:
         lines.append("[asr] %s-%sms: %s" % (a.get("start_ms"), a.get("end_ms"), str(a.get("text") or "")[:240]))
     for b in (bundle.get("brand_mentions") or [])[:12]:
@@ -294,8 +318,12 @@ def format_evidence_block(bundle, max_visual=12, max_ocr=20, max_asr=12):
     for ev in (bundle.get("event_timeline") or [])[:20]:
         lines.append("[platform_event] type=%s time=%sms frame=%s: %s" % (ev.get("type"), ev.get("time_ms"), ev.get("frame_index"), str(ev.get("event") or "")[:260]))
     ir = bundle.get("image_recognition")
-    if isinstance(ir, dict) and ir.get("items"):
-        lines.append("[image_recognition] items=%d" % len(ir.get("items") or []))
+    if isinstance(ir, dict) and (ir.get("items") or ir.get("matches")):
+        lines.append("[image_recognition] frame_hits=%d entry_matches=%d results=%d task_level=%s" % (
+            ir.get("frame_hit_count", 0), len(ir.get("matches") or []), len(ir.get("items") or []), ir.get("task_level", False)))
+        for mt in (ir.get("matches") or [])[:8]:
+            lines.append("[image_match] entry=%s image_index=%s score=%s verdict=%s" % (
+                mt.get("entry_name") or mt.get("entry_id"), mt.get("image_index"), mt.get("score"), mt.get("verdict")))
     return "\n".join(lines)
 
 

@@ -11,10 +11,24 @@ ROOT = os.path.dirname(HERE)
 REPORT = os.path.join(ROOT, "v11-ab15.json")
 RESULTS = os.path.join(HERE, "results_sum45_v11_eng15", "results.jsonl")
 OUT = os.path.join(ROOT, "v11-ab15.html")
+ACCEPT = os.path.join(ROOT, "v11-imagerec-acceptance.json")
 
 
 def main():
     report = json.load(open(REPORT, encoding="utf-8"))
+    accept = json.load(open(ACCEPT, encoding="utf-8")) if os.path.exists(ACCEPT) else {}
+    if accept:
+        ir = accept.get("image_recognition") or {}
+        mt = (ir.get("matches") or [{}])[0]
+        accept_html = ("<div class=\"accept\"><b>image_recognition 视频帧闭环验收：通过</b>"
+                       "<span>task=%s</span><span>returned frames=%s</span><span>命中 %s 帧</span>"
+                       "<span>entry match=%s</span><span>参考图=%s</span><span>score=%s / %s</span>"
+                       "<span>frame 语义：%s</span></div>") % (
+            html.escape(str(accept.get("task_id") or "")), html.escape(str(accept.get("returned_frame_indices") or [])),
+            ir.get("frame_hit_count"), ir.get("match_count"), html.escape(str(mt.get("entry_name") or "")),
+            mt.get("score"), html.escape(str(mt.get("verdict") or "")), html.escape(str(accept.get("frame_index_semantics") or "")))
+    else:
+        accept_html = ""
     rows = {r["id"]: r for r in [json.loads(x) for x in open(RESULTS, encoding="utf-8") if x.strip()]}
     cards = []
     for x in report["cases"]:
@@ -110,12 +124,14 @@ details{margin-top:12px;border:1px solid #21262d;border-radius:9px;padding:9px 1
 .timeline .src{display:inline-block;min-width:96px;color:#79c0ff;font:11px ui-monospace,Consolas,monospace}.timeline .tm{display:inline-block;min-width:58px;color:#8b949e;font:11px ui-monospace,Consolas,monospace}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.review{display:grid;grid-template-columns:220px 1fr;gap:12px;margin-top:12px}.review label{display:flex;flex-direction:column;gap:5px;color:#8b949e;font-size:12px}select,textarea{background:#0d1117;border:1px solid #30363d;border-radius:7px;color:#c9d1d9;padding:7px 9px;font:13px inherit}
 .note{color:#8b949e;font-size:12px;margin-top:12px}.note b{color:#f0f6fc}
+.accept{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#0f2a1a;border:1px solid #238636;border-radius:12px;padding:11px 14px;margin:14px 0;color:#9be9a8;font-size:13px}.accept b{color:#3fb950}.accept span{background:#23863622;border:1px solid #23863666;border-radius:999px;padding:3px 8px}
 @media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.compare,.grid2,.review{grid-template-columns:1fr}.chead{display:block}.badges{justify-content:flex-start;margin-top:8px}}
 </style></head><body><div class="wrap">
 <h1>carvlm v11 · 高密度视频时序摘要 + 工程调优证据</h1>
 <p class="sub">15 条 A/B smoke：MaaS 底座 + 检测三级兜底 / 质量门 / 镜头选帧 / 主体裁剪 / YOLO 轨迹 / 帧完整性 / 处置分层。不是 45 条正式验收。</p>
 <div class="hero"><div class="flow"><span>任务详情 + stages/carocr</span><span>逐帧 VLM / OCR / ASR</span><span>scenes / event_timeline</span><span>检测三级兜底</span><span>质量门 / 镜头选帧</span><span>YOLO + 主体裁剪</span><span>帧完整性 / 规则契约</span><span>v11 事件包</span><span>摘要 + 质检 + 缺项修复</span></div>
 <div class="kpis"><div class="kpi"><b>__N__</b><span>smoke 条数</span></div><div class="kpi"><b>__PASS__/__N__</b><span>质检通过</span></div><div class="kpi"><b>__VP50__</b><span>v11 长度 p50</span></div><div class="kpi"><b>__MP50__</b><span>MaaS 长度 p50</span></div><div class="kpi"><b>__COV__%</b><span>必含事实覆盖</span></div><div class="kpi"><b>__BANNED__</b><span>越权否定结论</span></div></div><div class="kpis" style="margin-top:10px"><div class="kpi"><b>__DETFALL__</b><span>启用检测兜底样本</span></div><div class="kpi"><b>__SHOT100__</b><span>镜头覆盖 100%</span></div><div class="kpi"><b>__QUAL__</b><span>质量门通过</span></div><div class="kpi"><b>__CROP__</b><span>使用主体裁剪</span></div><div class="kpi"><b>__RISK__</b><span>近似帧复核提示</span></div><div class="kpi"><b>0</b><span>自动处置放行</span></div></div></div>
+__ACCEPT__
 <div class="toolbar"><button class="fbtn active" data-filter="all">全部</button><button class="fbtn" data-filter="longer">长度≥MaaS</button><button class="fbtn" data-filter="track">有YOLO轨迹</button><button class="fbtn" data-filter="problem">质检未过</button><input id="search" placeholder="搜索 id / 标题 / 摘要"><span class="cnt" id="cnt"></span><button class="fbtn" id="download">下载人工 A/B JSON</button></div>
 __CARDS__
 <div class="note"><b>口径：</b>必含事实覆盖来自 v11 event pack 的 required_terms，同口径对 MaaS 摘要重算；不是人工四槽金标。越权否定结论是确定性扫词，仍需人工复核语境。15 条只用于 smoke。</div>
@@ -125,7 +141,7 @@ __CARDS__
             .replace("__COV__", str(report["v11_req_coverage_mean"])).replace("__BANNED__", str(report["v11_banned_cases"]))
             .replace("__DETFALL__", str(det_fallback_cases)).replace("__SHOT100__", str(shot100))
             .replace("__QUAL__", str(quality_pass)).replace("__CROP__", str(crop_cases)).replace("__RISK__", str(risky_cases))
-            .replace("__CARDS__", "\n".join(cards)).replace("__JS__", js))
+            .replace("__CARDS__", "\n".join(cards)).replace("__ACCEPT__", accept_html).replace("__JS__", js))
     open(OUT, "w", encoding="utf-8").write(page)
     print(json.dumps({"out": OUT, "bytes": os.path.getsize(OUT), "cards": len(cards)}, ensure_ascii=False))
     return 0

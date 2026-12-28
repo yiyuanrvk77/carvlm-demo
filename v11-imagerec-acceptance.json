@@ -1,0 +1,79 @@
+{
+ "ok": true,
+ "task_id": "b840b613-487c-413a-aa3b-72094647a632",
+ "task_level_endpoint": "/api/v1/tasks/b840b613-487c-413a-aa3b-72094647a632/image-recognition",
+ "strategy_id": "default",
+ "frame_source": "task_frames",
+ "returned_frame_indices": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "frame_index_semantics": "0=cover; 1..N=extracted frame indices",
+ "image_recognition": {
+  "image_recognition_enabled": true,
+  "task_level": true,
+  "frame_hit_count": 4,
+  "match_count": 1,
+  "results_count": 1,
+  "matches": [
+   {
+    "created_at": "2026-12-17T12:28:47.413323Z",
+    "entry_archived": false,
+    "entry_id": "11522b42-4645-4b00-837e-223f6831ecee",
+    "entry_name": "视频帧识别验收-红底白方块",
+    "entry_status": "active",
+    "id": 34,
+    "image_index": 0,
+    "result_id": 150,
+    "review_state": "confirmed",
+    "score": 1,
+    "verdict": "direct"
+   }
+  ],
+  "result_descriptions": [
+   "视频帧识别：1s1帧抽帧 4 帧（实际间隔 1s），粗筛命中 4 帧（候选 4 帧），9宫格快筛调用 1 次，成对精判调用 4 次。命中 4 帧：「视频帧识别验收-红底白方块」帧#2@2.0s 置信度1.00(direct)；「视频帧识别验收-红底白方块」帧#3@3.0s 置信度1.00(direct)；「视频帧识别验收-红底白方块」帧#1@1.0s 置信度0.99(direct)；「视频帧识别验收-红底白方块」帧#0@0.0s 置信度0.98(direct)；"
+  ]
+ },
+ "event_pack": {
+  "stats": {
+   "timeline_n": 11,
+   "ledger_n": 15,
+   "track_n": 0,
+   "visual_n": 4,
+   "ocr_n": 0,
+   "frame_ocr_n": 0,
+   "asr_n": 0,
+   "scene_n": 2,
+   "event_n": 4,
+   "violation_n": 0,
+   "claim_n": 0,
+   "image_match_n": 1,
+   "image_frame_hit_n": 4
+  },
+  "image_recognition": {
+   "task_level_merged": true,
+   "match_count": 1,
+   "frame_hit_count": 4,
+   "hit_count": 1
+  },
+  "image_match_facts": [
+   {
+    "text": "任务级 image_recognition 命中：参考图=视频帧识别验收-红底白方块，image_index=0，score=1，verdict=direct，review_state=confirmed",
+    "source": "image_recognition_match",
+    "frame": 0,
+    "time_s": null,
+    "confidence": "platform_image_match",
+    "evidence": ""
+   }
+  ],
+  "engineering_facts": [
+   "检测三级兜底：4 帧中 0 帧检出车辆；模式={'error': 4}；最大车宽 0px，车框清晰度 0.0。",
+   "输入质量门：降级放行（no_car_detected）；独立图片帧完整性=通过，高风险近似帧对=0。",
+   "摘要选帧：4 帧，平台场景覆盖 2/2；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+   "图像识别：demo 已合并任务级 image_recognition，命中 4 帧 / 1 条 entry match；这是任务级端点回填，不是底座自动注入摘要。",
+   "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+  ]
+ }
+}
