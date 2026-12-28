@@ -46,6 +46,11 @@ def get_stages(task_url, ak):
     return api_get("/api/v1/tasks/" + urllib.parse.quote(tid) + "/stages", ak)
 
 
+def get_voiceprint_matches(task_id, ak):
+    tid = task_id_from_url(task_id)
+    return api_get("/api/v1/voiceprint/matches?task_id=" + urllib.parse.quote(tid), ak)
+
+
 def get_image_recognition(task_id, ak):
     tid = task_id_from_url(task_id)
     # 任务级读接口：任务详情 / stages / image-recognition 鉴权一致。
@@ -214,6 +219,25 @@ def build_evidence_bundle(task_url, ak):
             }
     except Exception as e:
         image_recognition = {"error": str(e)[:200]}
+    voiceprint = None
+    try:
+        if result_stages.get("voiceprint") == "done":
+            raw_vp = get_voiceprint_matches(detail.get("task_id") or task_id_from_url(task_url), ak)
+            vp_items = []
+            for x in raw_vp.get("items") or []:
+                if not isinstance(x, dict):
+                    continue
+                state = str(x.get("review_state") or "")
+                vp_items.append({
+                    "entry_id": x.get("entry_id"), "entry_name": x.get("entry_name"),
+                    "kind": x.get("kind"), "score": x.get("score"), "verdict": x.get("verdict"),
+                    "review_state": state or None, "needs_review": bool(x.get("needs_review") or state == "pending"),
+                    "reviewed_at": x.get("reviewed_at"), "task_id": x.get("task_id") or detail.get("task_id"),
+                })
+            voiceprint = {"task_level": True, "items": vp_items, "match_count": len(vp_items),
+                          "pending_review_count": sum(1 for x in vp_items if x.get("needs_review"))}
+    except Exception as e:
+        voiceprint = {"error": str(e)[:200]}
     platform_facts = []
     for fact in analysis.get("facts") or []:
         txt = clean_fact_text(fact)
@@ -264,6 +288,7 @@ def build_evidence_bundle(task_url, ak):
         "violations": violations,
         "claims_without_visual_evidence": claims_without_visual_evidence,
         "image_recognition": image_recognition,
+        "voiceprint": voiceprint,
         "brand_mentions": brand_mentions,
         "returned_frame_count": returned_frames,
         "returned_frame_indices": [int(f.get("frame_index")) for f in (result.get("frames") or []) if isinstance(f, dict) and f.get("frame_index") is not None],
@@ -282,6 +307,7 @@ def build_evidence_bundle(task_url, ak):
             "platform_violations": bool(violations),
             "claims_without_visual_evidence": bool(claims_without_visual_evidence),
             "image_recognition": bool(image_recognition and not image_recognition.get("error") and (image_recognition.get("items") or image_recognition.get("matches"))),
+            "voiceprint": bool(voiceprint and not voiceprint.get("error") and voiceprint.get("items")),
             "media_video": bool(video_media),
         },
     }
@@ -324,6 +350,11 @@ def format_evidence_block(bundle, max_visual=12, max_ocr=20, max_asr=12):
         for mt in (ir.get("matches") or [])[:8]:
             lines.append("[image_match] entry=%s image_index=%s score=%s verdict=%s" % (
                 mt.get("entry_name") or mt.get("entry_id"), mt.get("image_index"), mt.get("score"), mt.get("verdict")))
+    vp = bundle.get("voiceprint")
+    if isinstance(vp, dict) and vp.get("items"):
+        for x in vp.get("items")[:12]:
+            lines.append("[voiceprint] kind=%s entry=%s score=%s verdict=%s review_state=%s needs_review=%s" % (
+                x.get("kind"), x.get("entry_name"), x.get("score"), x.get("verdict"), x.get("review_state"), x.get("needs_review")))
     return "\n".join(lines)
 
 

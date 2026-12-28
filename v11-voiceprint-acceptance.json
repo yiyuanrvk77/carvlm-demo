@@ -1,0 +1,228 @@
+{
+ "ok": true,
+ "endpoint": "GET /api/v1/voiceprint/matches",
+ "total": 585,
+ "items": [
+  {
+   "task_id": "9acd7030-c8dd-488b-a9d1-8d6041fa1e96",
+   "news_uuid": "9acd7030-c8dd-488b-a9d1-8d6041fa1e96",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.8019,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "d32ec406-8138-4aa4-aa11-4e27aab0b548",
+   "news_uuid": "d32ec406-8138-4aa4-aa11-4e27aab0b548",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7163,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "6adb31c8-6165-4209-8a1d-4d6417bd4476",
+   "news_uuid": "6adb31c8-6165-4209-8a1d-4d6417bd4476",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.9615,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "54726df3-f5b3-4c54-809d-03917c0a50dc",
+   "news_uuid": "54726df3-f5b3-4c54-809d-03917c0a50dc",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7128,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "5e55fb64-6e4e-48ba-ae41-4e65135669d1",
+   "news_uuid": "5e55fb64-6e4e-48ba-ae41-4e65135669d1",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7425,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "1701066d-2fb9-4c0d-85c3-1b0294872a98",
+   "news_uuid": "1701066d-2fb9-4c0d-85c3-1b0294872a98",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7137,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "eab3a553-d1f1-4ee0-bc01-68b1c6d94be9",
+   "news_uuid": "eab3a553-d1f1-4ee0-bc01-68b1c6d94be9",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7212,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "1e86b5a8-8054-457f-b61a-907c44353ca4",
+   "news_uuid": "1e86b5a8-8054-457f-b61a-907c44353ca4",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.8467,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "34fcbb7e-5273-4980-82ed-3deec1701711",
+   "news_uuid": "34fcbb7e-5273-4980-82ed-3deec1701711",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7125,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "27c50668-2841-452b-ae50-d567bc2ee9ae",
+   "news_uuid": "27c50668-2841-452b-ae50-d567bc2ee9ae",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.8332,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "1c3b9908-2aa3-47dd-b60e-2cd294882068",
+   "news_uuid": "1c3b9908-2aa3-47dd-b60e-2cd294882068",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.9597,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "eef1e9f4-fe76-4bad-a0dd-ed3f1b0f8e89",
+   "news_uuid": "eef1e9f4-fe76-4bad-a0dd-ed3f1b0f8e89",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7178,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "0d857683-9044-49ff-8e35-cabafaf7f628",
+   "news_uuid": "0d857683-9044-49ff-8e35-cabafaf7f628",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.9611,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "913d5dfc-82f1-455d-9a8a-9e0942207db0",
+   "news_uuid": "913d5dfc-82f1-455d-9a8a-9e0942207db0",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7163,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "4aef281c-1e73-457c-a0b7-b5eba2a9be0b",
+   "news_uuid": "4aef281c-1e73-457c-a0b7-b5eba2a9be0b",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.9671,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "fcbf428f-0e42-44ad-b7fc-4513d1332705",
+   "news_uuid": "fcbf428f-0e42-44ad-b7fc-4513d1332705",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.746,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "abd1e2f7-acdd-4cdd-abb7-7d854046a0ef",
+   "news_uuid": "abd1e2f7-acdd-4cdd-abb7-7d854046a0ef",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7012,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "a735162e-8c05-4549-ac82-8d6ccbaad788",
+   "news_uuid": "a735162e-8c05-4549-ac82-8d6ccbaad788",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7163,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "0a135624-0a7f-4656-b952-183eca60e394",
+   "news_uuid": "0a135624-0a7f-4656-b952-183eca60e394",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7053,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  },
+  {
+   "task_id": "d4b382ef-55cc-4723-a612-a262d6751763",
+   "news_uuid": "d4b382ef-55cc-4723-a612-a262d6751763",
+   "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+   "entry_name": "理想进行曲",
+   "kind": "bgm",
+   "score": 0.7053,
+   "verdict": "match",
+   "review_state": "pending",
+   "needs_review": true
+  }
+ ],
+ "note": "声纹只做指定人物/BGM二值确认，不是ASR；pending review由review_state派生needs_review"
+}

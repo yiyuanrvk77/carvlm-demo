@@ -13,12 +13,14 @@ RESULTS = os.path.join(HERE, "results_sum45_v11_eng15", "results.jsonl")
 OUT = os.path.join(ROOT, "v11-ab15.html")
 ACCEPT = os.path.join(ROOT, "v11-imagerec-acceptance.json")
 JUDGE_ACCEPT = os.path.join(ROOT, "v11-judgements-acceptance.json")
+VOICE_ACCEPT = os.path.join(ROOT, "v11-voiceprint-acceptance.json")
 
 
 def main():
     report = json.load(open(REPORT, encoding="utf-8"))
     accept = json.load(open(ACCEPT, encoding="utf-8")) if os.path.exists(ACCEPT) else {}
     judge = json.load(open(JUDGE_ACCEPT, encoding="utf-8")) if os.path.exists(JUDGE_ACCEPT) else {}
+    voice = json.load(open(VOICE_ACCEPT, encoding="utf-8")) if os.path.exists(VOICE_ACCEPT) else {}
     if accept:
         ir = accept.get("image_recognition") or {}
         mt = (ir.get("matches") or [{}])[0]
@@ -39,6 +41,15 @@ def main():
             html.escape(str(judge.get("batch_id") or "")), (judge.get("stats") or {}).get("completed"),
             (judge.get("stats") or {}).get("total"), (judge.get("billing") or {}).get("cost_cents"),
             judge.get("reused"), html.escape(str(jr.get("td_prob") or "")))
+    if voice:
+        v0 = (voice.get("items") or [{}])[0]
+        accept_html += ("<div class=\"accept\"><b>voiceprint 实测：通过</b>"
+                        "<span>total=%s</span><span>entry=%s</span><span>kind=%s</span>"
+                        "<span>score=%s</span><span>verdict=%s</span><span>review_state=%s</span>"
+                        "<span>needs_review=%s</span><span>不是 ASR</span></div>") % (
+            voice.get("total"), html.escape(str(v0.get("entry_name") or "")), html.escape(str(v0.get("kind") or "")),
+            v0.get("score"), html.escape(str(v0.get("verdict") or "")), html.escape(str(v0.get("review_state") or "")),
+            v0.get("needs_review"))
     rows = {r["id"]: r for r in [json.loads(x) for x in open(RESULTS, encoding="utf-8") if x.strip()]}
     cards = []
     for x in report["cases"]:
@@ -55,6 +66,8 @@ def main():
         dpol = eng.get("decision_policy") or {}
         geom = eng.get("geometry_contract") or {}
         catalog = ev.get("catalog") or {}
+        vp = ev.get("voiceprint") or {}
+        vp_html = "".join("<li>kind=%s · entry=%s · score=%s · verdict=%s · review_state=%s · needs_review=%s</li>" % (html.escape(str(x.get("kind") or "")), html.escape(str(x.get("entry_name") or "")), html.escape(str(x.get("score") or "")), html.escape(str(x.get("verdict") or "")), html.escape(str(x.get("review_state") or "")), html.escape(str(x.get("needs_review")))) for x in (vp.get("items") or [])[:8])
         kg = "".join("<li>query=%s · subject=%s · type=%s · confidence=%s</li>" % (html.escape(str(x.get("query") or "")), html.escape(str(x.get("subject_name") or x.get("name") or "")), html.escape(str(x.get("alias_type") or x.get("node_type") or "")), html.escape(str(x.get("confidence") or ""))) for x in ((catalog.get("alias_matches") or []) + (catalog.get("entity_matches") or []))[:10])
         engfacts = "".join("<li>%s</li>" % html.escape(str(f)) for f in (ev.get("engineering_facts") or [])[:8])
         eng_lines = [
@@ -91,7 +104,7 @@ def main():
         search = html.escape((rid + " " + (x.get("title") or "") + " " + x.get("v11") or "").lower(), quote=True)
         cards.append(f"""<article class="{cls}" data-id="{rid}" data-search="{search}">
   <div class="chead"><div><span class="cid">{rid}</span><h2>{html.escape(x.get("title") or "（无标题）")}</h2></div>
-    <div class="badges"><span class="badge ok">{"质检通过" if gate else "未过"}</span><span class="badge">v11 {x["v11_chars"]} 字</span><span class="badge">MaaS {x["maas_chars"]} 字</span><span class="badge">覆盖 {x["v11_required_coverage"]}%</span><span class="badge">轨迹 {x["v11_tracks"]}</span><span class="badge">兜底 {det.get("fallback_frames",0)} 帧</span><span class="badge">场景 {cov.get("covered_n",0)}/{cov.get("scene_n",0)}</span><span class="badge">质量门 {"通过" if qual.get("ok") else "降级"}</span><span class="badge">KG {len(catalog.get("alias_matches") or []) + len(catalog.get("entity_matches") or [])}</span></div></div>
+    <div class="badges"><span class="badge ok">{"质检通过" if gate else "未过"}</span><span class="badge">v11 {x["v11_chars"]} 字</span><span class="badge">MaaS {x["maas_chars"]} 字</span><span class="badge">覆盖 {x["v11_required_coverage"]}%</span><span class="badge">轨迹 {x["v11_tracks"]}</span><span class="badge">兜底 {det.get("fallback_frames",0)} 帧</span><span class="badge">场景 {cov.get("covered_n",0)}/{cov.get("scene_n",0)}</span><span class="badge">质量门 {"通过" if qual.get("ok") else "降级"}</span><span class="badge">KG {len(catalog.get("alias_matches") or []) + len(catalog.get("entity_matches") or [])}</span><span class="badge">声纹 {len(vp.get("items") or [])}</span></div></div>
   <div class="meta">必含事实 {metric.get("covered_n",0)}/{metric.get("required_n",0)} · 时间阶段 {metric.get("stage_markers",0)} · 时间线事实 {x["v11_timeline_facts"]} · 越权否定结论 {len(x.get("v11_banned") or [])} · 选中来源 {html.escape(x.get("selected_source") or "")}</div>
   <div class="compare"><section class="v11"><h3>v11 高密度时序摘要</h3><p>{v11}</p></section><section class="maas"><h3>MaaS ai_summary</h3><p>{maas}</p></section></div>
   <details open><summary>v11 时序事实（带来源/时间）</summary><ul class="timeline">{timeline}</ul></details>
@@ -99,6 +112,7 @@ def main():
   <div class="grid2"><details><summary>YOLO 跨帧轨迹</summary><ul>{tracks or "<li>本批未形成稳定轨迹</li>"}</ul></details>
   <details><summary>品牌候选与证据状态</summary><ul>{brands or "<li>无品牌候选</li>"}</ul></details></div>
   <details><summary>平台知识图谱实体消歧（maas-catalog，内部线索）</summary><ul>{kg or "<li>本批无命中</li>"}</ul></details>
+  <details><summary>声纹 / BGM 辅助（只作二值确认，不是 ASR）</summary><ul>{vp_html or "<li>本批无命中</li>"}</ul></details>
   <details><summary>证据缺口</summary><ul>{gaps or "<li>无</li>"}</ul></details>
   <div class="review"><label>人工 A/B 判断<select data-f="choice"><option value="待定">待定</option><option value="v11更好">v11 更好</option><option value="持平">持平</option><option value="MaaS更好">MaaS 更好</option></select></label><label>备注<textarea data-f="note" rows="2" placeholder="哪一句更好/更差，缺了什么"></textarea></label></div>
 </article>""")
