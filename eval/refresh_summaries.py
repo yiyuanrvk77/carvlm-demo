@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 
 import eval_policy as EP  # noqa: E402
 import prompts as P  # noqa: E402
+import platform_evidence as PEV  # noqa: E402
 import video_integrity as VINT  # noqa: E402
 from model import call as model_call, data_url  # noqa: E402
 
@@ -57,6 +58,16 @@ def evenly_pick(paths, n):
     return [paths[i] for i in idx if i < len(paths)]
 
 
+def sanitize_human_summary(text):
+    """Human-readable summary must not leak frame ids/internal field names."""
+    s = str(text or "").strip()
+    s = re.sub(r"帧\s*\d+", "部分画面", s)
+    s = re.sub(r"第\s*\d+\s*帧", "部分画面", s)
+    s = re.sub(r"\b(required_terms|event_pack|timeline_narrative|machine_facts|what_happened|brands_models|disposition|frame|quote)\b", "可核验事实", s, flags=re.I)
+    s = s.replace("可核验事实 中的", "当前画面与平台线索中").replace("可核验事实中的", "当前画面与平台线索中")
+    return s
+
+
 def load_cases():
     with open(os.path.join(HERE, "fixed_cases_45.json"), encoding="utf-8") as f:
         cases = json.load(f)["cases"]
@@ -70,27 +81,62 @@ def load_cases():
     return out
 
 
+def _canonical_frames(case, args):
+    """返回 ([(frame_index,time_s,path)], frame_source, bundle)。优先平台帧，缺失时走 media 原片。"""
+    bundle = {}
+    if args.use_platform and case.get("maas_task") and args.maas_ak:
+        try:
+            bundle = PEV.build_evidence_bundle(case["maas_task"], args.maas_ak)
+        except Exception as e:
+            bundle = {"error": str(e)[:200]}
+    cached = frame_files(case.get("frames_dir") or "")
+    platform_n = int(bundle.get("returned_frame_count") or 0)
+    if cached and (not platform_n or len(cached) == platform_n):
+        picked_idx = evenly_pick(list(range(len(cached))), args.summary_frames)
+        times = {x.get("frame_index"): x.get("timestamp_ms") for x in (bundle.get("visual") or [])}
+        return [(i, float(times.get(i) or 0) / 1000.0, cached[i]) for i in picked_idx], "cached_even", bundle
+    if args.use_platform and case.get("maas_task") and args.maas_ak:
+        outdir = os.path.join(args.out, "frames", case["id"])
+        got, source, live = PEV.download_task_frames(case["maas_task"], args.maas_ak, outdir, n=args.summary_frames)
+        if got:
+            picked = evenly_pick(got, args.summary_frames)
+            times = {x.get("frame_index"): x.get("timestamp_ms") for x in (live.get("visual") or [])}
+            return [(idx, float(times.get(idx) or 0) / 1000.0, path) for idx, path in picked], source, live
+    if cached:
+        picked_idx = evenly_pick(list(range(len(cached))), args.summary_frames)
+        return [(i, 0.0, cached[i]) for i in picked_idx], "cached_even_no_platform", bundle
+    return [], "no_frames", bundle
+
+
 def make_record(case, args):
     t0 = time.time()
     cid = case["id"]
-    paths = frame_files(case.get("frames_dir") or "")
-    picked = evenly_pick(paths, args.summary_frames)
+    picked, frame_source, bundle = _canonical_frames(case, args)
     if not picked:
         return {"id": cid, "title": case.get("title", ""), "status": "no_frames",
-                "reason": "cached frames missing", "frames": 0}
-    payload_frames = [(i + 1, float(i), data_url(path, args.max_side)) for i, path in enumerate(picked)]
+                "reason": "no platform frames and media extraction failed", "frames": 0,
+                "platform_evidence": {"error": bundle.get("error") or bundle.get("stage_error") or ""}}
+    payload_frames = [(no, t, data_url(path, args.max_side)) for no, t, path in picked]
+    evidence_block = PEV.format_evidence_block(bundle) if bundle and not bundle.get("error") else ""
+    meta = bundle.get("metadata") or {}
+    ocr_items = bundle.get("ocr") or []
+    asr_items = bundle.get("asr") or []
+    ocr_text = "\n".join("[ocr] 帧%s: %s" % (x.get("frame_index"), str(x.get("text") or "")[:240]) for x in ocr_items[:20])
+    audio_text = "\n".join("[asr] %s-%sms: %s" % (x.get("start_ms"), x.get("end_ms"), str(x.get("text") or "")[:240]) for x in asr_items[:12])
+    title_text = str(meta.get("title") or case.get("title") or "")
+    platform_meta = json.dumps({k: meta.get(k) for k in ("platform_name", "published_at", "ip_location", "author", "digest", "body") if meta.get(k)}, ensure_ascii=False)
     msgs = P.build_summary_messages(
         payload_frames,
-        ocr_text=str(case.get("ocr") or ""),
-        audio_text=str(case.get("audio_text") or case.get("asr") or ""),
-        title_text=str(case.get("title") or ""),
-        platform_meta=str(case.get("platform_meta") or ""),
+        ocr_text=ocr_text,
+        audio_text=audio_text,
+        title_text=title_text,
+        platform_meta=platform_meta,
+        evidence_block=evidence_block,
+        dense=bool(getattr(args, "dense_summary", True)),
     )
     r = model_call(msgs, model=args.model, api_key=args.api_key, base_url=args.base_url,
                    thinking_disabled=not args.thinking, max_tokens=args.max_tokens)
     ans = parse_json(r.get("text") or "")
-    # 与 run.py::run_summary_pass 保持一致：先把提示词要求的扁平四槽
-    # 转成内部 slots 对象，再做 normalize / validation。
     if not isinstance(ans.get("slots"), dict):
         src_map = ans.get("sources") if isinstance(ans.get("sources"), dict) else {}
         built = {}
@@ -109,9 +155,10 @@ def make_record(case, args):
             if isinstance(v, str):
                 slots_in[k] = {"value": v, "sources": fallback_src}
     ans = EP.normalize_summary_packet(ans)
+    ans["human_summary"] = sanitize_human_summary(ans.get("human_summary"))
     errs = EP.validate_summary_packet(ans, human=True)
     try:
-        integrity = VINT.audit_frame_sequence(picked)
+        integrity = VINT.audit_frame_sequence([p for _, _, p in picked])
     except Exception as e:
         integrity = {"ok": False, "error": str(e)[:200]}
     summary = {
@@ -120,13 +167,23 @@ def make_record(case, args):
         "human_summary": str(ans.get("human_summary") or ""),
         "validation_errors": errs,
         "frames": len(payload_frames),
-        "frame_source": "cached_even",
+        "frame_source": frame_source,
         "s": round(time.time() - t0, 2),
         "tokens": r.get("total_tokens"),
         "finish_reason": r.get("finish_reason"),
         "raw_text": (r.get("text") or "")[:8000],
         "input_integrity": integrity,
     }
+    pe_summary = {k: bundle.get(k) for k in ("task_id", "strategy_id", "status", "task_stages", "channels", "media", "returned_frame_count", "frame_count_reported", "frame_hard_limit", "frames_may_be_truncated", "brand_mentions") if bundle.get(k) is not None}
+    pe_summary["visual_count"] = len(bundle.get("visual") or [])
+    pe_summary["ocr_count"] = len(bundle.get("ocr") or [])
+    pe_summary["asr_count"] = len(bundle.get("asr") or [])
+    pe_summary["platform_summary_chars"] = len(bundle.get("platform_summary") or "")
+    pe_summary["platform_fact_count"] = len(bundle.get("platform_facts") or [])
+    pe_summary["event_timeline_count"] = len(bundle.get("event_timeline") or [])
+    pe_summary["violation_count"] = len(bundle.get("violations") or [])
+    pe_summary["claims_count"] = len(bundle.get("claims_without_visual_evidence") or [])
+    pe_summary["image_recognition_count"] = len(((bundle.get("image_recognition") or {}).get("items") or []))
     return {
         "id": cid,
         "title": case.get("title", ""),
@@ -138,18 +195,21 @@ def make_record(case, args):
         "prompt_template": P.TEMPLATE_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "summary": summary,
+        "platform_evidence": pe_summary,
         "total_s": round(time.time() - t0, 2),
         "total_tokens": r.get("total_tokens"),
-        "frame_files": [os.path.basename(x) for x in picked],
-        "all_frame_count": len(paths),
+        "frame_files": [os.path.basename(x[2]) for x in picked],
+        "all_frame_count": len(frame_files(case.get("frames_dir") or "")),
     }
-
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="重新生成 45 条模型摘要")
     ap.add_argument("--out", default=os.path.join(HERE, "results_sum45_new"))
     ap.add_argument("--model", default="doubao-seed-2-1-lite")
     ap.add_argument("--api-key", default="")
+    ap.add_argument("--maas-ak", default=os.environ.get("MAAS_API_KEY", ""))
+    ap.add_argument("--use-platform", dest="use_platform", action="store_true", default=True)
+    ap.add_argument("--no-platform", dest="use_platform", action="store_false")
     ap.add_argument("--base-url", default="https://maas.zhiruicx.com/token/v1")
     ap.add_argument("--summary-frames", type=int, default=12)
     ap.add_argument("--max-side", type=int, default=0)
@@ -158,6 +218,8 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--only", default="")
     ap.add_argument("--thinking", action="store_true")
+    ap.add_argument("--dense-summary", dest="dense_summary", action="store_true", default=True)
+    ap.add_argument("--no-dense-summary", dest="dense_summary", action="store_false")
     args = ap.parse_args(argv)
     args.api_key = args.api_key or os.environ.get("ARK_API_KEY", "")
     if not args.api_key:

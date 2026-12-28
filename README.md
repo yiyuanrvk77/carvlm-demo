@@ -5,6 +5,7 @@
 打开 `index.html` 即可（无构建、无依赖）；`npm test` 跑规则单测（37 条）。
 
 页面：
+- **`v11-ab15.html`：v11 高密度视频时序摘要 + 工程调优证据 · 15 条 MaaS vs v11 A/B smoke（检测兜底 / 质量门 / 镜头选帧 / 主体裁剪 / YOLO 轨迹 / 帧完整性 / 处置分层）**
 - `evidence-v2.html`：证据层样例页；`evidence-37-v2.html`：37 条旧摘要 / 人读摘要 / facts / 判定逐条对照
 - `信息要素标注-第1批-26条-20261222.html`：盲标→展开模型摘要校验的两阶段标注页
 - `开标前四处修正-20261222.md`：target_brand、品牌双指标、三类分母、双标/unclear 的定稿说明
@@ -50,7 +51,7 @@
 | `admin-mock.html` | 平台后台原型：分析策略下拉、rule v21 闸门、参数开关、任务列表、判定抽屉、v2.0/v2.2 对照 |
 | `behaviorrules.js` | 行为校核：停止线上下文、跨线帧数、相对位置变化、单帧只到嫌疑；深扫照 person_actions/逐帧观测定性 |
 | `textrules.js` | 文本口径：梗词/梗句、标签/标题、评论/转发链、无画面兜底 |
-| `imageevidence.js` | 图文识别结果 → `text_lines` + `vehicles` + 判定提示（一期只覆盖图文帖内嵌图） |
+| `imageevidence.js` | 图文识别结果 → `text_lines` + `vehicles` + 判定提示（覆盖图文帖内嵌图；封面上也识别（image_index=0）；视频帧可与参考图成对匹配（需 scope.entry_ids）） |
 
 ## 它演示什么
 

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import hashlib
 
-TEMPLATE_VERSION = "v1.5.1-20261221"
+TEMPLATE_VERSION = "v1.6.0-20261227"
 
 # 官方违规场景词表（平台 KG）。共享词表在审计时会被忽略——它不属于任何一条用例。
 VIOLATION_ENUM = ("跨线斜停|占用双车位|堵出入口|占充电位|压盲道|停人行道或黄线区|"
@@ -308,6 +308,9 @@ SUMMARY_USER = """这是同一段内容的 {n} 个叙事帧（按时间顺序）
 平台元数据（发布时间/地点/账号等，可以为空）：
 {platform_meta}
 
+多源证据（每条已带 source + frame/time；title/platform 只作元数据/线索，不得伪装成视觉事实）：
+{evidence_block}
+
 {hint_block}
 
 请严格输出下面这个扁平 JSON（不要在槽位里再嵌 value/sources）：
@@ -319,7 +322,7 @@ SUMMARY_USER = """这是同一段内容的 {n} 个叙事帧（按时间顺序）
  "machine_facts": [
   {{"slot": "what_happened", "text": "一条事实", "source": "visual", "frame": 1, "time_s": 0.0}}
  ],
- "human_summary": "给人读的自然语言摘要，不带帧号、不出现内部字段名"}}
+ "human_summary": "给人读的自然语言摘要，不带帧号、不出现内部字段名；必须包含事件、品牌（含 metadata 声称）、地点（含 metadata 地点）和处置/复核结论"}}
 
 规则：
 1. 四槽位不能留空；画面确实没有的信息，value 写「画面未呈现」，sources 写 ["none"]，不要猜。
@@ -327,11 +330,18 @@ SUMMARY_USER = """这是同一段内容的 {n} 个叙事帧（按时间顺序）
 3. 品牌/型号要罗列画面里所有可辨认对象，不只目标车；看不清写 unknown，不要用车形猜。
 4. 发生了什么要分时段叙述；有音频/OCR/标题补充时合并成一条时间线。
 5. 机器事实必须带来源；视觉/OCR/音频事实尽量带 frame 或 time_s。人读摘要不得出现帧号、quote、JSON 字段名。
-6. 不做违规结论、不判责任、不评价作者动机。"""
+6. 不做违规结论、不判责任、不评价作者动机。
+7. 标题/平台元数据里的品牌、地点、事件必须保留：若画面不能确认，写“画面无法确认；发布者标题/平台称……”，并在 sources 中标 title_metadata 或 platform_metadata。
+8. brands_models 要分开写“画面可见的品牌证据”和“标题/平台声称的品牌”，不能因为画面看不清就把标题里的品牌信息全部丢掉，也不能把标题标签当成车标证据。
+9. location 要先写画面可见场景，再写标题/平台可提供的地理信息；后者只能标 metadata。
+10. what_happened 可以使用 visual/ocr/asr 的事实；平台 analysis.facts/scenes 只能作为线索，必须写成“平台线索称”，不能伪装成视觉观察。
+11. 多源证据中的内部标记（如【细判 L1 候选】）不得出现在输出中。
+12. human_summary 必须同时覆盖四槽的关键信息：发生了什么、品牌型号（区分画面可见与标题/平台声称）、地点（区分画面场景与 metadata 地点）、是否需处置/复核。不能只在 brands_models 或 location 槽里保留品牌和地点，而把它们从人读摘要里省略。"""
 
 
 def build_summary_messages(frames, ocr_text: str = "", audio_text: str = "", title_text: str = "",
-                           platform_meta: str = "", subject_hint: str = "") -> list:
+                           platform_meta: str = "", subject_hint: str = "",
+                           evidence_block: str = "", dense: bool = False) -> list:
     """摘要链：帧、OCR、音频、标题/平台元数据都进同一事实集，但来源分开标注。"""
     frame_lines = "\n".join(
         f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
@@ -342,6 +352,7 @@ def build_summary_messages(frames, ocr_text: str = "", audio_text: str = "", tit
         audio_text=(audio_text or "（无）")[:1600],
         title_text=(title_text or "（无）")[:500],
         platform_meta=(platform_meta or "（无）")[:500],
+        evidence_block=(evidence_block or "（无）")[:12000],
         hint_block=_hint_block(subject_hint),
     )
     content = [{"type": "text", "text": text}]
@@ -351,6 +362,119 @@ def build_summary_messages(frames, ocr_text: str = "", audio_text: str = "", tit
         {"role": "system", "content": SUMMARY_SYSTEM},
         {"role": "user", "content": content},
     ]
+
+
+DENSE_SUMMARY_HINT = """
+
+【信息密度硬要求（摘要主指标）】
+
+1. `human_summary` 目标 600–1000 个中文字符，不要用空泛总结凑字数。
+2. 按时间顺序至少写 4 个阶段：起始场景、关键目标出现/变化、交互或经过、结束状态。
+3. 至少覆盖：目标主体、可见车辆/人物/物体、画面品牌证据、标题/平台声称品牌、画面地点和 metadata 地点、处置/复核线索。
+4. 品牌必须带状态：已确认 / 疑似 / 无法辨认；`疑似` 要有可见依据，并明确“未经确认”。
+5. 平台 `ai_summary`、`analysis.facts/scenes/event_timeline` 只能写成“平台线索称/平台摘要称”，不得伪装成视觉观察。
+6. OCR/ASR 只保留能解释事件、主体、地点或风险的原文事实；不要把噪声逐字堆进摘要。
+7. 禁止“无违规、未发现违规、不构成违规、无需处置”等否定性法律结论；改为“现有证据不足以确认违规，需人工复核/补充何种证据”。
+8. 信息按“画面事实 → metadata 声称 → 平台线索 → 不确定性 → 复核建议”组织，来源清楚，不因保守而删掉高价值事实。
+"""
+
+
+V11_TEMPLATE_VERSION = "v1.7.0-20261228-v11"
+
+V11_SYSTEM = """你是视频内容分析员，不是审核员。
+你的任务是让人读完摘要就像完整看过视频：按时间说清谁出现、做了什么、状态怎么变化、
+画面和 metadata 各提供了什么依据、哪些只是疑似、还需要什么证据才能复核。
+不得用标题或平台标签伪造画面事实，不得给出“无违规/无需处置”等越权结论。
+严格输出 JSON。"""
+
+V11_SUMMARY_USER = """这是同一段视频的 {n} 个叙事帧（按时间顺序；帧号只用于证据对应，不要写进 human_summary）。
+
+【v11 时序证据包】
+{event_pack}
+
+【MaaS 平台 ai_summary（只能当线索，不能直接抄结论）】
+{platform_summary}
+
+【硬要求】
+1. human_summary 目标 800–1200 个中文字符；短于 650 字视为未完成。不要靠空话凑长度，每一句至少包含一个对象、动作、状态、时间或证据依据。
+2. 按时间顺序至少写 5 个阶段；证据包里有 scenes/event_timeline 时，优先按真实场景边界组织：起始场景 → 关键目标出现 → 动作/状态变化 → 拍摄车驶过或交互 → 结束状态。
+3. 信息密度至少包含：
+   - 1 个主目标及其跨帧状态；
+   - 画面中其他车辆/人物/关键环境元素（有则写）；
+   - 品牌证据：已确认 / 疑似 / 无法辨认；疑似必须写可见依据，并明确“未经确认”；
+   - 标题/平台声称的品牌和地点必须保留，但标成“发布者标题称/平台线索称”；
+   - 地点要先写画面可见场景，再写 metadata/IP 地点；
+   - 可核验证据：车标、尾标、车牌、转向灯、刹车灯、车位线、禁停标识、积雪/路肩/花坛等；
+   - 证据缺口与人工复核建议。
+4. 允许写“疑似”，但只能作为候选：格式示例——“画面中的深色大型 SUV 具备方正车身和贯穿式尾灯等外观特征，结合发布者标题/话题标签，疑似为理想 L 系列；但车标、尾标和车牌均不可辨认，该品牌判断未经确认，不能据此自动处置。”不要把“疑似”写成“确认是”。
+5. 严禁出现：无违规、未发现违规、未见违规、不构成违规/违停、无需处置、无需投诉、暂无需、未发现压线、无可见压线、未占用、停放规范。若证据不足，只能写“现有画面不足以确认是否违规，需结合现场禁停标识、车位线和完整车牌人工复核”。
+6. 平台 ai_summary、analysis/scenes/event_timeline 只能写成“平台线索称/平台摘要称”，不得伪装成视觉观察。平台视觉字段里若夹带否定性违规结论，只提取对象、动作、场景，禁止引用其结论。
+7. 跨帧轨迹（YOLO）只能描述“画面内框位/面积变化”，必须说明镜头自身在移动，不能仅凭框位判断车辆在物理世界静止或行驶；物理状态必须来自逐帧视觉观察。
+8. human_summary 不得出现“第 N 帧”“frame”“quote”或 JSON 字段名；可以用“视频起始、约 2 秒后、随后、拍摄车驶过时、最后”等自然时间表达。
+9. 四槽之间的信息不要互相省略；human_summary 必须把四槽关键信息全部整合进去。
+10. 工程证据字段要用来限定证据边界：输入质量门降级、帧完整性高风险、镜头覆盖不足、主体裁剪/轨迹只能看画面内变化时，必须在最后用自然语言说明；不要把工程参数名和内部字段直接写进 human_summary。
+11. 只输出 JSON，不要 markdown。
+
+输出结构：
+{{
+ "timeline_narrative": [
+  {{"stage": "起始/目标出现/状态变化/经过/结束", "time": "自然语言时间", "fact": "一句可核验事实", "sources": ["visual"]}}
+ ],
+ "uncertainties": ["疑似/不可辨认/来源冲突"],
+ "evidence_gaps": ["还缺什么才能复核"],
+ "what_happened": "按时间顺序的高密度事实叙述",
+ "brands_models": "画面可见品牌证据；标题/平台声称品牌；品牌状态与依据",
+ "location": "画面可见地点；标题/IP/metadata 地点",
+ "disposition": "现有证据支持到哪一步；不越权结论；需人工复核/补充什么",
+ "sources": {{"what_happened": ["visual"], "brands_models": ["visual", "title_metadata"], "location": ["visual", "title_metadata"], "disposition": ["visual", "platform_metadata"]}},
+ "machine_facts": [
+  {{"slot": "what_happened", "text": "一条事实", "source": "visual", "frame": 1, "time_s": 0.0}}
+ ],
+ "human_summary": "给人读的高密度完整摘要"
+}}"""
+
+V11_REPAIR_USER = """下面是一版 v11 摘要草稿，但没有通过确定性质检。请依据证据包重写，不要补造新事实。
+
+【质检错误】
+{errors}
+
+【证据包】
+{event_pack}
+
+【草稿 JSON】
+{draft}
+
+【重写要求】
+- 修复所有质检错误；
+- human_summary 必须 800–1200 个中文字符、至少 5 个时间阶段；
+- 必须保留所有 required_terms 中能在证据包找到的事实，并区分画面观察、标题/平台声称、疑似候选；
+- 严禁无违规/未发现违规/不构成违停/无需处置/暂无需/未发现压线/无可见压线/未占用/停放规范；
+- 疑似品牌必须带可见依据和“未经确认”；
+- 只输出与初稿相同结构的 JSON。"""
+
+
+def build_v11_summary_messages(frames, event_pack_text: str, platform_summary: str = "", extra_images=None) -> list:
+    frame_lines = "\n".join(f"- 第 {i + 1} 帧（frame={no}, t={t:.2f}s）" for i, (no, t, _) in enumerate(frames))
+    text = V11_SUMMARY_USER.format(n=len(frames), event_pack=event_pack_text[:30000],
+                                   platform_summary=(platform_summary or "（无）")[:5000])
+    # 把帧清单补在证据包前面，图像按同一顺序附后。
+    text = text.replace("【v11 时序证据包】", "【帧清单】\n" + frame_lines + "\n\n【v11 时序证据包】")
+    content = [{"type": "text", "text": text}]
+    for _, _, data_url in frames:
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+    for item in extra_images or []:
+        label, data_url = item
+        content.append({"type": "text", "text": "[主体裁剪核对图] " + str(label)})
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+    return [{"role": "system", "content": V11_SYSTEM}, {"role": "user", "content": content}]
+
+
+def build_v11_repair_messages(draft: dict, event_pack_text: str, errors: list) -> list:
+    import json
+    text = V11_REPAIR_USER.format(errors="\n".join("- " + str(x) for x in errors),
+                                  event_pack=event_pack_text[:30000],
+                                  draft=json.dumps(draft, ensure_ascii=False)[:20000])
+    return [{"role": "system", "content": V11_SYSTEM}, {"role": "user", "content": text}]
 
 
 BRAND_SYSTEM = (

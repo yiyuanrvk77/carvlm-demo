@@ -103,29 +103,34 @@ def biggest_car(path, margin=0.18):
         return None, score
     return box, score
 
-def detect_robust(path, conf_low=0.15, tiles=2, tile_conf=0.2):
-    """车框检测的兜底链：整帧 0.35 → 整帧 0.15 → 2x2 切片 0.20。
+def detect_robust_meta(path, conf_low=0.15, tiles=2, tile_conf=0.2):
+    """三级兜底检测，并返回本次实际走的兜底级别。
 
-    动机：远景/遮挡的小车在 640 letterbox 下置信度掉到 0.35 以下（b5-18），
-    或者整车只占画面一小块（b5-40），整帧推理直接漏检。
-    b5-18 实测：0.35→0 个车框；0.15→387px；切片→412px。
+    级别：
+      full_conf  整帧 0.35 命中；
+      low_conf   整帧降到 0.15 才命中；
+      tiled      整帧仍无，2x2 切片 0.20 命中；
+      none       三级均无。
+    返回 (detections, meta)。detections 格式同 detect()。
     """
+    import tempfile
+    from PIL import Image as _Image
+    global CONF
+
     got = [d for d in detect(path) if d[5] in ("car", "bus", "truck")]
     if got:
-        return got
-    global CONF
+        return got, {"mode": "full_conf", "conf": CONF, "tiles": 0, "raw_count": len(got)}
     old = CONF
     try:
         CONF = conf_low
         got = [d for d in detect(path) if d[5] in ("car", "bus", "truck")]
         if got:
-            return got
+            return got, {"mode": "low_conf", "conf": conf_low, "tiles": 0, "raw_count": len(got)}
         CONF = tile_conf
-        import tempfile
-        from PIL import Image as _Image
         im = _Image.open(path).convert("RGB")
         W, H = im.size
         out = []
+        tile_errors = 0
         with tempfile.TemporaryDirectory() as td:
             for gy in range(tiles):
                 for gx in range(tiles):
@@ -139,9 +144,18 @@ def detect_robust(path, conf_low=0.15, tiles=2, tile_conf=0.2):
                         continue
                     tmp = os.path.join(td, "t_%d_%d.jpg" % (gx, gy))
                     im.crop((x0, y0, x1, y1)).save(tmp, quality=95)
-                    for bx1, by1, bx2, by2, sc, cls in detect(tmp):
-                        if cls in ("car", "bus", "truck"):
-                            out.append((bx1 + x0, by1 + y0, bx2 + x0, by2 + y0, sc, cls))
-        return out
+                    try:
+                        for bx1, by1, bx2, by2, sc, cls in detect(tmp):
+                            if cls in ("car", "bus", "truck"):
+                                out.append((bx1 + x0, by1 + y0, bx2 + x0, by2 + y0, sc, cls))
+                    except Exception:
+                        tile_errors += 1
+        return out, {"mode": "tiled" if out else "none", "conf": tile_conf, "tiles": tiles * tiles,
+                     "raw_count": len(out), "tile_errors": tile_errors}
     finally:
         CONF = old
+
+
+def detect_robust(path, conf_low=0.15, tiles=2, tile_conf=0.2):
+    """兼容旧调用：只返回三级兜底后的检测框。"""
+    return detect_robust_meta(path, conf_low=conf_low, tiles=tiles, tile_conf=tile_conf)[0]
