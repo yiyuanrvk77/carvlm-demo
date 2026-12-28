@@ -44,6 +44,8 @@ def main():
         rule = eng.get("rule_layer") or {}
         dpol = eng.get("decision_policy") or {}
         geom = eng.get("geometry_contract") or {}
+        catalog = ev.get("catalog") or {}
+        kg = "".join("<li>query=%s · subject=%s · type=%s · confidence=%s</li>" % (html.escape(str(x.get("query") or "")), html.escape(str(x.get("subject_name") or x.get("name") or "")), html.escape(str(x.get("alias_type") or x.get("node_type") or "")), html.escape(str(x.get("confidence") or ""))) for x in ((catalog.get("alias_matches") or []) + (catalog.get("entity_matches") or []))[:10])
         engfacts = "".join("<li>%s</li>" % html.escape(str(f)) for f in (ev.get("engineering_facts") or [])[:8])
         eng_lines = [
             "检测三级兜底：%s；抽检 %s/%s 帧有车；最大车宽 %spx" % (det.get("modes"), det.get("detected_frames"), det.get("frame_n"), det.get("max_car_px")),
@@ -79,13 +81,14 @@ def main():
         search = html.escape((rid + " " + (x.get("title") or "") + " " + x.get("v11") or "").lower(), quote=True)
         cards.append(f"""<article class="{cls}" data-id="{rid}" data-search="{search}">
   <div class="chead"><div><span class="cid">{rid}</span><h2>{html.escape(x.get("title") or "（无标题）")}</h2></div>
-    <div class="badges"><span class="badge ok">{"质检通过" if gate else "未过"}</span><span class="badge">v11 {x["v11_chars"]} 字</span><span class="badge">MaaS {x["maas_chars"]} 字</span><span class="badge">覆盖 {x["v11_required_coverage"]}%</span><span class="badge">轨迹 {x["v11_tracks"]}</span><span class="badge">兜底 {det.get("fallback_frames",0)} 帧</span><span class="badge">场景 {cov.get("covered_n",0)}/{cov.get("scene_n",0)}</span><span class="badge">质量门 {"通过" if qual.get("ok") else "降级"}</span></div></div>
+    <div class="badges"><span class="badge ok">{"质检通过" if gate else "未过"}</span><span class="badge">v11 {x["v11_chars"]} 字</span><span class="badge">MaaS {x["maas_chars"]} 字</span><span class="badge">覆盖 {x["v11_required_coverage"]}%</span><span class="badge">轨迹 {x["v11_tracks"]}</span><span class="badge">兜底 {det.get("fallback_frames",0)} 帧</span><span class="badge">场景 {cov.get("covered_n",0)}/{cov.get("scene_n",0)}</span><span class="badge">质量门 {"通过" if qual.get("ok") else "降级"}</span><span class="badge">KG {len(catalog.get("alias_matches") or []) + len(catalog.get("entity_matches") or [])}</span></div></div>
   <div class="meta">必含事实 {metric.get("covered_n",0)}/{metric.get("required_n",0)} · 时间阶段 {metric.get("stage_markers",0)} · 时间线事实 {x["v11_timeline_facts"]} · 越权否定结论 {len(x.get("v11_banned") or [])} · 选中来源 {html.escape(x.get("selected_source") or "")}</div>
   <div class="compare"><section class="v11"><h3>v11 高密度时序摘要</h3><p>{v11}</p></section><section class="maas"><h3>MaaS ai_summary</h3><p>{maas}</p></section></div>
   <details open><summary>v11 时序事实（带来源/时间）</summary><ul class="timeline">{timeline}</ul></details>
   <details><summary>工程调优证据链（检测 / 质量门 / 选帧 / 完整性 / 裁剪 / 处置分层）</summary><ul>{eng_detail}{engfacts}</ul></details>
   <div class="grid2"><details><summary>YOLO 跨帧轨迹</summary><ul>{tracks or "<li>本批未形成稳定轨迹</li>"}</ul></details>
   <details><summary>品牌候选与证据状态</summary><ul>{brands or "<li>无品牌候选</li>"}</ul></details></div>
+  <details><summary>平台知识图谱实体消歧（maas-catalog，内部线索）</summary><ul>{kg or "<li>本批无命中</li>"}</ul></details>
   <details><summary>证据缺口</summary><ul>{gaps or "<li>无</li>"}</ul></details>
   <div class="review"><label>人工 A/B 判断<select data-f="choice"><option value="待定">待定</option><option value="v11更好">v11 更好</option><option value="持平">持平</option><option value="MaaS更好">MaaS 更好</option></select></label><label>备注<textarea data-f="note" rows="2" placeholder="哪一句更好/更差，缺了什么"></textarea></label></div>
 </article>""")

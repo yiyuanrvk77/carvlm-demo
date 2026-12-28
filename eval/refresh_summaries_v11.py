@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
+import catalog_evidence as CATALOG  # noqa: E402
 import eval_policy as EP  # noqa: E402
 import platform_evidence as PEV  # noqa: E402
 import prompts as P  # noqa: E402
@@ -133,6 +134,11 @@ def make_record(case, args):
         return {"id": cid, "title": case.get("title", ""), "status": "no_frames",
                 "reason": "no platform frames and media extraction failed", "frames": 0,
                 "platform_evidence": {"error": bundle.get("error") or bundle.get("stage_error") or ""}}
+    if args.catalog and args.maas_ak and bundle and not bundle.get("error"):
+        try:
+            bundle["catalog"] = CATALOG.enrich_bundle(bundle, args.maas_ak)
+        except Exception as e:
+            bundle["catalog"] = {"enabled": True, "error": str(e)[:200]}
     crop_dir = os.path.join(args.out, "frames", cid, "subject_crop")
     pack = VE.build_event_pack(bundle, picked, use_yolo=not args.no_yolo, crop_dir=crop_dir)
     pack.setdefault("engineering", {}).setdefault("frame_selection", {})["selection_meta"] = selection_meta
@@ -247,6 +253,7 @@ def make_record(case, args):
             "brand_candidates": pack.get("brand_candidates") or [],
             "engineering": pack.get("engineering") or {},
             "engineering_facts": pack.get("engineering_facts") or [],
+            "catalog": pack.get("catalog") or {},
         },
         "platform_evidence": {
             "task_id": bundle.get("task_id"), "strategy_id": bundle.get("strategy_id"),
@@ -290,6 +297,8 @@ def main(argv=None):
     ap.add_argument("--min-chars", type=int, default=700)
     ap.add_argument("--event-items", type=int, default=36)
     ap.add_argument("--frame-select", choices=["shot", "even"], default="shot")
+    ap.add_argument("--catalog", dest="catalog", action="store_true", default=True)
+    ap.add_argument("--no-catalog", dest="catalog", action="store_false")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--only", default="")

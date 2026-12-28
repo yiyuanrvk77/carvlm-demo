@@ -382,6 +382,9 @@ def engineering_audit(bundle, frame_records, detections, tracks, *, crop_dir="")
     if subject_crop and subject_crop.get("used"): facts.append("主体裁剪：%s 最佳帧%s，面积占比 %.1f%%，用于核对车标/车轮/标线细节。" % (subject_crop.get("track_id"),subject_crop.get("frame_index"),100*float(subject_crop.get("area_ratio") or 0)))
     if wheel_lines: facts.append("几何契约：收到 %d 条结构化轮位-标线关系，可进入确定性几何核验。" % len(wheel_lines))
     elif geometry_terms: facts.append("几何契约：画面文本出现 %s，但底座未提供结构化轮位-标线关系，不自动做几何定性。" % "/".join(geometry_terms[:6]))
+    cat = bundle.get("catalog") or {}
+    if cat.get("alias_matches") or cat.get("entity_matches"):
+        facts.append("平台知识图谱：完成 %d 个查询，得到 %d 条别称线索、%d 条实体线索；只作内部实体消歧，不写内部背景/黑称。" % (len(cat.get("queries") or []), len(cat.get("alias_matches") or []), len(cat.get("entity_matches") or [])))
     ir = bundle.get("image_recognition") or {}
     if ir.get("matches") or ir.get("items"):
         facts.append("图像识别：demo 已合并任务级 image_recognition，命中 %d 帧 / %d 条 entry match；这是任务级端点回填，不是底座自动注入摘要。" % (int(ir.get("frame_hit_count") or 0), len(ir.get("matches") or [])))
@@ -398,6 +401,7 @@ def engineering_audit(bundle, frame_records, detections, tracks, *, crop_dir="")
         "geometry_contract":{"engine_available":True,"structured_wheel_line_n":len(wheel_lines),"geometry_terms":geometry_terms,"decision_allowed":bool(wheel_lines),"reason":"有结构化轮位-线关系才允许进入确定性几何核验"},
         "evidence_contract":{"available":True,"summary_is_decision_evidence":False,"auto_disposition_allowed":False,"review_required":True},
         "image_recognition":{"task_level_merged":bool((bundle.get("image_recognition") or {}).get("task_level")),"match_count":len((bundle.get("image_recognition") or {}).get("matches") or []),"frame_hit_count":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0),"hit_count":len((bundle.get("image_recognition") or {}).get("items") or [])},
+        "catalog":cat,
         "rule_layer":{"platform_violation_n":len(violations),"platform_violation_frames":sorted(set(v_frames)),"out_of_range_frames":sorted(set(out_of_range)),"auto_disposition_allowed":False,"review_required":True,"reason":"平台违规线索/摘要理解均不等于可自动处置的规则结论"},
         "decision_policy":{"summary_decision_independent":True,"auto_disposition_allowed":False,"review_required":True,"majority_vote_policy":"only_for_auto_disposition_3_runs","any_run_policy":"review_queue_only","two_pass_policy":"bypass_or_review_default_off"},
         "facts":facts}
@@ -411,6 +415,15 @@ def _source_fact(text, source, *, frame=None, time_s=None, confidence="observed"
 def build_event_pack(bundle, frame_records, *, use_yolo=True, crop_dir=""):
     recs = _frames_from_records(frame_records); timeline=[]; ledger=[]; gaps=[]
     meta = bundle.get("metadata") or {}; title=str(meta.get("title") or ""); digest=str(meta.get("digest") or ""); body=str(meta.get("body") or "")
+    catalog = bundle.get("catalog") or {}
+    for x in (catalog.get("alias_matches") or [])[:12]:
+        fact,g = _source_fact("平台知识图谱内部消歧：查询=%s，主体=%s，别名类型=%s，置信度=%s；仅用于实体消歧，不作为画面确认" % (x.get("query"), x.get("subject_name"), x.get("alias_type"), x.get("confidence")), "platform_kg_alias", confidence="internal_kg")
+        gaps.extend(g)
+        if fact: ledger.append(fact)
+    for x in (catalog.get("entity_matches") or [])[:12]:
+        fact,g = _source_fact("平台知识图谱实体：查询=%s，名称=%s，类型=%s，置信度=%s；仅用于实体消歧" % (x.get("query"), x.get("name"), x.get("node_type"), x.get("confidence")), "platform_kg_entity", confidence="internal_kg")
+        gaps.extend(g)
+        if fact: ledger.append(fact)
     if title or digest or body:
         facts = []
         for label,val in (("title",title),("digest",digest),("body",body)):
@@ -505,11 +518,11 @@ def build_event_pack(bundle, frame_records, *, use_yolo=True, crop_dir=""):
         raw=str(b.get("raw") or ""); status="suspected" if re.search(r"疑似|可能|推测|或是",raw) else ("confirmed" if b.get("evidence") else "unclear")
         ev=str(b.get("evidence") or "") or ("标题/平台品牌提及" if ("title" in raw or "body" in raw) else "未提供可见依据")
         brand_candidates.append({"brands":b.get("brands") or [],"status":status,"evidence":ev,"raw":raw})
-    return {"version":"v11-event-pack-20261228","task_id":bundle.get("task_id"),"duration_s":bundle.get("duration_sec"),"metadata":{k:meta.get(k) for k in ("title","digest","body","platform_name","published_at","ip_location","author") if meta.get(k)},"timeline":timeline,"ledger":ledger,"tracks":tracks,"brand_candidates":brand_candidates,"engineering":engineering,"engineering_facts":engineering.get("facts") or [],"required_terms":required_terms[:18],"evidence_gaps":list(dict.fromkeys(gaps))[:12],"stats":{"timeline_n":len(timeline),"ledger_n":len(ledger),"track_n":len(tracks),"visual_n":len(bundle.get("visual") or []),"ocr_n":len(bundle.get("ocr") or []),"frame_ocr_n":len(bundle.get("frame_ocr") or []),"asr_n":len(bundle.get("asr") or []),"scene_n":len(bundle.get("scenes") or []),"event_n":len(bundle.get("event_timeline") or []),"violation_n":len(bundle.get("violations") or []),"claim_n":len(bundle.get("claims_without_visual_evidence") or []),"image_match_n":len((bundle.get("image_recognition") or {}).get("matches") or []),"image_frame_hit_n":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0)}}
+    return {"version":"v11-event-pack-20261228","task_id":bundle.get("task_id"),"duration_s":bundle.get("duration_sec"),"metadata":{k:meta.get(k) for k in ("title","digest","body","platform_name","published_at","ip_location","author") if meta.get(k)},"timeline":timeline,"ledger":ledger,"tracks":tracks,"brand_candidates":brand_candidates,"engineering":engineering,"engineering_facts":engineering.get("facts") or [],"required_terms":required_terms[:18],"evidence_gaps":list(dict.fromkeys(gaps))[:12],"stats":{"timeline_n":len(timeline),"ledger_n":len(ledger),"track_n":len(tracks),"visual_n":len(bundle.get("visual") or []),"ocr_n":len(bundle.get("ocr") or []),"frame_ocr_n":len(bundle.get("frame_ocr") or []),"asr_n":len(bundle.get("asr") or []),"scene_n":len(bundle.get("scenes") or []),"event_n":len(bundle.get("event_timeline") or []),"violation_n":len(bundle.get("violations") or []),"claim_n":len(bundle.get("claims_without_visual_evidence") or []),"image_match_n":len((bundle.get("image_recognition") or {}).get("matches") or []),"image_frame_hit_n":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0),"kg_alias_n":len((bundle.get("catalog") or {}).get("alias_matches") or []),"kg_entity_n":len((bundle.get("catalog") or {}).get("entity_matches") or [])}}
 
 
 def format_event_pack(pack, max_items=30):
-    out={"version":pack.get("version"),"duration_s":pack.get("duration_s"),"metadata":pack.get("metadata") or {},"timeline":(pack.get("timeline") or [])[:max_items],"tracks":(pack.get("tracks") or [])[:8],"brand_candidates":(pack.get("brand_candidates") or [])[:12],"engineering":pack.get("engineering") or {},"engineering_facts":pack.get("engineering_facts") or [],"required_terms":pack.get("required_terms") or [],"evidence_gaps":pack.get("evidence_gaps") or [],"stats":pack.get("stats") or {}}
+    out={"version":pack.get("version"),"duration_s":pack.get("duration_s"),"metadata":pack.get("metadata") or {},"timeline":(pack.get("timeline") or [])[:max_items],"tracks":(pack.get("tracks") or [])[:8],"brand_candidates":(pack.get("brand_candidates") or [])[:12],"catalog":pack.get("catalog") or {},"engineering":pack.get("engineering") or {},"engineering_facts":pack.get("engineering_facts") or [],"required_terms":pack.get("required_terms") or [],"evidence_gaps":pack.get("evidence_gaps") or [],"stats":pack.get("stats") or {}}
     return json.dumps(out,ensure_ascii=False,indent=1)
 
 def banned_hits(text):
@@ -583,6 +596,9 @@ def engineering_summary_text(pack):
     if integ.get("risky_pair_count"): bits.append("%s 对近似帧进入完整性复核提示"%integ.get("risky_pair_count"))
     elif integ.get("ok"): bits.append("独立图片帧完整性检查通过")
     if (eng.get("subject_crop") or {}).get("used"): bits.append("主体裁剪图用于车标/车轮细节核对")
+    kg = eng.get("catalog") or {}
+    kg_n = len(kg.get("alias_matches") or []) + len(kg.get("entity_matches") or [])
+    if kg_n: bits.append("平台知识图谱提供 %s 条实体消歧线索，仅用于品牌/标签归因" % kg_n)
     fc=eng.get("frame_contract") or {}
     if fc.get("invalid_platform_refs"):
         bits.append("平台模型有 %s 个越界帧引用已丢弃，不进入视觉证据" % len(fc.get("invalid_platform_refs")))

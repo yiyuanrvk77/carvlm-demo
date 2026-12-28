@@ -93,6 +93,7 @@ def main(argv=None):
                 "subject_crop": eng.get("subject_crop"),
                 "rule_layer": eng.get("rule_layer"),
                 "decision_policy": eng.get("decision_policy"),
+                "catalog": eng.get("catalog") or {},
                 "facts": eng.get("facts") or [],
             },
             "selected_source": s.get("selected_source"),
@@ -122,6 +123,9 @@ def main(argv=None):
             "subject_crop_cases": sum(1 for x in out if (x["engineering"].get("subject_crop") or {}).get("used")),
             "frame_integrity_risky_cases": sum(1 for x in out if (x["engineering"].get("frame_integrity") or {}).get("risky_pair_count")),
             "auto_disposition_allowed_cases": sum(1 for x in out if (x["engineering"].get("rule_layer") or {}).get("auto_disposition_allowed")),
+            "kg_alias_total": sum(len(((x["engineering"].get("catalog") or {}).get("alias_matches") or [])) for x in out),
+            "kg_entity_total": sum(len(((x["engineering"].get("catalog") or {}).get("entity_matches") or [])) for x in out),
+            "kg_cases_with_hits": sum(1 for x in out if ((x["engineering"].get("catalog") or {}).get("alias_matches") or (x["engineering"].get("catalog") or {}).get("entity_matches"))),
         },
         "cases": out,
     }
@@ -149,7 +153,8 @@ def main(argv=None):
          "| 输入质量门通过 | %d/%d |" % (report["engineering_counts"]["quality_gate_pass_cases"], len(out)),
          "| 使用主体裁剪 | %d/%d |" % (report["engineering_counts"]["subject_crop_cases"], len(out)),
          "| 近似帧高风险提示 | %d 条 |" % report["engineering_counts"]["frame_integrity_risky_cases"],
-         "| 自动处置放行 | %d 条 |" % report["engineering_counts"]["auto_disposition_allowed_cases"], "",
+         "| 自动处置放行 | %d 条 |" % report["engineering_counts"]["auto_disposition_allowed_cases"],
+         "| maas-catalog 实体消歧 | %d 条 / %d 条（%d/%d 案例） |" % (report["engineering_counts"]["kg_alias_total"], report["engineering_counts"]["kg_entity_total"], report["engineering_counts"]["kg_cases_with_hits"], len(out)), "",
          "## 逐条", "",
          "| id | v11 字 | MaaS 字 | 必含覆盖 | 阶段 | 轨迹 | 质检 | 备注 |",
          "|---|---:|---:|---:|---:|---:|---|---|"]

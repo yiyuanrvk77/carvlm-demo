@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import video_evidence as V  # noqa: E402
+import catalog_evidence as CAT  # noqa: E402
 
 
 def check(name, got, want):
@@ -76,6 +77,14 @@ def main():
     vv = V.validate_v11_text("仅覆盖 a b c d e f g 的长文本。" * 30, pv, min_chars=1, declared_stages=5)
     check("声明阶段可补足", vv["metrics"]["stage_markers"] >= 5, True)
     check("单个缺项不拦门", any(x.startswith("required_terms_partial") for x in vv["warnings"]), True)
+
+    print("[v11 catalog safe entity clues]")
+    qs = CAT.extract_queries("#理想进行曲 #西安下雪 #城市随拍", brand_mentions=[{"brands": ["理想"]}])
+    check("KG只取品牌相关查询", qs, ["理想进行曲", "理想"])
+    check("跨品牌不串", CAT._brand_compatible("蔚来", "理想汽车"), False)
+    check("理想梗归理想", CAT._brand_compatible("理想进行曲", "理想汽车"), True)
+    safe = CAT._safe_alias_item("理想进行曲", {"subject_name": "理想汽车", "alias": "内部黑称", "alias_type": "derogatory", "confidence": 0.9, "background": "【内部·勿对外】", "caution": "禁止外发"})
+    check("安全字段不含内部背景", any(k in safe for k in ("background", "caution", "evidence")), False)
 
     print("全部通过")
     return 0
