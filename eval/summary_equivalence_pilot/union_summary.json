@@ -1,0 +1,1469 @@
+{
+  "generated_at": "2026-12-29T08:54:24.713708+00:00",
+  "inputs": {
+    "results_jsonl": "eval\\results_sum45_v11_frame_refs\\results.jsonl",
+    "v11_ab15_json": "v11-ab15.json",
+    "n_cases": 15
+  },
+  "definitions": {
+    "v11_question_set": "v11 event pack 的 required_terms（现状口径，A 臂自出自考，存在自证）",
+    "mechanical_union": "v11 required_terms ∪ MaaS 摘要里出现且能在本条证据文本找到落点的候选词；未做人工裁剪",
+    "maas_side_rule": "只取品牌词与路名两类：品牌词 = 25 家整车词表 ∪ 所有案例 brand_mentions.clean/brands；路名 = 正则 [\\u4e00-\\u9fa5]{2,5}路（通用词/边界清洗后）；未扩展到数字时间/对象名词",
+    "evidence_text": "event_pack.timeline[*].text + platform_evidence.brand_mentions(raw/clean/brands) + 标题",
+    "coverage_rule": "与 eval/finalize_v11_results.py 同口径：video_evidence.TERM_ALIASES 别名 + 子串包含",
+    "source_meaning": "v11=仅 v11 题面有；MaaS=仅 MaaS 侧候选；both=两侧都有"
+  },
+  "case_counts": {
+    "n_cases": 15,
+    "n_cases_with_maas": 14,
+    "empty_maas_case_ids": [
+      "b3-065"
+    ]
+  },
+  "denominator_handling": "maas 为空的案例（b3-065）不剔除：MaaS 未产出摘要，maas 臂覆盖率按 0% 计入主均值（n=15）；同时给出剔除空 MaaS 的 n=14 敏感性对照。空 MaaS 案例的并集题面 = v11 required_terms（MaaS 侧无候选），故其并集口径下 maas 臂同样为 0%。交集诊断集合为空的案例（b3-065）不计入该组均值（分母为 0）；a/b/d 三组 n_cases 均为 15；e 组只在人工填过 keep_human 后出现。",
+  "grounding_notes": "evidence_grounded=0 共 20 个词，全部是 v11 题面词，且都落在推断型词上（如 乘用车/道路/车标/刹车灯/车位线）或来自未存盘的平台正文/ASR（如 大众/丰田/奔驰/宝马/长安）；已存 results.jsonl 的 event_pack.metadata 为空、platform_evidence 只保留 brand_mentions，因此这里的\"无落点\"只表示按已存证据无法字面核验，不等于 MaaS 或 v11 幻觉。MaaS 侧候选因入选时已要求有落点，故该列全为 1（无落点的 MaaS 命中记在 excluded_maas_candidates）。",
+  "coverage": {
+    "a_v11_question_set": {
+      "label": "v11 题面（现状口径：v11 event pack required_terms）",
+      "n_cases": 15,
+      "n_terms_total": 178,
+      "n_terms_mean": 11.9,
+      "v11_mean": 94.3,
+      "maas_mean": 67.8,
+      "v11_minus_maas": 26.5,
+      "v11_micro": 93.8,
+      "maas_micro": 66.9,
+      "excl_empty_maas": {
+        "n_cases": 14,
+        "v11_mean": 93.9,
+        "maas_mean": 72.6
+      },
+      "per_case": [
+        {
+          "case_id": "b5-16",
+          "n_terms": 14,
+          "v11_pct": 100.0,
+          "maas_pct": 71.4,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-18",
+          "n_terms": 12,
+          "v11_pct": 75.0,
+          "maas_pct": 91.7,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-22",
+          "n_terms": 14,
+          "v11_pct": 100.0,
+          "maas_pct": 50.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-35",
+          "n_terms": 14,
+          "v11_pct": 100.0,
+          "maas_pct": 57.1,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-38",
+          "n_terms": 14,
+          "v11_pct": 92.9,
+          "maas_pct": 64.3,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-41",
+          "n_terms": 14,
+          "v11_pct": 100.0,
+          "maas_pct": 71.4,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-47",
+          "n_terms": 14,
+          "v11_pct": 92.9,
+          "maas_pct": 71.4,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-48",
+          "n_terms": 14,
+          "v11_pct": 100.0,
+          "maas_pct": 85.7,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-49",
+          "n_terms": 14,
+          "v11_pct": 92.9,
+          "maas_pct": 71.4,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-54",
+          "n_terms": 13,
+          "v11_pct": 100.0,
+          "maas_pct": 69.2,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-218",
+          "n_terms": 14,
+          "v11_pct": 71.4,
+          "maas_pct": 71.4,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b3-010",
+          "n_terms": 7,
+          "v11_pct": 100.0,
+          "maas_pct": 85.7,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b3-065",
+          "n_terms": 9,
+          "v11_pct": 100.0,
+          "maas_pct": 0.0,
+          "maas_empty": true
+        },
+        {
+          "case_id": "i-14a12885",
+          "n_terms": 9,
+          "v11_pct": 88.9,
+          "maas_pct": 55.6,
+          "maas_empty": false
+        },
+        {
+          "case_id": "i-34a7fe6a",
+          "n_terms": 2,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        }
+      ]
+    },
+    "b_mechanical_union": {
+      "label": "机械并集（全部候选，未人工裁）",
+      "n_cases": 15,
+      "n_terms_total": 207,
+      "n_terms_mean": 13.8,
+      "v11_mean": 92.7,
+      "maas_mean": 70.6,
+      "v11_minus_maas": 22.1,
+      "v11_micro": 90.8,
+      "maas_micro": 71.5,
+      "excl_empty_maas": {
+        "n_cases": 14,
+        "v11_mean": 92.2,
+        "maas_mean": 75.7
+      },
+      "per_case": [
+        {
+          "case_id": "b5-16",
+          "n_terms": 28,
+          "v11_pct": 75.0,
+          "maas_pct": 85.7,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-18",
+          "n_terms": 14,
+          "v11_pct": 78.6,
+          "maas_pct": 92.9,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-22",
+          "n_terms": 15,
+          "v11_pct": 93.3,
+          "maas_pct": 53.3,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-35",
+          "n_terms": 14,
+          "v11_pct": 100.0,
+          "maas_pct": 57.1,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-38",
+          "n_terms": 15,
+          "v11_pct": 93.3,
+          "maas_pct": 66.7,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-41",
+          "n_terms": 14,
+          "v11_pct": 100.0,
+          "maas_pct": 71.4,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-47",
+          "n_terms": 15,
+          "v11_pct": 93.3,
+          "maas_pct": 73.3,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-48",
+          "n_terms": 15,
+          "v11_pct": 100.0,
+          "maas_pct": 86.7,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-49",
+          "n_terms": 15,
+          "v11_pct": 93.3,
+          "maas_pct": 73.3,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-54",
+          "n_terms": 15,
+          "v11_pct": 100.0,
+          "maas_pct": 73.3,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-218",
+          "n_terms": 15,
+          "v11_pct": 73.3,
+          "maas_pct": 73.3,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b3-010",
+          "n_terms": 9,
+          "v11_pct": 100.0,
+          "maas_pct": 88.9,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b3-065",
+          "n_terms": 9,
+          "v11_pct": 100.0,
+          "maas_pct": 0.0,
+          "maas_empty": true
+        },
+        {
+          "case_id": "i-14a12885",
+          "n_terms": 11,
+          "v11_pct": 90.9,
+          "maas_pct": 63.6,
+          "maas_empty": false
+        },
+        {
+          "case_id": "i-34a7fe6a",
+          "n_terms": 3,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        }
+      ]
+    },
+    "c_both_arm_covered_intersection": {
+      "label": "仅两臂都覆盖的词（交集诊断）",
+      "n_cases": 14,
+      "n_terms_total": 133,
+      "n_terms_mean": 9.5,
+      "v11_mean": 100.0,
+      "maas_mean": 100.0,
+      "v11_minus_maas": 0.0,
+      "v11_micro": 100.0,
+      "maas_micro": 100.0,
+      "excl_empty_maas": {
+        "n_cases": 14,
+        "v11_mean": 100.0,
+        "maas_mean": 100.0
+      },
+      "per_case": [
+        {
+          "case_id": "b5-16",
+          "n_terms": 17,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-18",
+          "n_terms": 10,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-22",
+          "n_terms": 7,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-35",
+          "n_terms": 8,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-38",
+          "n_terms": 9,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-41",
+          "n_terms": 10,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-47",
+          "n_terms": 10,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-48",
+          "n_terms": 13,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-49",
+          "n_terms": 11,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-54",
+          "n_terms": 11,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-218",
+          "n_terms": 10,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b3-010",
+          "n_terms": 8,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "i-14a12885",
+          "n_terms": 6,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "i-34a7fe6a",
+          "n_terms": 3,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        }
+      ]
+    },
+    "d_union_evidence_grounded": {
+      "label": "仅证据文本有落点的并集（敏感性对照）",
+      "n_cases": 15,
+      "n_terms_total": 187,
+      "n_terms_mean": 12.5,
+      "v11_mean": 94.5,
+      "maas_mean": 72.4,
+      "v11_minus_maas": 22.1,
+      "v11_micro": 92.5,
+      "maas_micro": 72.7,
+      "excl_empty_maas": {
+        "n_cases": 14,
+        "v11_mean": 94.1,
+        "maas_mean": 77.6
+      },
+      "per_case": [
+        {
+          "case_id": "b5-16",
+          "n_terms": 28,
+          "v11_pct": 75.0,
+          "maas_pct": 85.7,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-18",
+          "n_terms": 10,
+          "v11_pct": 100.0,
+          "maas_pct": 90.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-22",
+          "n_terms": 15,
+          "v11_pct": 93.3,
+          "maas_pct": 53.3,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-35",
+          "n_terms": 14,
+          "v11_pct": 100.0,
+          "maas_pct": 57.1,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-38",
+          "n_terms": 14,
+          "v11_pct": 92.9,
+          "maas_pct": 71.4,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-41",
+          "n_terms": 10,
+          "v11_pct": 100.0,
+          "maas_pct": 70.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-47",
+          "n_terms": 14,
+          "v11_pct": 92.9,
+          "maas_pct": 78.6,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-48",
+          "n_terms": 15,
+          "v11_pct": 100.0,
+          "maas_pct": 86.7,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-49",
+          "n_terms": 13,
+          "v11_pct": 100.0,
+          "maas_pct": 76.9,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-54",
+          "n_terms": 13,
+          "v11_pct": 100.0,
+          "maas_pct": 76.9,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b5-218",
+          "n_terms": 11,
+          "v11_pct": 72.7,
+          "maas_pct": 81.8,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b3-010",
+          "n_terms": 8,
+          "v11_pct": 100.0,
+          "maas_pct": 87.5,
+          "maas_empty": false
+        },
+        {
+          "case_id": "b3-065",
+          "n_terms": 9,
+          "v11_pct": 100.0,
+          "maas_pct": 0.0,
+          "maas_empty": true
+        },
+        {
+          "case_id": "i-14a12885",
+          "n_terms": 10,
+          "v11_pct": 90.0,
+          "maas_pct": 70.0,
+          "maas_empty": false
+        },
+        {
+          "case_id": "i-34a7fe6a",
+          "n_terms": 3,
+          "v11_pct": 100.0,
+          "maas_pct": 100.0,
+          "maas_empty": false
+        }
+      ]
+    },
+    "e_human_kept_union": {
+      "available": false,
+      "note": "尚未人工裁剪（keep_human 全空）；在 union_adjudication.csv 里填 1/0 后重跑本脚本，即得到 (e) 人工题面下的两臂覆盖率，且原标注会被保留。"
+    }
+  },
+  "mechanical_union_bias": {
+    "note": "机械并集未人工裁时两端都有构造性偏置：v11 题面词按构造必然被 v11 覆盖，MaaS 独有词按构造必然被 MaaS 覆盖；所以 (b) 只能当诊断、不能当结论，可比的数字要等 keep_human=1 裁完再重算。",
+    "n_v11_terms_rows": 178,
+    "n_maas_only_rows": 29,
+    "v11_arm_on_v11_terms_pct": 93.8,
+    "v11_arm_on_maas_only_pct": 72.4,
+    "maas_arm_on_v11_terms_pct": 66.9,
+    "maas_arm_on_maas_only_pct": 100.0
+  },
+  "term_counts": {
+    "v11_terms_total": 178,
+    "union_terms_total": 207,
+    "maas_only_terms_total": 29,
+    "maas_only_by_kind": {
+      "brand": 19,
+      "road": 10
+    },
+    "both_terms_total": 23,
+    "both_arm_covered_total": 133,
+    "both_arm_covered_share_of_union": 0.643,
+    "union_evidence_grounded_total": 187,
+    "v11_terms_ungrounded_total": 20,
+    "v11_terms_maas_not_covered_total": 59,
+    "maas_only_terms_v11_missed_total": 8,
+    "excluded_maas_candidates_total": 6
+  },
+  "per_case": [
+    {
+      "case_id": "b5-16",
+      "title": "#城市随拍 #理想进行曲",
+      "maas_empty": false,
+      "n_v11_terms": 14,
+      "n_union_terms": 28,
+      "n_maas_only": 14,
+      "n_both_source": 5,
+      "n_both_arm_covered": 17,
+      "n_ungrounded_v11": 0,
+      "v11_pct_on_v11_set": 100.0,
+      "maas_pct_on_v11_set": 71.4,
+      "v11_pct_on_union": 75.0,
+      "maas_pct_on_union": 85.7
+    },
+    {
+      "case_id": "b5-18",
+      "title": "#理想进行曲",
+      "maas_empty": false,
+      "n_v11_terms": 12,
+      "n_union_terms": 14,
+      "n_maas_only": 2,
+      "n_both_source": 1,
+      "n_both_arm_covered": 10,
+      "n_ungrounded_v11": 4,
+      "v11_pct_on_v11_set": 75.0,
+      "maas_pct_on_v11_set": 91.7,
+      "v11_pct_on_union": 78.6,
+      "maas_pct_on_union": 92.9
+    },
+    {
+      "case_id": "b5-22",
+      "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+      "maas_empty": false,
+      "n_v11_terms": 14,
+      "n_union_terms": 15,
+      "n_maas_only": 1,
+      "n_both_source": 1,
+      "n_both_arm_covered": 7,
+      "n_ungrounded_v11": 0,
+      "v11_pct_on_v11_set": 100.0,
+      "maas_pct_on_v11_set": 50.0,
+      "v11_pct_on_union": 93.3,
+      "maas_pct_on_union": 53.3
+    },
+    {
+      "case_id": "b5-35",
+      "title": "大半夜这是想让我去投胎吗，这位理想车主？@南昌交警  #理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #",
+      "maas_empty": false,
+      "n_v11_terms": 14,
+      "n_union_terms": 14,
+      "n_maas_only": 0,
+      "n_both_source": 1,
+      "n_both_arm_covered": 8,
+      "n_ungrounded_v11": 0,
+      "v11_pct_on_v11_set": 100.0,
+      "maas_pct_on_v11_set": 57.1,
+      "v11_pct_on_union": 100.0,
+      "maas_pct_on_union": 57.1
+    },
+    {
+      "case_id": "b5-38",
+      "title": "专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车 广东省-揭阳市-榕城区-榕东街道厚宅村向东围二巷之",
+      "maas_empty": false,
+      "n_v11_terms": 14,
+      "n_union_terms": 15,
+      "n_maas_only": 1,
+      "n_both_source": 0,
+      "n_both_arm_covered": 9,
+      "n_ungrounded_v11": 1,
+      "v11_pct_on_v11_set": 92.9,
+      "maas_pct_on_v11_set": 64.3,
+      "v11_pct_on_union": 93.3,
+      "maas_pct_on_union": 66.7
+    },
+    {
+      "case_id": "b5-41",
+      "title": "我对不同车主的刻板印象 #汽车 #路虎 #比亚迪",
+      "maas_empty": false,
+      "n_v11_terms": 14,
+      "n_union_terms": 14,
+      "n_maas_only": 0,
+      "n_both_source": 5,
+      "n_both_arm_covered": 10,
+      "n_ungrounded_v11": 4,
+      "v11_pct_on_v11_set": 100.0,
+      "maas_pct_on_v11_set": 71.4,
+      "v11_pct_on_union": 100.0,
+      "maas_pct_on_union": 71.4
+    },
+    {
+      "case_id": "b5-47",
+      "title": "正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现",
+      "maas_empty": false,
+      "n_v11_terms": 14,
+      "n_union_terms": 15,
+      "n_maas_only": 1,
+      "n_both_source": 1,
+      "n_both_arm_covered": 10,
+      "n_ungrounded_v11": 1,
+      "v11_pct_on_v11_set": 92.9,
+      "maas_pct_on_v11_set": 71.4,
+      "v11_pct_on_union": 93.3,
+      "maas_pct_on_union": 73.3
+    },
+    {
+      "case_id": "b5-48",
+      "title": "理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安 陕西省-西安市-长安区-西部大道与",
+      "maas_empty": false,
+      "n_v11_terms": 14,
+      "n_union_terms": 15,
+      "n_maas_only": 1,
+      "n_both_source": 2,
+      "n_both_arm_covered": 13,
+      "n_ungrounded_v11": 0,
+      "v11_pct_on_v11_set": 100.0,
+      "maas_pct_on_v11_set": 85.7,
+      "v11_pct_on_union": 100.0,
+      "maas_pct_on_union": 86.7
+    },
+    {
+      "case_id": "b5-49",
+      "title": "这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲",
+      "maas_empty": false,
+      "n_v11_terms": 14,
+      "n_union_terms": 15,
+      "n_maas_only": 1,
+      "n_both_source": 1,
+      "n_both_arm_covered": 11,
+      "n_ungrounded_v11": 2,
+      "v11_pct_on_v11_set": 92.9,
+      "maas_pct_on_v11_set": 71.4,
+      "v11_pct_on_union": 93.3,
+      "maas_pct_on_union": 73.3
+    },
+    {
+      "case_id": "b5-54",
+      "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+      "maas_empty": false,
+      "n_v11_terms": 13,
+      "n_union_terms": 15,
+      "n_maas_only": 2,
+      "n_both_source": 2,
+      "n_both_arm_covered": 11,
+      "n_ungrounded_v11": 2,
+      "v11_pct_on_v11_set": 100.0,
+      "maas_pct_on_v11_set": 69.2,
+      "v11_pct_on_union": 100.0,
+      "maas_pct_on_union": 73.3
+    },
+    {
+      "case_id": "b5-218",
+      "title": "这就是口碑 买理想 想怎么停就怎么停 #理想汽车口碑 #地下停车场 #流量",
+      "maas_empty": false,
+      "n_v11_terms": 14,
+      "n_union_terms": 15,
+      "n_maas_only": 1,
+      "n_both_source": 1,
+      "n_both_arm_covered": 10,
+      "n_ungrounded_v11": 4,
+      "v11_pct_on_v11_set": 71.4,
+      "maas_pct_on_v11_set": 71.4,
+      "v11_pct_on_union": 73.3,
+      "maas_pct_on_union": 73.3
+    },
+    {
+      "case_id": "b3-010",
+      "title": "前海前海hop，停车场素质大赏｜吃完饭准备回家，发现被前面问界堵住[生气R] 真把车🚗堵的死死的[生气R][生气R] ",
+      "maas_empty": false,
+      "n_v11_terms": 7,
+      "n_union_terms": 9,
+      "n_maas_only": 2,
+      "n_both_source": 1,
+      "n_both_arm_covered": 8,
+      "n_ungrounded_v11": 1,
+      "v11_pct_on_v11_set": 100.0,
+      "maas_pct_on_v11_set": 85.7,
+      "v11_pct_on_union": 100.0,
+      "maas_pct_on_union": 88.9
+    },
+    {
+      "case_id": "b3-065",
+      "title": "某想车主还是有点说法的👍。#小米汽车 #问界",
+      "maas_empty": true,
+      "n_v11_terms": 9,
+      "n_union_terms": 9,
+      "n_maas_only": 0,
+      "n_both_source": 0,
+      "n_both_arm_covered": 0,
+      "n_ungrounded_v11": 0,
+      "v11_pct_on_v11_set": 100.0,
+      "maas_pct_on_v11_set": 0.0,
+      "v11_pct_on_union": 100.0,
+      "maas_pct_on_union": 0.0
+    },
+    {
+      "case_id": "i-14a12885",
+      "title": "理想热门三款车型，咱们今天全部提齐 #理想汽车 #理想mega #理想车主的口碑 #汽车贴膜 #龙膜",
+      "maas_empty": false,
+      "n_v11_terms": 9,
+      "n_union_terms": 11,
+      "n_maas_only": 2,
+      "n_both_source": 1,
+      "n_both_arm_covered": 6,
+      "n_ungrounded_v11": 1,
+      "v11_pct_on_v11_set": 88.9,
+      "maas_pct_on_v11_set": 55.6,
+      "v11_pct_on_union": 90.9,
+      "maas_pct_on_union": 63.6
+    },
+    {
+      "case_id": "i-34a7fe6a",
+      "title": "致敬经典，成为经典 #理想进行曲",
+      "maas_empty": false,
+      "n_v11_terms": 2,
+      "n_union_terms": 3,
+      "n_maas_only": 1,
+      "n_both_source": 1,
+      "n_both_arm_covered": 3,
+      "n_ungrounded_v11": 0,
+      "v11_pct_on_v11_set": 100.0,
+      "maas_pct_on_v11_set": 100.0,
+      "v11_pct_on_union": 100.0,
+      "maas_pct_on_union": 100.0
+    }
+  ],
+  "excluded_maas_candidates": [
+    {
+      "case_id": "b5-38",
+      "term": "理想汽车",
+      "kind": "brand",
+      "reason": "证据文本无字面落点（MaaS 侧推断/新增，未入并集）"
+    },
+    {
+      "case_id": "b5-41",
+      "term": "大众",
+      "kind": "brand",
+      "reason": "证据文本无字面落点（MaaS 侧推断/新增，未入并集）"
+    },
+    {
+      "case_id": "b5-48",
+      "term": "理想汽车",
+      "kind": "brand",
+      "reason": "证据文本无字面落点（MaaS 侧推断/新增，未入并集）"
+    },
+    {
+      "case_id": "b5-49",
+      "term": "奔驰",
+      "kind": "brand",
+      "reason": "证据文本无字面落点（MaaS 侧推断/新增，未入并集）"
+    },
+    {
+      "case_id": "b5-218",
+      "term": "宝马",
+      "kind": "brand",
+      "reason": "证据文本无字面落点（MaaS 侧推断/新增，未入并集）"
+    },
+    {
+      "case_id": "b3-010",
+      "term": "理想",
+      "kind": "brand",
+      "reason": "证据文本无字面落点（MaaS 侧推断/新增，未入并集）"
+    }
+  ],
+  "samples": {
+    "maas_only_terms": [
+      {
+        "case_id": "b5-16",
+        "term": "蔚来ET7",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "华为智界",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "小鹏X9",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "智界",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "乐乐路",
+        "evidence_grounded": 1,
+        "v11_has": 0,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "乐华路",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "乐屿路",
+        "evidence_grounded": 1,
+        "v11_has": 0,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "乐鸣路",
+        "evidence_grounded": 1,
+        "v11_has": 0,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "卓越路",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "善里路",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "彩星路",
+        "evidence_grounded": 1,
+        "v11_has": 0,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "福三路",
+        "evidence_grounded": 1,
+        "v11_has": 0,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "雅星路",
+        "evidence_grounded": 1,
+        "v11_has": 0,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-16",
+        "term": "龙宝路",
+        "evidence_grounded": 1,
+        "v11_has": 0,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-18",
+        "term": "Wahaha",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-18",
+        "term": "理想汽车",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-22",
+        "term": "理想汽车",
+        "evidence_grounded": 1,
+        "v11_has": 0,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-38",
+        "term": "理想",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-47",
+        "term": "理想L系列",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-48",
+        "term": "理想L系列",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-49",
+        "term": "理想L系列",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-54",
+        "term": "广东城裕达集团",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-54",
+        "term": "漫花",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b5-218",
+        "term": "理想汽车",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b3-010",
+        "term": "AITO",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "b3-010",
+        "term": "赛力斯",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "i-14a12885",
+        "term": "理想汽车",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "i-14a12885",
+        "term": "龙膜",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      },
+      {
+        "case_id": "i-34a7fe6a",
+        "term": "理想汽车",
+        "evidence_grounded": 1,
+        "v11_has": 1,
+        "maas_has": 1
+      }
+    ],
+    "both_arm_covered_terms": [
+      {
+        "case_id": "b5-16",
+        "term": "华为"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "小鹏"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "蔚来"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "极氪"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "理想"
+      },
+      {
+        "case_id": "b5-18",
+        "term": "理想"
+      },
+      {
+        "case_id": "b5-22",
+        "term": "理想"
+      },
+      {
+        "case_id": "b5-35",
+        "term": "理想"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "路虎"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "比亚迪"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "凯迪拉克"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "日产"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "理想"
+      },
+      {
+        "case_id": "b5-47",
+        "term": "理想"
+      },
+      {
+        "case_id": "b5-48",
+        "term": "理想"
+      },
+      {
+        "case_id": "b5-48",
+        "term": "大众"
+      },
+      {
+        "case_id": "b5-49",
+        "term": "理想"
+      },
+      {
+        "case_id": "b5-54",
+        "term": "特斯拉"
+      },
+      {
+        "case_id": "b5-54",
+        "term": "理想"
+      },
+      {
+        "case_id": "b5-218",
+        "term": "理想"
+      },
+      {
+        "case_id": "b3-010",
+        "term": "问界"
+      },
+      {
+        "case_id": "i-14a12885",
+        "term": "理想"
+      },
+      {
+        "case_id": "i-34a7fe6a",
+        "term": "理想"
+      }
+    ],
+    "v11_terms_maas_not_covered": [
+      {
+        "case_id": "b5-16",
+        "term": "特斯拉"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "车牌"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "人行道"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "行人"
+      },
+      {
+        "case_id": "b5-18",
+        "term": "城市道路"
+      },
+      {
+        "case_id": "b5-22",
+        "term": "蔚来"
+      },
+      {
+        "case_id": "b5-22",
+        "term": "人行道"
+      },
+      {
+        "case_id": "b5-22",
+        "term": "通道"
+      },
+      {
+        "case_id": "b5-22",
+        "term": "相邻车道"
+      },
+      {
+        "case_id": "b5-22",
+        "term": "行人"
+      },
+      {
+        "case_id": "b5-22",
+        "term": "SUV"
+      },
+      {
+        "case_id": "b5-22",
+        "term": "轿车"
+      },
+      {
+        "case_id": "b5-35",
+        "term": "行人"
+      },
+      {
+        "case_id": "b5-35",
+        "term": "轿车"
+      },
+      {
+        "case_id": "b5-35",
+        "term": "路灯"
+      },
+      {
+        "case_id": "b5-35",
+        "term": "城市道路"
+      },
+      {
+        "case_id": "b5-35",
+        "term": "停止线"
+      },
+      {
+        "case_id": "b5-35",
+        "term": "黄色实线"
+      },
+      {
+        "case_id": "b5-38",
+        "term": "广东省"
+      },
+      {
+        "case_id": "b5-38",
+        "term": "刹车灯"
+      },
+      {
+        "case_id": "b5-38",
+        "term": "尾灯"
+      },
+      {
+        "case_id": "b5-38",
+        "term": "斑马线"
+      },
+      {
+        "case_id": "b5-38",
+        "term": "停止线"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "丰田"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "绿化带"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "车牌"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "夜间"
+      },
+      {
+        "case_id": "b5-47",
+        "term": "比亚迪"
+      },
+      {
+        "case_id": "b5-47",
+        "term": "长安"
+      },
+      {
+        "case_id": "b5-47",
+        "term": "广东省"
+      },
+      {
+        "case_id": "b5-47",
+        "term": "轿车"
+      },
+      {
+        "case_id": "b5-48",
+        "term": "陕西省"
+      },
+      {
+        "case_id": "b5-48",
+        "term": "刹车灯"
+      },
+      {
+        "case_id": "b5-49",
+        "term": "绿化带"
+      },
+      {
+        "case_id": "b5-49",
+        "term": "刹车灯"
+      },
+      {
+        "case_id": "b5-49",
+        "term": "车标"
+      },
+      {
+        "case_id": "b5-49",
+        "term": "相邻车道"
+      },
+      {
+        "case_id": "b5-54",
+        "term": "车牌"
+      },
+      {
+        "case_id": "b5-54",
+        "term": "车标"
+      },
+      {
+        "case_id": "b5-54",
+        "term": "白色车辆"
+      },
+      {
+        "case_id": "b5-54",
+        "term": "道路"
+      },
+      {
+        "case_id": "b5-218",
+        "term": "奔驰"
+      },
+      {
+        "case_id": "b5-218",
+        "term": "行人"
+      },
+      {
+        "case_id": "b5-218",
+        "term": "乘用车"
+      },
+      {
+        "case_id": "b5-218",
+        "term": "道路"
+      },
+      {
+        "case_id": "b3-010",
+        "term": "尾灯"
+      },
+      {
+        "case_id": "b3-065",
+        "term": "小米"
+      },
+      {
+        "case_id": "b3-065",
+        "term": "问界"
+      },
+      {
+        "case_id": "b3-065",
+        "term": "理想"
+      },
+      {
+        "case_id": "b3-065",
+        "term": "尾灯"
+      },
+      {
+        "case_id": "b3-065",
+        "term": "车牌"
+      },
+      {
+        "case_id": "b3-065",
+        "term": "车标"
+      },
+      {
+        "case_id": "b3-065",
+        "term": "SUV"
+      },
+      {
+        "case_id": "b3-065",
+        "term": "道路"
+      },
+      {
+        "case_id": "b3-065",
+        "term": "自行车"
+      },
+      {
+        "case_id": "i-14a12885",
+        "term": "长安"
+      },
+      {
+        "case_id": "i-14a12885",
+        "term": "车牌"
+      },
+      {
+        "case_id": "i-14a12885",
+        "term": "地下车库"
+      },
+      {
+        "case_id": "i-14a12885",
+        "term": "充电桩"
+      }
+    ],
+    "maas_only_terms_v11_missed": [
+      {
+        "case_id": "b5-16",
+        "term": "乐乐路"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "乐屿路"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "乐鸣路"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "彩星路"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "福三路"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "雅星路"
+      },
+      {
+        "case_id": "b5-16",
+        "term": "龙宝路"
+      },
+      {
+        "case_id": "b5-22",
+        "term": "理想汽车"
+      }
+    ],
+    "v11_terms_without_evidence": [
+      {
+        "case_id": "b5-18",
+        "term": "车位线"
+      },
+      {
+        "case_id": "b5-18",
+        "term": "盲道"
+      },
+      {
+        "case_id": "b5-18",
+        "term": "出入口"
+      },
+      {
+        "case_id": "b5-18",
+        "term": "乘用车"
+      },
+      {
+        "case_id": "b5-38",
+        "term": "斑马线"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "大众"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "丰田"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "盲道"
+      },
+      {
+        "case_id": "b5-41",
+        "term": "通道"
+      },
+      {
+        "case_id": "b5-47",
+        "term": "广东省"
+      },
+      {
+        "case_id": "b5-49",
+        "term": "奔驰"
+      },
+      {
+        "case_id": "b5-49",
+        "term": "刹车灯"
+      },
+      {
+        "case_id": "b5-54",
+        "term": "乘用车"
+      },
+      {
+        "case_id": "b5-54",
+        "term": "道路"
+      },
+      {
+        "case_id": "b5-218",
+        "term": "奔驰"
+      },
+      {
+        "case_id": "b5-218",
+        "term": "宝马"
+      },
+      {
+        "case_id": "b5-218",
+        "term": "车标"
+      },
+      {
+        "case_id": "b5-218",
+        "term": "道路"
+      },
+      {
+        "case_id": "b3-010",
+        "term": "理想"
+      },
+      {
+        "case_id": "i-14a12885",
+        "term": "长安"
+      }
+    ]
+  },
+  "consistency_check": {
+    "v11_ab15_v11_req_coverage_mean": 94.3,
+    "recomputed_v11_mean": 94.3,
+    "v11_ab15_maas_req_coverage_mean": 67.8,
+    "recomputed_maas_mean": 67.8,
+    "match": true
+  }
+}

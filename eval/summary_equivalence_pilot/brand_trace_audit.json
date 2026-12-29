@@ -1,0 +1,4234 @@
+{
+  "audit": "brand_trace_audit",
+  "generated_at": "2026-12-29T16:54:26+08:00",
+  "inputs": {
+    "results": "eval/results_sum45_v11_frame_refs/results.jsonl",
+    "ab15": "v11-ab15.json"
+  },
+  "brand_lexicon": {
+    "core": [
+      "华为",
+      "智界",
+      "小鹏",
+      "蔚来",
+      "极氪",
+      "特斯拉",
+      "理想",
+      "比亚迪",
+      "长安",
+      "路虎",
+      "日产",
+      "奔驰",
+      "宝马",
+      "奥迪",
+      "大众",
+      "丰田",
+      "本田",
+      "吉利",
+      "问界",
+      "小米",
+      "五菱",
+      "别克",
+      "奇瑞",
+      "埃安",
+      "深蓝",
+      "岚图",
+      "领克"
+    ],
+    "extended": [
+      "腾势",
+      "凯迪拉克"
+    ],
+    "match": "子串命中即算，不做消歧：华为智界 同时算 华为 与 智界；理想进行曲 算 理想"
+  },
+  "evidence_rule": {
+    "frame_level_sources": [
+      "carocr",
+      "frame_ocr_carvlm",
+      "ocr",
+      "visual"
+    ],
+    "non_frame_sources": [
+      "title_metadata",
+      "platform_event",
+      "platform_scene",
+      "asr",
+      "audio"
+    ],
+    "appearance_keywords": [
+      "造型",
+      "外观",
+      "轮廓",
+      "灯带",
+      "尾灯",
+      "日行灯",
+      "贯穿式",
+      "车身",
+      "涂装",
+      "配色",
+      "拼色",
+      "车头",
+      "车尾",
+      "前脸",
+      "格栅",
+      "灯组",
+      "轮毂",
+      "方向盘",
+      "内饰",
+      "中控",
+      "大屏",
+      "屏幕",
+      "界面",
+      "溜背",
+      "MPV",
+      "SUV",
+      "轿跑",
+      "L6",
+      "L7",
+      "L8",
+      "L9",
+      "M5",
+      "M7",
+      "MEGA",
+      "X9",
+      "ET7",
+      "L系列",
+      "型号"
+    ],
+    "strong_id_keywords": [
+      "车标",
+      "品牌标",
+      "尾标",
+      "字标",
+      "铭牌",
+      "标识",
+      "logo",
+      "LOGO",
+      "Logo",
+      "字样"
+    ],
+    "speech_markers": [
+      "受访者回答",
+      "回答自己",
+      "回答所驾",
+      "口播",
+      "说道",
+      "画外音",
+      "旁白",
+      "受访者称",
+      "表示",
+      "配文",
+      "文案指向",
+      "字幕",
+      "提问"
+    ],
+    "grades": {
+      "A_strong": "帧级视觉/OCR事实 + 车标/尾标/字标/铭牌/LOGO 依据",
+      "A_weak": "帧级视觉/OCR事实 + 仅外观特征依据",
+      "B_mention": "帧级视觉/OCR事实，但正文只是疑似提及，无独立外观依据",
+      "C_speech": "只有帧级事实里转述的口播/文案，无外观依据",
+      "C_nonvisual": "只有标题/平台线索/无 frame 的事实",
+      "D_none": "事件包里没有该品牌的任何事实"
+    },
+    "traceable": "A_strong/A_weak/B_mention = 是；C_*/D_none = 否"
+  },
+  "totals": {
+    "case_n": 15,
+    "brand_row_n": 42,
+    "cited_row_n": 38,
+    "cited_positive_assert_n": 22,
+    "cited_positive_caveated_n": 5,
+    "cited_label_or_speech_n": 3,
+    "cited_negated_or_hashtag_n": 8,
+    "traceable_yes_n": 22,
+    "traceable_no_n": 8,
+    "grade_distribution_cited": {
+      "A_strong": 14,
+      "A_weak": 7,
+      "B_mention": 1,
+      "C_nonvisual": 7,
+      "D_none": 8,
+      "C_speech": 1
+    },
+    "frame_level_but_only_suspected_n": 1,
+    "brand_without_frame_evidence_n": 8,
+    "brand_without_frame_evidence_cases": {
+      "b5-49": [
+        "奔驰"
+      ],
+      "b5-218": [
+        "宝马"
+      ],
+      "b3-010": [
+        "理想"
+      ],
+      "b5-41": [
+        "理想",
+        "比亚迪",
+        "路虎"
+      ],
+      "b5-47": [
+        "理想"
+      ],
+      "b5-48": [
+        "理想"
+      ]
+    },
+    "brand_without_frame_evidence_case_n": 6,
+    "assertion_without_frame_evidence_n": 3,
+    "assertion_without_frame_evidence": [
+      [
+        "b5-49",
+        "奔驰"
+      ],
+      [
+        "b5-218",
+        "宝马"
+      ],
+      [
+        "b3-010",
+        "理想"
+      ]
+    ],
+    "caveated_without_frame_evidence_n": 3,
+    "caveated_without_frame_evidence": [
+      [
+        "b5-41",
+        "理想"
+      ],
+      [
+        "b5-41",
+        "比亚迪"
+      ],
+      [
+        "b5-41",
+        "路虎"
+      ]
+    ],
+    "label_only_without_frame_evidence_n": 2,
+    "label_only_without_frame_evidence": [
+      [
+        "b5-47",
+        "理想"
+      ],
+      [
+        "b5-48",
+        "理想"
+      ]
+    ],
+    "traceable_but_absent_in_machine_facts_n": 12,
+    "traceable_but_absent_in_machine_facts_cases": {
+      "b5-16": [
+        "小鹏",
+        "蔚来",
+        "极氪",
+        "特斯拉"
+      ],
+      "b5-22": [
+        "蔚来"
+      ],
+      "b5-41": [
+        "凯迪拉克",
+        "日产"
+      ],
+      "b5-47": [
+        "比亚迪",
+        "长安"
+      ],
+      "b5-218": [
+        "理想"
+      ],
+      "b3-065": [
+        "理想"
+      ],
+      "i-14a12885": [
+        "理想"
+      ]
+    },
+    "platform_evidence_empty_n": 13,
+    "platform_evidence_empty_cases": [
+      "b5-16",
+      "b5-18",
+      "b5-41",
+      "b5-54",
+      "i-34a7fe6a"
+    ],
+    "not_named_but_strong_evidence": [
+      [
+        "b5-49",
+        "本田"
+      ],
+      [
+        "b5-54",
+        "大众"
+      ]
+    ],
+    "possible_misattribution": [
+      {
+        "case_id": "b5-49",
+        "named_without_evidence": "奔驰",
+        "evidence_brands_not_named": [
+          "本田"
+        ],
+        "evidence_frames": [
+          7,
+          8,
+          9
+        ],
+        "evidence_fact": "白色SUV品牌无法确认，黑色三厢轿车品牌疑似本田（依据：车尾车标轮廓），红色重型厢式货车品牌无法确认，所有车辆均向前行驶或沿右侧车道停放，本车在左车道，路面为白"
+      }
+    ]
+  },
+  "rule_text": "品牌点名三档规则（写摘要前逐品牌自查）：（1）帧级车标/尾标/字标/铭牌/LOGO 事实 → 可写「确认/可辨识为X」，必须给出具体帧号+时间；（2）只有帧级外观特征（造型、灯带、尾灯、涂装、拼色、内饰、中控界面）→ 只能写「疑似X（依据：外观特征），车标不可辨识，品牌未经确认」，也必须带帧号；（3）只有标题/话题标签/平台线索/用户口播，或事件包里没有任何含该品牌的帧级视觉/OCR 事实 →摘要不得出现该品牌名，只写外观（颜色+车身型式+数量+动作+帧号）；确需交代来源时写成「发布者标题标注#X，画面未见该品牌车辆」，不得写成外观推断。反查要求：摘要中每个品牌名都必须能在同一 case 的 machine_facts 中命中一条 frame 非 null 的视觉/OCR 事实；命中不了的品牌一律降级为外观描述。证据卡要求：平台 brand_mentions 的 evidence 为空串时，应显示「平台未提供逐条依据（仅标题/平台摘要提及）」，不能显示为「未提供可见依据」，否则与摘要的帧级依据自相矛盾。",
+  "recommendations": [
+    "摘要侧：先跑本审计的 drop_brand_appearance_only 行，把无帧级依据的品牌名改成外观描述（颜色+车身型式+动作+帧号）。",
+    "抽取侧：traceable_but_absent_in_machine_facts 行说明摘要用了帧级依据但 machine_facts 没收录，",
+    "应把 timeline 里的该帧事实同步进 machine_facts（补，而不是删摘要）；b5-16 的小鹏/蔚来/极氪/特斯拉即此类。",
+    "证据卡侧：v11_page_metrics.brand_trace() 目前只用 machine_facts 对齐品牌，建议同时回看 event_pack.timeline",
+    "（visual/carocr/frame_ocr_carvlm 且 frame 非 null），并把命中的帧号与依据原文一起渲染。",
+    "平台侧：video_evidence.py 中 brand_candidates 的 evidence 由 bundle.brand_mentions[].evidence 直出，",
+    "该字段在平台返回里普遍为空串，导致全部候选落到「未提供可见依据」，需在构建时区分 空串(平台未提供)/有待核依据 两种状态。"
+  ],
+  "cases": [
+    {
+      "case_id": "b5-16",
+      "title": "#城市随拍 #理想进行曲",
+      "summary_chars": 826,
+      "named_in_summary": [
+        "华为",
+        "智界",
+        "小鹏",
+        "蔚来",
+        "极氪",
+        "特斯拉",
+        "理想"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [
+            "华为"
+          ],
+          "status": "suspected",
+          "evidence": "未提供可见依据",
+          "raw": "疑似华为智界"
+        },
+        {
+          "brands": [
+            "小鹏"
+          ],
+          "status": "suspected",
+          "evidence": "未提供可见依据",
+          "raw": "疑似小鹏X9"
+        },
+        {
+          "brands": [
+            "蔚来"
+          ],
+          "status": "suspected",
+          "evidence": "未提供可见依据",
+          "raw": "疑似蔚来ET7"
+        },
+        {
+          "brands": [
+            "极氪"
+          ],
+          "status": "suspected",
+          "evidence": "未提供可见依据",
+          "raw": "疑似极氪"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "疑似华为智界",
+          "clean": "华为智界",
+          "brands": [
+            "华为"
+          ],
+          "evidence": ""
+        },
+        {
+          "raw": "疑似小鹏X9",
+          "clean": "小鹏X9",
+          "brands": [
+            "小鹏"
+          ],
+          "evidence": ""
+        },
+        {
+          "raw": "疑似蔚来ET7",
+          "clean": "蔚来ET7",
+          "brands": [
+            "蔚来"
+          ],
+          "evidence": ""
+        },
+        {
+          "raw": "疑似极氪",
+          "clean": "极氪",
+          "brands": [
+            "极氪"
+          ],
+          "evidence": ""
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "灰色轿跑SUV具备溜背轿跑造型、车顶激光雷达特征，疑似华为智界，车标、车牌不可辨识，品牌判断未经确认。",
+          "source": "visual",
+          "frame": 15,
+          "time_s": 16.83
+        },
+        {
+          "slot": "brands_models",
+          "text": "发布者标题标注#理想进行曲，画面全程未出现可辨识的理想品牌车辆。",
+          "source": "title_metadata",
+          "frame": 0,
+          "time_s": 0.0
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b5-16",
+          "brand": "华为",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "画面中哑光灰色溜背轿跑SUV具备溜背轿跑造型、车顶激光雷达的外观特征，疑似华为智界，但车标、尾标、车牌均不可辨识，品牌判断未经确认",
+              "offset": 596
+            }
+          ],
+          "platform_status": "suspected",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "疑似华为智界",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            2,
+            3,
+            4,
+            5,
+            1,
+            15
+          ],
+          "time_s": [
+            1.17,
+            2.0,
+            2.5,
+            4.5,
+            null,
+            16.83
+          ],
+          "fact_count": {
+            "frame_visual": 10,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "visual",
+            "slot": "brands_models",
+            "frame": 15,
+            "time_s": 16.83,
+            "text": "灰色轿跑SUV具备溜背轿跑造型、车顶激光雷达特征，疑似华为智界，车标、车牌不可辨识，品牌判断未经确认。"
+          },
+          "frames_s": "2;3;4;5;1;15",
+          "times_s": "1.17;2.0;2.5;4.5;None;16.83",
+          "fact_text": "灰色轿跑SUV具备溜背轿跑造型、车顶激光雷达特征，疑似华为智界，车标、车牌不可辨识，品牌判断未经确认。",
+          "summary_basis_claims": [
+            "溜背轿跑"
+          ],
+          "basis_tokens": [
+            "溜背轿跑"
+          ],
+          "basis_tokens_hit": [
+            "溜背轿跑"
+          ],
+          "basis_verbatim_in_frame_fact": true,
+          "basis_hit_fact_frame": 1,
+          "best_fact_frame_self_consistent": false,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-16",
+          "brand": "智界",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "画面中哑光灰色溜背轿跑SUV具备溜背轿跑造型、车顶激光雷达的外观特征，疑似华为智界，但车标、尾标、车牌均不可辨识，品牌判断未经确认",
+              "offset": 598
+            }
+          ],
+          "platform_status": "suspected",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "疑似华为智界",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            2,
+            3,
+            4,
+            5,
+            14,
+            1,
+            15
+          ],
+          "time_s": [
+            1.17,
+            2.0,
+            2.5,
+            4.5,
+            15.5,
+            null,
+            16.83
+          ],
+          "fact_count": {
+            "frame_visual": 12,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "visual",
+            "slot": "brands_models",
+            "frame": 15,
+            "time_s": 16.83,
+            "text": "灰色轿跑SUV具备溜背轿跑造型、车顶激光雷达特征，疑似华为智界，车标、车牌不可辨识，品牌判断未经确认。"
+          },
+          "frames_s": "2;3;4;5;14;1;15",
+          "times_s": "1.17;2.0;2.5;4.5;15.5;None;16.83",
+          "fact_text": "灰色轿跑SUV具备溜背轿跑造型、车顶激光雷达特征，疑似华为智界，车标、车牌不可辨识，品牌判断未经确认。",
+          "summary_basis_claims": [
+            "溜背轿跑"
+          ],
+          "basis_tokens": [
+            "溜背轿跑"
+          ],
+          "basis_tokens_hit": [
+            "溜背轿跑"
+          ],
+          "basis_verbatim_in_frame_fact": true,
+          "basis_hit_fact_frame": 1,
+          "best_fact_frame_self_consistent": false,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-16",
+          "brand": "小鹏",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "白绿拼色MPV具备水滴形MPV车身、双色出租车涂装的外观特征，疑似小鹏X9，品牌判断未经确认",
+              "offset": 658
+            }
+          ],
+          "platform_status": "suspected",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "疑似小鹏X9",
+          "evidence_grade": "A_weak",
+          "traceable": true,
+          "frames": [
+            2,
+            3,
+            1
+          ],
+          "time_s": [
+            1.17,
+            2.0,
+            null
+          ],
+          "fact_count": {
+            "frame_visual": 5,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 2,
+            "time_s": 1.17,
+            "text": "灰色轿跑SUV（疑似华为智界）仍静止停放在对向车道内，绿白拼色MPV（疑似小鹏X9）行驶至灰色SUV车头前方位置，两车在同一条对向车道内，白色金属护栏仍分隔拍摄侧与对向车道，无人物正脸，车牌不可辨识。"
+          },
+          "frames_s": "2;3;1",
+          "times_s": "1.17;2.0;None",
+          "fact_text": "灰色轿跑SUV（疑似华为智界）仍静止停放在对向车道内，绿白拼色MPV（疑似小鹏X9）行驶至灰色SUV车头前方位置，两车在同一条对向车道内，白色金属护栏仍分隔拍摄",
+          "summary_basis_claims": [
+            "水滴形MPV车身、双色出租车涂装"
+          ],
+          "basis_tokens": [
+            "水滴形MPV车身",
+            "双色出租车涂装"
+          ],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」;WARN:摘要自称依据未在帧内事实逐字出现,须改写为帧内原文"
+        },
+        {
+          "case_id": "b5-16",
+          "brand": "蔚来",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "白色轿车疑似蔚来ET7，黑色轿车疑似极氪，银灰色轿跑疑似特斯拉，均无清晰车标或车牌佐证，品牌判断均未经确认",
+              "offset": 678
+            }
+          ],
+          "platform_status": "suspected",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "疑似蔚来ET7",
+          "evidence_grade": "A_weak",
+          "traceable": true,
+          "frames": [
+            5
+          ],
+          "time_s": [
+            4.5
+          ],
+          "fact_count": {
+            "frame_visual": 2,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 5,
+            "time_s": 4.5,
+            "text": "灰色轿跑SUV（疑似华为智界）停留在画面左侧对向车道内，白色轿车（疑似蔚来ET7）从画面右侧驶入，向左行驶经过灰色SUV车头前方，白色金属护栏分隔两侧车道，无人物正脸，车牌不可辨识。"
+          },
+          "frames_s": "5",
+          "times_s": "4.5",
+          "fact_text": "灰色轿跑SUV（疑似华为智界）停留在画面左侧对向车道内，白色轿车（疑似蔚来ET7）从画面右侧驶入，向左行驶经过灰色SUV车头前方，白色金属护栏分隔两侧车道，无人",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-16",
+          "brand": "极氪",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "白色轿车疑似蔚来ET7，黑色轿车疑似极氪，银灰色轿跑疑似特斯拉，均无清晰车标或车牌佐证，品牌判断均未经确认",
+              "offset": 690
+            }
+          ],
+          "platform_status": "suspected",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "疑似极氪",
+          "evidence_grade": "B_mention",
+          "traceable": true,
+          "frames": [
+            6
+          ],
+          "time_s": [
+            6.5
+          ],
+          "fact_count": {
+            "frame_visual": 2,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 6,
+            "time_s": 6.5,
+            "text": "画面镜头向右平移，黑色轿车（疑似极氪）从画面右侧驶入，向左在对向车道内行驶，背景可见远处人行道上有一名穿浅色衣物的行人，无人物正脸，无清晰车牌特写。"
+          },
+          "frames_s": "6",
+          "times_s": "6.5",
+          "fact_text": "画面镜头向右平移，黑色轿车（疑似极氪）从画面右侧驶入，向左在对向车道内行驶，背景可见远处人行道上有一名穿浅色衣物的行人，无人物正脸，无清晰车牌特写。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_frame_only:只保留「疑似X」,不得写外观依据"
+        },
+        {
+          "case_id": "b5-16",
+          "brand": "特斯拉",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "白色轿车疑似蔚来ET7，黑色轿车疑似极氪，银灰色轿跑疑似特斯拉，均无清晰车标或车牌佐证，品牌判断均未经确认",
+              "offset": 700
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "A_weak",
+          "traceable": true,
+          "frames": [
+            7
+          ],
+          "time_s": [
+            7.33
+          ],
+          "fact_count": {
+            "frame_visual": 1,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 7,
+            "time_s": 7.33,
+            "text": "银灰色新能源轿跑SUV（疑似特斯拉，依据：轿跑溜背外观）行驶在对向机动车道，车身被护栏部分遮挡，处于正常行驶状态，无清晰人物正脸，车牌不可辨识。"
+          },
+          "frames_s": "7",
+          "times_s": "7.33",
+          "fact_text": "银灰色新能源轿跑SUV（疑似特斯拉，依据：轿跑溜背外观）行驶在对向机动车道，车身被护栏部分遮挡，处于正常行驶状态，无清晰人物正脸，车牌不可辨识。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-16",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "negated",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 1,
+            "hashtag": 2
+          },
+          "mentions": [
+            {
+              "kind": "hashtag",
+              "clause": "这是抖音用户正经小张于2026年11月28日发布的一段时长17秒的无旁白城市日间街拍视频，发布者标题标注#城市随拍 #理想进行曲",
+              "offset": 59
+            },
+            {
+              "kind": "hashtag",
+              "clause": "发布者标题标注#理想进行曲，但画面全程未出现可辨识的理想品牌车辆，也无对应梗的固定BGM，属于纯标签嫁接",
+              "offset": 734
+            },
+            {
+              "kind": "negated",
+              "clause": "发布者标题标注#理想进行曲，但画面全程未出现可辨识的理想品牌车辆，也无对应梗的固定BGM，属于纯标签嫁接",
+              "offset": 752
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "C_nonvisual",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 1
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "title_metadata",
+            "slot": "brands_models",
+            "frame": 0,
+            "time_s": 0.0,
+            "text": "发布者标题标注#理想进行曲，画面全程未出现可辨识的理想品牌车辆。"
+          },
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "[title_metadata] 发布者标题标注#理想进行曲，画面全程未出现可辨识的理想品牌车辆。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_negation:可保留否定表述(画面未出现该品牌车辆)"
+        },
+        {
+          "case_id": "b5-16",
+          "brand": "腾势",
+          "cited_in_v11": false,
+          "summary_polarity": "none",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "A_weak",
+          "traceable": true,
+          "frames": [
+            15
+          ],
+          "time_s": [
+            16.83
+          ],
+          "fact_count": {
+            "frame_visual": 1,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 15,
+            "time_s": 16.83,
+            "text": "灰色溜背轿跑与黑色MPV（疑似腾势D9）沿对向机动车道同向行驶，两车并排分布在护栏内侧的不同车道，车道划有白色标线"
+          },
+          "frames_s": "15",
+          "times_s": "16.83",
+          "fact_text": "灰色溜背轿跑与黑色MPV（疑似腾势D9）沿对向机动车道同向行驶，两车并排分布在护栏内侧的不同车道，车道划有白色标线",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "n/a:摘要未点名"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-18",
+      "title": "#理想进行曲",
+      "summary_chars": 889,
+      "named_in_summary": [
+        "理想"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "理想汽车"
+        },
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "Wahaha"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "理想汽车",
+          "clean": "理想汽车",
+          "brands": [],
+          "evidence": ""
+        },
+        {
+          "raw": "Wahaha",
+          "clean": "Wahaha",
+          "brands": [],
+          "evidence": ""
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "方向盘中央带有清晰的理想品牌Li字标，内饰采用棕黄色配色，配备理想标志性的贯穿式前排长联屏，可确认车辆为理想品牌乘用车。",
+          "source": "visual",
+          "frame": 0,
+          "time_s": 0.0
+        },
+        {
+          "slot": "brands_models",
+          "text": "中控杯架内的瓶装饮用水印有Wahaha标识。",
+          "source": "visual",
+          "frame": 11,
+          "time_s": 9.0
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b5-18",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 7,
+            "negated": 0,
+            "hashtag": 2
+          },
+          "mentions": [
+            {
+              "kind": "speech_label",
+              "clause": "该视频为抖音博主naux🐰于2026年12月5日发布的理想汽车内部第一视角实拍日常内容，发布者标题与正文均标注话题#理想进行曲",
+              "offset": 27
+            },
+            {
+              "kind": "hashtag",
+              "clause": "该视频为抖音博主naux🐰于2026年12月5日发布的理想汽车内部第一视角实拍日常内容，发布者标题与正文均标注话题#理想进行曲",
+              "offset": 58
+            },
+            {
+              "kind": "positive",
+              "clause": "视频开篇帧0（0.0s）展示夜间理想汽车座舱静态全景，方向盘中央理想品牌标识清晰可见，中控台搭载贯穿式长联屏，台面摆放瓶装饮用水、智能手机与随身物品，透过前挡风玻璃可见外部夜间城市道路的路灯、绿植与远处建筑灯光",
+              "offset": 80
+            },
+            {
+              "kind": "positive",
+              "clause": "视频开篇帧0（0.0s）展示夜间理想汽车座舱静态全景，方向盘中央理想品牌标识清晰可见，中控台搭载贯穿式长联屏，台面摆放瓶装饮用水、智能手机与随身物品，透过前挡风玻璃可见外部夜间城市道路的路灯、绿植与远处建筑灯光",
+              "offset": 96
+            },
+            {
+              "kind": "positive",
+              "clause": "帧5（4.0s）、帧6（4.5s）连续特写理想汽车方向盘中央的品牌标识，标识清晰可见，无其他场景元素",
+              "offset": 315
+            },
+            {
+              "kind": "positive",
+              "clause": "画面可见品牌证据为方向盘中央带有清晰的理想品牌Li字标，内饰采用棕黄色配色，配备理想标志性的贯穿式前排长联屏，可确认车辆为理想品牌乘用车",
+              "offset": 573
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "理想汽车",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            1,
+            0
+          ],
+          "time_s": [
+            1.17,
+            2.83,
+            3.17,
+            4.0,
+            4.5,
+            5.5,
+            6.67,
+            7.5,
+            8.67,
+            9.0,
+            10.0,
+            12.5,
+            13.5,
+            15.42,
+            19.0,
+            null,
+            0.0
+          ],
+          "fact_count": {
+            "frame_visual": 37,
+            "frame_visual_speech": 0,
+            "non_visual": 14
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 13,
+            "time_s": 12.5,
+            "text": "内饰为橙棕色的理想汽车（依据：方向盘中央的理想品牌标识），拍摄视角为车内第一人称，两名乘客将腿部舒展搭在中控台区域，车辆处于静止状态，车外为夜间城市主干道环境，前挡风外侧可见路灯、行道树与远处的城市楼宇灯光，无人物正脸特写，无可辨识车牌。"
+          },
+          "frames_s": "2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;1;0",
+          "times_s": "1.17;2.83;3.17;4.0;4.5;5.5;6.67;7.5;8.67;9.0;10.0;12.5;13.5;15.42;19.0;None;0.0",
+          "fact_text": "内饰为橙棕色的理想汽车（依据：方向盘中央的理想品牌标识），拍摄视角为车内第一人称，两名乘客将腿部舒展搭在中控台区域，车辆处于静止状态，车外为夜间城市主干道环境，",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-22",
+      "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+      "summary_chars": 995,
+      "named_in_summary": [
+        "蔚来",
+        "理想"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "理想汽车"
+        },
+        {
+          "brands": [
+            "理想"
+          ],
+          "status": "confirmed",
+          "evidence": "title/body",
+          "raw": "理想"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "理想汽车",
+          "clean": "理想汽车",
+          "brands": [],
+          "evidence": ""
+        },
+        {
+          "raw": "理想",
+          "clean": "理想",
+          "brands": [
+            "理想"
+          ],
+          "evidence": "title/body"
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "主目标白色SUV车尾印有清晰的「L6」型号字标，配备理想品牌标志性的贯穿式红色星环尾灯，结合发布者标题、正文与话题标签均指向理想L6车型，可确认该车辆为理想L6。",
+          "source": "title_metadata",
+          "frame": 0,
+          "time_s": 0.0
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b5-22",
+          "brand": "蔚来",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 2,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "画面中出现一辆白色车辆，仅能看到贯穿式红色尾灯，疑似蔚来品牌，未经确认，该车停在道路中间，尾灯与倒车灯亮起，车辆靠近车道左侧边缘，右侧为停车泊位，左侧为临街商铺，左侧有行人和红色三轮车",
+              "offset": 750
+            },
+            {
+              "kind": "positive",
+              "clause": "帧14（24.0s），该疑似蔚来的白色车辆位于车道中间，转向灯与尾灯亮起，车辆后轮靠近车道左侧边线，右侧停放多辆社会车辆",
+              "offset": 831
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "A_weak",
+          "traceable": true,
+          "frames": [
+            13,
+            14,
+            15
+          ],
+          "time_s": [
+            22.0,
+            24.0,
+            25.5
+          ],
+          "fact_count": {
+            "frame_visual": 8,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 13,
+            "time_s": 22.0,
+            "text": "疑似蔚来SUV（依据：车尾贯穿式红色尾灯）的白色车辆停在道路中间，车尾朝向拍摄方向，尾灯与倒车灯亮起，车辆靠近车道左侧边缘，右侧为停车泊位，左侧为临街商铺，左侧有行人和红色三轮车，无清晰人物正脸或可读车牌。"
+          },
+          "frames_s": "13;14;15",
+          "times_s": "22.0;24.0;25.5",
+          "fact_text": "疑似蔚来SUV（依据：车尾贯穿式红色尾灯）的白色车辆停在道路中间，车尾朝向拍摄方向，尾灯与倒车灯亮起，车辆靠近车道左侧边缘，右侧为停车泊位，左侧为临街商铺，左侧",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-22",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 6,
+            "negated": 0,
+            "hashtag": 2
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "视频开篇帧0（0.0s），白色理想L6 SUV车尾正对拍摄机位，车尾印有清晰的「L6」型号字标，贯穿式红色尾灯处于点亮状态，车辆处于夜间城市狭窄居民区的机动车道内，道路右侧紧邻人行道，路边立有红白相间的警示隔离桩",
+              "offset": 97
+            },
+            {
+              "kind": "positive",
+              "clause": "帧2（1.0s），白色理想L6沿狭窄道路向前缓慢行驶，倒车灯保持点亮，前方道路可见亮红色尾灯的拥堵车辆队列，右侧人行道旁的红白警示柱依次排布",
+              "offset": 200
+            },
+            {
+              "kind": "positive",
+              "clause": "帧6（7.67s），白色理想L6完全停下，右后轮贴近右侧人行道旁的红白警示柱底座，倒车灯仍保持点亮，右侧人行道上有零星模糊行人，所有车辆的车牌均被强光遮挡无法辨识，无清晰人物正脸",
+              "offset": 415
+            },
+            {
+              "kind": "positive",
+              "clause": "帧7（12.0s），白色理想L6处于缓行或静止状态，车尾右后侧仍靠近红白警示隔离桩，位于通道区域内",
+              "offset": 537
+            },
+            {
+              "kind": "positive",
+              "clause": "帧9（16.0s），白色理想L6从贴近隔离桩的位置继续向前缓慢行驶，左侧车道有白色三厢轿车同向驶过，远处路边出现黄色共享电动车，顶部可见部分模糊的「东方□□□□换乘站」文字",
+              "offset": 587
+            },
+            {
+              "kind": "positive",
+              "clause": "帧11（17.83s），白色理想L6继续向前行驶，画面中央出现身着荧光黄上衣的行人手持物品看向镜头，背景可见黄色共享电动车",
+              "offset": 676
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "理想汽车",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            0,
+            1
+          ],
+          "time_s": [
+            1.0,
+            2.5,
+            3.67,
+            4.33,
+            7.67,
+            12.0,
+            13.5,
+            16.0,
+            17.17,
+            17.83,
+            20.0,
+            null,
+            null
+          ],
+          "fact_count": {
+            "frame_visual": 27,
+            "frame_visual_speech": 0,
+            "non_visual": 6
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 1,
+            "time_s": null,
+            "text": "银灰色理想L6 SUV（依据：尾门L6标识、贯穿式尾灯）尾部正对拍摄视角，尾灯点亮、倒车灯亮起，处于狭窄夜间通行道路的左侧，右侧为人行道与施工围挡，无可读车牌、无清晰人物正脸。"
+          },
+          "frames_s": "2;3;4;5;6;7;8;9;10;11;12;0;1",
+          "times_s": "1.0;2.5;3.67;4.33;7.67;12.0;13.5;16.0;17.17;17.83;20.0;None;None",
+          "fact_text": "银灰色理想L6 SUV（依据：尾门L6标识、贯穿式尾灯）尾部正对拍摄视角，尾灯点亮、倒车灯亮起，处于狭窄夜间通行道路的左侧，右侧为人行道与施工围挡，无可读车牌、",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-35",
+      "title": "大半夜这是想让我去投胎吗，这位理想车主？@南昌交警  #理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #",
+      "summary_chars": 1488,
+      "named_in_summary": [
+        "理想"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [
+            "理想"
+          ],
+          "status": "suspected",
+          "evidence": "依据画面外观特征与文案指向的疑似品牌",
+          "raw": "理想（依据画面外观特征与文案指向的疑似品牌）"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "理想（依据画面外观特征与文案指向的疑似品牌）",
+          "clean": "理想",
+          "brands": [
+            "理想"
+          ],
+          "evidence": "依据画面外观特征与文案指向的疑似品牌"
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "深色SUV具备方正车身、贯穿式红色尾灯的外观特征，结合发布者文案指向疑似为理想品牌SUV，车标、尾标、车牌均不可辨认。",
+          "source": "visual",
+          "frame": 7,
+          "time_s": 7.83
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b5-35",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 6,
+            "negated": 0,
+            "hashtag": 1
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "该视频为抖音平台创作者发布的夜间行车记录仪第一视角跟拍内容，全程画面顶部叠加带火焰特效的猪猪侠卡通表情包，底部固定显示粉色背景吐槽字幕「这位理想车主 既然你开车这么嚣张 我就不得不把你挂网上看看了 半夜开车你想吓死谁？」",
+              "offset": 70
+            },
+            {
+              "kind": "positive",
+              "clause": "随后拍摄车辆持续向前行驶，路面可见白色菱形减速标线与白色停止线，圆形放大区域聚焦前方红色轿车，其贯穿式尾灯清晰，对向远处车辆开启远光灯形成明显眩光，深色疑似理想SUV的尾灯被放大呈现，位置处于道路黄色中心线左侧的对向车道区域，口播继续说出「",
+              "offset": 267
+            },
+            {
+              "kind": "speech_label",
+              "clause": "画面中的深色大型SUV具备方正车身、贯穿式红色尾灯的外观特征，结合发布者标题与话题标签的指向，疑似为理想品牌SUV",
+              "offset": 609
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题称被曝光对象为理想车主，平台知识图谱线索指向理想汽车相关主体",
+              "offset": 654
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题称被曝光对象为理想车主，平台知识图谱线索指向理想汽车相关主体",
+              "offset": 669
+            },
+            {
+              "kind": "hashtag",
+              "clause": "发布者在视频中公开@南昌交警，搭配话题#理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #曝光危险驾驶，意图请求交管部门介入核实处理疑似交通违法行为",
+              "offset": 802
+            }
+          ],
+          "platform_status": "suspected",
+          "platform_evidence": "依据画面外观特征与文案指向的疑似品牌",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "理想（依据画面外观特征与文案指向的疑似品牌）",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            7,
+            8,
+            9
+          ],
+          "time_s": [
+            7.83,
+            11.0,
+            14.17
+          ],
+          "fact_count": {
+            "frame_visual": 7,
+            "frame_visual_speech": 0,
+            "non_visual": 2
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "visual",
+            "slot": "brands_models",
+            "frame": 7,
+            "time_s": 7.83,
+            "text": "深色SUV具备方正车身、贯穿式红色尾灯的外观特征，结合发布者文案指向疑似为理想品牌SUV，车标、尾标、车牌均不可辨认。"
+          },
+          "frames_s": "7;8;9",
+          "times_s": "7.83;11.0;14.17",
+          "fact_text": "深色SUV具备方正车身、贯穿式红色尾灯的外观特征，结合发布者文案指向疑似为理想品牌SUV，车标、尾标、车牌均不可辨认。",
+          "summary_basis_claims": [
+            "方正车身、贯穿式红色尾灯"
+          ],
+          "basis_tokens": [
+            "方正车身",
+            "贯穿式红色尾灯"
+          ],
+          "basis_tokens_hit": [
+            "方正车身",
+            "贯穿式红色尾灯"
+          ],
+          "basis_verbatim_in_frame_fact": true,
+          "basis_hit_fact_frame": 7,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-38",
+      "title": "专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车 广东省-揭阳市-榕城区-榕东街道厚宅村向东围二巷之",
+      "summary_chars": 835,
+      "named_in_summary": [
+        "理想"
+      ],
+      "brand_candidates": [],
+      "platform_brand_mentions": [],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "画面中所有车辆因夜间蓝色滤镜、车牌马赛克遮挡、画质模糊，均无法辨识品牌标识，无清晰车标、尾标或可读车牌特写。",
+          "source": "visual",
+          "frame": 0,
+          "time_s": 0.0
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b5-38",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "negated",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 1,
+            "hashtag": 1
+          },
+          "mentions": [
+            {
+              "kind": "username",
+              "clause": "这是一条时长约14秒的抖音实拍短视频，由车载行车记录仪以第一视角拍摄夜间带蓝色滤镜的城市多车道道路场景，发布者为用户“这也太理想了”，平台metadata显示IP地点为广东省",
+              "offset": 62
+            },
+            {
+              "kind": "username",
+              "clause": "发布者标题及话题标签“#理想进行曲”暗示违停车辆为理想汽车，但画面中无任何理想汽车的典型外观特征（如星环灯、贯穿式日行灯带），该品牌指向无直接视觉证据支持，未经确认",
+              "offset": 676
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题及话题标签“#理想进行曲”暗示违停车辆为理想汽车，但画面中无任何理想汽车的典型外观特征（如星环灯、贯穿式日行灯带），该品牌指向无直接视觉证据支持，未经确认",
+              "offset": 689
+            },
+            {
+              "kind": "negated",
+              "clause": "发布者标题及话题标签“#理想进行曲”暗示违停车辆为理想汽车，但画面中无任何理想汽车的典型外观特征（如星环灯、贯穿式日行灯带），该品牌指向无直接视觉证据支持，未经确认",
+              "offset": 701
+            },
+            {
+              "kind": "hashtag",
+              "clause": "发布者标题称“专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车”，画面右侧右转车道区域内有多辆静止停放的社会车辆，占据右转通行空间，导致拍摄车辆无法顺利右转",
+              "offset": 768
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "D_none",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": null,
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_negation:可保留否定表述(画面未出现该品牌车辆)"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-41",
+      "title": "我对不同车主的刻板印象 #汽车 #路虎 #比亚迪",
+      "summary_chars": 1013,
+      "named_in_summary": [
+        "理想",
+        "比亚迪",
+        "路虎",
+        "日产",
+        "大众",
+        "丰田",
+        "凯迪拉克"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [
+            "比亚迪"
+          ],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "比亚迪"
+        },
+        {
+          "brands": [
+            "凯迪拉克"
+          ],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "凯迪拉克"
+        },
+        {
+          "brands": [
+            "日产"
+          ],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "日产"
+        },
+        {
+          "brands": [
+            "理想"
+          ],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "理想"
+        },
+        {
+          "brands": [
+            "路虎"
+          ],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "路虎"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "比亚迪",
+          "clean": "比亚迪",
+          "brands": [
+            "比亚迪"
+          ],
+          "evidence": ""
+        },
+        {
+          "raw": "凯迪拉克",
+          "clean": "凯迪拉克",
+          "brands": [
+            "凯迪拉克"
+          ],
+          "evidence": ""
+        },
+        {
+          "raw": "日产",
+          "clean": "日产",
+          "brands": [
+            "日产"
+          ],
+          "evidence": ""
+        },
+        {
+          "raw": "理想",
+          "clean": "理想",
+          "brands": [
+            "理想"
+          ],
+          "evidence": ""
+        },
+        {
+          "raw": "路虎",
+          "clean": "路虎",
+          "brands": [
+            "路虎"
+          ],
+          "evidence": ""
+        }
+      ],
+      "machine_facts_brands_models": [],
+      "rows": [
+        {
+          "case_id": "b5-41",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "positive_caveated",
+          "mention_kinds": {
+            "positive": 2,
+            "negated": 1,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "后续依次演绎理想、路虎车主相关内容：理想车主部分为穿浅蓝polo衫戴眼镜的中年男性驾车行驶在郊外公路，吐槽“现在的人怎么都这么浮躁？”帧17（44.0s）",
+              "offset": 674
+            },
+            {
+              "kind": "positive",
+              "clause": "后续依次演绎理想、路虎车主相关内容：理想车主部分为穿浅蓝polo衫戴眼镜的中年男性驾车行驶在郊外公路，吐槽“现在的人怎么都这么浮躁？”帧17（44.0s）",
+              "offset": 686
+            },
+            {
+              "kind": "negated",
+              "clause": "比亚迪、日产、理想、路虎对应的车辆外观、车标均未在画面中清晰呈现，品牌归属仅来自口播与发布者标题，未经视觉确认",
+              "offset": 933
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "理想",
+          "evidence_grade": "C_nonvisual",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 4
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "asr",
+            "slot": null,
+            "frame": null,
+            "time_s": 52.18,
+            "text": "理想。"
+          },
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "[asr] 理想。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_caveat_only:保留但须紧跟「仅来自口播/标题,未经视觉确认」"
+        },
+        {
+          "case_id": "b5-41",
+          "brand": "比亚迪",
+          "cited_in_v11": true,
+          "summary_polarity": "positive_caveated",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 1,
+            "hashtag": 1
+          },
+          "mentions": [
+            {
+              "kind": "hashtag",
+              "clause": "这是抖音账号“车咔”于2026年12月17日发布的实拍拼贴类汽车玩梗短视频，标题为“我对不同车主的刻板印象 #汽车 #路虎 #比亚迪”，全程画面右下角标注“纯剧情演绎，请勿模仿”",
+              "offset": 63
+            },
+            {
+              "kind": "speech_label",
+              "clause": "视频开篇为室内浅灰纯色墙面的访谈场景，长直黑发穿米白色针织开衫的女采访者手持黑色麦克风，向对面穿浅蓝色翻领衬衫、佩戴金属表带腕表的中年男性提问“您开什么车？”，受访者回答自己所驾品牌为比亚迪帧0（0.0s）",
+              "offset": 182
+            },
+            {
+              "kind": "positive",
+              "clause": "随后进入比亚迪车主刻板印象演绎段落：场景切换至品牌不可辨识的民用轿车内部，穿浅蓝色衬衫的男性坐在驾驶位握持方向盘，穿深灰色短袖的男性坐在后排怀抱背包，车窗外为日间城市沿街商铺与绿化带街景，无明显车道标线，全程无清晰车牌画面，画面依次弹出文字",
+              "offset": 198
+            },
+            {
+              "kind": "negated",
+              "clause": "比亚迪、日产、理想、路虎对应的车辆外观、车标均未在画面中清晰呈现，品牌归属仅来自口播与发布者标题，未经视觉确认",
+              "offset": 926
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "比亚迪",
+          "evidence_grade": "C_speech",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 1,
+            "non_visual": 5
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "visual",
+            "slot": "what_happened",
+            "frame": 0,
+            "time_s": 0.0,
+            "text": "室内访谈场景中，长发女采访者手持黑色麦克风向对面穿浅蓝色衬衫的男性提问，受访者回答自己开比亚迪。"
+          },
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "[visual] 室内访谈场景中，长发女采访者手持黑色麦克风向对面穿浅蓝色衬衫的男性提问，受访者回答自己开比亚迪。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_speech_only:只能写「口播/文案自称X」,不得写外观依据"
+        },
+        {
+          "case_id": "b5-41",
+          "brand": "路虎",
+          "cited_in_v11": true,
+          "summary_polarity": "positive_caveated",
+          "mention_kinds": {
+            "positive": 2,
+            "negated": 1,
+            "hashtag": 1
+          },
+          "mentions": [
+            {
+              "kind": "hashtag",
+              "clause": "这是抖音账号“车咔”于2026年12月17日发布的实拍拼贴类汽车玩梗短视频，标题为“我对不同车主的刻板印象 #汽车 #路虎 #比亚迪”，全程画面右下角标注“纯剧情演绎，请勿模仿”",
+              "offset": 59
+            },
+            {
+              "kind": "positive",
+              "clause": "后续依次演绎理想、路虎车主相关内容：理想车主部分为穿浅蓝polo衫戴眼镜的中年男性驾车行驶在郊外公路，吐槽“现在的人怎么都这么浮躁？”帧17（44.0s）",
+              "offset": 677
+            },
+            {
+              "kind": "positive",
+              "clause": "路虎车主部分为穿卡其色polo衫的短发男性驾车行驶在地下车库帧20（55.8s），随后切换到政府建筑前广场上持械男子与持防暴盾的安保人员对峙的场景帧22（62.7s），戴粗金链的黑衣男性坐在驾驶位面露怒色、猛踩油门，对应画面文字“你跟他废什",
+              "offset": 746
+            },
+            {
+              "kind": "negated",
+              "clause": "比亚迪、日产、理想、路虎对应的车辆外观、车标均未在画面中清晰呈现，品牌归属仅来自口播与发布者标题，未经视觉确认",
+              "offset": 936
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "路虎",
+          "evidence_grade": "C_nonvisual",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 4
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "platform_scene",
+            "slot": null,
+            "frame": null,
+            "time_s": 52.2,
+            "text": "理想与路虎车主刻板印象演绎；首先是穿浅蓝polo衫戴眼镜的中老年男性驾驶车辆行驶在郊外铺装公路，对应理想车主身份；随后切换到穿卡其色polo衫的短发男性驾驶车辆行驶在地下停车场车道，停车后弹出文字“停得还挺好”，对应路虎车主身份；接着画面切到政府建筑前的铺砖广场，穿深色外套持小刀的男子与持防暴盾的安保人员对峙，最后回到车内，戴粗金链的黑衣中年男性面露怒色大喊，猛踩车内加速踏板。；对应理想车主的停车平稳标签；遭遇街头对峙场景；路虎车主性格冲动、拒绝避让，直接踩油门向前"
+          },
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "[platform_scene] 理想与路虎车主刻板印象演绎；首先是穿浅蓝polo衫戴眼镜的中老年男性驾驶车辆行驶在郊外铺装公路，对应理想车主身份；随后切换到穿卡其色polo衫的短发男性驾驶车辆",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_caveat_only:保留但须紧跟「仅来自口播/标题,未经视觉确认」"
+        },
+        {
+          "case_id": "b5-41",
+          "brand": "日产",
+          "cited_in_v11": true,
+          "summary_polarity": "positive_caveated",
+          "mention_kinds": {
+            "positive": 2,
+            "negated": 1,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "随后进入日产轩逸车主刻板印象演绎段落：平台线索称依据车头日产品牌车标确认车辆为白色日产轩逸，行驶在拥堵的同向车道，后座女性愤怒喊叫催促驾驶员",
+              "offset": 601
+            },
+            {
+              "kind": "speech_label",
+              "clause": "随后进入日产轩逸车主刻板印象演绎段落：平台线索称依据车头日产品牌车标确认车辆为白色日产轩逸，行驶在拥堵的同向车道，后座女性愤怒喊叫催促驾驶员",
+              "offset": 625
+            },
+            {
+              "kind": "positive",
+              "clause": "随后进入日产轩逸车主刻板印象演绎段落：平台线索称依据车头日产品牌车标确认车辆为白色日产轩逸，行驶在拥堵的同向车道，后座女性愤怒喊叫催促驾驶员",
+              "offset": 638
+            },
+            {
+              "kind": "negated",
+              "clause": "比亚迪、日产、理想、路虎对应的车辆外观、车标均未在画面中清晰呈现，品牌归属仅来自口播与发布者标题，未经视觉确认",
+              "offset": 930
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "日产",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            15,
+            16
+          ],
+          "time_s": [
+            40.17,
+            42.33
+          ],
+          "fact_count": {
+            "frame_visual": 2,
+            "frame_visual_speech": 0,
+            "non_visual": 3
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 15,
+            "time_s": 40.17,
+            "text": "白色日产轩逸轿车（品牌为日产，依据：车头车标清晰），轮胎替换为爬行兽爪特效，处于双向两车道的同向车道内，后方排队的车队占用同向车道导致拥堵，对向车道有车辆正常行驶，路面为黄白分隔标线，车牌不可辨识，车内人物无正脸特写。"
+          },
+          "frames_s": "15;16",
+          "times_s": "40.17;42.33",
+          "fact_text": "白色日产轩逸轿车（品牌为日产，依据：车头车标清晰），轮胎替换为爬行兽爪特效，处于双向两车道的同向车道内，后方排队的车队占用同向车道导致拥堵，对向车道有车辆正常行",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-41",
+          "brand": "大众",
+          "cited_in_v11": true,
+          "summary_polarity": "negated",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 1,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "negated",
+              "clause": "视频全程未出现大众、丰田品牌车辆，也未出现盲道、通道相关场景",
+              "offset": 989
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "D_none",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": null,
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_negation:可保留否定表述(画面未出现该品牌车辆)"
+        },
+        {
+          "case_id": "b5-41",
+          "brand": "丰田",
+          "cited_in_v11": true,
+          "summary_polarity": "negated",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 1,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "negated",
+              "clause": "视频全程未出现大众、丰田品牌车辆，也未出现盲道、通道相关场景",
+              "offset": 992
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "D_none",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": null,
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_negation:可保留否定表述(画面未出现该品牌车辆)"
+        },
+        {
+          "case_id": "b5-41",
+          "brand": "凯迪拉克",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 4,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "接着进入凯迪拉克车主刻板印象演绎段落：依据方向盘中央清晰呈现的凯迪拉克品牌车标，可确认该车辆为凯迪拉克，穿黑色皮夹克、酒红色内搭的男性驾驶员坐在驾驶位，车窗外为夜间城市街道，画面弹出文字“浴皇大帝”“你好，凯迪拉克”，驾驶员语音要求导航回家",
+              "offset": 423
+            },
+            {
+              "kind": "positive",
+              "clause": "接着进入凯迪拉克车主刻板印象演绎段落：依据方向盘中央清晰呈现的凯迪拉克品牌车标，可确认该车辆为凯迪拉克，穿黑色皮夹克、酒红色内搭的男性驾驶员坐在驾驶位，车窗外为夜间城市街道，画面弹出文字“浴皇大帝”“你好，凯迪拉克”，驾驶员语音要求导航回家",
+              "offset": 450
+            },
+            {
+              "kind": "positive",
+              "clause": "接着进入凯迪拉克车主刻板印象演绎段落：依据方向盘中央清晰呈现的凯迪拉克品牌车标，可确认该车辆为凯迪拉克，穿黑色皮夹克、酒红色内搭的男性驾驶员坐在驾驶位，车窗外为夜间城市街道，画面弹出文字“浴皇大帝”“你好，凯迪拉克”，驾驶员语音要求导航回家",
+              "offset": 466
+            },
+            {
+              "kind": "positive",
+              "clause": "接着进入凯迪拉克车主刻板印象演绎段落：依据方向盘中央清晰呈现的凯迪拉克品牌车标，可确认该车辆为凯迪拉克，穿黑色皮夹克、酒红色内搭的男性驾驶员坐在驾驶位，车窗外为夜间城市街道，画面弹出文字“浴皇大帝”“你好，凯迪拉克”，驾驶员语音要求导航回家",
+              "offset": 522
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "凯迪拉克",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "time_s": [
+            17.67,
+            20.5,
+            23.0,
+            25.33,
+            27.17
+          ],
+          "fact_count": {
+            "frame_visual": 9,
+            "frame_visual_speech": 0,
+            "non_visual": 4
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 8,
+            "time_s": 17.67,
+            "text": "黑色凯迪拉克（依据：方向盘中央凯迪拉克品牌车标、车内中控内饰特征）车内驾驶位坐着穿黑色皮夹克、酒红色内搭的男性驾驶员，正开口说话，车辆处于正常行驶状态，车窗外是夜间城市街道，无地面标线可见，驾驶员有正脸，无车牌特写。"
+          },
+          "frames_s": "8;9;10;11;12",
+          "times_s": "17.67;20.5;23.0;25.33;27.17",
+          "fact_text": "黑色凯迪拉克（依据：方向盘中央凯迪拉克品牌车标、车内中控内饰特征）车内驾驶位坐着穿黑色皮夹克、酒红色内搭的男性驾驶员，正开口说话，车辆处于正常行驶状态，车窗外是",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-47",
+      "title": "正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现",
+      "summary_chars": 976,
+      "named_in_summary": [
+        "理想",
+        "比亚迪",
+        "长安"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "理想汽车"
+        },
+        {
+          "brands": [
+            "理想"
+          ],
+          "status": "confirmed",
+          "evidence": "title/body",
+          "raw": "理想"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "理想汽车",
+          "clean": "理想汽车",
+          "brands": [],
+          "evidence": ""
+        },
+        {
+          "raw": "理想",
+          "clean": "理想",
+          "brands": [
+            "理想"
+          ],
+          "evidence": "title/body"
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "右前景出现白色SUV，车身压在通道隔离带位置，呈现向本车通道挤入的状态，该车辆车牌粤C·F98023清晰可辨。",
+          "source": "visual",
+          "frame": 15,
+          "time_s": 28.0
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b5-47",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "label_or_speech",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "speech_label",
+              "clause": "据发布者标题描述，本车正常行驶进入收费闸口时，有理想车辆冲出硬挤，粤C·DT3390车主的车尾被轻微碰撞，博主以此为依据全网寻找该车主提醒其查看车况",
+              "offset": 635
+            },
+            {
+              "kind": "speech_label",
+              "clause": "画面中前方白色大型SUV具备方正大尺寸SUV轮廓、贯穿式红色LED尾灯，结合发布者标题提及理想车型的文案指向，疑似为理想L系列，但车标、尾标细节无法清晰辨认，该品牌判断未经确认",
+              "offset": 731
+            },
+            {
+              "kind": "speech_label",
+              "clause": "画面中前方白色大型SUV具备方正大尺寸SUV轮廓、贯穿式红色LED尾灯，结合发布者标题提及理想车型的文案指向，疑似为理想L系列，但车标、尾标细节无法清晰辨认，该品牌判断未经确认",
+              "offset": 744
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "理想汽车",
+          "evidence_grade": "C_nonvisual",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 5
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "platform_scene",
+            "slot": null,
+            "frame": null,
+            "time_s": 0.0,
+            "text": "收费站排队缓行阶段；夜间明珠高速收费站入口区域，多车道排队缓行，拍摄车辆跟随前方疑似理想L系列白色SUV低速移动，路面潮湿反光，车道间以交通锥分隔，画面中央的白色SUV车牌粤C·DT3390全程清晰可辨。；拍摄车辆在收费站同向车道内低速跟车；前方白色疑似理想L系列SUV全程处于排队队列；周边多台车辆依次排队通行，无明显违规并线行为"
+          },
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "[platform_scene] 收费站排队缓行阶段；夜间明珠高速收费站入口区域，多车道排队缓行，拍摄车辆跟随前方疑似理想L系列白色SUV低速移动，路面潮湿反光，车道间以交通锥分隔，画面中央的白",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_label_only:仅可写「标题/口播指向」,不得写外观依据"
+        },
+        {
+          "case_id": "b5-47",
+          "brand": "比亚迪",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "画面中银色SUV具备车尾贯穿式尾灯特征，疑似为比亚迪，车标、尾标细节无法清晰辨认，该品牌判断未经确认",
+              "offset": 798
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "A_weak",
+          "traceable": true,
+          "frames": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            13,
+            1
+          ],
+          "time_s": [
+            1.0,
+            3.33,
+            3.83,
+            4.5,
+            5.17,
+            22.5,
+            null
+          ],
+          "fact_count": {
+            "frame_visual": 14,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "frame_ocr_carvlm",
+            "slot": null,
+            "frame": 13,
+            "time_s": 22.5,
+            "text": "22.5s 夜间收费站场景，前方银色SUV（疑似比亚迪，依据：车尾贯穿式尾灯）在本车道静止等待通行，左侧车道停有银色轿车，右侧车道停有深色轿车，周围设置隔离锥，无清晰人物正脸，前方SUV车牌为绿牌但不可辨识。"
+          },
+          "frames_s": "2;3;4;5;6;13;1",
+          "times_s": "1.0;3.33;3.83;4.5;5.17;22.5;None",
+          "fact_text": "22.5s 夜间收费站场景，前方银色SUV（疑似比亚迪，依据：车尾贯穿式尾灯）在本车道静止等待通行，左侧车道停有银色轿车，右侧车道停有深色轿车，周围设置隔离锥，",
+          "summary_basis_claims": [
+            "车尾贯穿式尾灯"
+          ],
+          "basis_tokens": [
+            "车尾贯穿式尾灯"
+          ],
+          "basis_tokens_hit": [
+            "车尾贯穿式尾灯"
+          ],
+          "basis_verbatim_in_frame_fact": true,
+          "basis_hit_fact_frame": 13,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-47",
+          "brand": "长安",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "画面中白色大型SUV具备方正车身轮廓，疑似为长安，车标、尾标细节无法清晰辨认，该品牌判断未经确认",
+              "offset": 848
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "A_weak",
+          "traceable": true,
+          "frames": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "time_s": [
+            6.0,
+            6.33,
+            13.17,
+            17.83,
+            20.83,
+            21.33
+          ],
+          "fact_count": {
+            "frame_visual": 6,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 9,
+            "time_s": 13.17,
+            "text": "白色中大型SUV（疑似长安）停在本车正前方的ETC专用车道内保持静止，左侧相邻车道的浅蓝色SUV向前小幅移动一段距离。车道内可见隔离锥桶，所有车辆均沿自身车道行进，无压线、越线行为。无人物正脸特写。"
+          },
+          "frames_s": "7;8;9;10;11;12",
+          "times_s": "6.0;6.33;13.17;17.83;20.83;21.33",
+          "fact_text": "白色中大型SUV（疑似长安）停在本车正前方的ETC专用车道内保持静止，左侧相邻车道的浅蓝色SUV向前小幅移动一段距离。车道内可见隔离锥桶，所有车辆均沿自身车道行",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-48",
+      "title": "理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安 陕西省-西安市-长安区-西部大道与",
+      "summary_chars": 1347,
+      "named_in_summary": [
+        "理想",
+        "大众"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [
+            "大众"
+          ],
+          "status": "confirmed",
+          "evidence": "拍摄车辆方向盘可见标识",
+          "raw": "大众（拍摄车辆方向盘可见标识）"
+        },
+        {
+          "brands": [
+            "理想"
+          ],
+          "status": "suspected",
+          "evidence": "深色大型SUV，依据方正大尺寸轮廓、贯穿式尾灯外观特征+文案标签指向",
+          "raw": "疑似理想L系列（深色大型SUV，依据方正大尺寸轮廓、贯穿式尾灯外观特征+文案标签指向）"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "大众（拍摄车辆方向盘可见标识）",
+          "clean": "大众",
+          "brands": [
+            "大众"
+          ],
+          "evidence": "拍摄车辆方向盘可见标识"
+        },
+        {
+          "raw": "疑似理想L系列（深色大型SUV，依据方正大尺寸轮廓、贯穿式尾灯外观特征+文案标签指向）",
+          "clean": "理想L系列",
+          "brands": [
+            "理想"
+          ],
+          "evidence": "深色大型SUV，依据方正大尺寸轮廓、贯穿式尾灯外观特征+文案标签指向"
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "拍摄车辆方向盘可见大众品牌标识，为已确认的大众品牌家用汽车。",
+          "source": "visual",
+          "frame": 0,
+          "time_s": 0.0
+        },
+        {
+          "slot": "brands_models",
+          "text": "深色大型SUV具备方正大尺寸轮廓、贯穿式尾灯外观特征，结合发布者标题与话题标签指向，疑似为理想L系列车型，但车标、尾标及号牌均被积雪遮挡或因画面模糊无法辨认，该品牌判断未经确认。",
+          "source": "title_metadata",
+          "frame": 2,
+          "time_s": 1.17
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b5-48",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "label_or_speech",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "speech_label",
+              "clause": "画面中的深色大型SUV具备方正大尺寸轮廓、贯穿式尾灯外观特征，结合发布者标题与话题标签指向，疑似为理想L系列车型，但车标、尾标及号牌均被积雪遮挡或因画面模糊无法辨认，该品牌判断未经确认",
+              "offset": 484
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题与话题标签提及理想、理想进行曲，平台知识图谱线索称相关标签指向理想汽车",
+              "offset": 540
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题与话题标签提及理想、理想进行曲，平台知识图谱线索称相关标签指向理想汽车",
+              "offset": 543
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题与话题标签提及理想、理想进行曲，平台知识图谱线索称相关标签指向理想汽车",
+              "offset": 564
+            }
+          ],
+          "platform_status": "suspected",
+          "platform_evidence": "深色大型SUV，依据方正大尺寸轮廓、贯穿式尾灯外观特征+文案标签指向",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "疑似理想L系列（深色大型SUV，依据方正大尺寸轮廓、贯穿式尾灯外观特征+文案标签指向）",
+          "evidence_grade": "C_nonvisual",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 1
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "title_metadata",
+            "slot": "brands_models",
+            "frame": 2,
+            "time_s": 1.17,
+            "text": "深色大型SUV具备方正大尺寸轮廓、贯穿式尾灯外观特征，结合发布者标题与话题标签指向，疑似为理想L系列车型，但车标、尾标及号牌均被积雪遮挡或因画面模糊无法辨认，该品牌判断未经确认。"
+          },
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "[title_metadata] 深色大型SUV具备方正大尺寸轮廓、贯穿式尾灯外观特征，结合发布者标题与话题标签指向，疑似为理想L系列车型，但车标、尾标及号牌均被积雪遮挡或因画面模糊无法辨认，该",
+          "summary_basis_claims": [
+            "方正大尺寸轮廓、贯穿式尾灯"
+          ],
+          "basis_tokens": [
+            "方正大尺寸轮廓",
+            "贯穿式尾灯"
+          ],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_label_only:仅可写「标题/口播指向」,不得写外观依据"
+        },
+        {
+          "case_id": "b5-48",
+          "brand": "大众",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 2,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "speech_label",
+              "clause": "视频以车内第一人称视角拍摄，拍摄车辆为带大众车标的家用汽车，正行驶在降雪的夜间积雪城市道路上，前方同向车道可见亮着刹车灯的白色面包车，远处车流红色尾灯依次亮起，路面积有薄雪，沿街路灯点亮",
+              "offset": 20
+            },
+            {
+              "kind": "positive",
+              "clause": "拍摄车辆方向盘可见大众品牌标识，为已确认的大众品牌家用汽车",
+              "offset": 414
+            },
+            {
+              "kind": "positive",
+              "clause": "拍摄车辆方向盘可见大众品牌标识，为已确认的大众品牌家用汽车",
+              "offset": 426
+            },
+            {
+              "kind": "speech_label",
+              "clause": "画面为车内第一人称视角，拍摄车辆方向盘带有大众车标，前方是机械仪表盘与悬浮式蓝色导航屏，车辆行驶在降雪的西安夜间城市道路上，前挡风玻璃外可见同向行驶的白色面包车与排队车流，路面积有薄雪，沿街路灯点亮",
+              "offset": 792
+            },
+            {
+              "kind": "speech_label",
+              "clause": "帧0（0.0s）画面记录：封面展示车内第一人称视角，拍摄车辆为带大众车标的行驶中汽车，前方为雪夜西安城市道路场景",
+              "offset": 959
+            }
+          ],
+          "platform_status": "confirmed",
+          "platform_evidence": "拍摄车辆方向盘可见标识",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "大众（拍摄车辆方向盘可见标识）",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            0
+          ],
+          "time_s": [
+            0.0
+          ],
+          "fact_count": {
+            "frame_visual": 2,
+            "frame_visual_speech": 0,
+            "non_visual": 2
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "visual",
+            "slot": "what_happened",
+            "frame": 0,
+            "time_s": 0.0,
+            "text": "拍摄车辆为带大众车标的家用汽车，正行驶在降雪的夜间积雪城市道路上，前方同向车道可见亮着刹车灯的白色面包车，远处车流红色尾灯依次亮起，路面积有薄雪，沿街路灯点亮。"
+          },
+          "frames_s": "0",
+          "times_s": "0.0",
+          "fact_text": "拍摄车辆为带大众车标的家用汽车，正行驶在降雪的夜间积雪城市道路上，前方同向车道可见亮着刹车灯的白色面包车，远处车流红色尾灯依次亮起，路面积有薄雪，沿街路灯点亮。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-49",
+      "title": "这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲",
+      "summary_chars": 855,
+      "named_in_summary": [
+        "理想",
+        "奔驰"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [],
+          "status": "confirmed",
+          "evidence": "ddpai",
+          "raw": "盯盯拍（ddpai）"
+        },
+        {
+          "brands": [],
+          "status": "suspected",
+          "evidence": "疑似L系列",
+          "raw": "理想汽车（疑似L系列）"
+        },
+        {
+          "brands": [
+            "理想"
+          ],
+          "status": "confirmed",
+          "evidence": "title/body",
+          "raw": "理想"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "盯盯拍（ddpai）",
+          "clean": "盯盯拍",
+          "brands": [],
+          "evidence": "ddpai"
+        },
+        {
+          "raw": "理想汽车（疑似L系列）",
+          "clean": "理想汽车",
+          "brands": [],
+          "evidence": "疑似L系列"
+        },
+        {
+          "raw": "理想",
+          "clean": "理想",
+          "brands": [
+            "理想"
+          ],
+          "evidence": "title/body"
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "行车记录仪品牌为盯盯拍（ddpai），画面左下角持续显示「ddpai mini2S」标识，为已确认品牌。",
+          "source": "visual",
+          "frame": 0,
+          "time_s": 0.0
+        },
+        {
+          "slot": "brands_models",
+          "text": "银灰色SUV具备方正车身、车尾贯穿式红色星环尾灯、悬挂绿色新能源车牌等外观特征，结合发布者标题#理想标签指向，疑似为理想L系列车型；但车标、尾标和车牌字符均不可清晰辨认，该品牌判断未经确认。",
+          "source": "visual",
+          "frame": 4,
+          "time_s": 4.0
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b5-49",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "label_or_speech",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 0,
+            "hashtag": 3
+          },
+          "mentions": [
+            {
+              "kind": "hashtag",
+              "clause": "这是一段由盯盯拍mini2S行车记录仪拍摄的第一视角城郊多车道道路行驶视频，由抖音博主leahbaby于2026年12月18日发布，配文为「这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲」",
+              "offset": 91
+            },
+            {
+              "kind": "hashtag",
+              "clause": "这是一段由盯盯拍mini2S行车记录仪拍摄的第一视角城郊多车道道路行驶视频，由抖音博主leahbaby于2026年12月18日发布，配文为「这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲」",
+              "offset": 95
+            },
+            {
+              "kind": "hashtag",
+              "clause": "画面中的银灰色SUV具备方正车身、车尾贯穿式红色星环尾灯、悬挂绿色新能源车牌等外观特征，结合发布者标题#理想标签指向，疑似为理想L系列车型",
+              "offset": 639
+            },
+            {
+              "kind": "speech_label",
+              "clause": "画面中的银灰色SUV具备方正车身、车尾贯穿式红色星环尾灯、悬挂绿色新能源车牌等外观特征，结合发布者标题#理想标签指向，疑似为理想L系列车型",
+              "offset": 649
+            },
+            {
+              "kind": "speech_label",
+              "clause": "博主配文「终于都要用这个bgm了」，暗示理想车型相关场景已普遍被绑定该BGM，该趋势性表述无画面直接证据支撑",
+              "offset": 820
+            }
+          ],
+          "platform_status": "suspected",
+          "platform_evidence": "疑似L系列",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "理想汽车（疑似L系列）",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            4,
+            5,
+            6
+          ],
+          "time_s": [
+            4.0,
+            5.33,
+            6.67
+          ],
+          "fact_count": {
+            "frame_visual": 7,
+            "frame_visual_speech": 0,
+            "non_visual": 8
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 4,
+            "time_s": 4.0,
+            "text": "本车沿车道向前行驶，右侧相邻车道有白色理想SUV（疑似理想品牌，依据：车尾贯穿式星环尾灯）正在向前行驶，路面施划大型白色地面文字标识，上方设有蓝色路牌，远处同向车道有其他车辆，无清晰人物正脸或可读车牌。"
+          },
+          "frames_s": "4;5;6",
+          "times_s": "4.0;5.33;6.67",
+          "fact_text": "本车沿车道向前行驶，右侧相邻车道有白色理想SUV（疑似理想品牌，依据：车尾贯穿式星环尾灯）正在向前行驶，路面施划大型白色地面文字标识，上方设有蓝色路牌，远处同向",
+          "summary_basis_claims": [
+            "方正车身、车尾贯穿式红色星环尾灯、悬挂绿色新能源车牌等"
+          ],
+          "basis_tokens": [
+            "方正车身",
+            "车尾贯穿式红色星环尾灯",
+            "悬挂绿色新能源车牌等"
+          ],
+          "basis_tokens_hit": [
+            "方正车身",
+            "车尾贯穿式红色星环尾灯",
+            "悬挂绿色新能源车牌等"
+          ],
+          "basis_verbatim_in_frame_fact": true,
+          "basis_hit_fact_frame": 4,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-49",
+          "brand": "奔驰",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "画面中黑色三厢轿车车尾车标轮廓疑似为奔驰品牌，无清晰车标或尾标证据，品牌判断未经确认",
+              "offset": 704
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "D_none",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": null,
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "drop_brand_appearance_only:只能写外观,不得点名"
+        },
+        {
+          "case_id": "b5-49",
+          "brand": "本田",
+          "cited_in_v11": false,
+          "summary_polarity": "none",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            7,
+            8,
+            9
+          ],
+          "time_s": [
+            8.0,
+            8.67,
+            10.0
+          ],
+          "fact_count": {
+            "frame_visual": 3,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "frame_ocr_carvlm",
+            "slot": null,
+            "frame": 7,
+            "time_s": 8.0,
+            "text": "白色SUV品牌无法确认，黑色三厢轿车品牌疑似本田（依据：车尾车标轮廓），红色重型厢式货车品牌无法确认，所有车辆均向前行驶或沿右侧车道停放，本车在左车道，路面为白色虚线，无清晰正脸/车牌特写"
+          },
+          "frames_s": "7;8;9",
+          "times_s": "8.0;8.67;10.0",
+          "fact_text": "白色SUV品牌无法确认，黑色三厢轿车品牌疑似本田（依据：车尾车标轮廓），红色重型厢式货车品牌无法确认，所有车辆均向前行驶或沿右侧车道停放，本车在左车道，路面为白",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "n/a:摘要未点名"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-54",
+      "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+      "summary_chars": 1124,
+      "named_in_summary": [
+        "特斯拉",
+        "理想"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [
+            "特斯拉"
+          ],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "特斯拉"
+        },
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "漫花"
+        },
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "广东城裕达集团"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "特斯拉",
+          "clean": "特斯拉",
+          "brands": [
+            "特斯拉"
+          ],
+          "evidence": ""
+        },
+        {
+          "raw": "漫花",
+          "clean": "漫花",
+          "brands": [],
+          "evidence": ""
+        },
+        {
+          "raw": "广东城裕达集团",
+          "clean": "广东城裕达集团",
+          "brands": [],
+          "evidence": ""
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "方向盘中央的特斯拉T型车标清晰可见，可确认拍摄车辆为特斯拉乘用车。",
+          "source": "visual",
+          "frame": 10,
+          "time_s": 5.67
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b5-54",
+          "brand": "特斯拉",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 10,
+            "negated": 0,
+            "hashtag": 1
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "视频全程从一台静止停放在露天新能源充电站的特斯拉乘用车内部拍摄，开篇先展示车内整体环境，中控悬浮大屏显示黑色特斯拉SUV的3D车辆控制界面，扶手台放置漫花抽纸，透过前挡风可见成排白色充电桩、红砖围墙，以及后方楼顶带有广东城裕达集团字样的多层",
+              "offset": 21
+            },
+            {
+              "kind": "positive",
+              "clause": "视频全程从一台静止停放在露天新能源充电站的特斯拉乘用车内部拍摄，开篇先展示车内整体环境，中控悬浮大屏显示黑色特斯拉SUV的3D车辆控制界面，扶手台放置漫花抽纸，透过前挡风可见成排白色充电桩、红砖围墙，以及后方楼顶带有广东城裕达集团字样的多层",
+              "offset": 54
+            },
+            {
+              "kind": "positive",
+              "clause": "画面可见品牌证据：方向盘中央的特斯拉T型车标、中控悬浮大屏的特斯拉专属操作界面，可确认拍摄车辆为特斯拉乘用车",
+              "offset": 336
+            },
+            {
+              "kind": "positive",
+              "clause": "画面可见品牌证据：方向盘中央的特斯拉T型车标、中控悬浮大屏的特斯拉专属操作界面，可确认拍摄车辆为特斯拉乘用车",
+              "offset": 351
+            },
+            {
+              "kind": "positive",
+              "clause": "画面可见品牌证据：方向盘中央的特斯拉T型车标、中控悬浮大屏的特斯拉专属操作界面，可确认拍摄车辆为特斯拉乘用车",
+              "offset": 369
+            },
+            {
+              "kind": "hashtag",
+              "clause": "发布者标题挂载#特斯拉#理想进行曲标签，平台知识图谱线索称理想进行曲为指向理想车主相关内容的标签，但画面全程未出现任何理想品牌车辆，该标签对应的品牌关联无画面证据支撑，属于发布者自行挂载的话题标签",
+              "offset": 400
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "特斯拉",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            0,
+            1
+          ],
+          "time_s": [
+            0.33,
+            0.67,
+            1.0,
+            1.67,
+            2.33,
+            2.67,
+            3.67,
+            4.67,
+            5.67,
+            6.67,
+            9.23,
+            10.8,
+            null,
+            null
+          ],
+          "fact_count": {
+            "frame_visual": 18,
+            "frame_visual_speech": 0,
+            "non_visual": 3
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "visual",
+            "slot": "what_happened",
+            "frame": 0,
+            "time_s": 0.0,
+            "text": "拍摄视角从特斯拉副驾位第一视角出发，展示静止停在露天充电站的车内环境，中控悬浮大屏显示黑色特斯拉SUV的3D车辆控制界面，扶手台放置漫花抽纸，窗外可见成排白色充电桩、红砖围墙，以及楼顶带有广东城裕达集团字样的多层办公楼，场地旁的道路未拍摄到清晰标线。"
+          },
+          "frames_s": "2;3;4;5;6;7;8;9;10;11;13;14;0;1",
+          "times_s": "0.33;0.67;1.0;1.67;2.33;2.67;3.67;4.67;5.67;6.67;9.23;10.8;None;None",
+          "fact_text": "拍摄视角从特斯拉副驾位第一视角出发，展示静止停在露天充电站的车内环境，中控悬浮大屏显示黑色特斯拉SUV的3D车辆控制界面，扶手台放置漫花抽纸，窗外可见成排白色充",
+          "summary_basis_claims": [
+            "中控竖屏操作界面、车内简约黑灰饰板配粉色氛围灯的内饰特征",
+            "中控竖屏操作界面、车内简约黑灰饰板配粉色氛围灯的内饰特征"
+          ],
+          "basis_tokens": [
+            "中控竖屏操作界面",
+            "车内简约黑灰饰板配粉色氛围灯的内饰特征"
+          ],
+          "basis_tokens_hit": [
+            "中控竖屏操作界面",
+            "车内简约黑灰饰板配粉色氛围灯的内饰特征"
+          ],
+          "basis_verbatim_in_frame_fact": true,
+          "basis_hit_fact_frame": 2,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-54",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "negated",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 1,
+            "hashtag": 1
+          },
+          "mentions": [
+            {
+              "kind": "hashtag",
+              "clause": "发布者标题挂载#特斯拉#理想进行曲标签，平台知识图谱线索称理想进行曲为指向理想车主相关内容的标签，但画面全程未出现任何理想品牌车辆，该标签对应的品牌关联无画面证据支撑，属于发布者自行挂载的话题标签",
+              "offset": 404
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题挂载#特斯拉#理想进行曲标签，平台知识图谱线索称理想进行曲为指向理想车主相关内容的标签，但画面全程未出现任何理想品牌车辆，该标签对应的品牌关联无画面证据支撑，属于发布者自行挂载的话题标签",
+              "offset": 421
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题挂载#特斯拉#理想进行曲标签，平台知识图谱线索称理想进行曲为指向理想车主相关内容的标签，但画面全程未出现任何理想品牌车辆，该标签对应的品牌关联无画面证据支撑，属于发布者自行挂载的话题标签",
+              "offset": 429
+            },
+            {
+              "kind": "negated",
+              "clause": "发布者标题挂载#特斯拉#理想进行曲标签，平台知识图谱线索称理想进行曲为指向理想车主相关内容的标签，但画面全程未出现任何理想品牌车辆，该标签对应的品牌关联无画面证据支撑，属于发布者自行挂载的话题标签",
+              "offset": 451
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "D_none",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": null,
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_negation:可保留否定表述(画面未出现该品牌车辆)"
+        },
+        {
+          "case_id": "b5-54",
+          "brand": "大众",
+          "cited_in_v11": false,
+          "summary_polarity": "none",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            9
+          ],
+          "time_s": [
+            4.67
+          ],
+          "fact_count": {
+            "frame_visual": 1,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "frame_ocr_carvlm",
+            "slot": null,
+            "frame": 9,
+            "time_s": 4.67,
+            "text": "手持纸巾在车窗附近活动，车外右侧空地上停放一辆白色大众（依据：车头大众格栅造型），无明确停车标线，可见人手，无人物正脸，外部白色车辆车牌不可辨识。"
+          },
+          "frames_s": "9",
+          "times_s": "4.67",
+          "fact_text": "手持纸巾在车窗附近活动，车外右侧空地上停放一辆白色大众（依据：车头大众格栅造型），无明确停车标线，可见人手，无人物正脸，外部白色车辆车牌不可辨识。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "n/a:摘要未点名"
+        }
+      ]
+    },
+    {
+      "case_id": "b5-218",
+      "title": "这就是口碑 买理想 想怎么停就怎么停 #理想汽车口碑 #地下停车场 #流量",
+      "summary_chars": 1303,
+      "named_in_summary": [
+        "理想",
+        "宝马"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "理想汽车"
+        },
+        {
+          "brands": [
+            "理想"
+          ],
+          "status": "confirmed",
+          "evidence": "title/body",
+          "raw": "理想"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "理想汽车",
+          "clean": "理想汽车",
+          "brands": [],
+          "evidence": ""
+        },
+        {
+          "raw": "理想",
+          "clean": "理想",
+          "brands": [
+            "理想"
+          ],
+          "evidence": "title/body"
+        }
+      ],
+      "machine_facts_brands_models": [],
+      "rows": [
+        {
+          "case_id": "b5-218",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 10,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "视频全程拍摄封闭地下停车场内部场景，拍摄者沿主通行道路向前移动，从远处逐步靠近一台银灰色理想品牌SUV",
+              "offset": 44
+            },
+            {
+              "kind": "positive",
+              "clause": "镜头靠近后，车头中央的理想品牌车标清晰可见，绿色新能源车牌完整显示为晋K·D75506，车辆车身斜跨车位黄色标线，车头压在通道地面的黄色导向箭头区域，部分车身侵占通行通道空间，画面顶部出现“禁止吸烟”标识文字",
+              "offset": 187
+            },
+            {
+              "kind": "positive",
+              "clause": "画面中银灰色SUV车头中央可见理想品牌车标，结合方正SUV轮廓、贯穿式日行灯带外观特征，可确认归属理想品牌，悬挂绿色新能源号牌晋K·D75506",
+              "offset": 462
+            },
+            {
+              "kind": "positive",
+              "clause": "画面中银灰色SUV车头中央可见理想品牌车标，结合方正SUV轮廓、贯穿式日行灯带外观特征，可确认归属理想品牌，悬挂绿色新能源号牌晋K·D75506",
+              "offset": 496
+            },
+            {
+              "kind": "username",
+              "clause": "发布者标题与话题标签提及“理想汽车口碑”，平台知识图谱线索指向理想汽车品牌",
+              "offset": 533
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题与话题标签提及“理想汽车口碑”，平台知识图谱线索指向理想汽车品牌",
+              "offset": 551
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "理想汽车",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            11,
+            12,
+            0,
+            1
+          ],
+          "time_s": [
+            1.33,
+            1.67,
+            2.67,
+            3.0,
+            3.5,
+            4.0,
+            6.0,
+            7.0,
+            null,
+            null
+          ],
+          "fact_count": {
+            "frame_visual": 18,
+            "frame_visual_speech": 0,
+            "non_visual": 7
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 0,
+            "time_s": null,
+            "text": "这是一处室内地下停车场场景，画面右侧近处露出车头的银色理想汽车停在通行通道区域，车头带有理想品牌标识，悬挂绿色新能源汽车牌照。停车场地坪为光亮的反光环氧材质，地面施划有分叉指向不同方向的黄色导向箭头、黄色边线，通道左侧为绿色标识的通行区域。沿通道纵深排列的支撑立柱为白身搭配绿色标识区块，后方车位区域依次停放着黑色、银灰色的另外两辆乘用车，立柱底部边缘带有黄黑相间的警示条。"
+          },
+          "frames_s": "3;4;5;6;7;8;11;12;0;1",
+          "times_s": "1.33;1.67;2.67;3.0;3.5;4.0;6.0;7.0;None;None",
+          "fact_text": "这是一处室内地下停车场场景，画面右侧近处露出车头的银色理想汽车停在通行通道区域，车头带有理想品牌标识，悬挂绿色新能源汽车牌照。停车场地坪为光亮的反光环氧材质，地",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b5-218",
+          "brand": "宝马",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "其余背景车位内的黑色轿车、白色轿车、灰色轿车、白色宝马SUV仅露出局部外观，车牌不可辨识，无法确认具体型号",
+              "offset": 583
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "D_none",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": null,
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "drop_brand_appearance_only:只能写外观,不得点名"
+        }
+      ]
+    },
+    {
+      "case_id": "b3-010",
+      "title": "前海前海hop，停车场素质大赏｜吃完饭准备回家，发现被前面问界堵住[生气R] 真把车🚗堵的死死的[生气R][生气R] ",
+      "summary_chars": 1045,
+      "named_in_summary": [
+        "理想",
+        "问界"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [],
+          "status": "confirmed",
+          "evidence": "问界",
+          "raw": "AITO（问界）"
+        },
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "赛力斯"
+        },
+        {
+          "brands": [
+            "问界"
+          ],
+          "status": "confirmed",
+          "evidence": "title/body",
+          "raw": "问界"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "AITO（问界）",
+          "clean": "AITO",
+          "brands": [],
+          "evidence": "问界"
+        },
+        {
+          "raw": "赛力斯",
+          "clean": "赛力斯",
+          "brands": [],
+          "evidence": ""
+        },
+        {
+          "raw": "问界",
+          "clean": "问界",
+          "brands": [
+            "问界"
+          ],
+          "evidence": "title/body"
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "黑色SUV车尾带有“AITO”“赛力斯”“M5”标识，为AITO问界M5 SUV。",
+          "source": "visual",
+          "frame": 1,
+          "time_s": 0.0
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b3-010",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 1,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "相邻浅金色SUV仅露出右前车身、轮胎及带品牌标识的轮毂，品牌与车型无法从现有画面中完整辨识，疑似为理想品牌车辆但未经确认",
+              "offset": 782
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "D_none",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": null,
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "drop_brand_appearance_only:只能写外观,不得点名"
+        },
+        {
+          "case_id": "b3-010",
+          "brand": "问界",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 2,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "帧1（0.00s）为该黑色车辆的车尾特写，可清晰辨识车尾上部的“AITO”标识、左侧的“赛力斯”字样与右侧的“M5”标识，确认该违停车辆为AITO问界M5 SUV，车辆配备贯穿式尾灯，新能源号牌被红色圆形贴纸与像素马赛克遮挡，仅露出字符“B",
+              "offset": 478
+            },
+            {
+              "kind": "positive",
+              "clause": "画面可见黑色SUV车尾带有“AITO”“赛力斯”“M5”标识，可确认该车辆为AITO问界M5 SUV",
+              "offset": 698
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题与正文提及被问界堵住，与画面尾标信息对应",
+              "offset": 718
+            }
+          ],
+          "platform_status": "confirmed",
+          "platform_evidence": "问界",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "AITO（问界）",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            1
+          ],
+          "time_s": [
+            null
+          ],
+          "fact_count": {
+            "frame_visual": 2,
+            "frame_visual_speech": 0,
+            "non_visual": 1
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 1,
+            "time_s": null,
+            "text": "画面为室内地下停车场场景，地面为灰色环氧地坪，施划白色停车位标线，顶部布设通风管道、亮起绿光的监控摄像头，侧方墙面采用白橙拼接涂装。画面中心主体为黑色AITO问界M5 SUV，车尾正对镜头处于停放状态，车尾上部带有“AITO”标识，左侧带有“赛力斯”字样，右侧带有“M5”标识，配备贯穿式尾灯，绿底新能源号牌部分被红色圆形贴纸与像素马赛克遮挡，仅露出字符“B”。该黑色SUV右侧相邻车位内露出浅灰色SUV的右前车身、轮胎及带品牌标识的轮毂。黑色SUV车身左侧贴近车位白色纵向边线，车尾越过车位靠近通道一侧的白色横向标线，与相邻浅灰色车辆间距极近。"
+          },
+          "frames_s": "1",
+          "times_s": "None",
+          "fact_text": "画面为室内地下停车场场景，地面为灰色环氧地坪，施划白色停车位标线，顶部布设通风管道、亮起绿光的监控摄像头，侧方墙面采用白橙拼接涂装。画面中心主体为黑色AITO问",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        }
+      ]
+    },
+    {
+      "case_id": "b3-065",
+      "title": "某想车主还是有点说法的👍。#小米汽车 #问界",
+      "summary_chars": 1198,
+      "named_in_summary": [
+        "理想",
+        "问界",
+        "小米"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [
+            "小米"
+          ],
+          "status": "confirmed",
+          "evidence": "title/body",
+          "raw": "小米"
+        },
+        {
+          "brands": [
+            "问界"
+          ],
+          "status": "confirmed",
+          "evidence": "title/body",
+          "raw": "问界"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "小米",
+          "clean": "小米",
+          "brands": [
+            "小米"
+          ],
+          "evidence": "title/body"
+        },
+        {
+          "raw": "问界",
+          "clean": "问界",
+          "brands": [
+            "问界"
+          ],
+          "evidence": "title/body"
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体。",
+          "source": "title_metadata",
+          "frame": 0,
+          "time_s": 0.0
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "b3-065",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 3,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "positive",
+              "clause": "接着画面展示一辆浅色方正大尺寸SUV的车尾，该车配备理想L系列特征的细长贯穿式尾灯，车尾的机动车号牌区域被像素化打码，无法辨识号码，车尾左侧保险杠存在剐蹭凹痕与破损痕迹，保险杠下方叠加有两个指向车牌区域的白色鼠标指针样式标记，车辆停放在临近",
+              "offset": 341
+            },
+            {
+              "kind": "positive",
+              "clause": "画面中的浅色方正大尺寸SUV具备理想L系列特征的细长贯穿式尾灯，结合发布者标题「某想车主还是有点说法的👍」的指向，疑似为理想品牌车型，但该车车标、尾标与车牌均被打码或不可辨识，该品牌判断未经确认",
+              "offset": 827
+            },
+            {
+              "kind": "positive",
+              "clause": "画面中的浅色方正大尺寸SUV具备理想L系列特征的细长贯穿式尾灯，结合发布者标题「某想车主还是有点说法的👍」的指向，疑似为理想品牌车型，但该车车标、尾标与车牌均被打码或不可辨识，该品牌判断未经确认",
+              "offset": 871
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "A_weak",
+          "traceable": true,
+          "frames": [
+            1,
+            2
+          ],
+          "time_s": [
+            null,
+            0.0
+          ],
+          "fact_count": {
+            "frame_visual": 2,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 1,
+            "time_s": null,
+            "text": "画面主体为一辆浅色方正大尺寸SUV的车尾，车尾配备理想L系列特征的细长贯穿式尾灯，结合文案指向与外观特征判定为疑似理想品牌车型。该车车尾的机动车号牌区域被像素化打码，无法辨识号码，车尾左侧保险杠存在剐蹭凹痕与破损痕迹，保险杠下方叠加有两个指向车牌区域的白色鼠标指针样式标记。车辆停放在临近竖条金属道路隔离护栏的沥青路面上，车尾正对拍摄视角，画面未完整呈现道路标线、周边其他交通参与者与交通配套设施。"
+          },
+          "frames_s": "1;2",
+          "times_s": "None;0.0",
+          "fact_text": "画面主体为一辆浅色方正大尺寸SUV的车尾，车尾配备理想L系列特征的细长贯穿式尾灯，结合文案指向与外观特征判定为疑似理想品牌车型。该车车尾的机动车号牌区域被像素化",
+          "summary_basis_claims": [
+            "理想L系列"
+          ],
+          "basis_tokens": [
+            "理想L系列"
+          ],
+          "basis_tokens_hit": [
+            "理想L系列"
+          ],
+          "basis_verbatim_in_frame_fact": true,
+          "basis_hit_fact_frame": 1,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "b3-065",
+          "brand": "问界",
+          "cited_in_v11": true,
+          "summary_polarity": "negated",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 1,
+            "hashtag": 1
+          },
+          "mentions": [
+            {
+              "kind": "hashtag",
+              "clause": "发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体，但画面中未出现可直接辨识的小米、问界品牌车辆外观标识",
+              "offset": 971
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体，但画面中未出现可直接辨识的小米、问界品牌车辆外观标识",
+              "offset": 986
+            },
+            {
+              "kind": "negated",
+              "clause": "发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体，但画面中未出现可直接辨识的小米、问界品牌车辆外观标识",
+              "offset": 1014
+            }
+          ],
+          "platform_status": "confirmed",
+          "platform_evidence": "title/body",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "问界",
+          "evidence_grade": "C_nonvisual",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 1
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "title_metadata",
+            "slot": "brands_models",
+            "frame": 0,
+            "time_s": 0.0,
+            "text": "发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体。"
+          },
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "[title_metadata] 发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_negation:可保留否定表述(画面未出现该品牌车辆)"
+        },
+        {
+          "case_id": "b3-065",
+          "brand": "小米",
+          "cited_in_v11": true,
+          "summary_polarity": "negated",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 1,
+            "hashtag": 1
+          },
+          "mentions": [
+            {
+              "kind": "hashtag",
+              "clause": "发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体，但画面中未出现可直接辨识的小米、问界品牌车辆外观标识",
+              "offset": 965
+            },
+            {
+              "kind": "speech_label",
+              "clause": "发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体，但画面中未出现可直接辨识的小米、问界品牌车辆外观标识",
+              "offset": 983
+            },
+            {
+              "kind": "negated",
+              "clause": "发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体，但画面中未出现可直接辨识的小米、问界品牌车辆外观标识",
+              "offset": 1011
+            }
+          ],
+          "platform_status": "confirmed",
+          "platform_evidence": "title/body",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "小米",
+          "evidence_grade": "C_nonvisual",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 1
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "title_metadata",
+            "slot": "brands_models",
+            "frame": 0,
+            "time_s": 0.0,
+            "text": "发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体。"
+          },
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "[title_metadata] 发布者标题附带话题标签#小米汽车 #问界，平台知识图谱线索称小米、问界为对应汽车品牌实体。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_negation:可保留否定表述(画面未出现该品牌车辆)"
+        }
+      ]
+    },
+    {
+      "case_id": "i-14a12885",
+      "title": "理想热门三款车型，咱们今天全部提齐 #理想汽车 #理想mega #理想车主的口碑 #汽车贴膜 #龙膜",
+      "summary_chars": 1326,
+      "named_in_summary": [
+        "理想",
+        "长安"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "理想汽车"
+        },
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "龙膜"
+        },
+        {
+          "brands": [
+            "理想"
+          ],
+          "status": "confirmed",
+          "evidence": "title/body",
+          "raw": "理想"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "理想汽车",
+          "clean": "理想汽车",
+          "brands": [],
+          "evidence": ""
+        },
+        {
+          "raw": "龙膜",
+          "clean": "龙膜",
+          "brands": [],
+          "evidence": ""
+        },
+        {
+          "raw": "理想",
+          "clean": "理想",
+          "brands": [
+            "理想"
+          ],
+          "evidence": "title/body"
+        }
+      ],
+      "machine_facts_brands_models": [],
+      "rows": [
+        {
+          "case_id": "i-14a12885",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "positive",
+          "mention_kinds": {
+            "positive": 9,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "speech_label",
+              "clause": "这是抖音账号「义乌博强龙膜官方金标店」发布的理想汽车提车实拍记录视频，全程拍摄于带照明管线、钢结构顶面的地下汽车交付展厅",
+              "offset": 22
+            },
+            {
+              "kind": "positive",
+              "clause": "视频开场展示停放在03号车位的白色理想MEGA，车头系有红色大提车蝴蝶结，顶部叠加文字「理想提车三台 只想低调一点」，旁侧车位停放黑色SUV，背景墙面印有理想品牌标识帧0（0.0s）",
+              "offset": 78
+            },
+            {
+              "kind": "positive",
+              "clause": "视频开场展示停放在03号车位的白色理想MEGA，车头系有红色大提车蝴蝶结，顶部叠加文字「理想提车三台 只想低调一点」，旁侧车位停放黑色SUV，背景墙面印有理想品牌标识帧0（0.0s）",
+              "offset": 105
+            },
+            {
+              "kind": "positive",
+              "clause": "视频开场展示停放在03号车位的白色理想MEGA，车头系有红色大提车蝴蝶结，顶部叠加文字「理想提车三台 只想低调一点」，旁侧车位停放黑色SUV，背景墙面印有理想品牌标识帧0（0.0s）",
+              "offset": 138
+            },
+            {
+              "kind": "positive",
+              "clause": "镜头转回白色理想MEGA外观，车身完整处于车位白色标线内，搭配全白轮毂与黑色隐私车窗，字幕依次标注「这个白色的Mega」「怎么看都好看」「它就是年轻人开的车」帧3（12.0s）",
+              "offset": 261
+            },
+            {
+              "kind": "positive",
+              "clause": "镜头切换到05号车位的银灰色理想SUV，车头贯穿日行灯点亮，右侧车门开启，一名穿白色外套的男子蹲在车轮旁检查轮胎细节，旁侧站有两名人员帧17（110.2s）",
+              "offset": 690
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "理想汽车",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            17,
+            18,
+            24,
+            1,
+            0
+          ],
+          "time_s": [
+            12.0,
+            13.83,
+            23.83,
+            27.83,
+            39.33,
+            40.5,
+            64.17,
+            67.83,
+            110.17,
+            114.17,
+            149.83,
+            null,
+            null
+          ],
+          "fact_count": {
+            "frame_visual": 27,
+            "frame_visual_speech": 0,
+            "non_visual": 11
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 1,
+            "time_s": null,
+            "text": "白色理想MEGA MPV静止停放于地下车库编号03的车位内，车头系有红色装饰蝴蝶结，车身完整处于车位白色标线内，车尾无压线；右侧相邻车位停有一台黑色SUV，背景墙面有理想品牌标识，车牌不可辨识，无人物正脸特写。"
+          },
+          "frames_s": "3;4;5;6;7;8;10;11;17;18;24;1;0",
+          "times_s": "12.0;13.83;23.83;27.83;39.33;40.5;64.17;67.83;110.17;114.17;149.83;None;None",
+          "fact_text": "白色理想MEGA MPV静止停放于地下车库编号03的车位内，车头系有红色装饰蝴蝶结，车身完整处于车位白色标线内，车尾无压线；右侧相邻车位停有一台黑色SUV，背景",
+          "summary_basis_claims": [
+            "MEGA标志性的方正前脸、全白轮毂、贯穿式日行灯"
+          ],
+          "basis_tokens": [
+            "MEGA标志性的方正前脸",
+            "全白轮毂",
+            "贯穿式日行灯"
+          ],
+          "basis_tokens_hit": [
+            "全白轮毂"
+          ],
+          "basis_verbatim_in_frame_fact": true,
+          "basis_hit_fact_frame": 5,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        },
+        {
+          "case_id": "i-14a12885",
+          "brand": "长安",
+          "cited_in_v11": true,
+          "summary_polarity": "negated",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 1,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "negated",
+              "clause": "口播提及的长安相关内容未在画面中出现对应车辆或标识，无法核实具体指向",
+              "offset": 1107
+            }
+          ],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "D_none",
+          "traceable": false,
+          "frames": [],
+          "time_s": [],
+          "fact_count": {
+            "frame_visual": 0,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": null,
+          "frames_s": "",
+          "times_s": "",
+          "fact_text": "",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": null,
+          "rule_hit": "keep_negation:可保留否定表述(画面未出现该品牌车辆)"
+        },
+        {
+          "case_id": "i-14a12885",
+          "brand": "深蓝",
+          "cited_in_v11": false,
+          "summary_polarity": "none",
+          "mention_kinds": {
+            "positive": 0,
+            "negated": 0,
+            "hashtag": 0
+          },
+          "mentions": [],
+          "platform_status": "absent",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": false,
+          "platform_raw": "",
+          "evidence_grade": "B_mention",
+          "traceable": true,
+          "frames": [
+            20,
+            21,
+            23,
+            24
+          ],
+          "time_s": [
+            125.67,
+            136.5,
+            146.83,
+            149.83
+          ],
+          "fact_count": {
+            "frame_visual": 4,
+            "frame_visual_speech": 0,
+            "non_visual": 0
+          },
+          "best_fact": {
+            "layer": "event_pack.timeline",
+            "source": "visual",
+            "slot": null,
+            "frame": 21,
+            "time_s": 136.5,
+            "text": "三名男性并排站立在展厅玻璃幕墙旁，穿深蓝色羽绒服的男性侧对镜头，其余两人背对或侧对镜头，玻璃外可见停放的车辆局部，无清晰人物正脸，无车牌特写。"
+          },
+          "frames_s": "20;21;23;24",
+          "times_s": "125.67;136.5;146.83;149.83",
+          "fact_text": "三名男性并排站立在展厅玻璃幕墙旁，穿深蓝色羽绒服的男性侧对镜头，其余两人背对或侧对镜头，玻璃外可见停放的车辆局部，无清晰人物正脸，无车牌特写。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "n/a:摘要未点名"
+        }
+      ]
+    },
+    {
+      "case_id": "i-34a7fe6a",
+      "title": "致敬经典，成为经典 #理想进行曲",
+      "summary_chars": 1182,
+      "named_in_summary": [
+        "理想"
+      ],
+      "brand_candidates": [
+        {
+          "brands": [],
+          "status": "unclear",
+          "evidence": "未提供可见依据",
+          "raw": "理想汽车"
+        }
+      ],
+      "platform_brand_mentions": [
+        {
+          "raw": "理想汽车",
+          "clean": "理想汽车",
+          "brands": [],
+          "evidence": ""
+        }
+      ],
+      "machine_facts_brands_models": [
+        {
+          "slot": "brands_models",
+          "text": "画面中所有白色发光轨迹勾勒的轮廓、定格展示的发光LOGO、纯黑背景上的白色实心标识，均为理想汽车的品牌标识形态。",
+          "source": "visual",
+          "frame": 11,
+          "time_s": 16.17
+        }
+      ],
+      "rows": [
+        {
+          "case_id": "i-34a7fe6a",
+          "brand": "理想",
+          "cited_in_v11": true,
+          "summary_polarity": "positive_caveated",
+          "mention_kinds": {
+            "positive": 15,
+            "negated": 1,
+            "hashtag": 0
+          },
+          "mentions": [
+            {
+              "kind": "username",
+              "clause": "该视频是抖音账号「新裤子」发布的品牌创意动画短视频，发布者标题与正文均为「致敬经典，成为经典 #理想进行曲」",
+              "offset": 48
+            },
+            {
+              "kind": "positive",
+              "clause": "视频以全黑画面开场过渡，随后依次呈现多段自然风光光影创意展示：航拍晨昏山地云海中山脊处白色发光轨迹勾勒理想品牌轮廓，航拍沙漠沙丘俯视图中沙丘脊线上白色发光轨迹勾勒理想品牌轮廓，航拍山间辫状河谷俯视图中河谷蜿蜒处白色发光轨迹勾勒理想品牌轮廓，",
+              "offset": 106
+            },
+            {
+              "kind": "positive",
+              "clause": "视频以全黑画面开场过渡，随后依次呈现多段自然风光光影创意展示：航拍晨昏山地云海中山脊处白色发光轨迹勾勒理想品牌轮廓，航拍沙漠沙丘俯视图中沙丘脊线上白色发光轨迹勾勒理想品牌轮廓，航拍山间辫状河谷俯视图中河谷蜿蜒处白色发光轨迹勾勒理想品牌轮廓，",
+              "offset": 136
+            },
+            {
+              "kind": "positive",
+              "clause": "视频以全黑画面开场过渡，随后依次呈现多段自然风光光影创意展示：航拍晨昏山地云海中山脊处白色发光轨迹勾勒理想品牌轮廓，航拍沙漠沙丘俯视图中沙丘脊线上白色发光轨迹勾勒理想品牌轮廓，航拍山间辫状河谷俯视图中河谷蜿蜒处白色发光轨迹勾勒理想品牌轮廓，",
+              "offset": 168
+            },
+            {
+              "kind": "positive",
+              "clause": "视频以全黑画面开场过渡，随后依次呈现多段自然风光光影创意展示：航拍晨昏山地云海中山脊处白色发光轨迹勾勒理想品牌轮廓，航拍沙漠沙丘俯视图中沙丘脊线上白色发光轨迹勾勒理想品牌轮廓，航拍山间辫状河谷俯视图中河谷蜿蜒处白色发光轨迹勾勒理想品牌轮廓，",
+              "offset": 204
+            },
+            {
+              "kind": "positive",
+              "clause": "之后画面切换为航拍秋日山林盘山公路场景，路面远处有极小车辆剪影无法辨识细节，公路上投射理想品牌标识轮廓，随后标识轮廓向右延伸补全",
+              "offset": 258
+            }
+          ],
+          "platform_status": "unclear",
+          "platform_evidence": "未提供可见依据",
+          "platform_raw_evidence_empty": true,
+          "platform_raw": "理想汽车",
+          "evidence_grade": "A_strong",
+          "traceable": true,
+          "frames": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            2,
+            3,
+            4,
+            5,
+            8,
+            9
+          ],
+          "time_s": [
+            9.17,
+            15.33,
+            16.17,
+            17.17,
+            18.0,
+            19.17,
+            22.17,
+            1.33,
+            2.67,
+            5.0,
+            6.08,
+            11.17,
+            13.5
+          ],
+          "fact_count": {
+            "frame_visual": 23,
+            "frame_visual_speech": 0,
+            "non_visual": 16
+          },
+          "best_fact": {
+            "layer": "summary.machine_facts",
+            "source": "visual",
+            "slot": "brands_models",
+            "frame": 11,
+            "time_s": 16.17,
+            "text": "画面中所有白色发光轨迹勾勒的轮廓、定格展示的发光LOGO、纯黑背景上的白色实心标识，均为理想汽车的品牌标识形态。"
+          },
+          "frames_s": "7;10;11;12;13;14;15;2;3;4;5;8;9",
+          "times_s": "9.17;15.33;16.17;17.17;18.0;19.17;22.17;1.33;2.67;5.0;6.08;11.17;13.5",
+          "fact_text": "画面中所有白色发光轨迹勾勒的轮廓、定格展示的发光LOGO、纯黑背景上的白色实心标识，均为理想汽车的品牌标识形态。",
+          "summary_basis_claims": [],
+          "basis_tokens": [],
+          "basis_tokens_hit": [],
+          "basis_verbatim_in_frame_fact": false,
+          "basis_hit_fact_frame": null,
+          "best_fact_frame_self_consistent": true,
+          "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+        }
+      ]
+    }
+  ],
+  "b5_16_deep_dive": {
+    "machine_facts_brands_models": [
+      {
+        "slot": "brands_models",
+        "text": "灰色轿跑SUV具备溜背轿跑造型、车顶激光雷达特征，疑似华为智界，车标、车牌不可辨识，品牌判断未经确认。",
+        "source": "visual",
+        "frame": 15,
+        "time_s": 16.83
+      },
+      {
+        "slot": "brands_models",
+        "text": "发布者标题标注#理想进行曲，画面全程未出现可辨识的理想品牌车辆。",
+        "source": "title_metadata",
+        "frame": 0,
+        "time_s": 0.0
+      }
+    ],
+    "brand_candidates": [
+      {
+        "brands": [
+          "华为"
+        ],
+        "status": "suspected",
+        "evidence": "未提供可见依据",
+        "raw": "疑似华为智界"
+      },
+      {
+        "brands": [
+          "小鹏"
+        ],
+        "status": "suspected",
+        "evidence": "未提供可见依据",
+        "raw": "疑似小鹏X9"
+      },
+      {
+        "brands": [
+          "蔚来"
+        ],
+        "status": "suspected",
+        "evidence": "未提供可见依据",
+        "raw": "疑似蔚来ET7"
+      },
+      {
+        "brands": [
+          "极氪"
+        ],
+        "status": "suspected",
+        "evidence": "未提供可见依据",
+        "raw": "疑似极氪"
+      }
+    ],
+    "platform_brand_mentions": [
+      {
+        "raw": "疑似华为智界",
+        "clean": "华为智界",
+        "brands": [
+          "华为"
+        ],
+        "evidence": ""
+      },
+      {
+        "raw": "疑似小鹏X9",
+        "clean": "小鹏X9",
+        "brands": [
+          "小鹏"
+        ],
+        "evidence": ""
+      },
+      {
+        "raw": "疑似蔚来ET7",
+        "clean": "蔚来ET7",
+        "brands": [
+          "蔚来"
+        ],
+        "evidence": ""
+      },
+      {
+        "raw": "疑似极氪",
+        "clean": "极氪",
+        "brands": [
+          "极氪"
+        ],
+        "evidence": ""
+      }
+    ],
+    "per_brand": {
+      "华为": {
+        "cited_in_v11": true,
+        "summary_polarity": "positive",
+        "frame_visual_fact_n": 10,
+        "frames": [
+          2,
+          3,
+          4,
+          5,
+          1,
+          15
+        ],
+        "time_s": [
+          1.17,
+          2.0,
+          2.5,
+          4.5,
+          null,
+          16.83
+        ],
+        "best_fact_frame": 15,
+        "best_fact_text": "灰色轿跑SUV具备溜背轿跑造型、车顶激光雷达特征，疑似华为智界，车标、车牌不可辨识，品牌判断未经确认。",
+        "evidence_grade": "A_strong",
+        "traceable": true,
+        "platform_status": "suspected",
+        "platform_evidence": "未提供可见依据",
+        "platform_raw_evidence_empty": true,
+        "machine_facts_has_brand": true,
+        "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+      },
+      "智界": {
+        "cited_in_v11": true,
+        "summary_polarity": "positive",
+        "frame_visual_fact_n": 12,
+        "frames": [
+          2,
+          3,
+          4,
+          5,
+          14,
+          1,
+          15
+        ],
+        "time_s": [
+          1.17,
+          2.0,
+          2.5,
+          4.5,
+          15.5,
+          null,
+          16.83
+        ],
+        "best_fact_frame": 15,
+        "best_fact_text": "灰色轿跑SUV具备溜背轿跑造型、车顶激光雷达特征，疑似华为智界，车标、车牌不可辨识，品牌判断未经确认。",
+        "evidence_grade": "A_strong",
+        "traceable": true,
+        "platform_status": "suspected",
+        "platform_evidence": "未提供可见依据",
+        "platform_raw_evidence_empty": true,
+        "machine_facts_has_brand": true,
+        "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+      },
+      "小鹏": {
+        "cited_in_v11": true,
+        "summary_polarity": "positive",
+        "frame_visual_fact_n": 5,
+        "frames": [
+          2,
+          3,
+          1
+        ],
+        "time_s": [
+          1.17,
+          2.0,
+          null
+        ],
+        "best_fact_frame": 2,
+        "best_fact_text": "灰色轿跑SUV（疑似华为智界）仍静止停放在对向车道内，绿白拼色MPV（疑似小鹏X9）行驶至灰色SUV车头前方位置，两车在同一条对向车道内，白色金属护栏仍分隔拍摄",
+        "evidence_grade": "A_weak",
+        "traceable": true,
+        "platform_status": "suspected",
+        "platform_evidence": "未提供可见依据",
+        "platform_raw_evidence_empty": true,
+        "machine_facts_has_brand": false,
+        "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」;WARN:摘要自称依据未在帧内事实逐字出现,须改写为帧内原文"
+      },
+      "蔚来": {
+        "cited_in_v11": true,
+        "summary_polarity": "positive",
+        "frame_visual_fact_n": 2,
+        "frames": [
+          5
+        ],
+        "time_s": [
+          4.5
+        ],
+        "best_fact_frame": 5,
+        "best_fact_text": "灰色轿跑SUV（疑似华为智界）停留在画面左侧对向车道内，白色轿车（疑似蔚来ET7）从画面右侧驶入，向左行驶经过灰色SUV车头前方，白色金属护栏分隔两侧车道，无人",
+        "evidence_grade": "A_weak",
+        "traceable": true,
+        "platform_status": "suspected",
+        "platform_evidence": "未提供可见依据",
+        "platform_raw_evidence_empty": true,
+        "machine_facts_has_brand": false,
+        "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+      },
+      "极氪": {
+        "cited_in_v11": true,
+        "summary_polarity": "positive",
+        "frame_visual_fact_n": 2,
+        "frames": [
+          6
+        ],
+        "time_s": [
+          6.5
+        ],
+        "best_fact_frame": 6,
+        "best_fact_text": "画面镜头向右平移，黑色轿车（疑似极氪）从画面右侧驶入，向左在对向车道内行驶，背景可见远处人行道上有一名穿浅色衣物的行人，无人物正脸，无清晰车牌特写。",
+        "evidence_grade": "B_mention",
+        "traceable": true,
+        "platform_status": "suspected",
+        "platform_evidence": "未提供可见依据",
+        "platform_raw_evidence_empty": true,
+        "machine_facts_has_brand": false,
+        "rule_hit": "keep_suspected_frame_only:只保留「疑似X」,不得写外观依据"
+      },
+      "特斯拉": {
+        "cited_in_v11": true,
+        "summary_polarity": "positive",
+        "frame_visual_fact_n": 1,
+        "frames": [
+          7
+        ],
+        "time_s": [
+          7.33
+        ],
+        "best_fact_frame": 7,
+        "best_fact_text": "银灰色新能源轿跑SUV（疑似特斯拉，依据：轿跑溜背外观）行驶在对向机动车道，车身被护栏部分遮挡，处于正常行驶状态，无清晰人物正脸，车牌不可辨识。",
+        "evidence_grade": "A_weak",
+        "traceable": true,
+        "platform_status": "absent",
+        "platform_evidence": "未提供可见依据",
+        "platform_raw_evidence_empty": false,
+        "machine_facts_has_brand": false,
+        "rule_hit": "keep_suspected_with_frame:保留「疑似X(依据:帧+外观/车标)」"
+      },
+      "理想": {
+        "cited_in_v11": true,
+        "summary_polarity": "negated",
+        "frame_visual_fact_n": 0,
+        "frames": [],
+        "time_s": [],
+        "best_fact_frame": 0,
+        "best_fact_text": "发布者标题标注#理想进行曲，画面全程未出现可辨识的理想品牌车辆。",
+        "evidence_grade": "C_nonvisual",
+        "traceable": false,
+        "platform_status": "absent",
+        "platform_evidence": "未提供可见依据",
+        "platform_raw_evidence_empty": false,
+        "machine_facts_has_brand": true,
+        "rule_hit": "keep_negation:可保留否定表述(画面未出现该品牌车辆)"
+      },
+      "腾势": {
+        "cited_in_v11": false,
+        "summary_polarity": "none",
+        "frame_visual_fact_n": 1,
+        "frames": [
+          15
+        ],
+        "time_s": [
+          16.83
+        ],
+        "best_fact_frame": 15,
+        "best_fact_text": "灰色溜背轿跑与黑色MPV（疑似腾势D9）沿对向机动车道同向行驶，两车并排分布在护栏内侧的不同车道，车道划有白色标线",
+        "evidence_grade": "A_weak",
+        "traceable": true,
+        "platform_status": "absent",
+        "platform_evidence": "未提供可见依据",
+        "platform_raw_evidence_empty": false,
+        "machine_facts_has_brand": false,
+        "rule_hit": "n/a:摘要未点名"
+      }
+    },
+    "verdict": {
+      "machine_facts_can_carry_appearance_and_frame": true,
+      "only_brand_with_machine_fact": [
+        "华为",
+        "智界",
+        "理想"
+      ],
+      "brands_traceable_in_event_pack_but_missing_in_machine_facts": [
+        "小鹏",
+        "蔚来",
+        "极氪",
+        "特斯拉",
+        "腾势"
+      ]
+    }
+  }
+}

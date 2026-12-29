@@ -7,6 +7,8 @@
 - `summary-equivalence-video.html`（源文件：`eval/summary_equivalence_pilot/video-only.html`）：视频组答题页。只看视频，不看摘要。
 - `questions_draft.json` / `questions_15x5.csv`：75 个机器候选问题和答案草稿，不是人工金标。
 - `score_pilot.py`：读取三份导出 JSON，做 LLM 预评分并输出待人工复核的 CSV。
+- `union_coverage.py` / `union_adjudication.csv` / `union_summary.json`：两臂题面并集 + 人工裁口径。必含事实覆盖原先是 v11 自己 event pack 出题、再给 MaaS 打分（自证），一律不能当结论；在 CSV 里给 `keep_human` 填 1/0 后重跑脚本，得到人工题面下的两臂覆盖率。
+- `brand_trace_audit.py` / `brand_trace_audit.csv` / `brand_trace_audit.json`：摘要里点名的品牌逐个核对“有没有帧级视觉/OCR 事实”。没有帧级依据的品牌按规则只能写外观、不点名；`evidence` 空串要显示“平台未提供逐条依据”，不能显示“未提供可见依据”。
 
 ## 步骤
 
