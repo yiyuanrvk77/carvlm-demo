@@ -205,10 +205,10 @@
       "redundancy_p50": 0.7
     },
     "v11": {
-      "time_markers": 114,
+      "time_markers": 116,
       "frame_refs": 102,
       "uncertainty": 48,
-      "chars_p50": 1044,
+      "chars_p50": 1045,
       "sentences_p50": 17,
       "redundancy_p50": 4.8
     }
@@ -218,6 +218,7 @@
     "题面/答案仍是平台证据生成的草案",
     "品牌三级可见度待人工填 brand_visibility_review.csv",
     "当前15条无article，内容类型覆盖不能代表文章类",
-    "45条固定集锁死后才可作为正式验收"
+    "45条固定集锁死后才可作为正式验收",
+    "必含事实覆盖率题面取自 v11 自己的 event pack，属自证，需两臂并集+人工裁后重算"
   ]
 }

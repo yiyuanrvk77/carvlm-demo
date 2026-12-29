@@ -394,7 +394,8 @@ def engineering_audit(bundle, frame_records, detections, tracks, *, crop_dir="")
     if ir.get("matches") or ir.get("items"):
         facts.append("图像识别：demo 已合并任务级 image_recognition，命中 %d 帧 / %d 条 entry match；这是任务级端点回填，不是底座自动注入摘要。" % (int(ir.get("frame_hit_count") or 0), len(ir.get("matches") or [])))
     if invalid_refs:
-        facts.append("帧号契约：以平台返回的 frames[].frame_index 为准，不假设 0/1 起点（分析过的任务实测从 1 起，只采集未分析的任务实测从 0 起）；平台模型 JSON 有 %d 个越界帧引用（示例 %s），已按返回 frames 丢弃/降为线索，不作视觉证据。" % (len(invalid_refs), invalid_refs[:5]))
+        _vf = sorted(valid_frame_set) if valid_frame_set else []
+        facts.append("帧号契约：以平台返回的 frames[].frame_index 为准，不假设 0/1 起点（本任务返回帧 %s–%s，共 %d 帧）；平台模型 JSON 有 %d 个越界帧引用（示例 %s），已按返回 frames 丢弃/降为线索，不作视觉证据。" % ((_vf[0], _vf[-1], len(_vf)) + (len(invalid_refs), invalid_refs[:5])))
     facts.append("处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。")
     if out_of_range: facts.append("平台违规线索存在越界帧号 %s，已标为复核线索，不作为视觉确认。" % out_of_range[:6])
     return {"version":"v11-engineering-20261228",
@@ -402,7 +403,7 @@ def engineering_audit(bundle, frame_records, detections, tracks, *, crop_dir="")
         "quality_gate":{"ok":quality_ok,"reason":qreason,"big_car_relaxed":big_relax,"max_car_px":car_px,"best_sharp_car":car_sharp,"thresholds":{"min_car_px":110,"min_sharp":45.0,"big_car_px":300,"big_car_sharp":27.0}},
         "frame_selection":{"actual_n":len(recs),"frame_indices":frames,"shot_coverage":scene_cov,"policy":policy,"same_frame_budget_as_v10":len(recs)==12},
         "frame_integrity":integrity,"subject_crop":subject_crop or {"used":False},
-        "frame_contract":{"index_semantics":"use returned frames[].frame_index; analyzed tasks 1-based, collection-only tasks 0-based; do not assume a start index","valid_returned_frames":sorted(valid_frame_set),"invalid_platform_refs":invalid_refs,"action":"drop_invalid_refs_from_visual_evidence"},
+        "frame_contract":{"index_semantics":"use returned frames[].frame_index; do not assume a start index; this task returns %s-%s" % ((sorted(valid_frame_set)[0], sorted(valid_frame_set)[-1]) if valid_frame_set else ("?", "?")),"valid_returned_frames":sorted(valid_frame_set),"invalid_platform_refs":invalid_refs,"action":"drop_invalid_refs_from_visual_evidence"},
         "geometry_contract":{"engine_available":True,"structured_wheel_line_n":len(wheel_lines),"geometry_terms":geometry_terms,"decision_allowed":bool(wheel_lines),"reason":"有结构化轮位-线关系才允许进入确定性几何核验"},
         "evidence_contract":{"available":True,"summary_is_decision_evidence":False,"auto_disposition_allowed":False,"review_required":True},
         "image_recognition":{"task_level_merged":bool((bundle.get("image_recognition") or {}).get("task_level")),"match_count":len((bundle.get("image_recognition") or {}).get("matches") or []),"frame_hit_count":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0),"hit_count":len((bundle.get("image_recognition") or {}).get("items") or [])},

@@ -44,8 +44,12 @@ def main(argv=None):
                                         "reason": "有结构化轮位-线关系才允许进入确定性几何核验"}
         text = V.strip_banned_conclusions(R.sanitize_human_summary(s.get("human_summary") or ""))
         text = re.sub(r"工程核验：.*$", "", text, flags=re.S).strip()
-        text = re.sub(r"证据缺口：.*$", "", text, flags=re.S).strip(" 。")
-        text = re.sub(r"跨帧对象轨迹：.*$", "", text, flags=re.S).strip(" 。")
+        text = re.sub(r"证据缺口：.*$", "", text, flags=re.S).strip()
+        text = re.sub(r"跨帧对象轨迹：.*$", "", text, flags=re.S).strip()
+        # 不能把句末标点一起清掉：旧逻辑对整段 strip(" 。")，会把每条摘要的收尾句号都吃掉。
+        text = text.rstrip("，,、；;：: \n")
+        if text and text[-1] not in "。！？；":
+            text += "。"
         decl = len(s.get("timeline_narrative") or [])
         val = V.validate_v11_text(text, pack, min_chars=args.min_chars, declared_stages=decl)
         if not val["ok"]:

@@ -251,6 +251,32 @@ def test_summary_sanitizer_keeps_citations():
           "可核验事实=2 可核验事实=车辆")
 
 
+def test_summary_side_checks():
+    """摘要侧检查：断句、ASR 引用、品牌可追溯、同时间两帧。"""
+    import v11_page_metrics as PM
+    print("[摘要侧检查]")
+    check("句末闭合-句号", PM.end_complete("车辆停在通道口。"), True)
+    check("句末闭合-无标点", PM.end_complete("车辆停在通道口"), False)
+    check("句末闭合-逗号收尾", PM.end_complete("车辆停在通道口，"), False)
+    asr = [{"text": "好的，我们一起来听萧擎萧 Music 的理想进行曲吧。", "time_s": 3.75}]
+    check("ASR 原文命中", PM.asr_used("口播为「好的，我们一起来听萧擎萧 Music 的理想进行曲吧」。", asr), True)
+    check("只有话题标签不算 ASR 引用", PM.asr_used("发布者标题标注#理想进行曲。", asr), False)
+    pack = {"brand_candidates": [{"brands": ["华为"], "status": "suspected", "evidence": ""}],
+            "timeline": [{"frame": 15, "time_s": 16.83, "source": "visual", "text": "疑似华为智界，车标不可辨识。"}]}
+    trace = PM.brand_trace(pack, [])
+    check("品牌能追到帧", bool(trace and trace[0]["basis"]), True)
+    check("品牌依据带帧号", "帧15" in (trace[0]["basis"][0] if trace and trace[0]["basis"] else ""), True)
+    pack2 = {"brand_candidates": [{"brands": ["蔚来"], "status": "suspected", "evidence": ""}],
+             "timeline": [{"frame": None, "time_s": None, "source": "platform_scene", "text": "疑似蔚来ET7"}]}
+    check("无帧事实不算可追溯", PM.brand_trace(pack2, [])[0]["basis"], [])
+    dup_pack = {"engineering": {"frame_refs": [{"frame_index": 0, "time_s": 0.0}, {"frame_index": 1, "time_s": 0.0}]}}
+    check("同时间两帧都能识别", PM.duplicated_time_citations("帧0（0.0s）、帧1（0.0s）", dup_pack) != {}, True)
+    check("只引一帧不报", PM.duplicated_time_citations("帧0（0.0s）", dup_pack), {})
+    fake_rows = {"x": {"event_pack": {"engineering": {"frame_contract": {"valid_returned_frames": [0, 1, 2]}}}}}
+    note = PM.frame_contract_note({"cases": [{"id": "x"}]}, fake_rows)
+    check("帧号口径带范围", "范围 0–2" in note, True)
+
+
 def test_geometry_and_policy():
     print("[几何与帧策略]")
     slot = [(0, 0), (10, 0), (10, 10), (0, 10)]
@@ -284,6 +310,7 @@ def main():
     test_geometry_and_policy()
     test_frame_citation_contract()
     test_summary_sanitizer_keeps_citations()
+    test_summary_side_checks()
     print()
     if FAILED:
         print("失败 %d 项：%s" % (len(FAILED), ", ".join(FAILED)))
