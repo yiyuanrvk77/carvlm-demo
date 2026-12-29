@@ -20,6 +20,7 @@ EVAL = os.path.dirname(HERE)
 ROOT = os.path.dirname(EVAL)
 P = HERE
 REP = json.load(open(os.path.join(ROOT, "v11-ab15.json"), encoding="utf-8"))
+REP19 = json.load(open(os.path.join(ROOT, "v11-ab15-v19.json"), encoding="utf-8"))
 ROWS = {x["id"]: x for x in [json.loads(l) for l in open(os.path.join(EVAL, "results_sum45_v11_frame_refs", "results.jsonl"), encoding="utf-8") if l.strip()]}
 FX = {x["id"]: x for x in json.load(open(os.path.join(ROOT, "_fx45v4.json"), encoding="utf-8"))}
 
@@ -47,8 +48,21 @@ def thumb(path, width=420):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def version_block(case):
+    val = case.get("v11_validation") or {}
+    return {
+        "text": case.get("v11") or "",
+        "chars": case.get("v11_chars") or 0,
+        "coverage": case.get("v11_required_coverage"),
+        "refs": len(case.get("v11_frame_refs") or []),
+        "gate_ok": bool(val.get("ok")),
+        "gate_errors": val.get("errors") or [],
+    }
+
+
 def build_data():
     bad = unbacked_brands()
+    rep19 = {c["id"]: c for c in REP19.get("cases") or []}
     out = []
     for case in REP["cases"]:
         cid = case["id"]
@@ -66,11 +80,9 @@ def build_data():
         thumbs = [{"src": thumb(p), "name": os.path.basename(p)} for p in paths[::step][:4]]
         out.append({
             "id": cid, "title": case.get("title") or "", "task_url": (FX.get(cid) or {}).get("task") or "",
-            "maas": case.get("maas") or "", "v11": case.get("v11") or "",
-            "maas_chars": case.get("maas_chars") or 0, "v11_chars": case.get("v11_chars") or 0,
-            "coverage": case.get("v11_required_coverage"), "frame_refs": len(case.get("v11_frame_refs") or []),
-            "gate_ok": bool((case.get("v11_validation") or {}).get("ok")),
-            "gate_errors": (case.get("v11_validation") or {}).get("errors") or [],
+            "maas": case.get("maas") or "", "maas_chars": case.get("maas_chars") or 0,
+            "b18": version_block(case),
+            "b19": version_block(rep19.get(cid) or {}),
             "violations": {"n": rule.get("platform_violation_n") or 0, "frames": rule.get("platform_violation_frames") or []},
             "ocr": ocr, "asr": asr, "thumbs": thumbs, "unbacked_brands": bad.get(cid, []),
         })

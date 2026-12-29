@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把 ab_review.json 汇总成 A/B 胜负表：choice 计数、标签频次、逐条明细。"""
+"""把 ab_review.json 汇总成 A/B 胜负表；支持 v1.8/v1.9 双版本。"""
 from __future__ import annotations
 
 import argparse
@@ -10,6 +10,22 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LABEL = {'a': 'A 更好（MaaS）', 'b': 'B 更好（v11）', 'tie': '持平', 'none': '都不可用', '': '未评'}
+ORDER = ['A 更好（MaaS）', 'B 更好（v11）', '持平', '都不可用', '未评']
+
+
+def summarize(items):
+    counts = collections.Counter()
+    chips = collections.Counter()
+    rows = []
+    for item in items:
+        choice = str(item.get('choice') or '').strip()
+        counts[choice] += 1
+        for chip in item.get('chips') or []:
+            chips[chip] += 1
+        rows.append({'id': item.get('id'), 'choice': LABEL.get(choice, choice), 'chips': item.get('chips') or [], 'note': item.get('note') or ''})
+    total = sum(counts.values())
+    decided = total - counts.get('', 0)
+    return {'total': total, 'decided': decided, 'counts': {LABEL[k]: v for k, v in counts.items()}, 'chips': dict(chips), 'rows': rows}
 
 
 def main(argv=None):
@@ -20,33 +36,25 @@ def main(argv=None):
     args = ap.parse_args(argv)
     data = json.load(open(args.review, encoding='utf-8'))
     items = data.get('items') if isinstance(data, dict) else data
-    counts = collections.Counter()
-    chips = collections.Counter()
-    rows = []
+    groups = collections.OrderedDict()
     for item in items or []:
-        choice = str(item.get('choice') or '').strip()
-        counts[choice] += 1
-        for chip in item.get('chips') or []:
-            chips[chip] += 1
-        rows.append({'id': item.get('id'), 'choice': LABEL.get(choice, choice), 'chips': item.get('chips') or [], 'note': item.get('note') or ''})
-    total = sum(counts.values())
-    decided = total - counts.get('', 0)
-    summary = {'total': total, 'decided': decided, 'counts': {LABEL[k]: v for k, v in counts.items()}, 'chips': dict(chips), 'rows': rows}
-    json.dump(summary, open(args.out_json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    md = ['# A/B 摘要标注汇总（2026-12-30）', '', '> 标注条数 %d，已判 %d；只作人工主观判断，不是金标。' % (total, decided), '', '| 结论 | 条数 |', '|---|---:|']
-    for key in ('A 更好（MaaS）', 'B 更好（v11）', '持平', '都不可用', '未评'):
-        md.append('| %s | %d |' % (key, summary['counts'].get(key, 0)))
-    md += ['', '## 标签频次', '']
-    if chips:
-        for name, n in chips.most_common():
-            md.append('- %s：%d' % (name, n))
-    else:
-        md.append('- 无')
-    md += ['', '## 逐条', '', '| id | 结论 | 标签 | 备注 |', '|---|---|---|---|']
-    for r in rows:
-        md.append('| %s | %s | %s | %s |' % (r['id'], r['choice'], '、'.join(r['chips']), (r['note'] or '').replace('|', '/')[:80]))
+        ver = str(item.get('b_version') or 'single')
+        groups.setdefault(ver, []).append(item)
+    summary = {ver: summarize(rows) for ver, rows in groups.items()}
+    json.dump({'groups': summary}, open(args.out_json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    md = ['# A/B 摘要标注汇总（2026-12-30）', '', '> 人工主观判断，不是金标；每个 B 版本单独汇总。', '']
+    for ver, s in summary.items():
+        title = {'v1.8': 'B = v1.8', 'v1.9': 'B = v1.9'}.get(ver, 'B = %s' % ver)
+        md += ['## %s（已判 %d / %d）' % (title, s['decided'], s['total']), '', '| 结论 | 条数 |', '|---|---:|']
+        for key in ORDER:
+            md.append('| %s | %d |' % (key, s['counts'].get(key, 0)))
+        md += ['', '标签频次：' + ('、'.join('%s×%d' % (k, v) for k, v in sorted(s['chips'].items(), key=lambda x: -x[1])) or '无'), '']
+        md += ['| id | 结论 | 标签 | 备注 |', '|---|---|---|---|']
+        for r in s['rows']:
+            md.append('| %s | %s | %s | %s |' % (r['id'], r['choice'], '、'.join(r['chips']), (r['note'] or '').replace('|', '/')[:80]))
+        md.append('')
     open(args.out_md, 'w', encoding='utf-8').write('\n'.join(md) + '\n')
-    print(json.dumps({'total': total, 'decided': decided, 'counts': summary['counts'], 'chips': dict(chips)}, ensure_ascii=False))
+    print(json.dumps({ver: {'total': s['total'], 'decided': s['decided'], 'counts': s['counts']} for ver, s in summary.items()}, ensure_ascii=False))
     return 0
 
 
