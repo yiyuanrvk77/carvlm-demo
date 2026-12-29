@@ -330,7 +330,7 @@ def build_evidence_bundle(task_url, ak):
         "returned_frame_count": returned_frames,
         "returned_frame_indices": [int(f.get("frame_index")) for f in (result.get("frames") or []) if isinstance(f, dict) and f.get("frame_index") is not None],
         "frame_index_zero_is_cover": True,
-        "frame_index_semantics": "0=cover; 1..N=extracted frame indices",
+        "frame_index_semantics": "use returned frames[].frame_index; analyzed tasks 1-based, collection-only tasks 0-based; do not assume a start index",
         "frame_count_reported": result.get("frame_count"),
         "frame_hard_limit": FRAME_HARD_LIMIT,
         "frames_may_be_truncated": returned_frames >= FRAME_HARD_LIMIT,
