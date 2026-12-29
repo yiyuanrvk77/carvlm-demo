@@ -19,6 +19,13 @@
 4. 导出 `summary_answers.json` / `video_answers.json`，运行 `score_pilot.py` 预评分。
 5. 人工复核 `score_review.csv` 的 `human_*` 列，以人工分为准。
 
+## 标注回收后（脚本已就绪）
+
+- 并集：`review-union.html` 导出 `union_adjudication_filled.csv` → 覆盖 `union_adjudication.csv` → `python eval/summary_equivalence_pilot/union_coverage.py`（`keep_human` 会被保留，输出人工题面口径）。
+- 品牌三级可见度：`review-brand.html` 导出 `brand_visibility_filled.csv` → `python eval/summary_equivalence_pilot/score_brand_visibility.py --filled <csv>`，按“仅清晰”和“清晰+部分”两套口径各出 precision/recall，不合成单一数字。
+- 品牌处置：`brand_rule_decisions.csv`（保留 / 只写外观 / 注明来源）→ 按决定改对应摘要，其中 b5-49 的奔驰/本田冲突单独记。
+- 15×5：`gold_review.json` → `python eval/summary_equivalence_pilot/ingest_gold_review.py --gold <json> --publish`，只应用 `verified=yes` 的题，重建并发布 `summary-equivalence-summary.html` / `summary-equivalence-video.html`。
+
 ## 当前只是方法 pilot
 
 机器候选题和机器评分都只是代理；只有视频组核对后的金标和人工评分才能支持“读摘要≈看视频”的结论。
