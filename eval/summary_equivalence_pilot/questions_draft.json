@@ -1,0 +1,737 @@
+[
+  {
+    "id": "b5-48",
+    "title": "理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安 陕西省-西安市-长安区-西部大道与",
+    "task": "83e7643a-8758-47f0-80ac-3f588016abf6",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段视频记录的核心事件是什么？",
+        "draft_answer": "记录了拍摄车辆在西安雪夜的积雪城市道路上行驶时，发现一辆深色大型SUV违规停放在花坛旁积雪路肩区域，随后拍摄车辆继续向前行驶的完整过程。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "被拍摄的深色大型SUV在视频中呈现出怎样的状态？",
+        "draft_answer": "该深色大型SUV静止停放于积雪覆盖的路肩紧邻花坛位置，车身下半部分被积雪半遮挡，尾灯处于点亮状态，车顶带有积雪，无可读车牌。",
+        "evidence_frame": 2,
+        "evidence_time_s": 1.2,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中可明确识别品牌的车辆是哪一台？其品牌标识出现在什么位置？",
+        "draft_answer": "可明确识别品牌的是拍摄车辆，其方向盘带有大众车标，位于车内第一人称视角的驾驶舱前方位置。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "视频拍摄的具体地点和环境特征是什么？",
+        "draft_answer": "拍摄地点为陕西省西安市长安区西部大道附近的城市道路，环境为夜间降雪天气，路面积有薄雪，沿街路灯点亮，属于城市夜间通行道路场景。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "拍摄车辆在发现违规停放的深色SUV后，后续的行驶状态是怎样的？",
+        "draft_answer": "拍摄车辆驶过深色SUV所在位置后，继续沿积雪覆盖的夜间城市道路向前行驶，后续画面逐渐模糊，仅可见路灯光斑与积雪路面光影。",
+        "evidence_frame": 7,
+        "evidence_time_s": 7.2,
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-54",
+    "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+    "task": "69269470-bf71-4476-b471-ab3e8c2bd530",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段视频记录的核心事件是什么？",
+        "draft_answer": "拍摄者在停于露天充电站的特斯拉车内，从扶手台的漫花抽纸盒抽出纸巾擦拭中控大屏边缘、副驾中控台的粉色氛围灯条，随后将纸巾举至副驾侧窗位置，之后镜头转向主驾位，拍摄了眼部被发财特效贴纸遮挡的男性驾驶员的相关状态。",
+        "evidence_frame": "0,2,5,6,8,9,10,11,12",
+        "evidence_time_s": "0.0,0.3,1.7,2.3,3.7,4.7,5.7,6.7,7.3",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "拍摄者使用的纸巾来自车内哪个位置的什么物品？",
+        "draft_answer": "纸巾来自放置在车内扶手台位置的漫花抽纸盒。",
+        "evidence_frame": "0,5",
+        "evidence_time_s": "0.0,1.7",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中可确认拍摄者所在车辆为特斯拉的可见依据有哪些？",
+        "draft_answer": "可见依据包括中控竖屏操作界面、车内简约黑灰饰板配粉色氛围灯的内饰特征、方向盘中央的特斯拉品牌标识，中控屏还显示了黑色特斯拉Model Y的3D模型界面。",
+        "evidence_frame": "2,3,10",
+        "evidence_time_s": "0.3,0.7,5.7",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "拍摄者所在的车辆停放在什么场所？周边有哪些可见环境元素？",
+        "draft_answer": "车辆停放在露天充电站内，周边可见成排充电桩、红砖围墙，围墙后方有带广东城裕达集团字样的办公楼，车外空地还停放有白色轿车与深色SUV。",
+        "evidence_frame": "0,9,10",
+        "evidence_time_s": "0.0,4.7,5.7",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "拍摄者将纸巾举至副驾侧窗后，镜头接下来转向了哪个区域？",
+        "draft_answer": "镜头接下来转向了主驾区域，露出了坐在驾驶位、眼部被发财特效贴纸遮挡的男性驾驶员。",
+        "evidence_frame": "9,10",
+        "evidence_time_s": "4.7,5.7",
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b3-010",
+    "title": "前海前海hop，停车场素质大赏｜吃完饭准备回家，发现被前面问界堵住[生气R] 真把车🚗堵的死死的[生气R][生气R] ",
+    "task": "e24fc588-197a-4ea2-8130-2ff9ef0a2047",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "视频记录的核心事件是什么？",
+        "draft_answer": "在室内地下公共停车场内，一辆黑色SUV违规停放，完全封堵了右侧车位内浅金色SUV的驶出通道，视频对该违停行为进行了负面评价。",
+        "evidence_frame": "platform_event",
+        "evidence_time_s": null,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "被堵的浅金色SUV原本处于什么状态？",
+        "draft_answer": "浅金色SUV正常停靠在划定的车位内，车头朝向黑色SUV的车尾方向，原本可正常驶出车位，因黑色SUV的违规停放被完全封堵了驶出通道。",
+        "evidence_frame": "visual frame=1",
+        "evidence_time_s": null,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "违停的黑色SUV可通过哪些可见标识确认其品牌与型号？",
+        "draft_answer": "违停黑色SUV的车尾带有“AITO”“赛力斯”“M5”标识，可确认其为AITO问界M5 SUV。",
+        "evidence_frame": "platform_scene",
+        "evidence_time_s": null,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "该事件发生在什么类型的场所？",
+        "draft_answer": "事件发生在室内地下公共停车场，该场地地面为灰色环氧地坪，施划有白色停车位标线，顶部布设通风管道、照明灯具与消防管线，墙面采用白橙拼接涂装，远处承重立柱带有黄黑斜纹警示标识。",
+        "evidence_frame": "visual frame=1",
+        "evidence_time_s": null,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "视频的画面呈现顺序是怎样的？",
+        "draft_answer": "视频首先展示室内地下公共停车场的全景，呈现黑色SUV违停封堵通道的整体状态，随后切换到黑色SUV的车尾特写，展示其品牌型号标识与违规停放的细节。",
+        "evidence_frame": "platform_event",
+        "evidence_time_s": null,
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b3-065",
+    "title": "某想车主还是有点说法的👍。#小米汽车 #问界",
+    "task": "4330dbf0-ef24-4175-9559-f5031bcefb65",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "视频中两名沟通者围绕车辆漆面凹坑的核心争议是什么？",
+        "draft_answer": "双方争议的核心是己方车辆漆面出现的小凹坑是否由对方开关车门时磕碰导致，双方就责任归属展开协商交涉。",
+        "evidence_frame": "1",
+        "evidence_time_s": "1",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频中出现的白色新能源汽车的右后轮所处的铺装路面有什么特征？",
+        "draft_answer": "白色新能源汽车的右后轮压在带有圆形镂空孔洞的植草砖铺装路面上。",
+        "evidence_frame": "0",
+        "evidence_time_s": "0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中出现的浅色大尺寸SUV有哪些可辨识的外观特征？",
+        "draft_answer": "该浅色大尺寸SUV车尾配备理想L系列特征的细长贯穿式尾灯，车尾左侧保险杠存在剐蹭凹痕与破损痕迹，机动车号牌区域被像素化打码，结合文案指向判定为疑似理想品牌车型。",
+        "evidence_frame": "1",
+        "evidence_time_s": "1",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "视频中白色新能源汽车最初停靠的硬化停车地坪周边有哪些可见的附属设施或物品？",
+        "draft_answer": "该硬化停车地坪带有圆形镂空植草格，画面左侧远景的墙体旁停放着多辆两轮非机动车，墙侧还挂放着若干晾晒的衣物。",
+        "evidence_frame": "0",
+        "evidence_time_s": "0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "双方在协商过程中提出了怎样的验证方案？",
+        "draft_answer": "其中一方提出将两辆车开到一起，由对方用正常开门力度复现磕碰效果，若能弄出同款小坑则认可对方的责任主张。",
+        "evidence_frame": "1",
+        "evidence_time_s": "1",
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "i-14a12885",
+    "title": "理想热门三款车型，咱们今天全部提齐 #理想汽车 #理想mega #理想车主的口碑 #汽车贴膜 #龙膜",
+    "task": "14a12885-32be-43ff-a2e2-ef1068d4f24d",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "本次视频的核心主题是什么？",
+        "draft_answer": "本次视频的核心主题是一次性提齐三台理想热门车型，同时围绕其中的白色理想MEGA展开外观、内饰、价格、交付规则等相关内容的介绍。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.3,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频中展示的待交付白色理想MEGA有哪些外观特征？",
+        "draft_answer": "待交付的白色理想MEGA车头系有红色大蝴蝶结，配备白色轮毂与黑色隐私车窗，车辆规范停放在地下展厅03号车位的白色标线内。",
+        "evidence_frame": 3,
+        "evidence_time_s": 12.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中哪些视觉证据可以证明展示的车辆属于理想品牌？",
+        "draft_answer": "地下展厅的背景墙面印有理想品牌标识，同时视频字幕明确标注了车辆为理想MEGA，可证明展示车辆属于理想品牌。",
+        "evidence_frame": 3,
+        "evidence_time_s": 12.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "本次视频的主要拍摄地点是哪里？",
+        "draft_answer": "本次视频的主要拍摄地点是理想品牌的地下展厅（地下车库），场景内设有编号车位、品牌标识、充电桩与办公区域。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.3,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "新款理想MEGA的售价相比老款有什么变化？",
+        "draft_answer": "新款理想MEGA的售价为50.8万元，老款售价为56.8万元，新款比老款便宜了5万元。",
+        "evidence_frame": null,
+        "evidence_time_s": 60.23,
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "i-34a7fe6a",
+    "title": "致敬经典，成为经典 #理想进行曲",
+    "task": "34a7fe6a-cb85-4d8d-a7fa-0d7f1ea8ea4c",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段视频的核心展示内容是什么？",
+        "draft_answer": "这段视频是理想汽车的品牌宣传内容，全程通过多段自然风光光影创意展示，以白色发光轨迹勾勒理想汽车品牌标识轮廓，无实体车辆、人物或交通标线出现，最终以纯黑背景展示品牌标识完成收尾。",
+        "evidence_frame": null,
+        "evidence_time_s": "1.3-26.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频中理想品牌标识的呈现形式有哪些变化？",
+        "draft_answer": "理想品牌标识的呈现形式先后经历了：在山地云海、沙漠沙丘、辫状河谷的航拍场景中以白色发光轨迹勾勒轮廓，在绿叶叶脉微距特写中以光影形成Li字样图形，在峡谷岩壁上投射L形发光轮廓，在盘山公路、海面、雪山湖泊、高空云海场景中以发光LOGO定格展示，最后在纯黑背景中以白色实心「ᒪI」标识呈现。",
+        "evidence_frame": null,
+        "evidence_time_s": "1.3-22.2",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中能明确识别出理想品牌的可见证据有哪些？",
+        "draft_answer": "视频中可明确识别理想品牌的可见证据包括：多段自然风光场景中由白色发光轨迹勾勒的理想品牌标识轮廓、绿叶叶脉间光影形成的Li字样图形、峡谷岩壁上投射的L形发光轮廓、纯黑背景中央清晰显示的白色实心「ᒪI」标识，以及视频标题标注的#理想进行曲。",
+        "evidence_frame": 15,
+        "evidence_time_s": "22.17",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "视频中依次出现了哪些自然场景？",
+        "draft_answer": "视频中依次出现的自然场景包括：航拍晨昏山地云海、沙漠沙丘、山间辫状河谷、绿叶叶脉微距特写、砂岩峡谷、秋日山林盘山公路、深色海面、晨昏雪山山谷湖泊、高空云海，最后切换为纯黑背景。",
+        "evidence_frame": null,
+        "evidence_time_s": "1.3-26.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "视频的开场和收尾画面分别是什么？",
+        "draft_answer": "视频以全黑画面开场过渡，随后进入多段自然风光光影创意展示环节，最终以纯黑色背景中央展示白色实心理想品牌「ᒪI」标识，之后画面再次切换为全黑状态完成收尾。",
+        "evidence_frame": 16,
+        "evidence_time_s": "26.0",
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-16",
+    "title": "#城市随拍 #理想进行曲",
+    "task": "cb3c9ab9-fa29-452a-a1f1-3402106f9046",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段城市日间街景视频的核心拍摄内容是什么？",
+        "draft_answer": "拍摄晴朗白昼下城市临街开放道路的多车通行、车辆停放状态，以及一名骑行者在机动车道骑行的街景画面。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频开头静止停放在对向车道的灰色溜背轿跑SUV，后续发生了什么状态变化？",
+        "draft_answer": "该灰色溜背轿跑SUV从静止停放状态恢复为正常行驶状态，沿对向机动车道向右行驶。",
+        "evidence_frame": 15,
+        "evidence_time_s": 15.5,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中出现的灰色溜背轿跑SUV有哪些可见的外观特征？",
+        "draft_answer": "该车辆为哑光灰色溜背轿跑SUV，车顶带有激光雷达装置，仅能确认外观特征，无明确可辨识的品牌型号标识。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "视频拍摄的临街道路周边有哪些典型的城市建筑？",
+        "draft_answer": "道路背景是层叠流线型银白色大型公共建筑与玻璃幕墙超高层楼宇，还可见城奥大厦的标识。",
+        "evidence_frame": 6,
+        "evidence_time_s": 6.5,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "白绿拼色MPV在对向车道的行驶过程是怎样的？",
+        "draft_answer": "白绿拼色MPV从画面右侧驶入，沿对向车道向左行驶，先后经过灰色轿跑的车头前方、车尾后方，最终完全驶出画面左侧。",
+        "evidence_frame": 3,
+        "evidence_time_s": 2.0,
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-18",
+    "title": "#理想进行曲",
+    "task": "6a171099-bd3a-480d-a47e-e9fe906544cc",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段视频的核心内容是什么？",
+        "draft_answer": "这段视频是理想汽车的座舱展示内容，通过多组镜头呈现理想汽车的内饰布局、行驶状态与静止状态下的座舱使用场景，同时配合口播邀请听众一同聆听萧擎萧Music创作的《理想进行曲》。",
+        "evidence_frame": "0-16",
+        "evidence_time_s": "0.0-19.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频中理想汽车的中控屏呈现了哪些内容？",
+        "draft_answer": "理想汽车的中控屏采用贯穿式长联屏设计，分屏显示智驾导航界面与多媒体播放界面，多媒体界面包含歌单推荐、红心歌曲相似推荐、播放控制按钮等内容，屏幕顶部还显示有READY状态与里程信息。",
+        "evidence_frame": "11",
+        "evidence_time_s": "9.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中用于确认车辆为理想品牌的核心可见标识是什么？",
+        "draft_answer": "视频中多次特写方向盘中央的理想品牌标识，同时整体内饰布局匹配理想车型的设计特征，这些是确认车辆为理想品牌的核心可见证据。",
+        "evidence_frame": "5-9",
+        "evidence_time_s": "4.0-7.5",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "视频中车辆处于静止状态时，乘员的状态是怎样的？",
+        "draft_answer": "当车辆处于静止状态时，拍摄视角位于车内后排，两名乘员将腿部舒展搭在中控台区域，姿态保持稳定，无明显动作变化。",
+        "evidence_frame": "13-16",
+        "evidence_time_s": "12.5-19.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "视频中车辆的行驶状态是如何变化的？",
+        "draft_answer": "视频开头车辆处于夜间城市道路行驶状态，镜头依次展示行驶过程中的内饰细节与车外景观，之后车辆切换为静止状态，持续展示静止时的座舱与乘员放松场景。",
+        "evidence_frame": "1-12",
+        "evidence_time_s": "0.9-10.0",
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-22",
+    "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+    "task": "0f585651-cea8-4201-b0e6-694215b23153",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段行车记录仪视频的核心事件是什么？",
+        "draft_answer": "夜间城市狭窄居民区道路上，一台理想L6 SUV贴近路边红白警示隔离桩缓慢行驶，最终右后轮贴近隔离桩底座短时停留，压缩了后方拍摄车辆的通行空间。",
+        "evidence_frame": "platform_scene",
+        "evidence_time_s": "0.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频中理想L6的行驶状态和位置发生了哪些变化？",
+        "draft_answer": "理想L6最初沿夜间狭窄道路同向缓慢行驶，车尾正对拍摄机位，持续向右偏移靠近右侧红白警示隔离桩，随后停下使右后轮贴近隔离桩底座，之后继续向前缓慢行驶，最终行驶至临街停车区域附近。",
+        "evidence_frame": "platform_scene",
+        "evidence_time_s": "0.0,13.5",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中可直接确认的理想L6的品牌型号标识是什么？",
+        "draft_answer": "视频中可直接确认的理想L6的品牌型号标识是车尾的「L6」字样。",
+        "evidence_frame": "platform_event",
+        "evidence_time_s": "0.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "视频的主要拍摄场景是什么？",
+        "draft_answer": "视频的主要拍摄场景是夜间城市狭窄居民区道路，后续延伸至临街停车区域，道路右侧设有红白警示隔离桩和临街停车位，左侧有通行车道和过往车辆。",
+        "evidence_frame": "platform_scene",
+        "evidence_time_s": "0.0,13.5",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "理想L6贴近隔离桩停留后，后续发生了什么？",
+        "draft_answer": "理想L6贴近隔离桩停留后，口播响起「搞错了，再来。留了留了留了」，随后理想L6继续向前缓慢行驶，画面左侧有白色三厢轿车从旁侧车道驶过，远处路边出现黄色共享电动车，最终行驶至临街停车区域附近。",
+        "evidence_frame": "platform_event",
+        "evidence_time_s": "11.7,13.5",
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-218",
+    "title": "这就是口碑 买理想 想怎么停就怎么停 #理想汽车口碑 #地下停车场 #流量",
+    "task": "290c077b-190b-4070-99b8-bc080ac6b690",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段视频的核心展示内容是什么？",
+        "draft_answer": "视频通过镜头推进、扫过通道再切回的方式，展示了地下停车场内一台银灰色理想SUV跨压车位黄色标线、部分占用通行通道的违停状态。",
+        "evidence_frame": "5",
+        "evidence_time_s": "2.7",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频中被展示的目标车辆的停放状态有什么特征？",
+        "draft_answer": "这台银灰色理想SUV斜跨车位黄色标线，部分车身压在通道黄色导向箭头区域，超出车位边界占用了通行通道。",
+        "evidence_frame": "5",
+        "evidence_time_s": "2.7",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中用于确认目标车辆为理想品牌的可见证据是什么？",
+        "draft_answer": "镜头靠近目标车辆时，露出了车头的理想品牌标识，结合车辆外观可确认其为理想品牌SUV。",
+        "evidence_frame": "4",
+        "evidence_time_s": "1.7",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "这段视频的拍摄地点是哪里？",
+        "draft_answer": "视频拍摄于一处室内地下停车场，场地为亮面环氧地坪，设有绿白涂装立柱、黄色导向箭头标线，还配有禁止吸烟、请勿占用残障车位的提示标识。",
+        "evidence_frame": "0",
+        "evidence_time_s": "0.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "视频的镜头推进顺序是怎样的？",
+        "draft_answer": "视频先从地下停车场通道远拍露出目标车辆车头，随后镜头平移靠近车辆展示违停细节与清晰车牌，接着镜头扫过空旷的停车场通道，最后再次切回目标车辆的违停状态。",
+        "evidence_frame": "9",
+        "evidence_time_s": "4.7",
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-35",
+    "title": "大半夜这是想让我去投胎吗，这位理想车主？@南昌交警  #理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #",
+    "task": "bbbbef09-1a8f-4ca6-a96a-888d7ca51072",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段夜间行车记录仪视频的核心事件是什么？",
+        "draft_answer": "拍摄车辆在夜间城市道路行驶时，记录到前方一辆疑似理想的深色SUV存在跨双黄实线驶入对向车道的疑似交通违法行为，拍摄者通过视频曝光该行为并@南昌交警。",
+        "evidence_frame": "platform_scene",
+        "evidence_time_s": "0.2",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频中被拍摄的深色SUV的行驶位置发生了什么变化？",
+        "draft_answer": "该深色SUV最初在靠近道路中心黄色实线的同向车道行驶，后续车身跨越双黄实线，整体驶入对向车道一侧。",
+        "evidence_frame": "7",
+        "evidence_time_s": "7.8",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中被拍摄的深色SUV的品牌是如何被判定的？",
+        "draft_answer": "该深色SUV仅被判定为疑似理想品牌，视频中未出现可明确识别其品牌的清晰车标、型号标识等视觉证据，仅通过画面叠加的吐槽字幕提及该车辆为理想车主。",
+        "evidence_frame": "7",
+        "evidence_time_s": "7.83",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "视频拍摄的道路环境有哪些特征？",
+        "draft_answer": "拍摄场景为夜间的湿滑城市市政道路，道路施划有白色菱形减速标线、白色停止线、双黄实线等交通标线，路边可见树木、路灯以及带有「龙泽服装」字样的临街发光商铺招牌。",
+        "evidence_frame": "7",
+        "evidence_time_s": "7.8",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "视频中对向车辆的远光灯眩光现象出现在哪个时间节点？",
+        "draft_answer": "对向车道红色车辆的远光灯形成明显眩光的现象出现在视频开始后约2.8秒的位置。",
+        "evidence_frame": "5",
+        "evidence_time_s": "2.8",
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-38",
+    "title": "专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车 广东省-揭阳市-榕城区-榕东街道厚宅村向东围二巷之",
+    "task": "628b162e-b1b8-4da0-9133-ae61a508e499",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段视频记录的核心事件是什么？",
+        "draft_answer": "这段视频记录了夜间城市道路上，拍摄车辆沿直行车道低速行驶时，发现右侧右转车道被多辆违停车辆占用，导致无法顺利右转，最终拍摄车辆行驶至路口区域完成右转驶入横向道路的全过程。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "拍摄车辆在行驶过程中，前方同向车道先后出现了哪些正常行驶的机动车？",
+        "draft_answer": "拍摄车辆行驶过程中，前方同向车道先后出现了深色出租车、红色SUV这两类正常行驶的机动车。",
+        "evidence_frame": 2,
+        "evidence_time_s": 1.33,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中出现的各类机动车是否有可明确辨识的品牌标识？",
+        "draft_answer": "视频中出现的所有机动车均无清晰可辨识的品牌标识，所有车辆的车牌也都被马赛克遮挡，无法确认具体品牌和型号。",
+        "evidence_frame": 2,
+        "evidence_time_s": 1.33,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "视频记录的事件发生在什么类型的场景中？",
+        "draft_answer": "事件发生在夜间的城市多车道道路场景中，道路两侧有亮起的路灯、带遮阳篷的沿街商铺，远处可见高层居民楼轮廓，后续还经过了路口导流区域和环岛弯曲沥青路面。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "拍摄车辆最终的行驶结果是什么？",
+        "draft_answer": "拍摄车辆最终行驶至路口区域，沿白色转弯导向线完成右转，成功驶入了横向道路。",
+        "evidence_frame": 11,
+        "evidence_time_s": 10.0,
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-41",
+    "title": "我对不同车主的刻板印象 #汽车 #路虎 #比亚迪",
+    "task": "e87a1791-e33f-4960-ae0f-666684f81c66",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "视频围绕什么核心主题展开，整体采用了怎样的叙事结构？",
+        "draft_answer": "视频核心主题为展现对不同品牌车主的刻板印象，整体采用访谈引入加分品牌剧情演绎的叙事结构，先由采访者提问受访者所驾车型，再依次演绎对应品牌车主的相关刻板印象剧情。",
+        "evidence_frame": 1,
+        "evidence_time_s": 0.2,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "比亚迪车主的演绎剧情中，后排乘客的行为发生了哪些变化？",
+        "draft_answer": "后排乘客先是误上比亚迪车主的私家车，随后不断加价催促车主赶路，从最初加价50元到后续加价100元，全程未主动系安全带，直到驾驶员提醒才注意乘车规范。",
+        "evidence_frame": 2,
+        "evidence_time_s": 1.83,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中通过哪些可见证据确认了凯迪拉克车型的身份？",
+        "draft_answer": "视频中凯迪拉克车型的可见确认证据包括方向盘中央的凯迪拉克品牌车标、对应的车内中控内饰特征，以及车机语音唤醒指令“你好，凯迪拉克”。",
+        "evidence_frame": 8,
+        "evidence_time_s": 17.67,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "比亚迪车主刻板印象演绎的剧情发生在什么场景中？",
+        "draft_answer": "比亚迪车主刻板印象的演绎剧情发生在品牌不可辨识的民用轿车内部，车窗外是日间城市沿街商铺与绿植的街景。",
+        "evidence_frame": 2,
+        "evidence_time_s": 1.83,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "凯迪拉克车主演绎剧情的最终结果是什么？",
+        "draft_answer": "凯迪拉克车主原本要求车机导航回家，车机却错误识别目的地为水一方洗浴中心，后续剧情切换到洗浴场所内，该车主正接受服务并提及要给对方加钟。",
+        "evidence_frame": 11,
+        "evidence_time_s": 25.33,
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-47",
+    "title": "正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现",
+    "task": "b3daac9c-eea3-48fd-b6ed-a2349b292c84",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段视频记录的核心事件是什么？",
+        "draft_answer": "夜间明珠高速收费站入口多车道排队缓行期间，一辆带理想品牌车标的白色SUV跨车道隔离带挤入相邻车道，疑似与前方车牌为粤C·DT3390的白色SUV发生轻微车尾剐蹭，拍摄者发布该视频提醒粤C·DT3390车主及时查看车辆车尾情况。",
+        "evidence_frame": "platform_scene",
+        "evidence_time_s": "23.8",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频中被提醒查看车尾剐蹭的车辆，其车牌和初始状态是什么？",
+        "draft_answer": "被提醒的车辆车牌为粤C·DT3390，是一辆白色SUV，初始处于收费站入口的排队队列中低速跟车通行，全程未出现明显违规并线行为。",
+        "evidence_frame": "platform_scene",
+        "evidence_time_s": "0.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中跨隔离带挤入车道的白色SUV，有哪些可确认的品牌标识和车牌信息？",
+        "draft_answer": "该白色SUV车尾带有可辨识的理想品牌车标，车牌为粤C·F98023，车身压在车道隔离警示带位置呈现挤入状态。",
+        "evidence_frame": "platform_event",
+        "evidence_time_s": "32.4",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "该事件发生在什么具体场景中？",
+        "draft_answer": "事件发生在夜间的明珠高速收费站入口区域，路面潮湿反光，多车道设置交通锥分隔，处于车辆排队缓行的通行状态，收费站顶棚可见“珠海高速超值文旅联票上线”的宣传文字。",
+        "evidence_frame": "platform_scene",
+        "evidence_time_s": "0.0",
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "该事件的最终结果是什么？",
+        "draft_answer": "拍摄者将该剐蹭相关的视频发布到公开平台，全网寻找粤C·DT3390车主，告知其车尾被无明显标识的车辆轻微碰撞，提醒车主及时查看车辆车尾情况。",
+        "evidence_frame": "platform_scene",
+        "evidence_time_s": "23.8",
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  },
+  {
+    "id": "b5-49",
+    "title": "这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲",
+    "task": "32b42eae-9cc1-4849-ad89-50ad12f2ccd5",
+    "questions": [
+      {
+        "category": "主事件/过程",
+        "question": "这段行车记录仪视频记录的核心行驶事件是什么？",
+        "draft_answer": "拍摄车沿城郊开阔多车道铺装道路行驶时，一辆疑似理想L系列的白色新能源SUV从右侧车道完成并线进入拍摄车所在的左侧直行车道，随后拍摄车跟随该白色SUV同向行驶，最终白色SUV逐渐与拍摄车拉开距离向远方驶去。",
+        "evidence_frame": 5,
+        "evidence_time_s": 5.3,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "关键对象及变化",
+        "question": "视频中出现的白色疑似理想L系列SUV的行驶状态发生了哪些变化？",
+        "draft_answer": "该白色SUV最初从右侧同向车道进入画面，先后轧过路口斑马线和白色车道分隔线，随后向拍摄车所在的左侧车道完成并线，之后与拍摄车同向直道行驶，最终逐渐与拍摄车拉开距离向远方驶去。",
+        "evidence_frame": 10,
+        "evidence_time_s": 12.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "品牌/型号的可见证据",
+        "question": "视频中可明确识别的拍摄设备品牌型号是什么？",
+        "draft_answer": "可明确识别的拍摄设备品牌型号是盯盯拍mini2S，画面左下角持续显示ddpai mini2S的品牌标识。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "地点或场景",
+        "question": "视频的拍摄场景是什么类型的道路？",
+        "draft_answer": "拍摄场景为城郊开阔的多车道铺装道路，道路左侧设有连续绿化带与行道树，远处分布低层民用建筑，后续路段还设有跨线人行天桥。",
+        "evidence_frame": 0,
+        "evidence_time_s": 0.0,
+        "review_status": "draft_needs_video_confirmation"
+      },
+      {
+        "category": "时间顺序或结果",
+        "question": "黑色轿车在视频中的行驶行为发生在什么时间节点？",
+        "draft_answer": "黑色轿车在白色疑似理想L系列SUV完成并线进入左侧直行车道后，从右侧相邻车道向前行驶并超越拍摄车。",
+        "evidence_frame": 6,
+        "evidence_time_s": 6.7,
+        "review_status": "draft_needs_video_confirmation"
+      }
+    ],
+    "generated_with": "platform_event_pack_only",
+    "status": "ok"
+  }
+]
