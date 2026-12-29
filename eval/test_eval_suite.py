@@ -238,6 +238,19 @@ def test_frame_citation_contract():
     check("缺引用拦截", "missing_frame_citation" in EP.validate_frame_citations("车辆停在通道口。", refs, require=True), True)
 
 
+def test_summary_sanitizer_keeps_citations():
+    """清洗不能误伤合法帧引用；多位数帧号曾被贪婪回溯截断。"""
+    import refresh_summaries as R
+    print("[摘要清洗与帧引用]")
+    check("清洗保留多位数帧号", R.sanitize_human_summary("车辆停止帧10（10.67s）。"), "车辆停止帧10（10.67s）。")
+    check("清洗保留单帧引用", R.sanitize_human_summary("车辆停止帧3（2.0s）。"), "车辆停止帧3（2.0s）。")
+    check("第N帧归一后保留", R.sanitize_human_summary("车辆停止第10帧（10.67s）。"), "车辆停止帧10（10.67s）。")
+    check("裸帧号仍被清理", R.sanitize_human_summary("车辆停止帧10（10.67s），第7帧可见。"),
+          "车辆停止帧10（10.67s），部分画面可见。")
+    check("内部字段仍被清理", R.sanitize_human_summary("frame_index=2 quote=车辆"),
+          "可核验事实=2 可核验事实=车辆")
+
+
 def test_geometry_and_policy():
     print("[几何与帧策略]")
     slot = [(0, 0), (10, 0), (10, 10), (0, 10)]
@@ -270,6 +283,7 @@ def main():
     test_contract()
     test_geometry_and_policy()
     test_frame_citation_contract()
+    test_summary_sanitizer_keeps_citations()
     print()
     if FAILED:
         print("失败 %d 项：%s" % (len(FAILED), ", ".join(FAILED)))

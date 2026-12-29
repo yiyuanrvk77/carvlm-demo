@@ -205,8 +205,8 @@
       "redundancy_p50": 0.7
     },
     "v11": {
-      "time_markers": 116,
-      "frame_refs": 76,
+      "time_markers": 114,
+      "frame_refs": 102,
       "uncertainty": 48,
       "chars_p50": 1044,
       "sentences_p50": 17,

@@ -28,7 +28,7 @@
 
 ## 6. 信息密度（描述，不计总分）
 - MaaS: {'time_markers': 20, 'frame_refs': 13, 'uncertainty': 17, 'chars_p50': 907, 'sentences_p50': 12, 'redundancy_p50': 0.7}
-- v11: {'time_markers': 116, 'frame_refs': 76, 'uncertainty': 48, 'chars_p50': 1044, 'sentences_p50': 17, 'redundancy_p50': 4.8}
+- v11: {'time_markers': 114, 'frame_refs': 102, 'uncertainty': 48, 'chars_p50': 1044, 'sentences_p50': 17, 'redundancy_p50': 4.8}
 - title-only claims：MaaS 96，v11 72。
 
 ## 结论
