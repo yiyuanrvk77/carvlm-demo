@@ -184,12 +184,15 @@
     }
   },
   "budget": {
-    "purpose": "experiment 3: 12 vs 16 frame evidence coverage; token delta requires live model key",
+    "purpose": "experiment 3: matched 12 vs 16 frame evidence and actual summary cost",
     "rows": [
       {
         "id": "i-14a12885",
         "source_frames": 25,
-        "terms_n": 9,
+        "evidence_terms_n": 9,
+        "evidence_terms_12": 8,
+        "evidence_terms_16": 8,
+        "evidence_terms_added": [],
         "frame_set_12": [
           0,
           2,
@@ -222,35 +225,72 @@
           22,
           24
         ],
-        "terms_12": 8,
-        "terms_16": 8,
-        "terms_added": [],
-        "terms_12_list": [
-          "理想",
-          "车牌",
-          "车位线",
-          "通道",
-          "SUV",
-          "白色车辆",
-          "地下车库",
-          "充电桩"
-        ],
-        "terms_16_list": [
-          "理想",
-          "车牌",
-          "车位线",
-          "通道",
-          "SUV",
-          "白色车辆",
-          "地下车库",
-          "充电桩"
-        ],
-        "actual_12_tokens": 45264
+        "summary_12": {
+          "tokens": 52674,
+          "total_s": 80.18,
+          "chars": 1304,
+          "terms_n": 9,
+          "terms_hit": 9,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 12,
+          "frame_indices": [
+            0,
+            2,
+            3,
+            4,
+            7,
+            9,
+            10,
+            13,
+            15,
+            17,
+            20,
+            23
+          ]
+        },
+        "summary_16": {
+          "tokens": 61667,
+          "total_s": 94.93,
+          "chars": 1172,
+          "terms_n": 9,
+          "terms_hit": 9,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 16,
+          "frame_indices": [
+            0,
+            2,
+            3,
+            4,
+            7,
+            9,
+            10,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            23,
+            24
+          ]
+        },
+        "coverage_delta": 0.0,
+        "token_delta": 8993
       },
       {
         "id": "i-34a7fe6a",
         "source_frames": 16,
-        "terms_n": 3,
+        "evidence_terms_n": 3,
+        "evidence_terms_12": 3,
+        "evidence_terms_16": 3,
+        "evidence_terms_added": [],
         "frame_set_12": [
           0,
           1,
@@ -283,25 +323,74 @@
           14,
           15
         ],
-        "terms_12": 3,
-        "terms_16": 3,
-        "terms_added": [],
-        "terms_12_list": [
-          "理想",
-          "车牌",
-          "道路"
-        ],
-        "terms_16_list": [
-          "理想",
-          "车牌",
-          "道路"
-        ],
-        "actual_12_tokens": 39403
+        "summary_12": {
+          "tokens": 27703,
+          "total_s": 39.74,
+          "chars": 824,
+          "terms_n": 2,
+          "terms_hit": 2,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 12,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            15
+          ]
+        },
+        "summary_16": {
+          "tokens": 33430,
+          "total_s": 48.12,
+          "chars": 1043,
+          "terms_n": 2,
+          "terms_hit": 2,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 16,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "coverage_delta": 0.0,
+        "token_delta": 5727
       },
       {
         "id": "b5-16",
         "source_frames": 16,
-        "terms_n": 14,
+        "evidence_terms_n": 14,
+        "evidence_terms_12": 12,
+        "evidence_terms_16": 13,
+        "evidence_terms_added": [
+          "极氪"
+        ],
         "frame_set_12": [
           0,
           1,
@@ -334,46 +423,72 @@
           14,
           15
         ],
-        "terms_12": 12,
-        "terms_16": 13,
-        "terms_added": [
-          "极氪"
-        ],
-        "terms_12_list": [
-          "华为",
-          "小鹏",
-          "蔚来",
-          "特斯拉",
-          "绿化带",
-          "车牌",
-          "人行道",
-          "对向车道",
-          "行人",
-          "SUV",
-          "白色车辆",
-          "轿车"
-        ],
-        "terms_16_list": [
-          "华为",
-          "小鹏",
-          "蔚来",
-          "极氪",
-          "特斯拉",
-          "绿化带",
-          "车牌",
-          "人行道",
-          "对向车道",
-          "行人",
-          "SUV",
-          "白色车辆",
-          "轿车"
-        ],
-        "actual_12_tokens": 46472
+        "summary_12": {
+          "tokens": 33805,
+          "total_s": 36.49,
+          "chars": 961,
+          "terms_n": 14,
+          "terms_hit": 14,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 12,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15
+          ]
+        },
+        "summary_16": {
+          "tokens": 39965,
+          "total_s": 53.23,
+          "chars": 1149,
+          "terms_n": 14,
+          "terms_hit": 14,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 16,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "coverage_delta": 0.0,
+        "token_delta": 6160
       },
       {
         "id": "b5-18",
         "source_frames": 17,
-        "terms_n": 12,
+        "evidence_terms_n": 12,
+        "evidence_terms_12": 8,
+        "evidence_terms_16": 8,
+        "evidence_terms_added": [],
         "frame_set_12": [
           0,
           1,
@@ -406,35 +521,72 @@
           15,
           16
         ],
-        "terms_12": 8,
-        "terms_16": 8,
-        "terms_added": [],
-        "terms_12_list": [
-          "理想",
-          "车牌",
-          "方向盘",
-          "夜间",
-          "中控屏",
-          "路灯",
-          "道路",
-          "城市道路"
-        ],
-        "terms_16_list": [
-          "理想",
-          "车牌",
-          "方向盘",
-          "夜间",
-          "中控屏",
-          "路灯",
-          "道路",
-          "城市道路"
-        ],
-        "actual_12_tokens": 40630
+        "summary_12": {
+          "tokens": 29155,
+          "total_s": 44.42,
+          "chars": 689,
+          "terms_n": 12,
+          "terms_hit": 12,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 12,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            10,
+            11,
+            13,
+            14,
+            16
+          ]
+        },
+        "summary_16": {
+          "tokens": 49049,
+          "total_s": 71.51,
+          "chars": 763,
+          "terms_n": 12,
+          "terms_hit": 12,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 16,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16
+          ]
+        },
+        "coverage_delta": 0.0,
+        "token_delta": 19894
       },
       {
         "id": "b5-22",
         "source_frames": 17,
-        "terms_n": 14,
+        "evidence_terms_n": 14,
+        "evidence_terms_12": 14,
+        "evidence_terms_16": 14,
+        "evidence_terms_added": [],
         "frame_set_12": [
           0,
           1,
@@ -467,47 +619,76 @@
           15,
           16
         ],
-        "terms_12": 14,
-        "terms_16": 14,
-        "terms_added": [],
-        "terms_12_list": [
-          "理想",
-          "蔚来",
-          "转向灯",
-          "尾灯",
-          "车牌",
-          "人行道",
-          "通道",
-          "夜间",
-          "相邻车道",
-          "行人",
-          "SUV",
-          "白色车辆",
-          "轿车",
-          "道路"
-        ],
-        "terms_16_list": [
-          "理想",
-          "蔚来",
-          "转向灯",
-          "尾灯",
-          "车牌",
-          "人行道",
-          "通道",
-          "夜间",
-          "相邻车道",
-          "行人",
-          "SUV",
-          "白色车辆",
-          "轿车",
-          "道路"
-        ],
-        "actual_12_tokens": 46657
+        "summary_12": {
+          "tokens": 50008,
+          "total_s": 57.66,
+          "chars": 1057,
+          "terms_n": 14,
+          "terms_hit": 14,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 12,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            11,
+            14,
+            16
+          ]
+        },
+        "summary_16": {
+          "tokens": 62762,
+          "total_s": 68.78,
+          "chars": 886,
+          "terms_n": 14,
+          "terms_hit": 12,
+          "coverage_pct": 85.7,
+          "gate_ok": false,
+          "errors": [
+            "required_terms_missing:蔚来,通道"
+          ],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 16,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "coverage_delta": -14.3,
+        "token_delta": 12754
       },
       {
         "id": "b5-41",
         "source_frames": 25,
-        "terms_n": 14,
+        "evidence_terms_n": 14,
+        "evidence_terms_12": 9,
+        "evidence_terms_16": 10,
+        "evidence_terms_added": [
+          "绿化带"
+        ],
         "frame_set_12": [
           0,
           2,
@@ -540,40 +721,76 @@
           22,
           24
         ],
-        "terms_12": 9,
-        "terms_16": 10,
-        "terms_added": [
-          "绿化带"
-        ],
-        "terms_12_list": [
-          "路虎",
-          "比亚迪",
-          "凯迪拉克",
-          "日产",
-          "理想",
-          "车牌",
-          "车标",
-          "方向盘",
-          "夜间"
-        ],
-        "terms_16_list": [
-          "路虎",
-          "比亚迪",
-          "凯迪拉克",
-          "日产",
-          "理想",
-          "绿化带",
-          "车牌",
-          "车标",
-          "方向盘",
-          "夜间"
-        ],
-        "actual_12_tokens": 48680
+        "summary_12": {
+          "tokens": 46915,
+          "total_s": 72.48,
+          "chars": 978,
+          "terms_n": 14,
+          "terms_hit": 10,
+          "coverage_pct": 71.4,
+          "gate_ok": false,
+          "errors": [
+            "required_terms_missing:大众,丰田,盲道,通道"
+          ],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 12,
+          "frame_indices": [
+            0,
+            1,
+            4,
+            7,
+            8,
+            11,
+            12,
+            17,
+            19,
+            20,
+            22,
+            24
+          ]
+        },
+        "summary_16": {
+          "tokens": 55235,
+          "total_s": 100.37,
+          "chars": 1144,
+          "terms_n": 14,
+          "terms_hit": 14,
+          "coverage_pct": 100.0,
+          "gate_ok": true,
+          "errors": [],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 16,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            11,
+            12,
+            16,
+            17,
+            19,
+            20,
+            22,
+            24
+          ]
+        },
+        "coverage_delta": 28.6,
+        "token_delta": 8320
       },
       {
         "id": "b5-47",
         "source_frames": 16,
-        "terms_n": 14,
+        "evidence_terms_n": 14,
+        "evidence_terms_12": 12,
+        "evidence_terms_16": 13,
+        "evidence_terms_added": [
+          "轿车"
+        ],
         "frame_set_12": [
           0,
           1,
@@ -606,51 +823,90 @@
           14,
           15
         ],
-        "terms_12": 12,
-        "terms_16": 13,
-        "terms_added": [
-          "轿车"
-        ],
-        "terms_12_list": [
-          "理想",
-          "比亚迪",
-          "长安",
-          "大型SUV",
-          "尾灯",
-          "车牌",
-          "车标",
-          "通道",
-          "夜间",
-          "相邻车道",
-          "SUV",
-          "白色车辆"
-        ],
-        "terms_16_list": [
-          "理想",
-          "比亚迪",
-          "长安",
-          "大型SUV",
-          "尾灯",
-          "车牌",
-          "车标",
-          "通道",
-          "夜间",
-          "相邻车道",
-          "SUV",
-          "白色车辆",
-          "轿车"
-        ],
-        "actual_12_tokens": 48513
+        "summary_12": {
+          "tokens": 51455,
+          "total_s": 50.19,
+          "chars": 855,
+          "terms_n": 14,
+          "terms_hit": 11,
+          "coverage_pct": 78.6,
+          "gate_ok": false,
+          "errors": [
+            "required_terms_missing:比亚迪,长安,轿车"
+          ],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 12,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        },
+        "summary_16": {
+          "tokens": 60352,
+          "total_s": 69.04,
+          "chars": 1059,
+          "terms_n": 14,
+          "terms_hit": 10,
+          "coverage_pct": 71.4,
+          "gate_ok": false,
+          "errors": [
+            "required_terms_missing:比亚迪,长安,白色车辆,轿车"
+          ],
+          "prompt": "v1.7.1-20261228-content-only",
+          "frames": 16,
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "coverage_delta": -7.2,
+        "token_delta": 8897
       }
     ],
     "summary": {
       "n_cases": 7,
-      "terms_12": 66,
-      "terms_16": 69,
-      "terms_n": 80,
-      "actual_12_tokens_sum": 315619,
-      "token_delta": null,
-      "note": "No ARK_API_KEY; 16-frame actual summary/token not run."
+      "evidence_terms_n": 79,
+      "evidence_terms_12": 66,
+      "evidence_terms_16": 69,
+      "summary_terms_12": 72,
+      "summary_terms_16": 73,
+      "summary_terms_n": 79,
+      "tokens_sum_12": 291715,
+      "tokens_sum_16": 362460,
+      "tokens_pct_delta": 24.3,
+      "tokens_p50_12": 46915,
+      "tokens_p50_16": 55235,
+      "total_s_p50_12": 50.19,
+      "total_s_p50_16": 69.04,
+      "chars_p50_12": 961,
+      "chars_p50_16": 1059,
+      "gate_ok_12": 5,
+      "gate_ok_16": 5,
+      "same_prompt": true
     }
   }
 }
