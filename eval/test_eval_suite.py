@@ -277,6 +277,30 @@ def test_summary_side_checks():
     check("帧号口径带范围", "范围 0–2" in note, True)
 
 
+def test_summary_postprocess_and_dedupe():
+    """生成后处理：品牌降级、路名收窄、ASR 补采、句末闭合；同时间帧去重。"""
+    import summary_postprocess as SP
+    print("[摘要后处理与选帧去重]")
+    pack = {"timeline": [
+        {"frame": 2, "time_s": 1.2, "source": "visual", "text": "白车（疑似小鹏X9）"},
+        {"frame": 3, "time_s": 2.0, "source": "carocr", "text": "顶部：乐华路"},
+        {"frame": 3, "time_s": 2.0, "source": "carocr", "text": "顶部：善里路"},
+        {"frame": 3, "time_s": 2.0, "source": "carocr", "text": "顶部：卓越路"},
+        {"frame": 3, "time_s": 2.0, "source": "asr", "text": "好的，我们一起来听理想进行曲吧。"},
+    ]}
+    text = "灰车疑似华为智界，白车疑似小鹏X9，路名彩星路、乐屿路、雅星路、乐华路、善里路。"
+    out, notes = SP.apply_postprocess(text, pack)
+    check("无帧级依据品牌被降级", "华为智界" not in out, True)
+    check("有帧级依据品牌保留", "小鹏X9" in out, True)
+    check("路名按 OCR 收窄", out.count("路") <= 6, True)
+    check("ASR 自动补采", "口播（ASR" in out, True)
+    check("句末闭合", out.rstrip().endswith("。"), True)
+    check("降级记录", "brand_downgraded" in notes, True)
+    check("冗余率可算", 0 <= SP.redundancy_pct("重复重复重复") <= 100, True)
+    import refresh_summaries_v11 as RV
+    picked = [(0, 0.0, "a"), (1, 0.0, "b"), (2, 1.5, "c"), (3, 1.5, "d")]
+    check("同时间帧去重", [x[0] for x in RV.dedupe_same_time(picked)], [0, 2])
+
 def test_geometry_and_policy():
     print("[几何与帧策略]")
     slot = [(0, 0), (10, 0), (10, 10), (0, 10)]
@@ -311,6 +335,7 @@ def main():
     test_frame_citation_contract()
     test_summary_sanitizer_keeps_citations()
     test_summary_side_checks()
+    test_summary_postprocess_and_dedupe()
     print()
     if FAILED:
         print("失败 %d 项：%s" % (len(FAILED), ", ".join(FAILED)))

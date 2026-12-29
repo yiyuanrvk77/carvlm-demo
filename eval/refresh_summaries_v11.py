@@ -27,6 +27,7 @@ import catalog_evidence as CATALOG  # noqa: E402
 import eval_policy as EP  # noqa: E402
 import platform_evidence as PEV  # noqa: E402
 import prompts as P  # noqa: E402
+import summary_postprocess as SP  # noqa: E402
 import refresh_summaries as R  # noqa: E402
 import video_evidence as VE  # noqa: E402
 import video_integrity as VINT  # noqa: E402
@@ -126,10 +127,22 @@ def canonical_frames_v11(case, args):
     return picked, source, bundle, meta
 
 
+def dedupe_same_time(picked, limit=None):
+    """同一时间戳的帧只保留第一帧（平台偶尔返回两个同时间戳帧，引用会重复且难读）。"""
+    out=[]; seen=set()
+    for item in picked:
+        t=round(float(item[1] or 0),2)
+        if t in seen: continue
+        seen.add(t); out.append(item)
+        if limit and len(out)>=limit: break
+    return out
+
+
 def make_record(case, args):
     t0 = time.time()
     cid = case["id"]
     picked, frame_source, bundle, selection_meta = canonical_frames_v11(case, args)
+    picked = dedupe_same_time(picked)
     if not picked:
         return {"id": cid, "title": case.get("title", ""), "status": "no_frames",
                 "reason": "no platform frames and media extraction failed", "frames": 0,
@@ -207,6 +220,9 @@ def make_record(case, args):
         if fb_rank > best_rank or ((best_frame_bad or not EP.extract_frame_citations(best_text)) and not fb_frame_bad and EP.extract_frame_citations(fallback)):
             best_text, best_val, best_source = fallback, fb_val, "fallback"
     best_ans["human_summary"] = best_text
+    # 生成后处理：无帧级依据品牌降级、路名按 OCR 收窄、ASR 补采、句末闭合（规则固化）。
+    post_text, post_notes = SP.apply_postprocess(best_ans["human_summary"], pack)
+    best_ans["human_summary"] = post_text
     frame_refs = VE.pack_frame_refs(pack)
     slot_errs = EP.validate_summary_packet(best_ans, human=True, frame_refs=frame_refs, require_frame_citations=True)
     # 最终再做一次硬清洗，防止兜底拼接带回否定结论。
@@ -233,6 +249,7 @@ def make_record(case, args):
             "evidence_gaps": best_ans.get("evidence_gaps") or pack.get("evidence_gaps") or [],
             "human_summary": best_ans.get("human_summary") or "",
             "validation_errors": slot_errs + [x for x in best_val.get("errors") or [] if x not in slot_errs],
+            "postprocess": post_notes,
             "validation_v11": best_val,
             "selected_source": best_source,
             "frames": len(payload_frames),

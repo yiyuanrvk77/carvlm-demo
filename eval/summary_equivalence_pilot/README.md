@@ -9,6 +9,8 @@
 - `score_pilot.py`：读取三份导出 JSON，做 LLM 预评分并输出待人工复核的 CSV。
 - `union_coverage.py` / `union_adjudication.csv` / `union_summary.json`：两臂题面并集 + 人工裁口径。必含事实覆盖原先是 v11 自己 event pack 出题、再给 MaaS 打分（自证），一律不能当结论；在 CSV 里给 `keep_human` 填 1/0 后重跑脚本，得到人工题面下的两臂覆盖率。
 - `brand_trace_audit.py` / `brand_trace_audit.csv` / `brand_trace_audit.json`：摘要里点名的品牌逐个核对“有没有帧级视觉/OCR 事实”。没有帧级依据的品牌按规则只能写外观、不点名；`evidence` 空串要显示“平台未提供逐条依据”，不能显示“未提供可见依据”。
+- 生成侧：`eval/summary_postprocess.py`（无帧级依据品牌降级、路名按 OCR 收窄、ASR 补采、越界引用清理、句末闭合）；`eval/refresh_summaries_v11.py` 已接入；`eval/rerun_summaries_v19.py` 复用已存证据只重跑提示词；选帧侧 `dedupe_same_time` 去掉同时间戳重复帧。
+- 回收侧：`eval/summary_equivalence_pilot/score_ab_review.py`（ab_review.json → A/B 胜负表）；`eval/lock_fixed_45.py`（45 条固定集指纹与类型配比锁定）。
 - 标注入口：仓库根目录 `review-index.html`（四件事；`打开标注页.bat` 双击打开）、`review-ab.html`（A/B 摘要标注：帧图 + OCR/违规/ASR + 两臂摘要，导出 `ab_review.json`；生成脚本 `build_ab_page.py` + `review_ab_template.html`）、`review-union.html`（并集裁表，导出 `union_adjudication_filled.csv`）、`review-brand.html`（品牌复核，导出 `brand_visibility_filled.csv` / `brand_rule_decisions.csv`）；生成脚本 `build_review_pages.py` + `review_*_template.html`。
 
 ## 步骤

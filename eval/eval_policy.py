@@ -145,7 +145,7 @@ def validate_frame_citations(text: str, frame_refs: Iterable[dict[str, Any]] | N
     citations = extract_frame_citations(s)
     errs: list[str] = []
     residual = FRAME_CITATION_RE.sub("", s)
-    if "帧" in residual or _INTERNAL_SUMMARY_RE.search(residual):
+    if re.search(r"帧\s*\d+|第\s*\d+\s*帧", residual) or _INTERNAL_SUMMARY_RE.search(residual):
         errs.append("invalid_frame_reference_format")
     if require and not citations:
         errs.append("missing_frame_citation")

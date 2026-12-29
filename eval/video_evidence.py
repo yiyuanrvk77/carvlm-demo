@@ -12,7 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import detector as DET  # noqa: E402
-import eval_policy as EP  # noqa: E402
+import eval_policy as EP
+import summary_postprocess as SP  # noqa: E402
 import frame_policy as FP  # noqa: E402
 import subjectcrop as SUBJCROP  # noqa: E402
 import video_integrity as VINT  # noqa: E402
@@ -45,6 +46,9 @@ TERM_ALIASES = {
     "停车场": ["停车场", "停车区", "停车场地", "充电站", "车库", "车位区"],
     "中控屏": ["中控屏", "中控大屏", "中控屏幕", "悬浮大屏", "屏幕"],
     "道路": ["道路", "路面", "公路", "街道", "车道"],
+    "城市道路": ["城市道路", "道路", "路面", "车道", "公路", "街道"],
+    "车标": ["车标", "尾标", "字标", "品牌标识", "LOGO", "logo", "车徽"],
+    "刹车灯": ["刹车灯", "制动灯", "刹车", "制动"],
     "斑马线": ["斑马线", "人行横道"],
     "宝马": ["宝马", "BMW"],
     "陕西省": ["陕西省", "陕西"],
@@ -600,10 +604,15 @@ def validate_v11_text(text, pack, *, min_chars=650, target_chars=800, declared_s
     stage_count=max(stage_count,min(8,time_spans+after_times))
     if declared_stages: stage_count=max(stage_count,int(declared_stages))
     brand_errors=[]
+    grounded_brand_text=SP.frame_level_brand_text(pack)
     for b in pack.get("brand_candidates") or []:
         brands=b.get("brands") or []
         if not brands: continue
-        if not any(x in s for x in brands): brand_errors.append("brand_missing:"+"/".join(brands)); continue
+        mentioned = any(x in s for x in brands)
+        grounded = any(x in grounded_brand_text for x in brands)
+        if not mentioned:
+            if grounded: brand_errors.append("brand_missing:"+"/".join(brands))
+            continue
         if b.get("status")=="suspected":
             contexts=[]; start=0; needle=brands[0]
             while True:
@@ -629,6 +638,13 @@ def validate_v11_text(text, pack, *, min_chars=650, target_chars=800, declared_s
     errors.extend(brand_errors)
     platform_claim_markers=("平台摘要","平台分析","平台线索","平台违规","平台事件")
     if any(x in s for x in platform_claim_markers) and "平台线索称" not in s and "平台摘要称" not in s and "平台事件称" not in s: warnings.append("platform_claim_without_attribution")
+    asr_items=SP.asr_facts(pack)
+    if asr_items and not SP.asr_used(s,pack): warnings.append("asr_missing:%d"%len(asr_items))
+    unbacked=SP.unbacked_brands(s,pack)
+    if unbacked: warnings.append("brand_without_frame_evidence:"+"/".join(unbacked[:6]))
+    roads=SP.road_names(s)
+    if len(roads)>3: warnings.append("road_names_over_cap:%d"%len(roads))
+    if SP.redundancy_pct(s)>12.0: warnings.append("high_redundancy:%.1f"%SP.redundancy_pct(s))
     score=min(1.0,len(s)/float(target_chars))*35+(len(present)/max(1,len(required)))*35+min(4,stage_count)/4.0*15+(10 if not banned else 0)+(5 if not brand_errors else 0)
     return {"ok":not errors,"errors":errors,"warnings":warnings,"metrics":{"chars":len(s),"required_n":len(required),"covered_n":len(present),"coverage":round(100.0*len(present)/max(1,len(required)),1),"missing":missing,"stage_markers":stage_count,"banned":banned,"frame_ref_n":len(citations),"frame_refs":citations},"score":round(score,1)}
 

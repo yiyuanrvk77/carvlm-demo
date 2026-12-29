@@ -18,8 +18,14 @@ VOICE_ACCEPT = os.path.join(ROOT, "v11-voiceprint-acceptance.json")
 import v11_page_metrics as PM  # noqa: E402
 
 
-def main():
-    report = json.load(open(REPORT, encoding="utf-8"))
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--report", default=REPORT)
+    ap.add_argument("--results", default=RESULTS)
+    ap.add_argument("--out", default=OUT)
+    args = ap.parse_args(argv)
+    report = json.load(open(args.report, encoding="utf-8"))
     accept = json.load(open(ACCEPT, encoding="utf-8")) if os.path.exists(ACCEPT) else {}
     judge = json.load(open(JUDGE_ACCEPT, encoding="utf-8")) if os.path.exists(JUDGE_ACCEPT) else {}
     voice = json.load(open(VOICE_ACCEPT, encoding="utf-8")) if os.path.exists(VOICE_ACCEPT) else {}
@@ -59,7 +65,7 @@ def main():
                 html.escape(str(rv.get("needs_review"))))
         else:
             accept_html += "<div class=\"accept warn\"><b>voiceprint：未测/字段未映射</b><span>acceptance JSON 里没有 result_voiceprint 或 matches</span></div>"
-    rows = {r["id"]: r for r in [json.loads(x) for x in open(RESULTS, encoding="utf-8") if x.strip()]}
+    rows = {r["id"]: r for r in [json.loads(x) for x in open(args.results, encoding="utf-8") if x.strip()]}
     accept_html += "<div class=\"accept\"><b>帧号口径</b><span>%s</span></div>" % html.escape(PM.frame_contract_note(report, rows))
     cards = []
     for x in report["cases"]:
@@ -207,8 +213,8 @@ __CARDS__
             .replace("__DETFALL__", str(det_fallback_cases)).replace("__SHOT100__", str(shot100))
             .replace("__QUAL__", str(quality_pass)).replace("__CROP__", str(crop_cases)).replace("__RISK__", str(risky_cases))
             .replace("__CARDS__", "\n".join(cards)).replace("__ACCEPT__", accept_html).replace("__JS__", js))
-    open(OUT, "w", encoding="utf-8").write(page)
-    print(json.dumps({"out": OUT, "bytes": os.path.getsize(OUT), "cards": len(cards)}, ensure_ascii=False))
+    open(args.out, "w", encoding="utf-8").write(page)
+    print(json.dumps({"out": args.out, "bytes": os.path.getsize(args.out), "cards": len(cards)}, ensure_ascii=False))
     return 0
 
 
