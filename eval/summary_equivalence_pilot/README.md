@@ -20,3 +20,10 @@
 
 机器候选题和机器评分都只是代理；只有视频组核对后的金标和人工评分才能支持“读摘要≈看视频”的结论。
 
+
+## Protocol v2
+
+- Each video has 4 answerable questions plus 1 video-unanswerable question, used to detect hard-coding.
+- Video group is a fixed human baseline (same person, one full viewing), not ground truth.
+- Evidence-support rate is not factual accuracy; contradiction is a separate severe category.
+- Brand calibration uses clear/partial/invisible logo visibility and reports precision/recall separately.

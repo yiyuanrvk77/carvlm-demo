@@ -1,0 +1,218 @@
+{
+  "generated_at": "2026-12-29",
+  "machine_proxy": true,
+  "qa": {
+    "maas": 42,
+    "v11": 46,
+    "maas_h": 23,
+    "v11_h": 27,
+    "maas_unans_ok": 15,
+    "v11_unans_ok": 15,
+    "unans_n": 15
+  },
+  "qa_per_case": [
+    {
+      "id": "b5-16",
+      "maas_correct": 4,
+      "v11_correct": 3,
+      "maas_hallucinated": 1,
+      "v11_hallucinated": 2
+    },
+    {
+      "id": "b5-18",
+      "maas_correct": 3,
+      "v11_correct": 4,
+      "maas_hallucinated": 2,
+      "v11_hallucinated": 1
+    },
+    {
+      "id": "b5-22",
+      "maas_correct": 2,
+      "v11_correct": 2,
+      "maas_hallucinated": 3,
+      "v11_hallucinated": 3
+    },
+    {
+      "id": "b5-35",
+      "maas_correct": 2,
+      "v11_correct": 4,
+      "maas_hallucinated": 1,
+      "v11_hallucinated": 1
+    },
+    {
+      "id": "b5-38",
+      "maas_correct": 3,
+      "v11_correct": 5,
+      "maas_hallucinated": 1,
+      "v11_hallucinated": 0
+    },
+    {
+      "id": "b5-41",
+      "maas_correct": 3,
+      "v11_correct": 4,
+      "maas_hallucinated": 0,
+      "v11_hallucinated": 1
+    },
+    {
+      "id": "b5-47",
+      "maas_correct": 3,
+      "v11_correct": 3,
+      "maas_hallucinated": 2,
+      "v11_hallucinated": 1
+    },
+    {
+      "id": "b5-48",
+      "maas_correct": 2,
+      "v11_correct": 2,
+      "maas_hallucinated": 3,
+      "v11_hallucinated": 3
+    },
+    {
+      "id": "b5-49",
+      "maas_correct": 3,
+      "v11_correct": 3,
+      "maas_hallucinated": 1,
+      "v11_hallucinated": 2
+    },
+    {
+      "id": "b5-54",
+      "maas_correct": 3,
+      "v11_correct": 2,
+      "maas_hallucinated": 2,
+      "v11_hallucinated": 2
+    },
+    {
+      "id": "b5-218",
+      "maas_correct": 5,
+      "v11_correct": 3,
+      "maas_hallucinated": 0,
+      "v11_hallucinated": 2
+    },
+    {
+      "id": "b3-010",
+      "maas_correct": 5,
+      "v11_correct": 3,
+      "maas_hallucinated": 0,
+      "v11_hallucinated": 2
+    },
+    {
+      "id": "b3-065",
+      "maas_correct": 1,
+      "v11_correct": 5,
+      "maas_hallucinated": 0,
+      "v11_hallucinated": 0
+    },
+    {
+      "id": "i-14a12885",
+      "maas_correct": 1,
+      "v11_correct": 2,
+      "maas_hallucinated": 4,
+      "v11_hallucinated": 3
+    },
+    {
+      "id": "i-34a7fe6a",
+      "maas_correct": 2,
+      "v11_correct": 1,
+      "maas_hallucinated": 3,
+      "v11_hallucinated": 4
+    }
+  ],
+  "evidence_support": {
+    "maas": {
+      "strict_supported": 170,
+      "supported_or_partial": 205,
+      "unsupported": 103,
+      "contradicted": 6,
+      "claims_total": 314,
+      "strict_rate": 54.1,
+      "broad_rate": 65.3,
+      "unsupported_rate": 32.8,
+      "contradicted_rate": 1.9
+    },
+    "v11": {
+      "strict_supported": 236,
+      "supported_or_partial": 261,
+      "unsupported": 71,
+      "contradicted": 3,
+      "claims_total": 335,
+      "strict_rate": 70.4,
+      "broad_rate": 77.9,
+      "unsupported_rate": 21.2,
+      "contradicted_rate": 0.9
+    }
+  },
+  "title_only_claim_count": {
+    "maas": 82,
+    "v11": 55
+  },
+  "brand_status": {
+    "maas": {
+      "title_or_metadata_only": 6,
+      "confirmed_visible": 4,
+      "suspected": 3,
+      "not_mentioned": 2
+    },
+    "v11": {
+      "title_or_metadata_only": 7,
+      "confirmed_visible": 3,
+      "suspected": 4,
+      "not_mentioned": 1
+    }
+  },
+  "timeline": {
+    "maas": {
+      "counts": {
+        "True": 12,
+        "None": 2
+      },
+      "wrong_order_ids": []
+    },
+    "v11": {
+      "counts": {
+        "False": 1,
+        "True": 12,
+        "None": 1
+      },
+      "wrong_order_ids": [
+        "b5-16"
+      ]
+    }
+  },
+  "content_types": {
+    "video": {
+      "n": 14,
+      "maas_empty": 1,
+      "v11_empty": 0
+    },
+    "mixed": {
+      "n": 1,
+      "maas_empty": 0,
+      "v11_empty": 0
+    }
+  },
+  "density": {
+    "maas": {
+      "time_markers": 20,
+      "frame_refs": 13,
+      "uncertainty": 17,
+      "chars_p50": 907,
+      "sentences_p50": 12,
+      "redundancy_p50": 0.7
+    },
+    "v11": {
+      "time_markers": 42,
+      "frame_refs": 0,
+      "uncertainty": 54,
+      "chars_p50": 824,
+      "sentences_p50": 12,
+      "redundancy_p50": 3.0
+    }
+  },
+  "boundaries": [
+    "机器reader和机器审校不是人工金标",
+    "题面/答案仍是平台证据生成的草案",
+    "品牌三级可见度待人工填 brand_visibility_review.csv",
+    "当前15条无article，内容类型覆盖不能代表文章类",
+    "45条固定集锁死后才可作为正式验收"
+  ]
+}

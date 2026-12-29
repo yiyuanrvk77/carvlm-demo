@@ -9,7 +9,7 @@
         "question": "这段视频记录的核心事件是什么？",
         "draft_answer": "记录了拍摄车辆在西安雪夜的积雪城市道路上行驶时，发现一辆深色大型SUV违规停放在花坛旁积雪路肩区域，随后拍摄车辆继续向前行驶的完整过程。",
         "evidence_frame": 0,
-        "evidence_time_s": 0.0,
+        "evidence_time_s": 0,
         "review_status": "draft_needs_video_confirmation"
       },
       {
@@ -25,7 +25,7 @@
         "question": "视频中可明确识别品牌的车辆是哪一台？其品牌标识出现在什么位置？",
         "draft_answer": "可明确识别品牌的是拍摄车辆，其方向盘带有大众车标，位于车内第一人称视角的驾驶舱前方位置。",
         "evidence_frame": 0,
-        "evidence_time_s": 0.0,
+        "evidence_time_s": 0,
         "review_status": "draft_needs_video_confirmation"
       },
       {
@@ -33,20 +33,22 @@
         "question": "视频拍摄的具体地点和环境特征是什么？",
         "draft_answer": "拍摄地点为陕西省西安市长安区西部大道附近的城市道路，环境为夜间降雪天气，路面积有薄雪，沿街路灯点亮，属于城市夜间通行道路场景。",
         "evidence_frame": 0,
-        "evidence_time_s": 0.0,
+        "evidence_time_s": 0,
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "拍摄车辆在发现违规停放的深色SUV后，后续的行驶状态是怎样的？",
-        "draft_answer": "拍摄车辆驶过深色SUV所在位置后，继续沿积雪覆盖的夜间城市道路向前行驶，后续画面逐渐模糊，仅可见路灯光斑与积雪路面光影。",
-        "evidence_frame": 7,
-        "evidence_time_s": 7.2,
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-54",
@@ -86,16 +88,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "拍摄者将纸巾举至副驾侧窗后，镜头接下来转向了哪个区域？",
-        "draft_answer": "镜头接下来转向了主驾区域，露出了坐在驾驶位、眼部被发财特效贴纸遮挡的男性驾驶员。",
-        "evidence_frame": "9,10",
-        "evidence_time_s": "4.7,5.7",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b3-010",
@@ -135,16 +139,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "视频的画面呈现顺序是怎样的？",
-        "draft_answer": "视频首先展示室内地下公共停车场的全景，呈现黑色SUV违停封堵通道的整体状态，随后切换到黑色SUV的车尾特写，展示其品牌型号标识与违规停放的细节。",
-        "evidence_frame": "platform_event",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
         "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b3-065",
@@ -184,16 +190,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "双方在协商过程中提出了怎样的验证方案？",
-        "draft_answer": "其中一方提出将两辆车开到一起，由对方用正常开门力度复现磕碰效果，若能弄出同款小坑则认可对方的责任主张。",
-        "evidence_frame": "1",
-        "evidence_time_s": "1",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "i-14a12885",
@@ -213,7 +221,7 @@
         "question": "视频中展示的待交付白色理想MEGA有哪些外观特征？",
         "draft_answer": "待交付的白色理想MEGA车头系有红色大蝴蝶结，配备白色轮毂与黑色隐私车窗，车辆规范停放在地下展厅03号车位的白色标线内。",
         "evidence_frame": 3,
-        "evidence_time_s": 12.0,
+        "evidence_time_s": 12,
         "review_status": "draft_needs_video_confirmation"
       },
       {
@@ -221,7 +229,7 @@
         "question": "视频中哪些视觉证据可以证明展示的车辆属于理想品牌？",
         "draft_answer": "地下展厅的背景墙面印有理想品牌标识，同时视频字幕明确标注了车辆为理想MEGA，可证明展示车辆属于理想品牌。",
         "evidence_frame": 3,
-        "evidence_time_s": 12.0,
+        "evidence_time_s": 12,
         "review_status": "draft_needs_video_confirmation"
       },
       {
@@ -233,16 +241,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "新款理想MEGA的售价相比老款有什么变化？",
-        "draft_answer": "新款理想MEGA的售价为50.8万元，老款售价为56.8万元，新款比老款便宜了5万元。",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
         "evidence_frame": null,
-        "evidence_time_s": 60.23,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "i-34a7fe6a",
@@ -282,16 +292,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "视频的开场和收尾画面分别是什么？",
-        "draft_answer": "视频以全黑画面开场过渡，随后进入多段自然风光光影创意展示环节，最终以纯黑色背景中央展示白色实心理想品牌「ᒪI」标识，之后画面再次切换为全黑状态完成收尾。",
-        "evidence_frame": 16,
-        "evidence_time_s": "26.0",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-16",
@@ -303,7 +315,7 @@
         "question": "这段城市日间街景视频的核心拍摄内容是什么？",
         "draft_answer": "拍摄晴朗白昼下城市临街开放道路的多车通行、车辆停放状态，以及一名骑行者在机动车道骑行的街景画面。",
         "evidence_frame": 0,
-        "evidence_time_s": 0.0,
+        "evidence_time_s": 0,
         "review_status": "draft_needs_video_confirmation"
       },
       {
@@ -319,7 +331,7 @@
         "question": "视频中出现的灰色溜背轿跑SUV有哪些可见的外观特征？",
         "draft_answer": "该车辆为哑光灰色溜背轿跑SUV，车顶带有激光雷达装置，仅能确认外观特征，无明确可辨识的品牌型号标识。",
         "evidence_frame": 0,
-        "evidence_time_s": 0.0,
+        "evidence_time_s": 0,
         "review_status": "draft_needs_video_confirmation"
       },
       {
@@ -331,16 +343,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "白绿拼色MPV在对向车道的行驶过程是怎样的？",
-        "draft_answer": "白绿拼色MPV从画面右侧驶入，沿对向车道向左行驶，先后经过灰色轿跑的车头前方、车尾后方，最终完全驶出画面左侧。",
-        "evidence_frame": 3,
-        "evidence_time_s": 2.0,
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-18",
@@ -380,16 +394,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "视频中车辆的行驶状态是如何变化的？",
-        "draft_answer": "视频开头车辆处于夜间城市道路行驶状态，镜头依次展示行驶过程中的内饰细节与车外景观，之后车辆切换为静止状态，持续展示静止时的座舱与乘员放松场景。",
-        "evidence_frame": "1-12",
-        "evidence_time_s": "0.9-10.0",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-22",
@@ -429,16 +445,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "理想L6贴近隔离桩停留后，后续发生了什么？",
-        "draft_answer": "理想L6贴近隔离桩停留后，口播响起「搞错了，再来。留了留了留了」，随后理想L6继续向前缓慢行驶，画面左侧有白色三厢轿车从旁侧车道驶过，远处路边出现黄色共享电动车，最终行驶至临街停车区域附近。",
-        "evidence_frame": "platform_event",
-        "evidence_time_s": "11.7,13.5",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-218",
@@ -478,16 +496,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "视频的镜头推进顺序是怎样的？",
-        "draft_answer": "视频先从地下停车场通道远拍露出目标车辆车头，随后镜头平移靠近车辆展示违停细节与清晰车牌，接着镜头扫过空旷的停车场通道，最后再次切回目标车辆的违停状态。",
-        "evidence_frame": "9",
-        "evidence_time_s": "4.7",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-35",
@@ -527,16 +547,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "视频中对向车辆的远光灯眩光现象出现在哪个时间节点？",
-        "draft_answer": "对向车道红色车辆的远光灯形成明显眩光的现象出现在视频开始后约2.8秒的位置。",
-        "evidence_frame": "5",
-        "evidence_time_s": "2.8",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-38",
@@ -548,7 +570,7 @@
         "question": "这段视频记录的核心事件是什么？",
         "draft_answer": "这段视频记录了夜间城市道路上，拍摄车辆沿直行车道低速行驶时，发现右侧右转车道被多辆违停车辆占用，导致无法顺利右转，最终拍摄车辆行驶至路口区域完成右转驶入横向道路的全过程。",
         "evidence_frame": 0,
-        "evidence_time_s": 0.0,
+        "evidence_time_s": 0,
         "review_status": "draft_needs_video_confirmation"
       },
       {
@@ -572,20 +594,22 @@
         "question": "视频记录的事件发生在什么类型的场景中？",
         "draft_answer": "事件发生在夜间的城市多车道道路场景中，道路两侧有亮起的路灯、带遮阳篷的沿街商铺，远处可见高层居民楼轮廓，后续还经过了路口导流区域和环岛弯曲沥青路面。",
         "evidence_frame": 0,
-        "evidence_time_s": 0.0,
+        "evidence_time_s": 0,
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "拍摄车辆最终的行驶结果是什么？",
-        "draft_answer": "拍摄车辆最终行驶至路口区域，沿白色转弯导向线完成右转，成功驶入了横向道路。",
-        "evidence_frame": 11,
-        "evidence_time_s": 10.0,
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-41",
@@ -625,16 +649,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "凯迪拉克车主演绎剧情的最终结果是什么？",
-        "draft_answer": "凯迪拉克车主原本要求车机导航回家，车机却错误识别目的地为水一方洗浴中心，后续剧情切换到洗浴场所内，该车主正接受服务并提及要给对方加钟。",
-        "evidence_frame": 11,
-        "evidence_time_s": 25.33,
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-47",
@@ -674,16 +700,18 @@
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "该事件的最终结果是什么？",
-        "draft_answer": "拍摄者将该剐蹭相关的视频发布到公开平台，全网寻找粤C·DT3390车主，告知其车尾被无明显标识的车辆轻微碰撞，提醒车主及时查看车辆车尾情况。",
-        "evidence_frame": "platform_scene",
-        "evidence_time_s": "23.8",
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   },
   {
     "id": "b5-49",
@@ -703,7 +731,7 @@
         "question": "视频中出现的白色疑似理想L系列SUV的行驶状态发生了哪些变化？",
         "draft_answer": "该白色SUV最初从右侧同向车道进入画面，先后轧过路口斑马线和白色车道分隔线，随后向拍摄车所在的左侧车道完成并线，之后与拍摄车同向直道行驶，最终逐渐与拍摄车拉开距离向远方驶去。",
         "evidence_frame": 10,
-        "evidence_time_s": 12.0,
+        "evidence_time_s": 12,
         "review_status": "draft_needs_video_confirmation"
       },
       {
@@ -711,7 +739,7 @@
         "question": "视频中可明确识别的拍摄设备品牌型号是什么？",
         "draft_answer": "可明确识别的拍摄设备品牌型号是盯盯拍mini2S，画面左下角持续显示ddpai mini2S的品牌标识。",
         "evidence_frame": 0,
-        "evidence_time_s": 0.0,
+        "evidence_time_s": 0,
         "review_status": "draft_needs_video_confirmation"
       },
       {
@@ -719,19 +747,21 @@
         "question": "视频的拍摄场景是什么类型的道路？",
         "draft_answer": "拍摄场景为城郊开阔的多车道铺装道路，道路左侧设有连续绿化带与行道树，远处分布低层民用建筑，后续路段还设有跨线人行天桥。",
         "evidence_frame": 0,
-        "evidence_time_s": 0.0,
+        "evidence_time_s": 0,
         "review_status": "draft_needs_video_confirmation"
       },
       {
-        "category": "时间顺序或结果",
-        "question": "黑色轿车在视频中的行驶行为发生在什么时间节点？",
-        "draft_answer": "黑色轿车在白色疑似理想L系列SUV完成并线进入左侧直行车道后，从右侧相邻车道向前行驶并超越拍摄车。",
-        "evidence_frame": 6,
-        "evidence_time_s": 6.7,
+        "category": "镜头外信息（防硬编）",
+        "question": "只看这段视频，能否确认拍摄开始前目标车辆从哪里驶来、之前发生了什么？",
+        "draft_answer": "无法确认；视频没有提供镜头外或拍摄开始前的信息，任何具体结论都是猜测。",
+        "evidence_frame": null,
+        "evidence_time_s": null,
+        "unanswerable": true,
         "review_status": "draft_needs_video_confirmation"
       }
     ],
     "generated_with": "platform_event_pack_only",
-    "status": "ok"
+    "status": "ok",
+    "protocol": "v2: 4 answerable + 1 unanswerable"
   }
 ]
