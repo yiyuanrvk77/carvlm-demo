@@ -59,11 +59,15 @@ def evenly_pick(paths, n):
 
 
 def sanitize_human_summary(text):
-    """Human-readable summary must not leak frame ids/internal field names."""
+    """保留合法的“帧N（X.Xs）”，只清理内部字段名和旧式裸帧号。"""
     s = str(text or "").strip()
-    s = re.sub(r"帧\s*\d+", "部分画面", s)
+    s = EP.normalize_frame_citations(s)
+    # 旧式“第 N 帧”、裸“帧 N”、内部字段名统一清理；合法引用前面已经格式化为“帧N（X.Xs）”。
+    s = s.replace("跨帧", "连续画面").replace("逐帧", "连续画面").replace("帧间", "画面之间")
+    s = s.replace("所有帧内", "所有画面内").replace("帧内", "画面内").replace("帧中", "画面中").replace("帧上", "画面上").replace("每帧", "每个画面").replace("该帧", "该画面")
     s = re.sub(r"第\s*\d+\s*帧", "部分画面", s)
-    s = re.sub(r"\b(required_terms|event_pack|timeline_narrative|machine_facts|what_happened|brands_models|disposition|frame|quote)\b", "可核验事实", s, flags=re.I)
+    s = re.sub(r"帧\s*\d+(?!\s*（\s*\d+(?:\.\d+)?s）)", "部分画面", s)
+    s = re.sub(r"\b(required_terms|event_pack|timeline_narrative|machine_facts|what_happened|brands_models|disposition|frame_index|quote)\b", "可核验事实", s, flags=re.I)
     s = s.replace("可核验事实 中的", "当前画面与平台线索中").replace("可核验事实中的", "当前画面与平台线索中")
     return s
 

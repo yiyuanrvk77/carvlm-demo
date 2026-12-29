@@ -48,10 +48,22 @@ def main():
     vg = V.validate_v11_text(good, pack_b, min_chars=1)
     check("疑似有依据通过品牌门", [x for x in vg["errors"] if x.startswith("suspected_")], [])
 
-    print("[v11 fallback has no frame ids]")
-    pack_c = {"timeline": [{"source": "visual", "text": "车辆出现", "time_s": 1.0}], "tracks": [{"frame_motion": "框位向左", "area_trend": "面积增大"}], "evidence_gaps": ["缺车位线"]}
+    print("[v11 frame citations]")
+    refs = [{"frame_index": 2, "time_s": 1.2}, {"frame_index": 3, "time_s": 2.0}]
+    pack_f = {"required_terms": [], "brand_candidates": [], "engineering": {"frame_refs": refs}}
+    cited = "视频起始道路空旷。帧2（1.2s）灰色轿跑仍停在原地。帧3（2.0s）白色SUV从右侧驶入。最后画面收尾。"
+    vf = V.validate_v11_text(cited, pack_f, min_chars=1)
+    check("合法帧引用通过", [x for x in vf["errors"] if x.startswith("frame_")], [])
+    check("帧引用计数", vf["metrics"]["frame_ref_n"], 2)
+    check("越界帧失败", any(x.startswith("frame_out_of_range:99") for x in V.validate_v11_text(cited + "帧99（99s）可见。", pack_f, min_chars=1)["errors"]), True)
+    check("帧时间不一致失败", any(x.startswith("frame_time_mismatch:2") for x in V.validate_v11_text(cited.replace("帧2（1.2s）", "帧2（9.9s）"), pack_f, min_chars=1)["errors"]), True)
+    check("裸帧号失败", "invalid_frame_reference_format" in V.validate_v11_text(cited + "第3帧可见。", pack_f, min_chars=1)["errors"], True)
+    check("内部字段失败", "invalid_frame_reference_format" in V.validate_v11_text(cited + " frame_index=2", pack_f, min_chars=1)["errors"], True)
+
+    print("[v11 fallback keeps valid frame citations]")
+    pack_c = {"timeline": [{"source": "visual", "text": "车辆出现", "frame": 0, "time_s": 1.0}], "tracks": [{"frame_motion": "框位向左", "area_trend": "面积增大"}], "evidence_gaps": ["缺车位线"]}
     fb = V.compose_fallback_summary(pack_c, {"slots": {}})
-    check("兜底不含帧号", "帧1" in fb or "帧2" in fb, False)
+    check("兜底含合法帧号", "帧0（1.0s）" in fb, True)
     check("兜底不含轨迹技术句", "跨帧对象轨迹" in fb or "镜头自身在移动" in fb, False)
 
     print("[v11 shot-aware selection]")

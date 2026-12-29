@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 from collections import Counter
+import re
 from typing import Any, Iterable
 
 MIN_RUNS = 3
@@ -79,6 +80,91 @@ def classify_frame_path(*, all_frames_same: bool, duplicate_of: str | None = Non
     return "video_multimodal"
 
 
+FRAME_CITATION_RE = re.compile(r"帧(\d+)（(\d+(?:\.\d+)?)s）")
+_FRAME_CITATION_ANY_RE = re.compile(r"帧\s*(\d+)\s*[（(]\s*(\d+(?:\.\d+)?)\s*s\s*[）)]")
+_INTERNAL_SUMMARY_RE = re.compile(r"(?:frame(?:_index)?|quote|machine_facts|human_summary|what_happened|brands_models)\b", re.I)
+
+
+def normalize_frame_citations(text: str) -> str:
+    """统一为“帧N（X.Xs）”，只规范化模型已给出的帧号和时间，不补造。"""
+    s = str(text or "")
+    patterns = [
+        r"第\s*(\d+)\s*帧\s*[（(]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)\s*[）)]",
+        r"[（(]?\s*第\s*(\d+)\s*帧\s*[，,:：]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)\s*[）)]?",
+        r"[（(]?\s*帧\s*(\d+)\s*[，,:：]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)\s*[）)]?",
+        r"帧\s*(\d+)\s*[（(]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)\s*[）)]",
+        r"第\s*(\d+)\s*帧\s*(\d+(?:\.\d+)?)\s*(?:s|秒)",
+    ]
+    for pat in patterns:
+        s = re.sub(pat, lambda m: "帧%s（%ss）" % (m.group(1), m.group(2)), s)
+    # 清掉规范化后可能留下的双层括号。
+    s = re.sub(r"[（(]\s*(帧\d+（\d+(?:\.\d+)?s）)\s*[）)]", r"\1", s)
+    return s
+
+
+def extract_frame_citations(text: str) -> list[dict[str, Any]]:
+    s = normalize_frame_citations(text)
+    return [{"frame_index": int(m.group(1)), "time_s": float(m.group(2))}
+            for m in FRAME_CITATION_RE.finditer(s)]
+
+
+def _frame_ref_map(frame_refs: Iterable[dict[str, Any]] | None) -> dict[int, float | None]:
+    out: dict[int, float | None] = {}
+    for ref in frame_refs or []:
+        if not isinstance(ref, dict):
+            continue
+        raw_i = ref.get("frame_index", ref.get("frame"))
+        try:
+            fi = int(raw_i)
+        except Exception:
+            continue
+        raw_t = ref.get("time_s")
+        if raw_t is None and ref.get("timestamp_ms") is not None:
+            try:
+                raw_t = float(ref.get("timestamp_ms")) / 1000.0
+            except Exception:
+                raw_t = None
+        try:
+            t = None if raw_t is None else round(float(raw_t), 3)
+        except Exception:
+            t = None
+        out[fi] = t
+    return out
+
+
+def validate_frame_citations(text: str, frame_refs: Iterable[dict[str, Any]] | None = None,
+                             *, require: bool = False, time_tolerance_s: float = 0.51) -> list[str]:
+    """校验人读摘要里的“帧N（X.Xs）”。
+
+    - 只接受完整格式，拒绝“第N帧”、裸“帧N”、frame_index/quote/schema 字段；
+    - frame_refs 给定时，N 必须属于实际选帧，时间必须与该帧时间一致；
+    - require=True 时至少要有 1 个合法引用。
+    """
+    s = normalize_frame_citations(text)
+    refs = _frame_ref_map(frame_refs)
+    citations = extract_frame_citations(s)
+    errs: list[str] = []
+    residual = FRAME_CITATION_RE.sub("", s)
+    if "帧" in residual or _INTERNAL_SUMMARY_RE.search(residual):
+        errs.append("invalid_frame_reference_format")
+    if require and not citations:
+        errs.append("missing_frame_citation")
+    if frame_refs is not None:
+        if require and not refs:
+            errs.append("frame_refs_missing")
+        for cite in citations:
+            fi, got_t = int(cite["frame_index"]), float(cite["time_s"])
+            if refs and fi not in refs:
+                errs.append("frame_out_of_range:%d" % fi)
+                continue
+            want_t = refs.get(fi) if refs else None
+            if want_t is None:
+                errs.append("frame_time_unverifiable:%d" % fi)
+            elif abs(got_t - float(want_t)) > time_tolerance_s:
+                errs.append("frame_time_mismatch:%d:%.2f!=%.2f" % (fi, got_t, float(want_t)))
+    return list(dict.fromkeys(errs))
+
+
 def normalize_summary_packet(packet: dict[str, Any]) -> dict[str, Any]:
     """把模型常见来源别名归一为枚举；不改槽位文本。"""
     def norm_list(xs):
@@ -99,7 +185,9 @@ def normalize_summary_packet(packet: dict[str, Any]) -> dict[str, Any]:
     return packet
 
 
-def validate_summary_packet(packet: dict[str, Any], *, human: bool = False) -> list[str]:
+def validate_summary_packet(packet: dict[str, Any], *, human: bool = False,
+                            frame_refs: Iterable[dict[str, Any]] | None = None,
+                            require_frame_citations: bool = False) -> list[str]:
     """校验摘要槽位；返回错误列表，空列表表示通过。
 
     packet["slots"][slot] = {"value": str, "sources": [source...]}
@@ -126,11 +214,11 @@ def validate_summary_packet(packet: dict[str, Any], *, human: bool = False) -> l
         if SUMMARY_MISSING in value and "none" not in (srcs or []):
             errs.append("缺失槽位必须标来源 none：" + key)
     if human:
-        text = str(packet.get("human_summary") or "")
+        text = normalize_frame_citations(str(packet.get("human_summary") or ""))
         if not text.strip():
             errs.append("缺少 human_summary")
-        elif "帧" in text or "quote" in text.lower():
-            errs.append("人读摘要不应出现帧号或内部字段")
+        else:
+            errs.extend(validate_frame_citations(text, frame_refs, require=require_frame_citations))
     return errs
 
 
@@ -234,6 +322,11 @@ def self_test() -> None:
     normalize_summary_packet(packet)
     assert packet["slots"]["what_happened"]["sources"] == ["ocr"]
     assert validate_summary_packet(packet, human=True) == []
+    refs = [{"frame_index": 2, "time_s": 1.2}, {"frame_index": 3, "time_s": 2.0}]
+    cited = dict(packet, human_summary="车辆在停车场堵住通道，帧2（1.2s）可见车头朝向通道。帧3（2.0s）仍保持静止。")
+    assert validate_summary_packet(cited, human=True, frame_refs=refs, require_frame_citations=True) == []
+    assert validate_summary_packet(dict(cited, human_summary="车辆在停车场堵住通道，帧99（99s）可见。"), human=True, frame_refs=refs, require_frame_citations=True)
+    assert validate_summary_packet(dict(cited, human_summary="frame_index=2, quote=车辆"), human=True, frame_refs=refs, require_frame_citations=True)
     bad = {"slots": {"what_happened": {"value": "", "sources": []}}, "human_summary": "第 3 帧可见"}
     assert validate_summary_packet(bad, human=True)
     scored = score_info_elements([{

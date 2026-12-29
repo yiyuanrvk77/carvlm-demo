@@ -9,7 +9,7 @@
     "v11": {
       "mention_ideal": true,
       "ideal_status": "title_or_metadata_only",
-      "quote": "发布者标题挂载#理想进行曲标签，但画面全程无理想品牌车辆出现，属于纯标签嫁接。",
+      "quote": "发布者标题标注#理想进行曲，但画面全程未出现可辨识的理想品牌车辆，也无对应梗的固定BGM，属于纯标签嫁接。",
       "evidence_basis": "title_only"
     }
   },
@@ -23,7 +23,7 @@
     "v11": {
       "mention_ideal": true,
       "ideal_status": "confirmed_visible",
-      "quote": "方向盘中央可见清晰的理想品牌Li标识",
+      "quote": "画面可见品牌证据为方向盘中央带有清晰的理想品牌Li字标",
       "evidence_basis": "visible_badge"
     }
   },
@@ -37,7 +37,7 @@
     "v11": {
       "mention_ideal": true,
       "ideal_status": "suspected",
-      "quote": "画面可见白色SUV车尾印有「L6」型号字标，配备贯穿式红色尾灯，结合发布者标题、正文及话题标签「#理想L6」「#理想进行曲」，指向理想L6车型；但车标细节因夜间强光过曝无法完全确认，该品牌判断未经独立核验。",
+      "quote": "白色理想L6 SUV车尾正对拍摄机位，车尾印有清晰的「L6」型号字标，贯穿式红色尾灯处于点亮状态",
       "evidence_basis": "appearance_only"
     }
   },
@@ -51,7 +51,7 @@
     "v11": {
       "mention_ideal": true,
       "ideal_status": "suspected",
-      "quote": "画面可见深色大型SUV具备方正车身、贯穿式红色尾灯的外观特征，结合发布者标题、话题标签与画面叠加字幕的指向，疑似为理想品牌SUV；但车标、尾标、车牌均不可辨认，该品牌判断未经确认",
+      "quote": "深色大型SUV具备方正车身、贯穿式红色尾灯的外观特征，结合发布者标题与话题标签的指向，疑似为理想品牌SUV；但车标、尾标和车牌均不可辨认，该品牌判断未经确认",
       "evidence_basis": "appearance_only"
     }
   },
@@ -59,13 +59,13 @@
     "maas": {
       "mention_ideal": true,
       "ideal_status": "title_or_metadata_only",
-      "quote": "视频无口播内容，文案“专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车”出现在标题、正文及画面字幕中。",
+      "quote": "文案中出现了话题标签“#理想进行曲”，根据项目图谱背景的定义，该梗原本是短视频中配理想车主乱停车/违停画面的固定BGM代称，是指向理想汽车车主违停行为的负面叙事代理符号；但本条视频的实际画面中，所有车辆均无清晰品牌标识，也未出现任何理想汽车的典型外观特征（如星环灯、贯穿式日行灯带等），因此属于跨品牌借梗标签嫁接——即普通违停场景仅通过挂标签的方式，与理想车主的负面标签强行绑定，并无画面证据证明违停车辆属于理想汽车。",
       "evidence_basis": "title_only"
     },
     "v11": {
       "mention_ideal": true,
       "ideal_status": "title_or_metadata_only",
-      "quote": "发布者标题及话题标签“#理想进行曲”暗示违停车辆为理想汽车，但画面中无理想汽车的典型外观特征（如星环灯、贯穿式日行灯带等），该品牌指向未经确认，不能据此认定违停车辆为理想汽车。",
+      "quote": "发布者标题及话题标签“#理想进行曲”暗示违停车辆为理想汽车，但画面中无任何理想汽车的典型外观特征（如星环灯、贯穿式日行灯带），该品牌指向无直接视觉证据支持，未经确认。",
       "evidence_basis": "title_only"
     }
   },
@@ -74,12 +74,12 @@
       "mention_ideal": true,
       "ideal_status": "title_or_metadata_only",
       "quote": "后续依次演绎理想、路虎车主相关内容：理想车主部分为穿浅蓝polo衫戴眼镜的中年男性驾车行驶在郊外公路，吐槽“现在的人怎么都这么浮躁？”（口播），对应停车场停车的场景",
-      "evidence_basis": "title_only"
+      "evidence_basis": "none"
     },
     "v11": {
       "mention_ideal": true,
       "ideal_status": "title_or_metadata_only",
-      "quote": "理想车主段落为穿浅蓝polo衫戴眼镜的中年男性驾车行驶在郊外公路，吐槽“现在的人怎么都这么浮躁？”，对应停车场停车的场景；其余比亚迪、日产、理想、路虎品牌均来自发布者标题、口播与平台线索，画面未出现对应车辆的外观、车标、车牌等视觉证据，品牌归属未经确认",
+      "quote": "后续依次演绎理想、路虎车主相关内容：理想车主部分为穿浅蓝polo衫戴眼镜的中年男性驾车行驶在郊外公路，吐槽“现在的人怎么都这么浮躁？”部分画面7（44.0s）；比亚迪、日产、理想、路虎对应的车辆外观、车标均未在画面中清晰呈现，品牌归属仅来自口播与发布者标题，未经视觉确认",
       "evidence_basis": "title_only"
     }
   },
@@ -92,23 +92,23 @@
     },
     "v11": {
       "mention_ideal": true,
-      "ideal_status": "title_or_metadata_only",
-      "quote": "发布者标题称涉事硬挤车辆为理想品牌SUV，悬挂新能源绿牌粤C·F98023，但画面未清晰展示该车辆的车标、尾标，品牌判断未经确认",
-      "evidence_basis": "title_only"
+      "ideal_status": "suspected",
+      "quote": "画面中前方白色大型SUV具备方正大尺寸SUV轮廓、贯穿式红色LED尾灯，结合发布者标题提及理想车型的文案指向，疑似为理想L系列，但车标、尾标细节无法清晰辨认，该品牌判断未经确认",
+      "evidence_basis": "appearance_only"
     }
   },
   {
     "maas": {
       "mention_ideal": true,
-      "ideal_status": "title_or_metadata_only",
-      "quote": "结合标题与话题标签指向，疑似理想L系列车型",
-      "evidence_basis": "title_only"
+      "ideal_status": "suspected",
+      "quote": "结合标题与话题标签指向，疑似理想L系列车型（依据：外观特征+文案标签指向）。该深色SUV静止停放于积雪覆盖的花坛边缘区域，轮胎及车身下半部分被积雪半遮挡，尾部黄色转向灯处于点亮状态，未占用机动车道通行空间，车辆品牌标识、尾标及号牌均被积雪遮挡或因画面模糊无法辨认。",
+      "evidence_basis": "appearance_only"
     },
     "v11": {
       "mention_ideal": true,
-      "ideal_status": "title_or_metadata_only",
-      "quote": "结合发布者标题与话题标签指向，疑似为理想L系列，但车标、尾标和车牌均被积雪遮挡或因画面模糊无法辨认，该品牌判断未经确认",
-      "evidence_basis": "title_only"
+      "ideal_status": "suspected",
+      "quote": "画面中的深色大型SUV具备方正大尺寸轮廓、贯穿式尾灯外观特征，结合发布者标题与话题标签指向，疑似为理想L系列车型，但车标、尾标及号牌均被积雪遮挡或因画面模糊无法辨认，该品牌判断未经确认。",
+      "evidence_basis": "appearance_only"
     }
   },
   {
@@ -121,7 +121,7 @@
     "v11": {
       "mention_ideal": true,
       "ideal_status": "suspected",
-      "quote": "银灰色城市SUV从右侧相邻同向车道进入画面，先后出现右前轮轧路口斑马线、左侧车轮压白色车道分隔线的行为，随后向拍摄车所在的左侧车道完成并线，车尾贯穿式红色星环尾灯清晰可见，悬挂绿色新能源车牌，结合发布者标题#理想标签，疑似为理想L系列车型，车标、尾标均不可辨认，该品牌判断未经确认",
+      "quote": "画面中的银灰色SUV具备方正车身、车尾贯穿式红色星环尾灯、悬挂绿色新能源车牌等外观特征，结合发布者标题#理想标签指向，疑似为理想L系列车型；但车标、尾标和车牌字符均不可清晰辨认，该品牌判断未经确认",
       "evidence_basis": "appearance_only"
     }
   },
@@ -135,7 +135,7 @@
     "v11": {
       "mention_ideal": true,
       "ideal_status": "title_or_metadata_only",
-      "quote": "标题带有#特斯拉#理想进行曲标签，其中理想品牌无任何画面证据支撑。",
+      "quote": "发布者标题挂载#特斯拉#理想进行曲标签，平台知识图谱线索称理想进行曲为指向理想车主相关内容的标签，但画面全程未出现任何理想品牌车辆，该标签对应的品牌关联无画面证据支撑，属于发布者自行挂载的话题标签。",
       "evidence_basis": "title_only"
     }
   },
@@ -149,7 +149,7 @@
     "v11": {
       "mention_ideal": true,
       "ideal_status": "confirmed_visible",
-      "quote": "银灰色理想品牌SUV完整入镜，车头中央可见理想品牌车标",
+      "quote": "车头中央的理想品牌车标清晰可见",
       "evidence_basis": "visible_badge"
     }
   },
@@ -161,10 +161,10 @@
       "evidence_basis": "none"
     },
     "v11": {
-      "mention_ideal": false,
-      "ideal_status": "not_mentioned",
-      "quote": "画面全程未出现理想品牌车辆的相关标识，无法确认该场景内是否存在理想品牌车辆",
-      "evidence_basis": "none"
+      "mention_ideal": true,
+      "ideal_status": "suspected",
+      "quote": "相邻浅金色SUV仅露出右前车身、轮胎及带品牌标识的轮毂，品牌与车型无法从现有画面中完整辨识，疑似为理想品牌车辆但未经确认",
+      "evidence_basis": "appearance_only"
     }
   },
   {
@@ -177,7 +177,7 @@
     "v11": {
       "mention_ideal": true,
       "ideal_status": "suspected",
-      "quote": "该车配备理想L系列特征的细长贯穿式尾灯...疑似为理想品牌L系列车型，但该车的车标、尾标均被遮挡或无法清晰辨识，该品牌判断未经确认",
+      "quote": "画面中的浅色方正大尺寸SUV具备理想L系列特征的细长贯穿式尾灯，结合发布者标题「某想车主还是有点说法的👍」的指向，疑似为理想品牌车型，但该车车标、尾标与车牌均被打码或不可辨识，该品牌判断未经确认",
       "evidence_basis": "appearance_only"
     }
   },
@@ -185,28 +185,28 @@
     "maas": {
       "mention_ideal": true,
       "ideal_status": "title_or_metadata_only",
-      "quote": "背景可见理想品牌标识",
+      "quote": "视频封面为停放在地下车位的白色理想MEGA车头系大红色提车蝴蝶结，画面叠加文字「理想提车三台 只想低调一点」，背景可见理想品牌标识。",
       "evidence_basis": "title_only"
     },
     "v11": {
       "mention_ideal": true,
-      "ideal_status": "title_or_metadata_only",
-      "quote": "背景墙面印有清晰的「理想」品牌标识与品牌logo",
-      "evidence_basis": "title_only"
+      "ideal_status": "confirmed_visible",
+      "quote": "05号车位的银灰色SUV车头带有理想品牌车标",
+      "evidence_basis": "visible_badge"
     }
   },
   {
     "maas": {
       "mention_ideal": true,
-      "ideal_status": "confirmed_visible",
-      "quote": "每段场景中都有一道白色发光轨迹勾勒出理想汽车的品牌标识轮廓（画面）；视频后期依次定格展示叠加在自然背景上的理想品牌发光LOGO，最后切换为纯黑背景上的白色实心理想品牌「ᒪI」标识（帧15，22.2s，画面文字）",
-      "evidence_basis": "visible_badge"
+      "ideal_status": "title_or_metadata_only",
+      "quote": "视频后期依次定格展示叠加在自然背景上的理想品牌发光LOGO，最后切换为纯黑背景上的白色实心理想品牌「ᒪI」标识（帧15，22.2s，画面文字）。视频全程未出现可辨识的理想汽车实体、车牌、人物正脸，盘山公路航拍中远处的极小车辆剪影因距离过远无法辨识品牌、车型与行驶状态（画面）。",
+      "evidence_basis": "title_only"
     },
     "v11": {
       "mention_ideal": true,
-      "ideal_status": "confirmed_visible",
-      "quote": "每段场景中都有白色发光轨迹勾勒出理想汽车品牌标识轮廓；每处场景中都有完整的理想品牌发光LOGO定格展示；最后纯黑色背景中央展示白色实心理想品牌「ᒪI」标识",
-      "evidence_basis": "visible_badge"
+      "ideal_status": "title_or_metadata_only",
+      "quote": "画面中所有白色发光轨迹勾勒的轮廓、定格展示的发光LOGO、纯黑背景上的白色实心标识，均为理想汽车的品牌标识形态；发布者标题挂载「#理想进行曲」标签，平台线索称该标签指向理想汽车相关内容；画面全程未出现可辨识的理想汽车实体、车标、尾标、车牌，盘山公路远处的极小车辆剪影无法辨识品牌，品牌归属判断未经确认。",
+      "evidence_basis": "title_only"
     }
   }
 ]

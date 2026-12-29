@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import eval_suite as ES  # noqa: E402
+import eval_policy as EP  # noqa: E402
 import evidence_contract as EC  # noqa: E402
 import geometry_engine as GE  # noqa: E402
 import frame_policy as FP  # noqa: E402
@@ -36,6 +37,7 @@ def complete_labels():
             "evidence": "有" if pos else "无",
             "disp": "可处置" if pos else "不可处置",
             "cause": "不适用",
+            "human_easy": "能",
             "s_what": "说全了", "s_brand": "说全了",
             "s_loc": "说全了", "s_disp": "说全了",
         })
@@ -58,6 +60,9 @@ def test_labels():
     bad2 = json.loads(json.dumps(rows))
     bad2[0]["evidence"] = "待定"
     check("证据待定 strict 拦截", ES.validate_labels(bad2, strict=True)["ok"], False)
+    bad3 = json.loads(json.dumps(rows))
+    bad3[0]["human_easy"] = "待定"
+    check("人眼可判未评 strict 拦截", ES.validate_labels(bad3, strict=True)["ok"], False)
 
 
 def write_run(root, name, rows):
@@ -218,6 +223,21 @@ def test_contract():
     check("越界帧有理由", bool(EC.review_reasons(c4)), True)
 
 
+def test_frame_citation_contract():
+    print("[人读摘要帧引用契约]")
+    refs = [{"frame_index": 2, "time_s": 1.2}, {"frame_index": 3, "time_s": 2.0}]
+    good = "车辆停在通道口。帧2（1.2s）车头朝向通道。帧3（2.0s）仍保持静止。"
+    check("合法帧引用", EP.validate_frame_citations(good, refs, require=True), [])
+    check("ASCII括号归一", EP.normalize_frame_citations("帧 2 (1.20 s)车辆出现"), "帧2（1.20s）车辆出现")
+    check("第N帧归一", EP.normalize_frame_citations("第0帧（0.0s）车辆出现"), "帧0（0.0s）车辆出现")
+    check("逗号帧归一", EP.normalize_frame_citations("（帧2，1.17s）车辆出现"), "帧2（1.17s）车辆出现")
+    check("越界帧拦截", "frame_out_of_range:99" in EP.validate_frame_citations(good + "帧99（99s）可见。", refs, require=True), True)
+    check("时间不一致拦截", any(x.startswith("frame_time_mismatch:2") for x in EP.validate_frame_citations(good.replace("帧2（1.2s）", "帧2（9.9s）"), refs, require=True)), True)
+    check("裸帧号拦截", "invalid_frame_reference_format" in EP.validate_frame_citations(good + "第3帧可见。", refs, require=True), True)
+    check("内部字段拦截", "invalid_frame_reference_format" in EP.validate_frame_citations(good + " quote=车辆", refs, require=True), True)
+    check("缺引用拦截", "missing_frame_citation" in EP.validate_frame_citations("车辆停在通道口。", refs, require=True), True)
+
+
 def test_geometry_and_policy():
     print("[几何与帧策略]")
     slot = [(0, 0), (10, 0), (10, 10), (0, 10)]
@@ -249,6 +269,7 @@ def main():
     test_input_integrity_gate()
     test_contract()
     test_geometry_and_policy()
+    test_frame_citation_contract()
     print()
     if FAILED:
         print("失败 %d 项：%s" % (len(FAILED), ", ".join(FAILED)))

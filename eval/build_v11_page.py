@@ -9,7 +9,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 REPORT = os.path.join(ROOT, "v11-ab15.json")
-RESULTS = os.path.join(HERE, "results_sum45_v11_eng15", "results.jsonl")
+RESULTS = os.path.join(HERE, "results_sum45_v11_frame_refs", "results.jsonl")
 OUT = os.path.join(ROOT, "v11-ab15.html")
 ACCEPT = os.path.join(ROOT, "v11-imagerec-acceptance.json")
 JUDGE_ACCEPT = os.path.join(ROOT, "v11-judgements-acceptance.json")
@@ -104,8 +104,8 @@ def main():
         search = html.escape((rid + " " + (x.get("title") or "") + " " + x.get("v11") or "").lower(), quote=True)
         cards.append(f"""<article class="{cls}" data-id="{rid}" data-search="{search}">
   <div class="chead"><div><span class="cid">{rid}</span><h2>{html.escape(x.get("title") or "（无标题）")}</h2></div>
-    <div class="badges"><span class="badge ok">{"质检通过" if gate else "未过"}</span><span class="badge">v11 {x["v11_chars"]} 字</span><span class="badge">MaaS {x["maas_chars"]} 字</span><span class="badge">覆盖 {x["v11_required_coverage"]}%</span><span class="badge">轨迹 {x["v11_tracks"]}</span><span class="badge">兜底 {det.get("fallback_frames",0)} 帧</span><span class="badge">场景 {cov.get("covered_n",0)}/{cov.get("scene_n",0)}</span><span class="badge">质量门 {"通过" if qual.get("ok") else "降级"}</span><span class="badge">KG {len(catalog.get("alias_matches") or []) + len(catalog.get("entity_matches") or [])}</span><span class="badge">声纹命中 {vp.get("match_count",0)} / pending {vp.get("pending_review_count",0)}</span></div></div>
-  <div class="meta">必含事实 {metric.get("covered_n",0)}/{metric.get("required_n",0)} · 时间阶段 {metric.get("stage_markers",0)} · 时间线事实 {x["v11_timeline_facts"]} · 越权否定结论 {len(x.get("v11_banned") or [])} · 选中来源 {html.escape(x.get("selected_source") or "")}</div>
+    <div class="badges"><span class="badge ok">{"质检通过" if gate else "未过"}</span><span class="badge">v11 {x["v11_chars"]} 字</span><span class="badge">MaaS {x["maas_chars"]} 字</span><span class="badge">覆盖 {x["v11_required_coverage"]}%</span><span class="badge">帧引用 {len(x.get("v11_frame_refs") or [])}</span><span class="badge">轨迹 {x["v11_tracks"]}</span><span class="badge">兜底 {det.get("fallback_frames",0)} 帧</span><span class="badge">场景 {cov.get("covered_n",0)}/{cov.get("scene_n",0)}</span><span class="badge">质量门 {"通过" if qual.get("ok") else "降级"}</span><span class="badge">KG {len(catalog.get("alias_matches") or []) + len(catalog.get("entity_matches") or [])}</span><span class="badge">声纹命中 {vp.get("match_count",0)} / pending {vp.get("pending_review_count",0)}</span></div></div>
+  <div class="meta">帧引用 {len(x.get("v11_frame_refs") or [])} 处 · 必含事实 {metric.get("covered_n",0)}/{metric.get("required_n",0)} · 时间阶段 {metric.get("stage_markers",0)} · 时间线事实 {x["v11_timeline_facts"]} · 越权否定结论 {len(x.get("v11_banned") or [])} · 选中来源 {html.escape(x.get("selected_source") or "")}</div>
   <div class="compare"><section class="v11"><h3>v11 高密度时序摘要</h3><p>{v11}</p></section><section class="maas"><h3>MaaS ai_summary</h3><p>{maas}</p></section></div>
   <details open><summary>v11 时序事实（带来源/时间）</summary><ul class="timeline">{timeline}</ul></details>
   <details><summary>工程调优证据链（检测 / 质量门 / 选帧 / 完整性 / 裁剪 / 处置分层）</summary><ul>{eng_detail}{engfacts}</ul></details>

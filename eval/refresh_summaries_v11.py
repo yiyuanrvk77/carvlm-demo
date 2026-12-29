@@ -74,7 +74,7 @@ def normalize_ans(ans, primary_text=""):
         hv = ""
     ans["human_summary"] = hv
     ans = EP.normalize_summary_packet(ans)
-    ans["human_summary"] = VE.strip_banned_conclusions(R.sanitize_human_summary(ans.get("human_summary")))
+    ans["human_summary"] = EP.normalize_frame_citations(VE.strip_banned_conclusions(R.sanitize_human_summary(ans.get("human_summary"))))
     for k, item in (ans.get("slots") or {}).items():
         if isinstance(item, dict):
             item["value"] = VE.strip_banned_conclusions(str(item.get("value") or ""))
@@ -193,7 +193,7 @@ def make_record(case, args):
         base = candidates[0][1] if candidates else {"slots": {}, "human_summary": ""}
         best_text = VE.compose_fallback_summary(pack, base)
         best_val = VE.validate_v11_text(best_text, pack, min_chars=args.min_chars,
-                                       declared_stages=len(best_ans.get("timeline_narrative") or []))
+                                       declared_stages=len(base.get("timeline_narrative") or []))
         best_ans = normalize_ans(dict(base, human_summary=best_text))
         best_source = "fallback"
     else:
@@ -202,12 +202,15 @@ def make_record(case, args):
                                       declared_stages=len(best_ans.get("timeline_narrative") or []))
         best_rank = (best_val["ok"], best_val["metrics"].get("coverage", 0), best_val["metrics"].get("chars", 0), -len(best_val["errors"]))
         fb_rank = (fb_val["ok"], fb_val["metrics"].get("coverage", 0), fb_val["metrics"].get("chars", 0), -len(fb_val["errors"]))
-        if fb_rank > best_rank:
+        best_frame_bad = any(x.startswith("frame_") or x == "invalid_frame_reference_format" for x in (best_val.get("errors") or []))
+        fb_frame_bad = any(x.startswith("frame_") or x == "invalid_frame_reference_format" for x in (fb_val.get("errors") or []))
+        if fb_rank > best_rank or ((best_frame_bad or not EP.extract_frame_citations(best_text)) and not fb_frame_bad and EP.extract_frame_citations(fallback)):
             best_text, best_val, best_source = fallback, fb_val, "fallback"
     best_ans["human_summary"] = best_text
-    slot_errs = EP.validate_summary_packet(best_ans, human=True)
+    frame_refs = VE.pack_frame_refs(pack)
+    slot_errs = EP.validate_summary_packet(best_ans, human=True, frame_refs=frame_refs, require_frame_citations=True)
     # 最终再做一次硬清洗，防止兜底拼接带回否定结论。
-    best_ans["human_summary"] = VE.strip_banned_conclusions(best_ans["human_summary"])
+    best_ans["human_summary"] = EP.normalize_frame_citations(VE.strip_banned_conclusions(best_ans["human_summary"]))
     best_val = VE.validate_v11_text(best_ans["human_summary"], pack, min_chars=args.min_chars,
                                    declared_stages=len(best_ans.get("timeline_narrative") or []))
     integrity = ((pack.get("engineering") or {}).get("frame_integrity") or {"ok": False})

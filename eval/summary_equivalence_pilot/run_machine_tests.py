@@ -10,7 +10,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));EVAL=os.path.dirname(HERE);ROOT=
 sys.path.insert(0,EVAL)
 from model import call as model_call
 REP=json.load(open(os.path.join(ROOT,"v11-ab15.json"),encoding="utf-8"))
-ROWS={x["id"]:x for x in [json.loads(l) for l in open(os.path.join(EVAL,"results_sum45_v11_eng15","results.jsonl"),encoding="utf-8") if l.strip()]}
+ROWS={x["id"]:x for x in [json.loads(l) for l in open(os.path.join(EVAL,"results_sum45_v11_frame_refs","results.jsonl"),encoding="utf-8") if l.strip()]}
 Q={x["id"]:x for x in json.load(open(os.path.join(HERE,"questions_draft.json"),encoding="utf-8"))}
 CM={x["id"]:x for x in json.load(open(os.path.join(HERE,"content_metadata.json"),encoding="utf-8"))}
 LAB={x["id"]:x for x in json.load(open(os.path.join(ROOT,"_merged37_v2.json"),encoding="utf-8"))}

@@ -379,15 +379,15 @@ DENSE_SUMMARY_HINT = """
 """
 
 
-V11_TEMPLATE_VERSION = "v1.7.1-20261228-content-only"
+V11_TEMPLATE_VERSION = "v1.8.0-20261229-frame-refs"
 
 V11_SYSTEM = """你是视频内容分析员，不是审核员。
 你的任务是让人读完摘要就像完整看过视频：按时间说清谁出现、做了什么、状态怎么变化、
-画面和 metadata 各提供了什么依据、哪些只是疑似、还需要什么证据才能复核。
+画面和 metadata 各提供了什么依据、哪些只是疑似。关键事实必须用“帧N（X.Xs）”标注实际证据帧。
 不得用标题或平台标签伪造画面事实，不得给出“无违规/无需处置”等越权结论。
 严格输出 JSON。"""
 
-V11_SUMMARY_USER = """这是同一段视频的 {n} 个叙事帧（按时间顺序；帧号只用于证据对应，不要写进 human_summary）。
+V11_SUMMARY_USER = """这是同一段视频的 {n} 个叙事帧（按时间顺序；帧号和时间来自平台实际返回，必须用于关键事实引用）。
 
 【v11 时序证据包】
 {event_pack}
@@ -411,7 +411,7 @@ V11_SUMMARY_USER = """这是同一段视频的 {n} 个叙事帧（按时间顺�
 6.1 `platform_voiceprint` 只作指定人物/BGM 二值辅助：命中不等于 ASR，不写“说了什么”；pending review 只能写成待复核辅助线索。
 6.2 `platform_kg_alias/platform_kg_entity` 只作内部实体消歧：可用来判断标题标签指向哪个品牌/车型，但禁止输出 knowledge graph 的 background、caution、黑称、贬损原文，也不得把 KG 命中写成画面品牌确认。必要时只写“平台知识图谱线索称……”。
 7. 跨帧轨迹（YOLO）只能描述“画面内框位/面积变化”，必须说明镜头自身在移动，不能仅凭框位判断车辆在物理世界静止或行驶；物理状态必须来自逐帧视觉观察。
-8. human_summary 不得出现“第 N 帧”“frame”“quote”或 JSON 字段名；可以用“视频起始、约 2 秒后、随后、拍摄车驶过时、最后”等自然时间表达。
+8. human_summary 的关键事实必须用“帧N（X.Xs）”标注证据，例如“帧2（1.2s）灰色轿跑仍停在原地”。N 必须是【帧清单】中的实际帧号，X.X 必须是该帧时间（可四舍五入到一位小数，误差不超过 0.5 秒）。证据包里 platform_event/timeline 出现的其他 frame 字段如果没有同时出现在【帧清单】，不得引用。可连续写多个单帧引用，但禁止写“第 N 帧”“帧2–3”“frame_index”“quote”或 JSON 字段名。不是每句话都加，只在事件、状态变化、品牌证据、OCR/ASR 等可核验事实上加，保持阅读连贯。
 9. 四槽之间的信息不要互相省略；human_summary 必须把四槽关键信息全部整合进去。
 10. human_summary 只呈现视频/图文内容和可见不确定性；工程参数、镜头覆盖、质量门、帧完整性、处置分层、人工复核建议都不写进 human_summary，保留在独立系统字段和页面证据区。
 11. 只输出 JSON，不要 markdown。
@@ -450,13 +450,14 @@ V11_REPAIR_USER = """下面是一版 v11 摘要草稿，但没有通过确定性
 - human_summary 必须 800–1200 个中文字符、至少 5 个时间阶段；
 - 必须保留所有 required_terms 中能在证据包找到的事实，并区分画面观察、标题/平台声称、疑似候选；
 - human_summary 只写内容事实和可见不确定性，不写工程核验、证据缺口或人工复核模板句；
+- 关键事实必须用实际存在的“帧N（X.Xs）”标注，帧号和时间只能来自【帧清单】，不得引用证据包里未入选的其他 frame 字段，不得编造；
 - 严禁无违规/未发现违规/不构成违停/无需处置/暂无需/未发现压线/无可见压线/未占用/停放规范；
 - 疑似品牌必须带可见依据和“未经确认”；
 - 只输出与初稿相同结构的 JSON。"""
 
 
 def build_v11_summary_messages(frames, event_pack_text: str, platform_summary: str = "", extra_images=None) -> list:
-    frame_lines = "\n".join(f"- 第 {i + 1} 帧（frame={no}, t={t:.2f}s）" for i, (no, t, _) in enumerate(frames))
+    frame_lines = "\n".join(f"- 帧{no}（{t:.2f}s）" for no, t, _ in frames)
     text = V11_SUMMARY_USER.format(n=len(frames), event_pack=event_pack_text[:30000],
                                    platform_summary=(platform_summary or "（无）")[:5000])
     # 把帧清单补在证据包前面，图像按同一顺序附后。

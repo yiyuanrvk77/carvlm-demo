@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import detector as DET  # noqa: E402
+import eval_policy as EP  # noqa: E402
 import frame_policy as FP  # noqa: E402
 import subjectcrop as SUBJCROP  # noqa: E402
 import video_integrity as VINT  # noqa: E402
@@ -489,6 +490,7 @@ def build_event_pack(bundle, frame_records, *, use_yolo=True, crop_dir=""):
         if fact: ledger.append(fact)
     det_audit=frame_detection_audit(recs); tracks=yolo_tracks(recs,detections=det_audit) if use_yolo else []
     engineering=engineering_audit(bundle,recs,det_audit,tracks,crop_dir=crop_dir)
+    engineering["frame_refs"] = [{"frame_index": int(r["frame_index"]), "time_s": r.get("time_s")} for r in recs if r.get("frame_index") is not None]
     for tr in tracks: ledger.append({"kind":"track","source":"yolo_track","text":tr["fact"],"frame":tr["first_frame"],"time_s":tr.get("start_s"),"confidence":"geometry","track":tr})
     def key(x): return (x.get("time_s") is None,x.get("time_s") if x.get("time_s") is not None else 0)
     timeline.sort(key=key); dedup=[]; seen=set()
@@ -529,6 +531,24 @@ def build_event_pack(bundle, frame_records, *, use_yolo=True, crop_dir=""):
         ev=str(b.get("evidence") or "") or ("标题/平台品牌提及" if ("title" in raw or "body" in raw) else "未提供可见依据")
         brand_candidates.append({"brands":b.get("brands") or [],"status":status,"evidence":ev,"raw":raw})
     return {"version":"v11-event-pack-20261228","task_id":bundle.get("task_id"),"duration_s":bundle.get("duration_sec"),"metadata":{k:meta.get(k) for k in ("title","digest","body","platform_name","published_at","ip_location","author") if meta.get(k)},"timeline":timeline,"ledger":ledger,"tracks":tracks,"brand_candidates":brand_candidates,"engineering":engineering,"engineering_facts":engineering.get("facts") or [],"required_terms":required_terms[:18],"evidence_gaps":list(dict.fromkeys(gaps))[:12],"stats":{"timeline_n":len(timeline),"ledger_n":len(ledger),"track_n":len(tracks),"visual_n":len(bundle.get("visual") or []),"ocr_n":len(bundle.get("ocr") or []),"frame_ocr_n":len(bundle.get("frame_ocr") or []),"asr_n":len(bundle.get("asr") or []),"scene_n":len(bundle.get("scenes") or []),"event_n":len(bundle.get("event_timeline") or []),"violation_n":len(bundle.get("violations") or []),"claim_n":len(bundle.get("claims_without_visual_evidence") or []),"image_match_n":len((bundle.get("image_recognition") or {}).get("matches") or []),"image_frame_hit_n":int((bundle.get("image_recognition") or {}).get("frame_hit_count") or 0),"kg_alias_n":len((bundle.get("catalog") or {}).get("alias_matches") or []),"kg_entity_n":len((bundle.get("catalog") or {}).get("entity_matches") or []),"voiceprint_n":int((bundle.get("voiceprint") or {}).get("candidate_count") or 0),"voiceprint_hit_n":int((bundle.get("voiceprint") or {}).get("match_count") or 0),"voiceprint_pending_review_n":int((bundle.get("voiceprint") or {}).get("pending_review_count") or 0)}}
+
+
+def pack_frame_refs(pack):
+    """返回本摘要实际可引用的帧号/时间；优先用 event pack 的显式 frame_refs。"""
+    eng = (pack or {}).get("engineering") or {}
+    refs = eng.get("frame_refs")
+    if refs:
+        return [x for x in refs if isinstance(x, dict)]
+    det = eng.get("detection") or {}
+    refs = det.get("per_frame") or []
+    if refs:
+        return [{"frame_index": x.get("frame_index"), "time_s": x.get("time_s")}
+                for x in refs if isinstance(x, dict) and x.get("frame_index") is not None]
+    out = []
+    for x in (pack or {}).get("timeline") or []:
+        if x.get("frame") is not None and x.get("time_s") is not None:
+            out.append({"frame_index": x.get("frame"), "time_s": x.get("time_s")})
+    return out
 
 
 def format_event_pack(pack, max_items=30):
@@ -593,7 +613,13 @@ def validate_v11_text(text, pack, *, min_chars=650, target_chars=800, declared_s
             if not has_suspected and any(any(x in c for x in ("外形","轮廓","尾灯","标题","标签","外观")) for c in contexts): brand_errors.append("suspected_status_missing:"+"/".join(brands))
             if not has_basis: brand_errors.append("suspected_evidence_missing:"+"/".join(brands))
     errors=[]; warnings=[]
+    s=EP.normalize_frame_citations(s)
+    frame_refs=pack_frame_refs(pack)
+    frame_errs=EP.validate_frame_citations(s,frame_refs,require=bool(frame_refs))
+    citations=EP.extract_frame_citations(s)
+    if frame_refs and 0<len(citations)<3: warnings.append("sparse_frame_citations:%d"%len(citations))
     if s.startswith("{") or s.startswith("```") or re.search(r'"?(what_happened|brands_models|human_summary|slots|machine_facts)"?\s*:',s): errors.append("internal_json_or_schema_leak")
+    errors.extend(frame_errs)
     if len(s)<min_chars: errors.append("too_short:%d<%d"%(len(s),min_chars))
     if banned: errors.append("banned_conclusion:"+",".join(banned))
     if stage_count<4: errors.append("timeline_stage_lt4:%d"%stage_count)
@@ -603,7 +629,7 @@ def validate_v11_text(text, pack, *, min_chars=650, target_chars=800, declared_s
     platform_claim_markers=("平台摘要","平台分析","平台线索","平台违规","平台事件")
     if any(x in s for x in platform_claim_markers) and "平台线索称" not in s and "平台摘要称" not in s and "平台事件称" not in s: warnings.append("platform_claim_without_attribution")
     score=min(1.0,len(s)/float(target_chars))*35+(len(present)/max(1,len(required)))*35+min(4,stage_count)/4.0*15+(10 if not banned else 0)+(5 if not brand_errors else 0)
-    return {"ok":not errors,"errors":errors,"warnings":warnings,"metrics":{"chars":len(s),"required_n":len(required),"covered_n":len(present),"coverage":round(100.0*len(present)/max(1,len(required)),1),"missing":missing,"stage_markers":stage_count,"banned":banned},"score":round(score,1)}
+    return {"ok":not errors,"errors":errors,"warnings":warnings,"metrics":{"chars":len(s),"required_n":len(required),"covered_n":len(present),"coverage":round(100.0*len(present)/max(1,len(required)),1),"missing":missing,"stage_markers":stage_count,"banned":banned,"frame_ref_n":len(citations),"frame_refs":citations},"score":round(score,1)}
 
 
 def engineering_summary_text(pack):
@@ -643,17 +669,20 @@ def compose_fallback_summary(pack, ans):
         v=(slots.get(k) or {}).get("value") if isinstance(slots.get(k),dict) else slots.get(k)
         return strip_banned_conclusions(str(v or "").strip())
     parts=[val(k) for k in ("what_happened","brands_models","location","disposition") if val(k)]
-    if sum(len(x) for x in parts)<650:
+    if sum(len(x) for x in parts)<650 or not EP.extract_frame_citations("。".join(parts)):
         facts=[]
         for x in pack.get("timeline") or []:
             if x.get("source") in ("visual","ocr","asr","yolo_track","platform_scene","platform_event","platform_claim"):
                 t=strip_banned_conclusions(x.get("text") or "")
+                fi,t_s=x.get("frame"),x.get("time_s")
+                if fi is not None and t_s is not None:
+                    t="帧%s（%.1fs）画面记录：%s"%(fi,float(t_s),t)
                 if t and all(t[:30] not in y for y in facts): facts.append(t)
             if len(facts)>=6: break
         if facts: parts.append("按时间顺序补充画面事实："+"；".join(x[:260] for x in facts))
     # 工程核验和证据缺口保留在页面/结构化字段，不塞进人读摘要。
     s="。".join(x.rstrip("。；;") for x in parts if x)+"。"
-    return strip_banned_conclusions(s)
+    return EP.normalize_frame_citations(strip_banned_conclusions(s))
 
 
 def pick_best_summary(candidates, pack, *, min_chars=650):

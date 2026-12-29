@@ -24,7 +24,7 @@ def read_jsonl(path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default=os.path.join(HERE, "results_sum45_v11_smoke15", "results.jsonl"))
+    ap.add_argument("--results", default=os.path.join(HERE, "results_sum45_v11_frame_refs", "results.jsonl"))
     ap.add_argument("--out-json", default=os.path.join(ROOT, "v11-ab15.json"))
     ap.add_argument("--out-md", default=os.path.join(ROOT, "v11-AB15-摘要对照-20261228.md"))
     ap.add_argument("--min-chars", type=int, default=500)
@@ -70,6 +70,7 @@ def main(argv=None):
             "v11": text, "maas": maas,
             "v11_chars": len(text), "maas_chars": len(maas),
             "v11_validation": val,
+            "v11_frame_refs": (val["metrics"].get("frame_refs") or []),
             "v11_required_coverage": round(100.0 * len(v11_cov) / max(1, len(required)), 1),
             "maas_required_coverage": round(100.0 * len(maas_cov) / max(1, len(required)), 1),
             "v11_covered_terms": v11_cov, "maas_covered_terms": maas_cov,
@@ -107,6 +108,8 @@ def main(argv=None):
         "v11_ge_maas_denominator": len(with_maas),
         "v11_req_coverage_mean": round(statistics.mean([x["v11_required_coverage"] for x in out]), 1),
         "maas_req_coverage_mean": round(statistics.mean([x["maas_required_coverage"] for x in out]), 1),
+        "v11_frame_ref_cases": sum(1 for x in out if (x.get("v11_frame_refs") or [])),
+        "v11_frame_ref_total": sum(len(x.get("v11_frame_refs") or []) for x in out),
         "v11_banned_cases": sum(1 for x in out if x["v11_banned"]),
         "maas_banned_cases": sum(1 for x in out if x["maas_banned"]),
         "engineering_counts": {
@@ -140,6 +143,7 @@ def main(argv=None):
          "| 摘要长度 p50 | %s 字 | %s 字 |" % (report["v11_chars_p50"], report["maas_chars_p50"]),
          "| 摘要长度均值 | %s 字 | %s 字 |" % (report["v11_chars_mean"], report["maas_chars_mean"]),
          "| 必含事实覆盖均值 | %.1f%% | %.1f%% |" % (report["v11_req_coverage_mean"], report["maas_req_coverage_mean"]),
+         "| 关键事实帧引用 | %d 条 / %d 处 | - |" % (report["v11_frame_ref_cases"], report["v11_frame_ref_total"]),
          "| 越权否定结论条数 | %d | %d |" % (report["v11_banned_cases"], report["maas_banned_cases"]),
          "| v11 长度 >= MaaS | %d/%d | - |" % (report["v11_ge_maas"], report["v11_ge_maas_denominator"]),
          "| 质检通过 | %d/%d | - |" % (report["gate_pass"], len(out)), "",
@@ -163,6 +167,7 @@ def main(argv=None):
             x["id"], x["v11_chars"], x["maas_chars"], x["v11_required_coverage"],
             m.get("stage_markers", 0), x["v11_tracks"], "通过" if x["v11_validation"]["ok"] else "未过", note))
     L += ["", "## 口径说明", "",
+          "- 关键事实帧引用只接受“帧N（X.Xs）”，N 和 X 必须对应该条实际选帧；“越界/时间不一致/内部字段”会在生成阶段判失败。",
           "- 必含事实覆盖来自 v11 event pack 的 required_terms（品牌、地点、关键对象/证据词），同口径对 MaaS 摘要重算；不是人工四槽金标。",
           "- 越权否定结论是机器扫词，最终仍要人工看语境。",
           "- 15 条只用于 smoke，不能替代固定集 45 条人工标注和三跑指标。", ""]
