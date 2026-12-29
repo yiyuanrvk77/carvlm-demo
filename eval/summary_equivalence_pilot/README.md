@@ -2,9 +2,9 @@
 
 ## 当前文件
 
-- `gold-review.html`：视频组工作台。必须打开 MaaS 任务看视频，核对并修改机器草案。
-- `summary-only.html`：摘要组工作台。只能看 v11 摘要。当前题目仍是机器草案，正式盲测前应由 gold review 生成最终题面。
-- `video-only.html`：视频组答题页。只看视频，不看摘要。
+- `summary-equivalence-gold.html`（源文件：`eval/summary_equivalence_pilot/gold-review.html`）：视频组工作台。必须打开 MaaS 任务看视频，核对并修改机器草案。
+- `summary-equivalence-summary.html`（源文件：`eval/summary_equivalence_pilot/summary-only.html`）：摘要组工作台。只能看 v11 摘要。当前题目仍是机器草案，正式盲测前应由 gold review 生成最终题面。
+- `summary-equivalence-video.html`（源文件：`eval/summary_equivalence_pilot/video-only.html`）：视频组答题页。只看视频，不看摘要。
 - `questions_draft.json` / `questions_15x5.csv`：75 个机器候选问题和答案草稿，不是人工金标。
 - `score_pilot.py`：读取三份导出 JSON，做 LLM 预评分并输出待人工复核的 CSV。
 
