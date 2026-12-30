@@ -33,6 +33,7 @@ V11 = os.path.join(HERE, "results_sum45_v11_frame_refs", "results.jsonl")
 OUT_A = os.path.join(HERE, "a2_inputs_A.jsonl")
 OUT_B = os.path.join(HERE, "a2_inputs_B.jsonl")
 OUT_S = os.path.join(HERE, "a2_manifest_summary.json")
+CANDIDATES = os.path.join(HERE, "a2_crop_candidates_20261230.json")
 MAX_CROP_PAIRS = 2  # 32k 保守基线下，2 张 crop ≈ 34.7k，仍在 35k 内；3 张需先裁证据包
 
 
@@ -98,14 +99,26 @@ def crop_candidates(rows, case_id):
     if crop.get("used") and crop.get("path"):
         p = os.path.join(ROOT, crop["path"])
         if os.path.exists(p):
-            out.append({"path": p, "frame_index": crop.get("frame_index"), "track_id": crop.get("track_id"), "bbox": crop.get("bbox")})
+            out.append({"path": p, "frame_index": crop.get("frame_index"), "track_id": crop.get("track_id"), "bbox": crop.get("bbox"), "status": "ready"})
     for d in sorted(glob.glob(os.path.join(HERE, "results*", "frames", case_id, "subject_crop", "*.jpg"))):
         idx = None
         m = re.search(r"_(\d+)\.jpg$", os.path.basename(d))
         if m:
             idx = int(m.group(1))
         if not any(x["path"] == d for x in out):
-            out.append({"path": d, "frame_index": idx, "track_id": None, "bbox": None})
+            out.append({"path": d, "frame_index": idx, "track_id": None, "bbox": None, "status": "ready"})
+    if os.path.exists(CANDIDATES):
+        data = json.load(open(CANDIDATES, encoding="utf-8"))
+        for item in (data.get("crops") or {}).values():
+            if item.get("case_id") != case_id or item.get("status") != "candidate_needs_review" or not item.get("crop_path"):
+                continue
+            p = os.path.join(ROOT, item["crop_path"])
+            if not os.path.exists(p):
+                continue
+            if not any(x["path"] == p for x in out):
+                out.append({"path": p, "frame_index": item.get("frame_index"), "subject_label": item.get("subject_label"),
+                            "track_id": None, "bbox": item.get("selected_box"), "status": "candidate_needs_review",
+                            "score": item.get("selected_score")})
     return out
 
 
@@ -218,7 +231,7 @@ def build_case(case_id, spec, snapshot, rows):
     for fi, g, subject in desired:
         if fi not in pano_index:
             continue
-        crop = next((c for c in crops if c.get("frame_index") == fi), None)
+        crop = next((c for c in crops if c.get("frame_index") == fi and (not c.get("subject_label") or subject_key(c.get("subject_label")) == subject_key(subject))), None)
         pano = next(x for x in panorama if x.get("frame_index") == fi)
         pairs.append({
             "frame_index": fi,
@@ -227,7 +240,7 @@ def build_case(case_id, spec, snapshot, rows):
             "subject_label": subject,
             "panorama_path": pano.get("path"),
             "crop_path": os.path.relpath(crop["path"], ROOT) if crop else None,
-            "crop_status": "ready" if crop else "needs_generation",
+            "crop_status": (crop.get("status") if crop else "needs_generation"),
             "track_id": crop.get("track_id") if crop else None,
             "bbox": crop.get("bbox") if crop else None,
         })
@@ -294,7 +307,8 @@ def main(argv=None):
         "panorama_missing": sum(1 for r in a_rows for x in (r.get("panorama") or []) if not x.get("ready")),
         "pairs_total": sum(len(r.get("pairs") or []) for r in b_rows),
         "crop_ready": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") == "ready"),
-        "crop_needs_generation": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") != "ready"),
+        "crop_candidate_needs_review": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") == "candidate_needs_review"),
+        "crop_needs_generation": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") == "needs_generation"),
         "validation_issues": issues,
         "per_case": {r["case_id"]: {
             "panorama": len(r.get("panorama") or []),

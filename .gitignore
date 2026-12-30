@@ -98,3 +98,7 @@ eval/a4_tier_dryrun_*.json
 eval/a2_inputs_A.jsonl
 eval/a2_inputs_B.jsonl
 eval/a2_manifest_summary.json
+
+# A2 候选 crop 与复核清单（本地派生）
+eval/results_a2_crops/
+eval/a2_crop_candidates_*.json
