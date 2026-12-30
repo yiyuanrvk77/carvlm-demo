@@ -72,6 +72,8 @@ def one(case, ak):
         },
         "duration_sec": bundle.get("duration_sec"),
         "returned_frame_count": bundle.get("returned_frame_count"),
+        "returned_frame_indices": bundle.get("returned_frame_indices") or [],
+        "frame_count_reported": bundle.get("frame_count_reported"),
         "timeline": timeline,
         "fetch_seconds": round(time.time() - t0, 2),
     }

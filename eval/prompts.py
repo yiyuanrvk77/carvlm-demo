@@ -505,6 +505,48 @@ def build_v11_summary_messages_v21(frames, event_pack_text: str, platform_summar
     return [{"role": "system", "content": V11_SYSTEM}, {"role": "user", "content": content}]
 
 
+PAIR_NOTE_V21 = (
+    "A2 成对说明：主体 crop 只用于核对号牌/车位号/车标与车轮-车位线细节；"
+    "主体身份、跨帧变化和相邻车关系仍以同帧全景及全景序列为准。"
+    "每张 crop 紧跟在同帧全景之后，不得把 crop 当作独立帧或独立证据。"
+)
+
+
+def build_v11_summary_messages_v21_paired(frames, event_pack_text: str, platform_summary: str = "", pairs=None) -> list:
+    """A2 B 臂：全景与主体 crop 交错成对；每张 crop 必须紧跟同帧全景。"""
+    pair_list = []
+    for p in pairs or []:
+        if isinstance(p, dict):
+            pair_list.append((p.get("frame_no"), p.get("label") or "", p.get("data_url") or ""))
+        else:
+            no, label, data_url = p
+            pair_list.append((no, label, data_url))
+    frame_nos = [no for no, _t, _u in frames]
+    for no, _label, _url in pair_list:
+        if no not in frame_nos:
+            raise ValueError("pair crop frame %s has no matching panorama" % no)
+    frame_lines = "\n".join("- 帧%s（%.2fs）" % (no, ts) for no, ts, _ in frames)
+    text = V11_SUMMARY_USER_V21.format(
+        n=len(frames),
+        event_pack=strip_local_paths(event_pack_text)[:30000],
+        platform_summary=(platform_summary or "（无）")[:5000],
+    )
+    text = text.replace(
+        "【v11 时序证据包】",
+        "【帧清单】\n" + frame_lines + "\n\n【成对裁剪说明】\n" + PAIR_NOTE_V21 + "\n\n【v11 时序证据包】",
+    )
+    content = [{"type": "text", "text": text}]
+    by_frame = {}
+    for no, label, data_url in pair_list:
+        by_frame.setdefault(no, []).append((label, data_url))
+    for no, ts, data_url in frames:
+        content.append({"type": "text", "text": "[全景] 帧%s（%.2fs）" % (no, ts)})
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+        for label, crop_url in by_frame.get(no, []):
+            content.append({"type": "text", "text": "[主体crop｜与上一张全景成帧%s成对] %s" % (no, label)})
+            content.append({"type": "image_url", "image_url": {"url": crop_url}})
+    return [{"role": "system", "content": V11_SYSTEM}, {"role": "user", "content": content}]
+
 V11_REPAIR_USER = """下面是一版 v11 摘要草稿，但没有通过确定性质检。请依据证据包重写，不要补造新事实。
 
 【质检错误】

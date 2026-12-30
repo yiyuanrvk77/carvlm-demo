@@ -19,6 +19,7 @@
 - **`主体绑定-现成信号可绑定率-20261230.md`：A1 现成车牌/车位号命中 → claim 级主体可绑定率表（45 固定集 + 15 smoke；号牌已脱敏）**
 - **`A2-全景vs全景+crop-离线AB设计-20261230.md`：全景 12 帧 vs 全景+争议 crop 的离线 A/B 预注册设计（只比绑定正确率/冲突弃权率/token 增量）**
 - `eval/a2_trigger_windows.py`：A2 争议窗口触发（T1–T4），当前冻结 12 条候选池，号牌默认脱敏
+- `eval/a2_input_manifest.py`：A2 两臂输入清单与配对校验（10 条视频可跑案、26 个 crop 规格、0 校验问题）；`prompts.build_v11_summary_messages_v21_paired` 负责同帧全景+crop 交错消息
 - **`A4-三档claim规格与dryrun-20261230.md`：三档挂在单条 claim 的字段/判档函数/导出列 + 10 条 dry-run（当前 0 可确认 / 6 疑似 / 4 无法确认）**
 - `eval/claim_tier.py`：A4 三档纯函数；`eval/a4_tier_dryrun.py`：10 条 dry-run，不接自动处置
 - `eval/audit_public_repo_privacy.py`：公开仓库隐私/密钥审计（扫 tracked 文本，命中只打印脱敏样例）
