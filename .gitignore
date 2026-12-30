@@ -69,3 +69,21 @@ _cookies_plain.json
 _localstate.json
 _dec.ps1
 *.db
+
+# A1 主体绑定：只读 MaaS 快照与明细（含原始号牌/视频文本，公开仓库不入库）
+eval/maas_snapshot_*.json
+eval/maas_stages_snapshot_*.json
+eval/subject_binding_*.json
+
+# 45 条全量派生结果（体积大、可重跑）
+eval/results_sum45_dense/
+eval/results_sum45_multisource/
+eval/results_sum45_v11_eng_single/
+eval/results_sum45_v11_single/
+eval/results_sum45_v11_smoke15/
+eval/results_sum45_v2/
+eval/results_sum45_v3/
+
+# 一次性本地脚本/页面
+_v21_*.py
+label-45-v9-annotate.html

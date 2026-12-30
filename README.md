@@ -16,6 +16,9 @@
 - `GitHub工具补充调查-20261222.md`：RapidOCR、RapidVideOCR、faster-whisper、PySceneDetect、跟踪/开放词表等接入评估
 - `frame-ab-demo.html`：15 条 even vs adaptive 关键帧 A/B 可视化（帧图、人工/模型类型、tokens、时延、fallback）
 - `关键帧与主体裁剪AB-20261222.md`：真实模型 6 帧 A/B、adaptive 选帧与 crop-only 负结果
+- **`主体绑定-现成信号可绑定率-20261230.md`：A1 现成车牌/车位号命中 → claim 级主体可绑定率表（45 固定集 + 15 smoke；号牌已脱敏）**
+- **`A2-全景vs全景+crop-离线AB设计-20261230.md`：全景 12 帧 vs 全景+争议 crop 的离线 A/B 预注册设计（只比绑定正确率/冲突弃权率/token 增量）**
+- `eval/subject_binding_probe.py`：A1 可复算探针（格式校验、车位号抽取、车辆指称、归属级别、Wilson 区间）
 - `eval/agreement.py`：unclear、manual_types、brand_status 的观察一致率与 Cohen kappa
 - **v3 摘要主出口完整流程图见 `策略流程图-现行-20261222.md` / `assets/flowchart-20261223.png`**
 - `策略流程图-现行-20261222.md`：现行链路流程图（Mermaid + 文字版，含均匀帧 / 两遍调用 / 评测治理）

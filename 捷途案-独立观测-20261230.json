@@ -1,0 +1,64 @@
+{
+ "model": "doubao-seed-2-1-lite",
+ "raw": "{\"subjects\": [{\"appearance\": \"黑色方盒子造型SUV，前脸格栅处有JETOUR字母标识，车顶装有行李架\", \"position\": \"画面中右侧，靠近带有蓝绿管道的立柱，位于白色轿车左侧\", \"slot_no\": \"unknown\", \"slot_relation\": \"inside\", \"wheel_relation\": \"可见2个车轮，车轮处于车位线内\", \"badge\": \"JETOUR\", \"plate\": \"visible_masked\", \"frames\": [1, 2], \"evidence\": \"车头格栅处清晰显示JETOUR字母，车牌区域被模糊色块遮挡\"}, {\"appearance\": \"黑色溜背造型SUV，前脸配有贯穿式灯带\", \"position\": \"画面左侧，紧邻带有黄黑警示条的白色立柱，位于另一台黑色SUV右侧\", \"slot_no\": \"209\", \"slot_relation\": \"inside\", \"wheel_relation\": \"可见2个车轮，车轮处于车位线内\", \"badge\": \"unknown\", \"plate\": \"visible_masked\", \"frames\": [2, 3], \"evidence\": \"车头车牌区域被绿色模糊块遮挡，车位地面印有209字样\"}, {\"appearance\": \"黑色SUV，仅露出车身侧面与部分车头\", \"position\": \"画面最左侧，位于带黄黑警示条立柱的左侧车位内\", \"slot_no\": \"208\", \"slot_relation\": \"inside\", \"wheel_relation\": \"可见1个车轮，车轮处于车位线内\", \"badge\": \"unknown\", \"plate\": \"unknown\", \"frames\": [2, 3], \"evidence\": \"车位地面印有208字样，车辆大部分被相邻车辆遮挡\"}, {\"appearance\": \"黑色SUV，仅露出车尾部分\", \"position\": \"画面右侧远处，位于白色轿车后方，靠近带有蓝绿管道的立柱\", \"slot_no\": \"unknown\", \"slot_relation\": \"unknown\", \"wheel_relation\": \"unknown\", \"badge\": \"unknown\", \"plate\": \"visible_masked\", \"frames\": [1], \"evidence\": \"仅能看到车尾部分，车牌区域被模糊处理\"}]}",
+ "parsed": {
+  "subjects": [
+   {
+    "appearance": "黑色方盒子造型SUV，前脸格栅处有JETOUR字母标识，车顶装有行李架",
+    "position": "画面中右侧，靠近带有蓝绿管道的立柱，位于白色轿车左侧",
+    "slot_no": "unknown",
+    "slot_relation": "inside",
+    "wheel_relation": "可见2个车轮，车轮处于车位线内",
+    "badge": "JETOUR",
+    "plate": "visible_masked",
+    "frames": [
+     1,
+     2
+    ],
+    "evidence": "车头格栅处清晰显示JETOUR字母，车牌区域被模糊色块遮挡"
+   },
+   {
+    "appearance": "黑色溜背造型SUV，前脸配有贯穿式灯带",
+    "position": "画面左侧，紧邻带有黄黑警示条的白色立柱，位于另一台黑色SUV右侧",
+    "slot_no": "209",
+    "slot_relation": "inside",
+    "wheel_relation": "可见2个车轮，车轮处于车位线内",
+    "badge": "unknown",
+    "plate": "visible_masked",
+    "frames": [
+     2,
+     3
+    ],
+    "evidence": "车头车牌区域被绿色模糊块遮挡，车位地面印有209字样"
+   },
+   {
+    "appearance": "黑色SUV，仅露出车身侧面与部分车头",
+    "position": "画面最左侧，位于带黄黑警示条立柱的左侧车位内",
+    "slot_no": "208",
+    "slot_relation": "inside",
+    "wheel_relation": "可见1个车轮，车轮处于车位线内",
+    "badge": "unknown",
+    "plate": "unknown",
+    "frames": [
+     2,
+     3
+    ],
+    "evidence": "车位地面印有208字样，车辆大部分被相邻车辆遮挡"
+   },
+   {
+    "appearance": "黑色SUV，仅露出车尾部分",
+    "position": "画面右侧远处，位于白色轿车后方，靠近带有蓝绿管道的立柱",
+    "slot_no": "unknown",
+    "slot_relation": "unknown",
+    "wheel_relation": "unknown",
+    "badge": "unknown",
+    "plate": "visible_masked",
+    "frames": [
+     1
+    ],
+    "evidence": "仅能看到车尾部分，车牌区域被模糊处理"
+   }
+  ]
+ },
+ "tokens": 4656
+}
