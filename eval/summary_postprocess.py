@@ -200,6 +200,29 @@ def fix_frame_citations(text, pack):
     return out, fixed
 
 
+def anchor_time_to_frames(text, pack):
+    """把“1.17s时”这类时间锚点换成 帧N（1.17s），前提是该时间能唯一对上一个选帧。"""
+    pool = frame_pool(pack)
+    if not pool:
+        return text, 0
+    by_time = {}
+    for fi, ts in pool.items():
+        by_time.setdefault(round(float(ts), 2), []).append(fi)
+    fixed = 0
+
+    def repl(match):
+        nonlocal fixed
+        stamp = round(float(match.group(1)), 2)
+        frames = by_time.get(stamp) or []
+        if len(frames) != 1:
+            return match.group(0)
+        fixed += 1
+        return "帧%d（%ss）" % (frames[0], match.group(1))
+
+    out = re.sub(r'(?<!\d)(\d+\.\d{1,2})\s*s\s*时', repl, str(text or ''))
+    return out, fixed
+
+
 def ensure_end(text):
     out = str(text or "").strip()
     if out and out[-1] not in "。！？；":
@@ -230,6 +253,9 @@ def apply_postprocess(text, pack):
     out, added = ensure_asr(out, pack)
     if added:
         notes["asr_added"] = True
+    out, anchored = anchor_time_to_frames(out, pack)
+    if anchored:
+        notes["time_anchors_to_frames"] = anchored
     out, fixed = fix_frame_citations(out, pack)
     if fixed:
         notes["frame_citations_fixed"] = fixed

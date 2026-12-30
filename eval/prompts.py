@@ -467,6 +467,32 @@ def build_v11_summary_messages_v20(frames, event_pack_text: str, platform_summar
     return [{"role": "system", "content": V11_SYSTEM}, {"role": "user", "content": content}]
 
 
+V11_TEMPLATE_VERSION_V21 = "v2.1.0-20261230-contract-coverage"
+
+V11_COVERAGE_BLOCK = """
+22. 必含覆盖：证据包/必含事实里列出、且能在画面或可用证据里找到的对象、车牌、车位号、道路/地点、品牌状态词，必须在 human_summary 里出现至少一次；宁可多写一句可核验事实，不要为了简洁省略。
+23. 疑似品牌：brand_candidates 中 status=suspected 的品牌，摘要里若出现必须写“疑似X（依据：…），未经确认”；画面没有车标/尾标证据时写“平台线索称其为X，画面未见车标/尾标，品牌未经确认”，既不能只删品牌名，也不能裸写“X品牌SUV”。
+24. 长度 850–1050 字，信息密度优先，不要用套话凑长度；帧引用仍要保留。
+
+"""
+V11_SUMMARY_USER_V21 = V11_SUMMARY_USER_V20.replace("输出结构：", V11_COVERAGE_BLOCK + "输出结构：")
+
+
+def build_v11_summary_messages_v21(frames, event_pack_text: str, platform_summary: str = "", extra_images=None) -> list:
+    frame_lines = "\n".join("- 帧%s（%.2fs）" % (no, t) for no, t, _ in frames)
+    text = V11_SUMMARY_USER_V21.format(n=len(frames), event_pack=event_pack_text[:30000],
+                                       platform_summary=(platform_summary or "（无）")[:5000])
+    text = text.replace("【v11 时序证据包】", "【帧清单】\n" + frame_lines + "\n\n【v11 时序证据包】")
+    content = [{"type": "text", "text": text}]
+    for _, _, data_url in frames:
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+    for item in extra_images or []:
+        label, data_url = item
+        content.append({"type": "text", "text": "[主体裁剪核对图] " + str(label)})
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+    return [{"role": "system", "content": V11_SYSTEM}, {"role": "user", "content": content}]
+
+
 V11_REPAIR_USER = """下面是一版 v11 摘要草稿，但没有通过确定性质检。请依据证据包重写，不要补造新事实。
 
 【质检错误】

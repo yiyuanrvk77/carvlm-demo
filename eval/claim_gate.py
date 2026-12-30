@@ -77,7 +77,9 @@ def repair_contract(text, pack):
     for s in parts:
         hit = None
         for c in claims:
-            if c['source_type'] == 'platform_clue' and not c['grounded'] and _claim_hit(s, c):
+            if c['source_type'] != 'platform_clue' or c['grounded']:
+                continue
+            if _claim_hit(s, c) or (len(c['text']) >= 10 and c['text'][:10] in s):
                 hit = c
                 break
         if hit and not _attributed(s):

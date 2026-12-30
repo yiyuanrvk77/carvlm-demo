@@ -77,7 +77,11 @@ def run_one(row, args):
         if os.path.exists(path):
             payload.append((idx, refs.get(idx, 0.0), data_url(path, 0)))
     pack_text = VE.format_event_pack(pack, max_items=36)
-    if getattr(args, 'v20', False):
+    if getattr(args, 'v21', False) and pack.get('required_terms'):
+        pack_text = '【必含事实清单（能在证据找到依据的必须覆盖）】' + '、'.join(str(x) for x in pack['required_terms']) + '\n\n' + pack_text
+    if getattr(args, 'v21', False):
+        msgs = P.build_v11_summary_messages_v21(payload, pack_text, MAAS.get(cid) or '')
+    elif getattr(args, 'v20', False):
         msgs = P.build_v11_summary_messages_v20(payload, pack_text, MAAS.get(cid) or '')
     else:
         msgs = P.build_v11_summary_messages(payload, pack_text, MAAS.get(cid) or '')
@@ -117,7 +121,7 @@ def run_one(row, args):
     val = VE.validate_v11_text(text, pack, min_chars=args.min_chars, declared_stages=len(ans.get('timeline_narrative') or []))
     return {
         'id': cid, 'title': row.get('title') or '', 'status': 'ok' if text else 'error', 'stage': 'summary_only_v11_v19',
-        'model': args.model, 'temperature': 0, 'thinking': 'disabled', 'prompt_template': (P.V11_TEMPLATE_VERSION_V20 if getattr(args, 'v20', False) else P.V11_TEMPLATE_VERSION),
+        'model': args.model, 'temperature': 0, 'thinking': 'disabled', 'prompt_template': (P.V11_TEMPLATE_VERSION_V21 if getattr(args, 'v21', False) else (P.V11_TEMPLATE_VERSION_V20 if getattr(args, 'v20', False) else P.V11_TEMPLATE_VERSION)),
         'generated_at': datetime.now(timezone.utc).isoformat(),
         'summary': {
             'slots': ans.get('slots') or {}, 'machine_facts': ans.get('machine_facts') or [],
@@ -166,6 +170,8 @@ def main(argv=None):
     default_out = OUT
     ap.add_argument('--postprocess-only', action='store_true')
     ap.add_argument('--v20', action='store_true')
+    ap.add_argument('--v21', action='store_true')
+    ap.add_argument('--only', default='')
     args = ap.parse_args(argv)
     if args.postprocess_only:
         return postprocess_only(args)
@@ -174,6 +180,9 @@ def main(argv=None):
         return 2
     os.makedirs(args.out, exist_ok=True)
     rows = [json.loads(l) for l in io.open(SRC, encoding='utf-8') if l.strip()]
+    if getattr(args, 'only', ''):
+        wanted = {x.strip() for x in args.only.split(',') if x.strip()}
+        rows = [r for r in rows if r.get('id') in wanted]
     results = []
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(run_one, row, args): row['id'] for row in rows}
@@ -190,7 +199,7 @@ def main(argv=None):
     with io.open(os.path.join(args.out, 'results.jsonl'), 'w', encoding='utf-8') as f:
         for rec in results:
             f.write(json.dumps(rec, ensure_ascii=False) + '\n')
-    template = P.V11_TEMPLATE_VERSION_V20 if getattr(args, 'v20', False) else P.V11_TEMPLATE_VERSION
+    template = P.V11_TEMPLATE_VERSION_V21 if getattr(args, 'v21', False) else (P.V11_TEMPLATE_VERSION_V20 if getattr(args, 'v20', False) else P.V11_TEMPLATE_VERSION)
     report = {'generated_at': datetime.now(timezone.utc).isoformat(), 'n': len(results), 'template': template,
               'gate_pass': sum(1 for r in results if not ((r.get('summary') or {}).get('validation_errors'))),
               'postprocess_cases': sum(1 for r in results if (r.get('summary') or {}).get('postprocess'))}
