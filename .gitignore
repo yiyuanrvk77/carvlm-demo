@@ -87,3 +87,6 @@ eval/results_sum45_v3/
 # 一次性本地脚本/页面
 _v21_*.py
 label-45-v9-annotate.html
+
+# A2 触发窗口为本地派生数据
+eval/a2_windows_*.json

@@ -23,7 +23,7 @@ PHONE_RE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
 PATH_RE = re.compile(r"[A-Za-z]:\\Users\\[^\\\s]+")
 SECRET_RES = [
     re.compile(r"ak_[0-9a-f]{8}-[0-9a-f-]{20,}", re.I),
-    re.compile(r"sk-[A-Za-z0-9._-]{20,}"),
+    re.compile(r"(?<![A-Za-z0-9_-])sk-[A-Za-z0-9._-]{20,}(?![A-Za-z0-9_-])"),
     re.compile(r"Bearer\s+[A-Za-z0-9._-]{20,}"),
 ]
 TEXT_EXT = ("py", "js", "mjs", "json", "jsonl", "md", "txt", "csv", "html", "css", "yml", "yaml", "ts", "tsx")
