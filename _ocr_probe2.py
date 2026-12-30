@@ -1,6 +1,7 @@
+import os
 import base64, io, json, urllib.request, urllib.error
 from PIL import Image, ImageDraw
-key='ak_ea9d92b5-e0e0-4485-a85e-a0cbf2d91cdee9d6783b-e26a-4408-9a60-aa2c64ce0a49'
+key='os.environ.get("MAAS_API_KEY", "")'
 im=Image.new('RGB',(640,360),(20,90,200))
 d=ImageDraw.Draw(im)
 d.rectangle([60,60,580,300],fill=(250,250,250))

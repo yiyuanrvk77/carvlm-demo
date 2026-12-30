@@ -1,5 +1,6 @@
+import os
 import json, urllib.request, urllib.error
-key='ak_ea9d92b5-e0e0-4485-a85e-a0cbf2d91cdee9d6783b-e26a-4408-9a60-aa2c64ce0a49'
+key='os.environ.get("MAAS_API_KEY", "")'
 def probe(body, tag):
     req=urllib.request.Request('https://maas.zhiruicx.com/token/v1/chat/completions',
         data=json.dumps(body, ensure_ascii=False).encode(),

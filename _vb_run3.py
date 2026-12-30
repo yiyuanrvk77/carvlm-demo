@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
+import os
 import subprocess, os
 ROOT = r'C:/Users/jinxi/Documents/deepseek-harness/default-workspace/carvlm-demo'
 PY = r'C:/Users/jinxi/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe'
-KEY = 'ak_ea9d92b5-e0e0-4485-a85e-a0cbf2d91cdee9d6783b-e26a-4408-9a60-aa2c64ce0a49'
+KEY = 'os.environ.get("MAAS_API_KEY", "")'
 JOBS = [('doubao-seed-2-0-lite', '3000'), ('doubao-seed-2-1-pro', '3000'), ('glm-5.3-flash', '12000')]
 for m, mt in JOBS:
     out = 'eval\\results_vb_' + m.replace('.','_')

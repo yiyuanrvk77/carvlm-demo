@@ -1,5 +1,6 @@
+import os
 import json, urllib.request
-key='ak_ea9d92b5-e0e0-4485-a85e-a0cbf2d91cdee9d6783b-e26a-4408-9a60-aa2c64ce0a49'
+key='os.environ.get("MAAS_API_KEY", "")'
 req=urllib.request.Request('https://maas.zhiruicx.com/token/v1/models', headers={'Authorization':'Bearer '+key})
 raw=urllib.request.urlopen(req, timeout=20).read().decode()
 d=json.loads(raw)['data']

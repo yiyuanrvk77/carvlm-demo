@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
+import os
 import subprocess, os
 ROOT = r'C:/Users/jinxi/Documents/deepseek-harness/default-workspace/carvlm-demo'
 PY = r'C:/Users/jinxi/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe'
-KEY = 'ak_ea9d92b5-e0e0-4485-a85e-a0cbf2d91cdee9d6783b-e26a-4408-9a60-aa2c64ce0a49'
+KEY = 'os.environ.get("MAAS_API_KEY", "")'
 env = dict(os.environ); env['CARVLM_MAX_TOKENS'] = '12000'; env['PYTHONUTF8']='1'
 cmd = [PY, 'eval\\run.py', '--cases', '_vb_cases.json', '--frames-source', 'maas',
        '--maas-ak', KEY, '--api-key', KEY, '--model', 'glm-5.3-flash',

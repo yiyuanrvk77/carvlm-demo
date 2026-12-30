@@ -1,5 +1,6 @@
+import os
 import base64, json, urllib.request, urllib.error, sys
-key='ak_ea9d92b5-e0e0-4485-a85e-a0cbf2d91cdee9d6783b-e26a-4408-9a60-aa2c64ce0a49'
+key='os.environ.get("MAAS_API_KEY", "")'
 path=r'C:/Users/jinxi/Documents/deepseek-harness/default-workspace/carvlm-demo/eval/results_c8_lite/frames/b5-72/m_00.jpg'
 b=base64.b64encode(open(path,'rb').read()).decode()
 url='data:image/jpeg;base64,'+b
