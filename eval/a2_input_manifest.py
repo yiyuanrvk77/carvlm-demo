@@ -166,21 +166,16 @@ def dedupe_subjects(labels):
     return [x[0] for x in out]
 
 def crop_pair_fields(crop):
-    """把候选 crop 转成 B 臂 pair 字段；rejected 只留审计信息，绝不带 crop_path。"""
+    """把候选 crop 转成 B 臂 pair 字段；只有 ready 才能带路径。"""
     if not crop:
         return {"crop_path": None, "crop_status": "needs_generation", "track_id": None, "bbox": None}
+    status = crop.get("status") or "unknown"
     review = crop.get("review") if isinstance(crop.get("review"), dict) else None
-    if crop.get("status") == "rejected":
-        fields = {"crop_path": None, "crop_status": "rejected", "track_id": None, "bbox": None}
-        if review:
-            fields["crop_review"] = review
-        return fields
-    fields = {
-        "crop_path": os.path.relpath(crop["path"], ROOT),
-        "crop_status": crop.get("status") or "ready",
-        "track_id": crop.get("track_id"),
-        "bbox": crop.get("bbox"),
-    }
+    fields = {"crop_path": None, "crop_status": status, "track_id": None, "bbox": None}
+    if status == "ready":
+        fields["crop_path"] = os.path.relpath(crop["path"], ROOT)
+        fields["track_id"] = crop.get("track_id")
+        fields["bbox"] = crop.get("bbox")
     if review:
         fields["crop_review"] = review
     return fields
@@ -282,8 +277,8 @@ def validate(a_rows, b_rows):
         for p in b.get("pairs") or []:
             if p.get("frame_index") not in pano:
                 issues.append(a["case_id"] + ": crop frame %s not in panorama" % p.get("frame_index"))
-            if p.get("crop_status") == "rejected" and p.get("crop_path"):
-                issues.append(a["case_id"] + ": rejected crop still has path")
+            if p.get("crop_status") != "ready" and p.get("crop_path"):
+                issues.append(a["case_id"] + ": non-ready crop still has path")
             if p.get("crop_status") == "ready" and not p.get("crop_path"):
                 issues.append(a["case_id"] + ": ready crop missing path")
         if len(b.get("pairs") or []) > MAX_CROP_PAIRS:

@@ -118,6 +118,17 @@ def crop_box(path, box, dst, margin=0.18):
     return dst
 
 
+def carried_pending_review(prev):
+    """待定候选重裁时只保留备注，不保留旧决定。"""
+    if not isinstance(prev, dict) or prev.get("status") != "candidate_needs_review":
+        return None
+    review = prev.get("review") if isinstance(prev.get("review"), dict) else {}
+    note = review.get("note")
+    if not isinstance(note, str) or not note.strip():
+        return None
+    return {"note": note}
+
+
 def load_existing(path):
     if not os.path.exists(path):
         return {}
@@ -143,6 +154,7 @@ def main():
             key = "%s|%s|%s" % (cid, pair.get("frame_index"), pair.get("subject_label"))
             prev = existing.get(key)
             prev_status = prev.get("status") if isinstance(prev, dict) else None
+            carried_review = carried_pending_review(prev)
             if pair.get("crop_status") == "ready":
                 stats["already_ready"] += 1
                 if prev_status == "ready":
@@ -168,10 +180,13 @@ def main():
                 boxes, meta = [], {"error": str(e)[:200]}
             boxes = [b for b in boxes if b[5] in ("car", "bus", "truck")]
             if not boxes:
-                out[key] = {
+                record = {
                     "case_id": cid, "frame_index": pair.get("frame_index"), "subject_label": pair.get("subject_label"),
                     "status": "no_detection", "detector_meta": meta,
                 }
+                if carried_review:
+                    record["review"] = carried_review
+                out[key] = record
                 stats["no_detection"] += 1
                 continue
             ranked, (W, H), color, pos = rank_boxes(pano, boxes, pair.get("subject_label"))
@@ -181,7 +196,7 @@ def main():
             if not got:
                 stats["invalid"] += 1
                 continue
-            out[key] = {
+            record = {
                 "case_id": cid, "frame_index": pair.get("frame_index"), "subject_label": pair.get("subject_label"),
                 "status": "candidate_needs_review", "crop_path": os.path.relpath(got, ROOT),
                 "selected_box": best["box"], "selected_score": best["score"],
@@ -189,6 +204,9 @@ def main():
                 "top_candidates": ranked[:3], "panorama_path": pair.get("panorama_path"),
                 "note": "YOLO 候选裁剪，仅用于复核；未确认前不得进入 B 臂或自动处置。",
             }
+            if carried_review:
+                record["review"] = carried_review
+            out[key] = record
             stats["candidate"] += 1
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump({"generated_at": datetime.now(timezone.utc).isoformat(), "stats": stats, "crops": out},

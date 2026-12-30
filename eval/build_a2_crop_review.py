@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import html
 import io
 import json
@@ -37,6 +38,14 @@ def decision_for(item):
 def review_note(item):
     review = item.get("review") if isinstance(item.get("review"), dict) else {}
     return str(review.get("note") or "")
+
+
+def crop_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def data_url(path, max_w=520):
@@ -78,6 +87,8 @@ button{border:1px solid #b8c3d4;background:#fff;border-radius:8px;padding:8px 13
 button.primary{background:#1f6feb;color:#fff;border-color:#1f6feb}
 button.danger{color:#b42318;border-color:#f0b4ae}
 .summary{color:#536174}
+.reviewer{display:flex;align-items:center;gap:6px}
+.reviewer input{width:150px;border:1px solid #b8c3d4;border-radius:7px;padding:6px 8px;font:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:14px;margin-top:16px}
 .card{background:#fff;border:1px solid #d8dee8;border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -90,13 +101,13 @@ figcaption{font-size:12px;color:#68758a;margin-top:3px}
 textarea{width:100%;box-sizing:border-box;border:1px solid #d8dee8;border-radius:8px;padding:7px;font:inherit}
 </style></head><body><div class="wrap">
 <h1>A2 crop 复核 · 20261230</h1>
-<p class="lead">本页列出 __TOTAL__ 张待复核候选 crop__EXTRA__。逐张确认是否裁到同一主体且保留车轮接地处/贴邻车位线；状态为 <code>ready</code> 才允许进入 B 臂。决策保存在浏览器本地，点击“下载决策 JSON”后运行 <code>python eval/apply_a2_crop_reviews.py 下载文件</code> 回写候选状态。</p>
-<div class="bar"><button class="primary" id="download">下载决策 JSON</button><button id="summaryBtn">刷新汇总</button><button class="danger" id="reset">清空本地决策</button><span class="summary" id="summary"></span></div>
-<div class="grid" id="grid">
+<p class="lead">本页列出 __TOTAL__ 张待复核候选 crop__EXTRA__。逐张确认是否裁到同一主体且保留车轮接地处/贴邻车位线；状态为 <code>ready</code> 才允许进入 B 臂。候选清单生成时间：<code id="candidatesGeneratedAt">__CANDIDATES_GENERATED_AT__</code>。决策保存在浏览器本地，点击“下载决策 JSON”后运行 <code>python eval/apply_a2_crop_reviews.py 下载文件</code> 回写候选状态。</p>
+<div class="bar"><button class="primary" id="download">下载决策 JSON</button><button id="summaryBtn">刷新汇总</button><button class="danger" id="reset">清空本地决策</button><label class="reviewer">复核人 <input id="reviewer" type="text" placeholder="必填" autocomplete="name"></label><span class="summary" id="summary"></span></div>
+<div class="grid" id="grid" data-candidates-generated-at="__CANDIDATES_GENERATED_AT__">
 """
 
 CARD = """
-<article class="card" data-key="%s">
+<article class="card" data-key="%s" data-crop-sha256="%s">
   <div class="imgs">
     <figure><img src="%s" alt="candidate crop"><figcaption>候选 crop（仅复核，未确认不进 B 臂）</figcaption></figure>
     <figure>%s<figcaption>同帧全景 + bbox（红框）</figcaption></figure>
@@ -107,6 +118,7 @@ CARD = """
     <span>颜色 / 位置提示：%s / %s</span>
     <span>score：%s · 检测模式：%s</span>
     <span>候选框：%s 个 · 当前状态：<code>%s</code></span>
+    <span>版本指纹：<code>%s</code></span>
   </div>
   <div class="decide">
     <label><input type="radio" name="%s" value="pending"%s> 待定</label>
@@ -120,11 +132,16 @@ TAIL = """
 </div></div>
 <script>
 const KEY = "a2_crop_reviews_v1";
+const REVIEWER_KEY = "a2_crop_reviewer_v1";
 const cards = Array.from(document.querySelectorAll(".card"));
+const grid = document.getElementById("grid");
+const candidatesGeneratedAt = grid ? (grid.dataset.candidatesGeneratedAt || "") : "";
+const reviewerEl = document.getElementById("reviewer");
+try { if (reviewerEl) reviewerEl.value = localStorage.getItem(REVIEWER_KEY) || ""; } catch (e) {}
 const defaults = {};
 for (const c of cards) {
   const checked = c.querySelector("input[type=radio]:checked") || c.querySelector("input[type=radio]");
-  defaults[c.dataset.key] = { decision: checked ? checked.value : "pending", note: c.querySelector("textarea").value || "" };
+  defaults[c.dataset.key] = { decision: checked ? checked.value : "pending", note: c.querySelector("textarea").value || "", crop_sha256: c.dataset.cropSha256 || "" };
 }
 function load() {
   try {
@@ -142,7 +159,7 @@ function current() {
   for (const c of cards) {
     const r = c.querySelector("input[type=radio]:checked");
     const t = c.querySelector("textarea");
-    d[c.dataset.key] = { decision: r ? r.value : "pending", note: t ? t.value : "" };
+    d[c.dataset.key] = { decision: r ? r.value : "pending", note: t ? t.value : "", crop_sha256: c.dataset.cropSha256 || "" };
   }
   return d;
 }
@@ -176,14 +193,18 @@ for (const c of cards) {
   c.querySelectorAll("input[type=radio]").forEach(function (r) { r.addEventListener("change", persistCurrent); });
   c.querySelector("textarea").addEventListener("input", persistCurrent);
 }
+if (reviewerEl) reviewerEl.addEventListener("input", function () { try { localStorage.setItem(REVIEWER_KEY, reviewerEl.value); } catch (e) {} });
 document.getElementById("summaryBtn").onclick = updateSummary;
 document.getElementById("reset").onclick = function () {
   if (confirm("清空浏览器里的复核决策并恢复为已回写状态？")) { localStorage.removeItem(KEY); applyState({}); }
 };
 document.getElementById("download").onclick = function () {
+  const reviewer = reviewerEl ? reviewerEl.value.trim() : "";
+  if (!reviewer) { alert("请先填写复核人"); return; }
+  if (!candidatesGeneratedAt) { alert("候选清单缺少生成时间，请重新生成复核页"); return; }
   const decisions = current();
   const n = counts(decisions);
-  const payload = { schema_version: 1, generated_at: new Date().toISOString(), candidate_count: cards.length, counts: n, decisions: decisions };
+  const payload = { schema_version: 2, generated_at: new Date().toISOString(), reviewer: reviewer, candidates_generated_at: candidatesGeneratedAt, candidate_count: cards.length, counts: n, decisions: decisions };
   const blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -204,6 +225,8 @@ def render_card(item, index, root=ROOT):
     pano_rel = item.get("panorama_path") or ""
     pano_path = os.path.join(root, pano_rel) if pano_rel else ""
     crop_src = data_url(crop_path)
+    sha = crop_sha256(crop_path)
+    sha_short = sha[:12] + "…"
     pano_src = panorama_preview(pano_path, item.get("selected_box")) if pano_path and os.path.isfile(pano_path) else ""
     pano_html = """<img src="__SRC__" alt="panorama">""".replace("__SRC__", pano_src) if pano_src else """<div class="missing">全景不可用</div>"""
     meta = item.get("detector_meta") if isinstance(item.get("detector_meta"), dict) else {}
@@ -215,6 +238,7 @@ def render_card(item, index, root=ROOT):
     checked[decision] = " checked"
     return CARD % (
         html.escape(key, quote=True),
+        sha,
         crop_src,
         pano_html,
         html.escape(str(item.get("case_id"))),
@@ -226,6 +250,7 @@ def render_card(item, index, root=ROOT):
         html.escape(str(meta.get("mode") or "-")),
         len(top),
         html.escape(str(item.get("status") or "-")),
+        sha_short,
         radio_name, checked["pending"],
         radio_name, checked["approved"],
         radio_name, checked["rejected"],
@@ -251,7 +276,9 @@ def main(argv=None):
             crops.append(item)
     cards = [render_card(item, idx, ROOT) for idx, item in enumerate(crops)]
     extra = ("；另有 %d 张缺图未列出" % (len(raw_crops) - len(crops))) if len(raw_crops) > len(crops) else ""
-    html_text = HEAD.replace("__TOTAL__", str(len(cards))).replace("__EXTRA__", extra) + "\n".join(cards) + TAIL
+    generated_at = data.get("generated_at") if isinstance(data.get("generated_at"), str) else ""
+    head = HEAD.replace("__TOTAL__", str(len(cards))).replace("__EXTRA__", extra).replace("__CANDIDATES_GENERATED_AT__", html.escape(generated_at, quote=True))
+    html_text = head + "\n".join(cards) + TAIL
     out_path = os.path.abspath(args.out)
     out_dir = os.path.dirname(out_path)
     if out_dir:

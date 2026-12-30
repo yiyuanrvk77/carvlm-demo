@@ -19,10 +19,11 @@
 - **`主体绑定-现成信号可绑定率-20261230.md`：A1 现成车牌/车位号命中 → claim 级主体可绑定率表（45 固定集 + 15 smoke；号牌已脱敏）**
 - **`A2-全景vs全景+crop-离线AB设计-20261230.md`：全景 12 帧 vs 全景+争议 crop 的离线 A/B 预注册设计（只比绑定正确率/冲突弃权率/token 增量）**
 - `eval/a2_trigger_windows.py`：A2 争议窗口触发（T1–T4），当前冻结 12 条候选池，号牌默认脱敏
-- `eval/a2_input_manifest.py`：A2 两臂输入清单与配对校验（10 条视频可跑案、19 个 crop 规格、0 校验问题）；`prompts.build_v11_summary_messages_v21_paired` 负责同帧全景+crop 交错消息；仅 `ready` 可进 B 臂，`rejected` 强制清空 `crop_path`
-- `eval/a2_generate_crops.py`：缺 crop 的 17 个 pair 用 YOLO 生成候选裁剪，统一标 `candidate_needs_review`，不自动进 B 臂；重跑保留已复核的 `ready` / `rejected`
-- `eval/build_a2_crop_review.py`：生成本地 A2 crop 复核页（内嵌 crop + 带框全景、独立单选项、localStorage、导出 decisions JSON；页面不入库）
-- `eval/apply_a2_crop_reviews.py`：把复核 decisions JSON 严格回写候选状态（approved→ready / rejected→rejected / pending→candidate_needs_review），支持 `--dry-run` / `--out`，异常整批不落盘
+- `eval/a2_input_manifest.py`：A2 两臂输入清单与配对校验（10 条视频可跑案、19 个 crop 规格、0 校验问题）；`prompts.build_v11_summary_messages_v21_paired` 负责同帧全景+crop 交错消息；仅 `ready` 可进 B 臂，所有非就绪状态强制清空 `crop_path`
+- `eval/a2_generate_crops.py`：缺 crop 的 17 个 pair 用 YOLO 生成候选裁剪，统一标 `candidate_needs_review`，不自动进 B 臂；重跑保留 `ready` / `rejected` 记录，待定项保留备注但不保留旧决定
+- `eval/build_a2_crop_review.py`：生成本地 A2 crop 复核页（内嵌 crop + 带框全景、独立单选项、复核人必填、localStorage、导出 schema v2 decisions JSON；页面不入库）
+- `eval/apply_a2_crop_reviews.py`：严格回写复核 decisions（approved→ready / rejected→rejected / pending→candidate_needs_review）；强制校验 reviewer、候选清单版本和逐张 crop SHA-256，异常整批不落盘；支持 `--dry-run` / `--out`
+- **`A2-crop复核闭环-20261230.md`：3 张真实候选的结构闭环验证（复核页导出 → 严格回写 → 清单采纳/剔除）；明确标记为非人工金标，正式候选未改**
 - **`A4-三档claim规格与dryrun-20261230.md`：三档挂在单条 claim 的字段/判档函数/导出列 + 10 条 dry-run（当前 0 可确认 / 6 疑似 / 4 无法确认）**
 - `eval/claim_tier.py`：A4 三档纯函数；`eval/a4_tier_dryrun.py`：10 条 dry-run，不接自动处置
 - `eval/audit_public_repo_privacy.py`：公开仓库隐私/密钥审计（扫 tracked 文本，命中只打印脱敏样例）
