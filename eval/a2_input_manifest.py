@@ -108,17 +108,19 @@ def crop_candidates(rows, case_id):
         if not any(x["path"] == d for x in out):
             out.append({"path": d, "frame_index": idx, "track_id": None, "bbox": None, "status": "ready"})
     if os.path.exists(CANDIDATES):
-        data = json.load(open(CANDIDATES, encoding="utf-8"))
+        with open(CANDIDATES, encoding="utf-8-sig") as f:
+            data = json.load(f)
         for item in (data.get("crops") or {}).values():
-            if item.get("case_id") != case_id or item.get("status") != "candidate_needs_review" or not item.get("crop_path"):
+            status = item.get("status")
+            if item.get("case_id") != case_id or status not in ("candidate_needs_review", "ready", "rejected") or not item.get("crop_path"):
                 continue
             p = os.path.join(ROOT, item["crop_path"])
             if not os.path.exists(p):
                 continue
             if not any(x["path"] == p for x in out):
                 out.append({"path": p, "frame_index": item.get("frame_index"), "subject_label": item.get("subject_label"),
-                            "track_id": None, "bbox": item.get("selected_box"), "status": "candidate_needs_review",
-                            "score": item.get("selected_score")})
+                            "track_id": None, "bbox": item.get("selected_box"), "status": status,
+                            "score": item.get("selected_score"), "review": item.get("review")})
     return out
 
 
@@ -162,6 +164,26 @@ def dedupe_subjects(labels):
         if not merged:
             out.append((raw, key))
     return [x[0] for x in out]
+
+def crop_pair_fields(crop):
+    """把候选 crop 转成 B 臂 pair 字段；rejected 只留审计信息，绝不带 crop_path。"""
+    if not crop:
+        return {"crop_path": None, "crop_status": "needs_generation", "track_id": None, "bbox": None}
+    review = crop.get("review") if isinstance(crop.get("review"), dict) else None
+    if crop.get("status") == "rejected":
+        fields = {"crop_path": None, "crop_status": "rejected", "track_id": None, "bbox": None}
+        if review:
+            fields["crop_review"] = review
+        return fields
+    fields = {
+        "crop_path": os.path.relpath(crop["path"], ROOT),
+        "crop_status": crop.get("status") or "ready",
+        "track_id": crop.get("track_id"),
+        "bbox": crop.get("bbox"),
+    }
+    if review:
+        fields["crop_review"] = review
+    return fields
 
 def build_case(case_id, spec, snapshot, rows):
     found = frame_dir(case_id)
@@ -233,17 +255,15 @@ def build_case(case_id, spec, snapshot, rows):
             continue
         crop = next((c for c in crops if c.get("frame_index") == fi and (not c.get("subject_label") or subject_key(c.get("subject_label")) == subject_key(subject))), None)
         pano = next(x for x in panorama if x.get("frame_index") == fi)
-        pairs.append({
+        pair = {
             "frame_index": fi,
             "signal_type": g.get("signal_type"),
             "signal_display": g.get("display"),
             "subject_label": subject,
             "panorama_path": pano.get("path"),
-            "crop_path": os.path.relpath(crop["path"], ROOT) if crop else None,
-            "crop_status": (crop.get("status") if crop else "needs_generation"),
-            "track_id": crop.get("track_id") if crop else None,
-            "bbox": crop.get("bbox") if crop else None,
-        })
+        }
+        pair.update(crop_pair_fields(crop))
+        pairs.append(pair)
     return {"case_id": case_id, "panorama": panorama, "pairs": pairs}
 
 def validate(a_rows, b_rows):
@@ -262,6 +282,10 @@ def validate(a_rows, b_rows):
         for p in b.get("pairs") or []:
             if p.get("frame_index") not in pano:
                 issues.append(a["case_id"] + ": crop frame %s not in panorama" % p.get("frame_index"))
+            if p.get("crop_status") == "rejected" and p.get("crop_path"):
+                issues.append(a["case_id"] + ": rejected crop still has path")
+            if p.get("crop_status") == "ready" and not p.get("crop_path"):
+                issues.append(a["case_id"] + ": ready crop missing path")
         if len(b.get("pairs") or []) > MAX_CROP_PAIRS:
             issues.append(a["case_id"] + ": more than %d crop pairs" % MAX_CROP_PAIRS)
     return issues
@@ -272,8 +296,10 @@ def main(argv=None):
     ap.add_argument("--windows", default=WINDOWS)
     ap.add_argument("--snapshot", default=SNAPSHOT)
     args = ap.parse_args(argv)
-    windows = json.load(open(args.windows, encoding="utf-8"))
-    snapshot = json.load(open(args.snapshot, encoding="utf-8"))
+    with open(args.windows, encoding="utf-8-sig") as f:
+        windows = json.load(f)
+    with open(args.snapshot, encoding="utf-8-sig") as f:
+        snapshot = json.load(f)
     rows = source_rows()
     a_rows = []
     b_rows = []
@@ -308,6 +334,7 @@ def main(argv=None):
         "pairs_total": sum(len(r.get("pairs") or []) for r in b_rows),
         "crop_ready": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") == "ready"),
         "crop_candidate_needs_review": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") == "candidate_needs_review"),
+        "crop_rejected": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") == "rejected"),
         "crop_needs_generation": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") == "needs_generation"),
         "validation_issues": issues,
         "per_case": {r["case_id"]: {
@@ -320,7 +347,8 @@ def main(argv=None):
         "budget_ok_cases": sum(1 for r in b_rows if 32000 + len(r.get("pairs") or []) * 1330 <= 35000),
         "over_budget_cases": sum(1 for r in b_rows if 32000 + len(r.get("pairs") or []) * 1330 > 35000),
     }
-    json.dump(summary, open(OUT_S, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(OUT_S, "w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return 0 if not issues else 1
 

@@ -102,3 +102,9 @@ eval/a2_manifest_summary.json
 # A2 候选 crop 与复核清单（本地派生）
 eval/results_a2_crops/
 eval/a2_crop_candidates_*.json
+
+# A2 crop 复核导出的本地决策（回写用，不入库）
+eval/a2_crop_decisions*.json
+
+# 本地飞书粘贴草稿（不入库）
+飞书粘贴版-*

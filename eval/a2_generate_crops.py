@@ -118,19 +118,48 @@ def crop_box(path, box, dst, margin=0.18):
     return dst
 
 
+def load_existing(path):
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    crops = data.get("crops") if isinstance(data, dict) else None
+    return crops if isinstance(crops, dict) else {}
+
+
 def main():
-    rows = [json.loads(line) for line in open(IN_B, encoding="utf-8") if line.strip()]
+    with open(IN_B, encoding="utf-8-sig") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    existing = load_existing(OUT_JSON)
     out = {}
-    stats = {"pairs": 0, "already_ready": 0, "candidate": 0, "no_detection": 0, "invalid": 0}
+    stats = {"pairs": 0, "already_ready": 0, "already_rejected": 0, "candidate": 0, "no_detection": 0, "invalid": 0}
     for row in rows:
         cid = row["case_id"]
         for pair in row.get("pairs") or []:
             stats["pairs"] += 1
+            key = "%s|%s|%s" % (cid, pair.get("frame_index"), pair.get("subject_label"))
+            prev = existing.get(key)
+            prev_status = prev.get("status") if isinstance(prev, dict) else None
             if pair.get("crop_status") == "ready":
                 stats["already_ready"] += 1
+                if prev_status == "ready":
+                    out[key] = prev
                 continue
-            pano = os.path.join(ROOT, pair.get("panorama_path") or "")
-            if not os.path.exists(pano):
+            if pair.get("crop_status") == "rejected":
+                stats["already_rejected"] += 1
+                if isinstance(prev, dict):
+                    out[key] = prev
+                continue
+            if prev_status in ("ready", "rejected"):
+                stats["already_rejected" if prev_status == "rejected" else "already_ready"] += 1
+                out[key] = prev
+                continue
+            pano_rel = pair.get("panorama_path") or ""
+            pano = os.path.join(ROOT, pano_rel) if pano_rel else ""
+            if not pano or not os.path.isfile(pano):
                 stats["invalid"] += 1
                 continue
             try:
@@ -139,7 +168,7 @@ def main():
                 boxes, meta = [], {"error": str(e)[:200]}
             boxes = [b for b in boxes if b[5] in ("car", "bus", "truck")]
             if not boxes:
-                out["%s|%s|%s" % (cid, pair.get("frame_index"), pair.get("subject_label"))] = {
+                out[key] = {
                     "case_id": cid, "frame_index": pair.get("frame_index"), "subject_label": pair.get("subject_label"),
                     "status": "no_detection", "detector_meta": meta,
                 }
@@ -152,7 +181,7 @@ def main():
             if not got:
                 stats["invalid"] += 1
                 continue
-            out["%s|%s|%s" % (cid, pair.get("frame_index"), pair.get("subject_label"))] = {
+            out[key] = {
                 "case_id": cid, "frame_index": pair.get("frame_index"), "subject_label": pair.get("subject_label"),
                 "status": "candidate_needs_review", "crop_path": os.path.relpath(got, ROOT),
                 "selected_box": best["box"], "selected_score": best["score"],
@@ -161,8 +190,9 @@ def main():
                 "note": "YOLO 候选裁剪，仅用于复核；未确认前不得进入 B 臂或自动处置。",
             }
             stats["candidate"] += 1
-    json.dump({"generated_at": datetime.now(timezone.utc).isoformat(), "stats": stats, "crops": out},
-              open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(OUT_JSON, "w", encoding="utf-8") as f:
+        json.dump({"generated_at": datetime.now(timezone.utc).isoformat(), "stats": stats, "crops": out},
+                  f, ensure_ascii=False, indent=1)
     print(json.dumps(stats, ensure_ascii=False, indent=1))
     return 0
 
