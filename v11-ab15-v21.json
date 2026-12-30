@@ -1,0 +1,5399 @@
+{
+ "generated_at": "2026-12-30T04:52:46.648899+00:00",
+ "n": 15,
+ "gate_pass": 15,
+ "v11_chars_p50": 837,
+ "v11_chars_mean": 897.9,
+ "maas_chars_p50": 919.5,
+ "maas_chars_mean": 952.1,
+ "v11_ge_maas": 5,
+ "v11_ge_maas_denominator": 14,
+ "v11_req_coverage_mean": 97.4,
+ "maas_req_coverage_mean": 69.6,
+ "v11_frame_ref_cases": 15,
+ "v11_frame_ref_total": 76,
+ "v11_banned_cases": 0,
+ "maas_banned_cases": 8,
+ "engineering_counts": {
+  "detection_fallback_cases": 7,
+  "detection_fallback_frames": 25,
+  "shot_coverage_100_cases": 13,
+  "quality_gate_pass_cases": 13,
+  "subject_crop_cases": 13,
+  "frame_integrity_risky_cases": 1,
+  "auto_disposition_allowed_cases": 0,
+  "kg_alias_total": 77,
+  "kg_entity_total": 27,
+  "kg_cases_with_hits": 12,
+  "voiceprint_candidate_cases": 2,
+  "voiceprint_hits": 0,
+  "voiceprint_pending_review": 0
+ },
+ "cases": [
+  {
+   "id": "b5-16",
+   "title": "#城市随拍 #理想进行曲",
+   "v11": "视频为晴朗白昼的城市临街道路实拍，开篇前景是带粉紫色小花的绿化带，白色金属护栏分隔拍摄侧车道与对向车道，背景为层叠流线型银白色大型公共建筑与玻璃幕墙超高层楼宇，哑光灰色溜背轿跑SUV静止停放在护栏后方的对向车道内，车顶带有激光雷达装置，画面右侧露出白绿拼色MPV的车头局部，道路旁立有蓝底白字交通路牌。平台线索称：帧2（1.17s）白绿拼色MPV沿对向车道向左行驶，从灰色轿跑SUV的车头前方经过，两车未发生接触。帧3（2.0s）白绿拼色MPV向左驶出画面左侧，灰色轿跑SUV保持静止停放在对向车道内。平台线索称：帧5（4.5s）白色轿车从画面右侧驶入，沿对向车道向左行驶经过灰色SUV车头前方。平台线索称：6.5s时黑色轿车从画面右侧驶入沿对向车道向左行驶，远处人行道上出现穿浅色衣物的行人身影。帧8（8.33s）银灰色轿跑SUV、银灰色轿跑轿车依次在对向车道正常行驶。平台线索称：帧9（9.0s）白色轿车静止停放在对向非机动车道的护栏旁。平台线索称：画面0（10.67s）未佩戴安全头盔的男性骑行者身着深色无袖上衣、背负黑色双肩包，骑行黑色山地自行车沿本方机动车道向前行驶，白色轿车与黑色轿车并排停放在对向护栏旁的非机动车道内。后续画面依次呈现多台机动车在对向车道正常行驶，末尾镜头扫过公共建筑外立面与前景绿化带。画面中所有出现车辆的车标、尾标、车牌均不可辨识，无已确认品牌。平台线索称哑光灰色溜背轿跑SUV（依据：溜背轿跑造型、车顶激光雷达）疑似华为智界，白绿拼色MPV（依据：水滴形MPV车身、双色出租车涂装）疑似小鹏X9，白色轿车（依据：溜背轿车外观）疑似蔚来ET7，黑色轿车（依据：黑色轿车外观）疑似极氪，银灰色轿跑SUV（依据：轿跑溜背外观）疑似特斯拉，以上品牌判断均无车标或尾标证据，未经确认。发布者标题标注#理想进行曲，画面全程未出现可辨识的理想品牌车辆。画面可见地点为城市核心区临街市政道路，蓝底路牌OCR可辨识地名包括善里路、乐华路、卓越路，背景为流线型银白色大型公共建筑与玻璃幕墙超高层楼宇。发布者账号为抖音用户正经小张，发布时间为2026年11月28日，标题标注#城市随拍 #理想进行曲。平台线索称：哑光灰色溜背轿跑SUV停放在金属护栏后方的对向车道内，白绿拼色MPV、白色轿车、黑色轿车、银灰色轿跑SUV、银灰色轿跑轿车依次在对向车道通行，白色轿车静止停放在对向非机动车道的护栏旁，未佩戴安全头盔的男性骑行者骑行黑色山地自行车进入本方机动车道通行。平台线索称：按时间顺序补充画面事实：城市日间街景开篇，静态车辆与路牌呈现；画面为晴朗白昼的城市临街开放道路，护栏分隔对向车道与本方车道，一台哑光灰色溜背轿跑SUV静止停放在对向车道内，车顶带有激光雷达装置；画面右侧露出白绿拼色MPV的车头局部，道路旁立有蓝底白字交通路牌，背景是层叠流线型银白色大型公共建筑与玻璃幕墙超高层楼宇，前景为带粉紫色小花的绿化灌丛。；封面呈现静态灰色轿跑街景；可见路牌地名彩星路、乐屿路、香林路；平台线索称：帧0（0.0s）画面记录：封面呈现静态灰色溜背轿跑SUV街景，背景为大型流线型公共建筑与城市道路；平台线索称：帧1（0.0s）画面记录：灰色轿跑SUV静止停放在护栏后方对向车道，画面露出白绿拼色MPV车头局部；帧2（1.2s）画面记录：灰色轿跑SUV（疑似华为智界）仍静止停放在对向车道内，绿白拼色MPV（疑似小鹏X9）行驶至灰色SUV车头前方位置，两车在同一条对向车道内，白色金属护栏仍分隔拍摄侧与对向车道，无人物正脸，车牌不可辨识。；平台线索称：多车依次通行，对向车道停放多台机动车；平台线索称：白绿拼色MPV沿对向车道向左行驶后驶出画面，随后白色轿车、黑色轿车依次从对向车道驶入，画面展示多台停放在对向车道内的机动车，路面施划白色车道线与黄色双实线，金属护栏分隔两侧车道，画面可见路牌乐华路、善里路、卓越路。；白绿拼色MPV从灰色轿跑前方驶过并驶出画面；白色轿车、黑色轿车依次沿对向车道行驶；银灰色轿跑车身压在双黄线对向车道区域；平台线索称：帧2（1.2s）画面记录：白绿拼色MPV沿对向车道从右向左行驶，经过灰色轿跑前方。",
+   "maas": "该抖音账号用户正经小张于2026年11月28日发布了一段城市随拍短视频，标题标注#城市随拍 #理想进行曲。内容为无旁白的实拍街景，拍摄于城市临街市政道路，背景可见层叠流线型外观的银白色大型公共建筑与玻璃幕墙超高层楼宇，沿街设置连续交通路牌，可见地名包括彩星路、乐屿路、雅星路、乐华路、龙宝路、善里路、乐鸣路、卓越路、乐乐路、福三路、象里路等。画面依次呈现多台停放或行驶的机动车与一名骑行者：帧2（1.2s）起，一台哑光灰色溜背轿跑SUV被指出疑似华为智界（依据：溜背轿跑造型、车顶激光雷达），静止停放在金属护栏后方的对向车道内，占用对向通行空间；同帧还出现一台白绿拼色MPV，被指出疑似小鹏X9（依据：水滴形MPV车身、双色出租车涂装），一度停放在同一对向车道内后驶离。帧5（4.5s）起出现白色轿车、黑色轿车，分别被指疑似蔚来ET7、极氪，在对向车道行驶或停放；银灰色轿跑被指出车身跨越道路黄实线，驶入对向车道一侧。帧7（7.3s）起镜头扫过公交站区域与标识牌，可见“FUTURE CITY ROBOTICS LEAGUE WORLD CUP”“FIRST ROBOTICS LEAGUE 2024-2025”“WORLD”“FNL FUTURE FOOTBALL LEAGUE SHANGHAI”“FUN SPORTS PLANET”等文字。帧10（10.0s）起，一名未佩戴安全头盔的男性骑行者，身着深色无袖上衣、背负黑色双肩包，骑行黑色山地自行车进入机动车道通行。帧12（11.8s）起灰色轿跑恢复行驶状态，后续画面依次呈现银灰色轿跑、黑色MPV等在对向车道正常行驶，末尾镜头扫过公共建筑外立面与前景绿化带。发布类型为玩梗/标签嫁接型发布：依据是该视频画面全程未出现可辨识的理想品牌车辆，仅在标题中挂载“#理想进行曲”话题标签。结合项目图谱语义，“理想进行曲”本是短视频中配理想车主乱停车/违停画面的固定BGM代称，属于负面叙事代理符号；但本视频存在纯标签蹭用变体——画面无任何理想元素，也未使用该梗对应的固定BGM，属于跨品牌借梗标签嫁接，不据此认定理想负面。内容借挂载#理想进行曲标签，把无明确品牌指向的普通城市道路场景与理想车主乱停车的负面标签绑定，形成标签层面的语义嫁接，讽刺落点指向理想车主群体，并未对特定理想车型或产品功能进行贬损。证据来源为标题话题标签（#理想进行曲），画面中所有出现的疑似品牌车辆均为智界、小鹏、蔚来、极氪等其他品牌，无一台带有可辨识的理想品牌标识或典型外观特征。画面中被指出的道路违规行为包括多台车辆占用对向车道停放、一台银灰色轿跑跨双黄线行驶、一名骑行者未戴头盔且在机动车道骑行。",
+   "v11_chars": 1720,
+   "maas_chars": 1112,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "road_names_over_cap:19",
+     "high_redundancy:12.6",
+     "subject_binding_missing:1"
+    ],
+    "metrics": {
+     "chars": 1720,
+     "required_n": 13,
+     "covered_n": 13,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 9,
+     "frame_refs": [
+      {
+       "frame_index": 2,
+       "time_s": 1.17
+      },
+      {
+       "frame_index": 3,
+       "time_s": 2.0
+      },
+      {
+       "frame_index": 5,
+       "time_s": 4.5
+      },
+      {
+       "frame_index": 8,
+       "time_s": 8.33
+      },
+      {
+       "frame_index": 9,
+       "time_s": 9.0
+      },
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 1,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 1.2
+      },
+      {
+       "frame_index": 2,
+       "time_s": 1.2
+      }
+     ]
+    },
+    "score": 100.0
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 2,
+     "time_s": 1.17
+    },
+    {
+     "frame_index": 3,
+     "time_s": 2.0
+    },
+    {
+     "frame_index": 5,
+     "time_s": 4.5
+    },
+    {
+     "frame_index": 8,
+     "time_s": 8.33
+    },
+    {
+     "frame_index": 9,
+     "time_s": 9.0
+    },
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 1,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 1.2
+    },
+    {
+     "frame_index": 2,
+     "time_s": 1.2
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 69.2,
+   "v11_covered_terms": [
+    "华为",
+    "小鹏",
+    "蔚来",
+    "极氪",
+    "特斯拉",
+    "绿化带",
+    "车牌",
+    "人行道",
+    "对向车道",
+    "行人",
+    "SUV",
+    "白色车辆",
+    "轿车"
+   ],
+   "maas_covered_terms": [
+    "华为",
+    "小鹏",
+    "蔚来",
+    "极氪",
+    "绿化带",
+    "对向车道",
+    "SUV",
+    "白色车辆",
+    "轿车"
+   ],
+   "v11_banned": [],
+   "maas_banned": [],
+   "v11_tracks": 5,
+   "v11_timeline_facts": 56,
+   "v11_event_stats": {
+    "timeline_n": 56,
+    "ledger_n": 93,
+    "track_n": 5,
+    "visual_n": 15,
+    "ocr_n": 11,
+    "frame_ocr_n": 15,
+    "asr_n": 0,
+    "scene_n": 4,
+    "event_n": 11,
+    "violation_n": 7,
+    "claim_n": 1,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 10,
+    "kg_entity_n": 7,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "full_conf": 12
+    },
+    "detection_fallback_frames": 0,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 647,
+     "best_sharp_car": 185.6,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 4,
+     "covered_n": 4,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "城市日间街景开篇，静态车辆与路牌呈现",
+       "start": 0,
+       "end": 1,
+       "picked": [
+        0,
+        1
+       ]
+      },
+      {
+       "title": "多车依次通行，对向车道停放多台机动车",
+       "start": 2,
+       "end": 9,
+       "picked": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        9
+       ]
+      },
+      {
+       "title": "骑行者进入机动车道通行",
+       "start": 10,
+       "end": 12,
+       "picked": [
+        10,
+        11
+       ]
+      },
+      {
+       "title": "车辆恢复正常行驶，镜头扫过建筑背景",
+       "start": 13,
+       "end": 16,
+       "picked": [
+        14,
+        15
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 15,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b5-16\\subject_crop\\subject_Y1_15.jpg",
+     "bbox": [
+      100.0,
+      1243.0,
+      747.0,
+      1489.0
+     ],
+     "area_ratio": 0.0546
+    },
+    "rule_layer": {
+     "platform_violation_n": 7,
+     "platform_violation_frames": [
+      2,
+      5,
+      6,
+      9,
+      10
+     ],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "华为",
+      "小鹏",
+      "蔚来",
+      "极氪"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "华为",
+       "subject_name": "华为",
+       "alias": "华子",
+       "alias_type": "derogatory",
+       "confidence": 0.6,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "华为",
+       "subject_name": "华为",
+       "alias": "菊花厂",
+       "alias_type": "derogatory",
+       "confidence": 0.7,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "华为",
+       "subject_name": "华为",
+       "alias": "遥遥领先",
+       "alias_type": "metaphor",
+       "confidence": 0.7,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "华为",
+       "subject_name": "华为",
+       "alias": "HUAWEI",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "小鹏",
+       "subject_name": "小鹏汽车",
+       "alias": "XPeng",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "小鹏",
+       "subject_name": "小鹏汽车",
+       "alias": "小鹏",
+       "alias_type": "common",
+       "confidence": 0.9,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "蔚来",
+       "subject_name": "蔚来",
+       "alias": "蔚来汽车",
+       "alias_type": "official",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "蔚来",
+       "subject_name": "蔚来",
+       "alias": "NIO",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "极氪",
+       "subject_name": "极氪",
+       "alias": "极氪汽车",
+       "alias_type": "official",
+       "confidence": 0.9,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "极氪",
+       "subject_name": "极氪",
+       "alias": "Zeekr",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [
+      {
+       "query": "华为",
+       "name": "尊界S800",
+       "node_type": "product",
+       "project_scope": "zunjie",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      },
+      {
+       "query": "小鹏",
+       "name": "小鹏",
+       "node_type": "alias",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "common",
+       "confidence": 0.9,
+       "internal_only": false
+      },
+      {
+       "query": "小鹏",
+       "name": "小鹏汽车",
+       "node_type": "subject",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      },
+      {
+       "query": "蔚来",
+       "name": "蔚来汽车",
+       "node_type": "alias",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "official",
+       "confidence": 0.95,
+       "internal_only": false
+      },
+      {
+       "query": "蔚来",
+       "name": "蔚来",
+       "node_type": "subject",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      },
+      {
+       "query": "极氪",
+       "name": "极氪汽车",
+       "node_type": "alias",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "official",
+       "confidence": 0.9,
+       "internal_only": false
+      },
+      {
+       "query": "极氪",
+       "name": "极氪",
+       "node_type": "subject",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      }
+     ],
+     "errors": [],
+     "stats": {
+      "query_n": 4,
+      "alias_n": 10,
+      "entity_n": 7,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 12 帧检出车辆；模式={'full_conf': 12}；最大车宽 647px，车框清晰度 185.6。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 4/4；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧15，面积占比 5.5%，用于核对车标/车轮/标线细节。",
+     "几何契约：画面文本出现 车轮，但底座未提供结构化轮位-标线关系，不自动做几何定性。",
+     "平台知识图谱：完成 4 个查询，得到 10 条别称线索、7 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "帧号契约：以平台返回的 frames[].frame_index 为准，不假设 0/1 起点（分析过的任务实测从 1 起，只采集未分析的任务实测从 0 起）；平台模型 JSON 有 1 个越界帧引用（示例 [{'kind': 'scene', 'frame': 16}]），已按返回 frames 丢弃/降为线索，不作视觉证据。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "fallback_postprocess"
+  },
+  {
+   "id": "b5-18",
+   "title": "#理想进行曲",
+   "v11": "视频开篇帧0（0.0s）呈现夜间理想乘用车座舱静态全景，方向盘中央理想品牌Li字标清晰可见，中控台搭载贯穿式长联屏，棕黄色内饰搭配木纹饰板，台面摆放印有Wahaha标识的瓶装饮用水、智能手机与随身物品，透过前挡风玻璃可见外部夜间城市道路的路灯、行道树与远处高层楼宇灯光。0.9s起镜头依次从副驾视角的中控区域向方向盘方向移动，帧2（1.17s）露出中控导航界面，画面左下角露出驾驶者部分手臂，车外可见夜间路灯、行道树与远处高层楼宇，全程无人物正脸、无车牌特写。帧5（4.0s）特写方向盘中央的理想品牌标识，标识清晰可见，无其他场景元素。口播先后说出「播放理想进行曲」「好的，我们一起来听萧擎萧Music的理想进行曲吧」，同时BGM对应播放该曲。9.0s左右画面1（9.0s）镜头切换至中控屏特写，车机分屏显示智驾导航界面与多媒体播放界面，中控杯架内可见印有Wahaha标识的瓶装饮用水。12.5s起车辆转入静止状态，画面3（12.5s）、画面4（13.5s）、画面6（19.0s）显示车内两名乘员将腿部搭在中控台区域，车外路灯、行道树与楼宇的相对位置无明显变化，无人物正脸露出，也无车牌特写。画面全程未出现车辆外观、车位线、盲道、出入口等外部道路交通元素，无法确认车辆所处的具体道路位置与周边停车环境。发布者标题标注#理想进行曲，平台线索称该内容为抖音博主naux🐰于2026年12月5日发布的理想汽车内部第一视角实拍日常内容，主类型为玩梗。",
+   "maas": "该视频为抖音博主naux🐰于2026年12月5日发布的理想汽车内部第一视角实拍日常内容，主类型为玩梗。内容核心是车内多镜头记录，同时在标题（正文）、口播、BGM中使用了「理想进行曲」这一负面代理梗，属于标签蹭用变体，未搭配任何理想车主违停、乱停的负面画面。\n主体认定依据清晰：画面全程为理想品牌乘用车的内部视角，方向盘中央可见清晰的理想品牌Li字标，内饰采用棕黄色配色，配备理想标志性的贯穿式前排长联屏，完全匹配理想车型的典型特征，因此可直接判定主体为理想汽车。\n从叙事脉络来看：封面帧（帧0）展示了夜间理想座舱的整体静态场景，中控台摆放着矿泉水、手机等日常物品，方向盘中央的理想品牌标识清晰可见；0.9秒起进入行驶阶段的镜头组，依次呈现副驾视角下的中控区域、方向盘特写、车外夜间路灯与行道树景观，全程没有出现道路标线、对向车辆、停车场景等外部道路交通元素；9.0秒左右切换到中控屏特写，车机分屏显示智驾导航界面与多媒体播放界面，中控杯架内可见印有Wahaha标识的瓶装饮用水；10.0秒之后车辆转入静止状态，跨帧对比车外路灯、行道树与楼宇的相对位置无明显变化，车内两名乘员将腿部搭在中控台区域，无人物正脸露出，也无车牌特写。\n该内容的玩梗构造逻辑明确：标题（正文）直接带话题标签「#理想进行曲」，口播先后说出「播放理想进行曲」「好的，我们一起来听萧擎萧 Music 的理想进行曲吧」，同时BGM对应播放该曲。根据项目图谱定义，「理想进行曲」原本是短视频中配理想车主乱停车、违停画面的固定BGM代称，属于负面叙事的代理符号，但本视频实际画面全程为车内日常驾乘记录，既没有呈现任何违停、乱停的场景，也没有展现车辆的违规行驶状态，属于典型的跨品牌借梗标签嫁接的纯标签蹭用变体，不据此认定理想负面。\n言外之意层面，这条内容没有通过画面或台词构建反讽逻辑，既没有对理想品牌、理想车主群体的贬损表述，也没有展示任何可指认的道路交通违规行为——已逐项核查停车类违规形态，画面全程未出现车位线、出入口、充电位、盲道、黄线区等停车相关元素，未见跨线斜停、堵通道、占双车位、压盲道等任何违规停放形态，也没有压实线、逆行、加塞等行驶违规的直接证据。画面唯一可观察到的行为是乘员将腿部搭在中控区域，但由于没有明确证据证明该行为发生在车辆行驶过程中，无法判定为驾驶员未保持正确驾驶姿势的违规。\n发布类型为玩梗，依据是博主仅通过标题、口播、BGM挂载「理想进行曲」这个已有的负面梗标签，没有搭配对应的违停实拍画面，属于蹭梗的日常记录类内容，没有针对性的贬损或曝光意图。",
+   "v11_chars": 621,
+   "maas_chars": 1071,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "road_names_over_cap:5"
+    ],
+    "metrics": {
+     "chars": 621,
+     "required_n": 12,
+     "covered_n": 12,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 3,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 1.17
+      },
+      {
+       "frame_index": 5,
+       "time_s": 4.0
+      }
+     ]
+    },
+    "score": 92.2
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 1.17
+    },
+    {
+     "frame_index": 5,
+     "time_s": 4.0
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 100.0,
+   "v11_covered_terms": [
+    "理想",
+    "车牌",
+    "车位线",
+    "盲道",
+    "出入口",
+    "方向盘",
+    "夜间",
+    "乘用车",
+    "中控屏",
+    "路灯",
+    "道路",
+    "城市道路"
+   ],
+   "maas_covered_terms": [
+    "理想",
+    "车牌",
+    "车位线",
+    "盲道",
+    "出入口",
+    "方向盘",
+    "夜间",
+    "乘用车",
+    "中控屏",
+    "路灯",
+    "道路",
+    "城市道路"
+   ],
+   "v11_banned": [],
+   "maas_banned": [
+    "未见跨线斜停、堵通道、占双车位、压盲道等任何违规停放形态，也没有压实线、逆行、加塞等行驶"
+   ],
+   "v11_tracks": 1,
+   "v11_timeline_facts": 70,
+   "v11_event_stats": {
+    "timeline_n": 70,
+    "ledger_n": 77,
+    "track_n": 1,
+    "visual_n": 16,
+    "ocr_n": 15,
+    "frame_ocr_n": 16,
+    "asr_n": 2,
+    "scene_n": 4,
+    "event_n": 17,
+    "violation_n": 0,
+    "claim_n": 0,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 0,
+    "kg_entity_n": 0,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "none": 8,
+     "tiled": 2,
+     "low_conf": 2
+    },
+    "detection_fallback_frames": 4,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": true,
+     "max_car_px": 387,
+     "best_sharp_car": 31.6,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 4,
+     "covered_n": 4,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "理想座舱静态封面展示",
+       "start": 0,
+       "end": 0,
+       "picked": [
+        0
+       ]
+      },
+      {
+       "title": "夜间行驶状态车内镜头组",
+       "start": 1,
+       "end": 10,
+       "picked": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+       ]
+      },
+      {
+       "title": "车机中控屏内容展示",
+       "start": 11,
+       "end": 12,
+       "picked": [
+        11
+       ]
+      },
+      {
+       "title": "静止状态车内乘员休息场景",
+       "start": 13,
+       "end": 16,
+       "picked": [
+        13,
+        14,
+        16
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 16,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b5-18\\subject_crop\\subject_Y1_16.jpg",
+     "bbox": [
+      2.0,
+      776.0,
+      389.0,
+      1355.0
+     ],
+     "area_ratio": 0.0769
+    },
+    "rule_layer": {
+     "platform_violation_n": 0,
+     "platform_violation_frames": [],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [],
+     "entity_matches": [],
+     "errors": [],
+     "stats": {
+      "query_n": 0,
+      "alias_n": 0,
+      "entity_n": 0,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 4 帧检出车辆；模式={'none': 8, 'tiled': 2, 'low_conf': 2}；最大车宽 387px，车框清晰度 31.6。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 4/4；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧16，面积占比 7.7%，用于核对车标/车轮/标线细节。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "b5-22",
+   "title": "这车有点说法 不是有360℃雷达和智驾盲区提醒吗 #理想进行曲 #行车记录仪视角 #理想L6",
+   "v11": "这是一段夜间城市居民区狭窄道路的行车记录仪实拍视频，全程画面左下角显示「安全支架。固定机位拍摄」字样。平台线索称：视频开篇，一台白色SUV车尾正对拍摄镜头，贯穿式红色尾灯点亮，车尾印有清晰的「L6」型号字标，沿狭窄道路向前缓慢行驶，车身右侧逐步靠近路边红白相间的警示隔离桩，期间画面叠加「前方高能」白色提示字幕，车辆右后轮最终贴近隔离桩底座短时停留，压缩后方拍摄车辆的通行空间，帧0（0.0s）。平台线索称：拍摄者后期配文口播响起：「不对，有问题」「搞错了，再来。留了留了留了」。随后白色SUV从贴近隔离桩的位置继续向前缓慢行驶，左侧相邻车道有白色三厢轿车同向驶过，远处路边出现黄色共享电动车，画面左侧出现身着荧光黄上衣的行人手持物品看向镜头，道路右侧为划设白色标线的临街停车位，停放多台社会车辆，帧9（16.0s）、画面1（17.8s）。后续画面中出现另一台白色SUV停在车道内，尾灯与倒车灯亮起，车辆后轮靠近车道左侧边线，右侧停放多辆社会车辆，夜间场景，画面4（24.0s）。画面中第一台白色SUV车尾印有清晰的「L6」型号字标，配备理想品牌标志性的贯穿式红色星环尾灯，结合发布者标题与话题标签标注#理想L6，可确认该车辆为理想L6车型。后续画面中出现的另一台白色SUV仅可见贯穿式红色尾灯，车标不可辨识，疑似蔚来品牌，该品牌判断未经确认。所有车辆的车牌均不可辨识，无法读取具体号牌信息。画面可见场景为夜间城市居民区狭窄道路，右侧人行道旁设置红白警示隔离桩，远处路边有黄色共享电动车，道路右侧为临街停车位，停放多台社会车辆，画面顶部可见部分模糊的「东方□□□□换乘站」文字。白色理想L6在通行区域内紧邻红白隔离路障行驶并短时停留，压缩后方拍摄车辆的左侧通行空间，阻碍后方车辆正常通行，画面未拍摄到车辆剐蹭隔离桩的直接痕迹。",
+   "maas": "这条抖音视频为行车记录仪实拍内容，发布者为账号「骑巡航的铲屎官」，发布时间为2026年12月8日。内容以夜间城市狭窄居民区道路为场景，记录一台白色理想L6行驶至道路右侧红白警示隔离桩旁，持续贴近路桩、右后轮几乎贴靠隔离路桩，压缩后方拍摄车辆通行空间的全程。视频主体白色理想L6的识别依据为：尾门印有清晰的「L6」型号字标、车尾配备理想品牌标志性的贯穿式红色星环尾灯，同时正文与话题标签均指向理想L6车型。\n视频标题与正文写有「这车有点说法 不是有360℃雷达和智驾盲区提醒吗」（正文），并附带话题标签「#理想进行曲」「#行车记录仪视角」「#理想L6」（正文话题标签），同时叠加了「前方高能」的画面提示文字。其中「有点说法」是反讽黑称，属于阴阳话术：表面上以「有讲究」的语气提问，实际暗讽理想L6虽然宣传搭载360°雷达与智驾盲区提醒功能，却依然出现驾驶时贴近隔离桩、压缩通行空间的不合理操作，表面提问实际指向理想汽车的智驾功能实用性存疑，讽刺落点为理想L6车型及对应车主群体。「理想进行曲」是短视频语境下的固定BGM代称，绑定理想车主乱停车、通行操作不当的负面叙事，属于负面代理符号，借此将该视频内容纳入理想车主负面行为的戏谑叙事框架中。\n视频为实拍的行车记录内容，全程叠加「安全支架。固定机位拍摄」的拍摄提示文字，未出现其他人物正脸、清晰车牌信息。画面可指认的违规事实为：白色理想L6在通行区域内紧邻红白隔离路障行驶并短时停留，压缩后方拍摄车辆的左侧通行空间，阻碍后方车辆正常通行，画面未拍摄到车辆剐蹭隔离桩的直接痕迹。视频口播内容为「不对，有问题」「搞错了，再来。留了留了留了」，是拍摄者对该段行车记录的后期配文，进一步强化了对理想L6操作合理性的质疑态度。\n这条内容的发布类型为阴阳（反讽），依据是正文表面提问智驾功能作用，实际暗讽车辆通行操作不当、智驾功能名不副实，借「有点说法」的反讽句式和「#理想进行曲」的负面话题标签对理想L6车型进行贬损。",
+   "v11_chars": 763,
+   "maas_chars": 827,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "sparse_frame_citations:2",
+     "required_terms_partial:通道",
+     "road_names_over_cap:7"
+    ],
+    "metrics": {
+     "chars": 763,
+     "required_n": 14,
+     "covered_n": 13,
+     "coverage": 92.9,
+     "missing": [
+      "通道"
+     ],
+     "stage_markers": 6,
+     "banned": [],
+     "frame_ref_n": 2,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 9,
+       "time_s": 16.0
+      }
+     ]
+    },
+    "score": 95.9
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 9,
+     "time_s": 16.0
+    }
+   ],
+   "v11_required_coverage": 92.9,
+   "maas_required_coverage": 50.0,
+   "v11_covered_terms": [
+    "理想",
+    "蔚来",
+    "转向灯",
+    "尾灯",
+    "车牌",
+    "人行道",
+    "夜间",
+    "相邻车道",
+    "行人",
+    "SUV",
+    "白色车辆",
+    "轿车",
+    "道路"
+   ],
+   "maas_covered_terms": [
+    "理想",
+    "转向灯",
+    "尾灯",
+    "车牌",
+    "夜间",
+    "白色车辆",
+    "道路"
+   ],
+   "v11_banned": [],
+   "maas_banned": [],
+   "v11_tracks": 2,
+   "v11_timeline_facts": 44,
+   "v11_event_stats": {
+    "timeline_n": 44,
+    "ledger_n": 67,
+    "track_n": 2,
+    "visual_n": 17,
+    "ocr_n": 0,
+    "frame_ocr_n": 17,
+    "asr_n": 2,
+    "scene_n": 2,
+    "event_n": 6,
+    "violation_n": 2,
+    "claim_n": 0,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 10,
+    "kg_entity_n": 3,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "low_conf": 4,
+     "full_conf": 5,
+     "tiled": 2,
+     "none": 1
+    },
+    "detection_fallback_frames": 6,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 676,
+     "best_sharp_car": 438.1,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 2,
+     "covered_n": 2,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "狭窄道路内白色理想L6贴近路桩行驶并停留",
+       "start": 0,
+       "end": 8,
+       "picked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      {
+       "title": "白色理想L6继续向前行驶至临街停车区域",
+       "start": 8,
+       "end": 14,
+       "picked": [
+        9,
+        11,
+        14
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 6,
+     "path": "eval/results_sum45_v11_frame_refs_b5_22\\frames\\b5-22\\subject_crop\\subject_Y1_6.jpg",
+     "bbox": [
+      268.0,
+      116.0,
+      944.0,
+      678.0
+     ],
+     "area_ratio": 0.4122
+    },
+    "rule_layer": {
+     "platform_violation_n": 2,
+     "platform_violation_frames": [
+      2,
+      8
+     ],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "理想进行曲",
+      "理想L6",
+      "理想"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "有理想没素质",
+       "alias_type": "derogatory",
+       "confidence": 0.75,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "开理想汽车，享缺德人生",
+       "alias_type": "derogatory",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "理想行为",
+       "alias_type": "derogatory",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "看到是理想我释怀了",
+       "alias_type": "derogatory",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "马路当客厅",
+       "alias_type": "metaphor",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想L6",
+       "subject_name": "理想汽车",
+       "alias": "理想L6",
+       "alias_type": "common",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "天下任我横行",
+       "alias_type": "derogatory",
+       "confidence": 0.6,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "这素质真高",
+       "alias_type": "derogatory",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "最不ooc的一集",
+       "alias_type": "metaphor",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "品牌正确",
+       "alias_type": "derogatory",
+       "confidence": 0.7,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [
+      {
+       "query": "理想进行曲",
+       "name": "理想进行曲",
+       "node_type": "alias",
+       "project_scope": "lixiang",
+       "status": "active",
+       "alias_type": "metaphor",
+       "confidence": 0.95,
+       "internal_only": false
+      },
+      {
+       "query": "理想L6",
+       "name": "理想L6",
+       "node_type": "product",
+       "project_scope": "lixiang",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      },
+      {
+       "query": "理想L6",
+       "name": "理想L6",
+       "node_type": "alias",
+       "project_scope": "lixiang",
+       "status": "active",
+       "alias_type": "common",
+       "confidence": 0.85,
+       "internal_only": false
+      }
+     ],
+     "errors": [],
+     "stats": {
+      "query_n": 3,
+      "alias_n": 10,
+      "entity_n": 3,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 11 帧检出车辆；模式={'low_conf': 4, 'full_conf': 5, 'tiled': 2, 'none': 1}；最大车宽 676px，车框清晰度 438.1。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 2/2；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧6，面积占比 41.2%，用于核对车标/车轮/标线细节。",
+     "几何契约：画面文本出现 通道，但底座未提供结构化轮位-标线关系，不自动做几何定性。",
+     "平台知识图谱：完成 3 个查询，得到 10 条别称线索、3 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "b5-35",
+   "title": "大半夜这是想让我去投胎吗，这位理想车主？@南昌交警  #理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #",
+   "v11": "这是一段夜间行车记录仪第一视角拍摄的城市道路跟车内容，全程画面顶部叠加带火焰特效的猪猪侠卡通表情包，底部固定显示“这位理想车主 既然你开车这么嚣张 我就不得不把你挂网上看看了 半夜开车你想吓死谁？”的吐槽字幕。开篇拍摄车辆沿湿滑夜间城市直行车道向前行驶，前方远处红色轿车尾灯点亮，右侧路边停靠封闭三轮车，路边可见模糊行人，帧2（0.2s）处口播说出“不要惹我，我一点都不善良”。随后拍摄车辆驶过施划白色菱形减速标线的路段，帧4（1.7s）处路面标线清晰可见，圆形放大区域聚焦前方红色轿车，其贯穿式尾灯清晰，对向车道远处车辆开启远光灯形成眩光，帧6（4.7s）处路面可见白色停止线，右侧路边为树木与路灯，口播继续说出“以前不骂人是因为家教不允许，现在我不怕了，我中年叛逆期到了，以后打人我就打脸”。之后深色大型SUV出现在拍摄车辆前方同向车道，车尾红色贯穿式尾灯点亮，车身处于靠近道路中心黄色实线的车道内，背景可见临街商铺发光招牌，帧7（7.8s）处该SUV与拍摄车辆距离较近，帧8（11.0s）处深色SUV继续沿车道向前行驶，与拍摄车辆距离略有拉近，尾灯保持点亮，全程无清晰车牌与人物正脸可辨识。画面中的深色大型SUV具备方正车身、贯穿式红色尾灯的外观特征，结合画面底部固定字幕的指向，疑似为理想品牌SUV；但全程车标、尾标、车牌均不可辨认，该品牌判断未经确认。发布者公开@南昌交警请求处理，平台线索提及发布地点关联南昌，画面内无清晰可辨识的路名、地名标识。",
+   "maas": "该视频为抖音平台创作者发布的夜间行车记录挂人式曝光内容，整体由行车记录仪实拍画面、叠加的卡通表情包、固定吐槽字幕、搭配情绪口播构成，指向被创作者标注为理想车主的深色SUV疑似存在的交通违法行为，公开喊话@南昌交警请求处理。视频以「大半夜这是想让我去投胎吗，这位理想车主？」（标题）作为情绪开场，结合画面叠加的固定字幕「这位理想车主 既然你开车这么嚣张 我就不得不把你挂网上看看了 半夜开车你想吓死谁？」（画面文字）搭配带火焰特效的猪猪侠类卡通表情包，传递对该车夜间危险驾驶行为的愤怒情绪。从画面证据来看，被指控的深色SUV依据车尾细长贯穿式红色尾灯、方正大尺寸SUV轮廓的外观特征，叠加文案与话题对理想车主的指向，被创作者认定为疑似理想品牌车辆：画面中可观察到该车辆存在两类涉嫌违法的行为，一是在道路中央的双黄实线对向车道区域行驶，与拍摄车辆同向移动，车尾朝向拍摄方向；二是车身跨越双黄实线驶入对向车道，对向远处可见开启大灯的来车，存在会车安全隐患；在帧5中还可观察到对向车道有车辆正对拍摄方向开启远光灯，灯光形成明显眩光，影响拍摄车辆夜间视线。被指控车辆的车牌因夜间拍摄距离与光线原因不可辨识，无法直接确认其品牌归属与驾驶人身份。视频搭配的口播内容为情绪宣泄类表述：「不要惹我，我一点都不善良。」「以前不骂人是因为家教不允许，现在我不怕了，我中年叛逆期到了，以后打人我就打脸。」（口播），进一步强化创作者因被危险驾驶激怒的情绪状态，没有描述实际交通事件的经过。从传播指向来看，内容通过话题#理想车主 #违法交通行为曝光 #车内视角记录 #无视交通规则 #曝光危险驾驶（话题标签），将普通夜间交通争议事件与理想车主群体标签绑定，讽刺与指责的落点在该疑似理想品牌车辆的驾驶人，以及被标签化的理想车主群体，认为其无视夜间通行规则、危险驾驶。结合公开@南昌交警的发布方式，该内容属于典型的挂人式发布，创作者意图通过公开视频传播的方式，请求交管部门介入核实处理涉嫌交通违法的行为，本质是将个人遭遇的夜间危险驾驶惊吓事件公开曝光施压。",
+   "v11_chars": 629,
+   "maas_chars": 862,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "platform_claim_without_attribution",
+     "road_names_over_cap:7"
+    ],
+    "metrics": {
+     "chars": 629,
+     "required_n": 14,
+     "covered_n": 14,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 5,
+     "frame_refs": [
+      {
+       "frame_index": 2,
+       "time_s": 0.2
+      },
+      {
+       "frame_index": 4,
+       "time_s": 1.7
+      },
+      {
+       "frame_index": 6,
+       "time_s": 4.7
+      },
+      {
+       "frame_index": 7,
+       "time_s": 7.8
+      },
+      {
+       "frame_index": 8,
+       "time_s": 11.0
+      }
+     ]
+    },
+    "score": 92.5
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 2,
+     "time_s": 0.2
+    },
+    {
+     "frame_index": 4,
+     "time_s": 1.7
+    },
+    {
+     "frame_index": 6,
+     "time_s": 4.7
+    },
+    {
+     "frame_index": 7,
+     "time_s": 7.8
+    },
+    {
+     "frame_index": 8,
+     "time_s": 11.0
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 64.3,
+   "v11_covered_terms": [
+    "理想",
+    "南昌",
+    "尾灯",
+    "车牌",
+    "夜间",
+    "对向车道",
+    "行人",
+    "SUV",
+    "轿车",
+    "路灯",
+    "道路",
+    "城市道路",
+    "停止线",
+    "黄色实线"
+   ],
+   "maas_covered_terms": [
+    "理想",
+    "南昌",
+    "尾灯",
+    "车牌",
+    "夜间",
+    "对向车道",
+    "SUV",
+    "道路",
+    "城市道路"
+   ],
+   "v11_banned": [],
+   "maas_banned": [],
+   "v11_tracks": 5,
+   "v11_timeline_facts": 26,
+   "v11_event_stats": {
+    "timeline_n": 26,
+    "ledger_n": 49,
+    "track_n": 5,
+    "visual_n": 9,
+    "ocr_n": 0,
+    "frame_ocr_n": 9,
+    "asr_n": 2,
+    "scene_n": 1,
+    "event_n": 5,
+    "violation_n": 3,
+    "claim_n": 0,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 6,
+    "kg_entity_n": 0,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "tiled": 4,
+     "none": 1,
+     "full_conf": 4
+    },
+    "detection_fallback_frames": 4,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 220,
+     "best_sharp_car": 170.4,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 1,
+     "covered_n": 1,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "夜间行车记录仪跟拍行驶场景",
+       "start": 1,
+       "end": 9,
+       "picked": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 9,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 8,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b5-35\\subject_crop\\subject_Y1_8.jpg",
+     "bbox": [
+      608.0,
+      1189.0,
+      689.0,
+      1248.0
+     ],
+     "area_ratio": 0.0015
+    },
+    "rule_layer": {
+     "platform_violation_n": 3,
+     "platform_violation_frames": [
+      2,
+      5,
+      7
+     ],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "理想车主",
+      "理想"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "理想车主",
+       "subject_name": "理想汽车",
+       "alias": "天下任我横行",
+       "alias_type": "derogatory",
+       "confidence": 0.6,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想车主",
+       "subject_name": "理想汽车",
+       "alias": "这素质真高",
+       "alias_type": "derogatory",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想车主",
+       "subject_name": "理想汽车",
+       "alias": "最不ooc的一集",
+       "alias_type": "metaphor",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想车主",
+       "subject_name": "理想汽车",
+       "alias": "有理想没素质",
+       "alias_type": "derogatory",
+       "confidence": 0.75,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想车主",
+       "subject_name": "理想汽车",
+       "alias": "理想停车法",
+       "alias_type": "metaphor",
+       "confidence": 0.7,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "品牌正确",
+       "alias_type": "derogatory",
+       "confidence": 0.7,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [],
+     "errors": [],
+     "stats": {
+      "query_n": 2,
+      "alias_n": 6,
+      "entity_n": 0,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：9 帧中 8 帧检出车辆；模式={'tiled': 4, 'none': 1, 'full_conf': 4}；最大车宽 220px，车框清晰度 170.4。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：9 帧，平台场景覆盖 1/1；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧8，面积占比 0.1%，用于核对车标/车轮/标线细节。",
+     "几何契约：画面文本出现 实线，但底座未提供结构化轮位-标线关系，不自动做几何定性。",
+     "平台知识图谱：完成 2 个查询，得到 6 条别称线索、0 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "b5-38",
+   "title": "专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车 广东省-揭阳市-榕城区-榕东街道厚宅村向东围二巷之",
+   "v11": "这是一段约15秒的车载行车记录仪实拍视频，全程为夜间城市道路场景，画面带有偏蓝滤镜效果，拍摄地点位于广东省境内的城市道路。视频开篇，拍摄车辆以第一视角在夜间多车道城市道路低速直行，前方深色轿车的刹车灯点亮，车牌被马赛克遮挡，右侧路边停有深色SUV，道路两侧的路灯全部亮起，远处可见高层居民楼轮廓与带遮阳篷的沿街商铺，商铺外有零星行人停留 帧0（0.0s）。平台线索称：拍摄车辆沿直行车道向前行驶，前方深色轿车持续保持刹车状态，左侧旁有浅色MPV同向行驶，右侧右转车道区域内的深色SUV静止停放，占据部分右转通行空间，画面右上部可见文字“胡” 帧2（1.33s）。拍摄车辆继续行驶至路口区域，前方中间直行车道有红色SUV同向行驶，右侧路边黑色轿车的尾灯亮起，左侧有电动车同向行驶，路面可见白色直行箭头标线，右侧路边仍有行人停留 帧8（7.5s）。拍摄车辆行驶至路口停止线附近，准备向右转弯，画面中部可见文字“红□□□”，路面出现白色转弯导向标线，右侧路边有多辆电动车停靠或行驶 该画面。最终拍摄车辆完成右转驶入横向道路，画面左侧有白色轿车同向行驶，右侧路面为斜向导向标线，远处路边有多辆停放车辆，周边仍可见亮灯商铺与路灯 画面2（11.67s）。画面中所有车辆的车标、尾标均因夜间偏蓝滤镜、画质模糊或马赛克遮挡无法辨识，无任何可确认的车辆品牌。发布者标题标注#理想进行曲，平台线索称该标签指向理想汽车车主违停行为，但画面中未出现理想汽车的典型外观特征或品牌标识，该品牌指向无视觉证据支持，品牌状态未经确认。画面可见场景为夜间城市多车道道路，两侧有亮灯路灯、带遮阳篷的沿街商铺、高层居民楼轮廓，无清晰可读的路名、地名标识，发布者标题与metadata未提供明确的城市、道路名称，无法确认具体地点。画面右侧右转车道区域内有多辆静止停放的社会车辆，部分车辆占据右转通行空间，拍摄车辆行驶至路口时右转通行空间被停放车辆占据，最终完成右转进入横向道路。画面中未出现清晰可辨的斑马线形态，仅可见白色直行箭头与转弯导向标线，路边停放车辆的停车位标线细节模糊，无法确认其停放位置是否符合规范。",
+   "maas": "这是一条时长约15秒的抖音实拍玩梗短视频，由车载行车记录仪夜间拍摄城市多车道道路场景。视频从拍摄车辆的第一视角呈现，车辆沿直行车道向前行驶的过程中，画面右侧右转车道区域内存在多辆静止停放的社会车辆，车牌均被马赛克遮挡，所有车辆因夜间光线偏蓝、车牌打码或画质模糊，无法辨识品牌标识。画面中拍摄车辆行驶至路口区域时，右转通行空间被停放车辆占据，最终车辆完成右转进入横向道路。画面未出现清晰的车辆品牌标识、人物正脸或可读车牌，仅在帧2@1.3s可见右上部文字“胡”，帧11@10.0s可见中部文字“红□□□”，其余画面文字均不可辨识。视频无口播内容，文案“专属停车位，右转没机会👍 #理想进行曲 #违停 #占道停车 #堵车”出现在标题、正文及画面字幕中。\n\n这条内容的核心叙事是用“专属停车位”的反讽表述，调侃社会车辆违规占用右转车道、阻碍正常通行的违停行为。文案末尾搭配正向点赞表情“👍”，与“右转没机会”的负面后果形成强烈反差，进一步强化了对违停行为的戏谑与不满。从梗的构造来看，文案中出现了话题标签“#理想进行曲”，根据项目图谱背景的定义，该梗原本是短视频中配理想车主乱停车/违停画面的固定BGM代称，是指向理想汽车车主违停行为的负面叙事代理符号；但本条视频的实际画面中，所有车辆均无清晰品牌标识，也未出现任何理想汽车的典型外观特征（如星环灯、贯穿式日行灯带等），因此属于跨品牌借梗标签嫁接——即普通违停场景仅通过挂标签的方式，与理想车主的负面标签强行绑定，并无画面证据证明违停车辆属于理想汽车。\n\n表面来看，这条视频像是在记录一次真实的道路违停遭遇，吐槽车辆占用右转车道导致通行受阻。但结合“#理想进行曲”的标签与反讽文案，其言外之意是借原本指向理想车主的负面梗标签，把普通的违停场景污名化地关联到理想汽车车主群体，暗示这类占道违停行为是理想车主的典型行为，实则讽刺落点并不局限于画面中实际违停的车辆，而是通过标签嫁接贬损理想汽车车主群体的公共形象。证据方面，梗名“#理想进行曲”出自标题及正文的话题标签（标题/正文），反讽语句“专属停车位，右转没机会👍”出自标题、正文及画面字幕（字幕/画面文字），违停占道的事实来自画面帧1至帧13的行车记录仪实拍画面（画面）。\n\n从发布类型来看，主类型为玩梗，依据是内容直接使用了“#理想进行曲”这一项目图谱中定义的负面玩梗标签，借既定梗的叙事逻辑对违停行为进行戏谑化表达。同时视频也包含事实曝光的属性，因为画面中确实存在多辆车辆占用右转车道、阻碍通行的违停实据。画面中所有违停车辆均已逐项核查停车状态：包括白色轿车、黑色SUV、深色SUV、深色大型车辆、白色SUV、深色小型轿车等，均存在占用右转车道、横向占道或停放在导流线区域等违规形态，无跨线斜停占两个车位、堵消防通道、占充电位等其他违规形态。画面右侧路边的深色SUV全程静止停靠在道路边缘，未占用行车道，不属于违停范畴。画面周边可见夜间亮灯的沿街商铺（带遮阳篷、桌椅）、路灯、高层居民楼、路口交通信号灯、电动车及行人，构成完整的夜间城市道路场景。",
+   "v11_chars": 887,
+   "maas_chars": 1272,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "road_names_over_cap:19"
+    ],
+    "metrics": {
+     "chars": 887,
+     "required_n": 14,
+     "covered_n": 14,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 3,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 1.33
+      },
+      {
+       "frame_index": 8,
+       "time_s": 7.5
+      }
+     ]
+    },
+    "score": 100.0
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 1.33
+    },
+    {
+     "frame_index": 8,
+     "time_s": 7.5
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 64.3,
+   "v11_covered_terms": [
+    "广东省",
+    "刹车灯",
+    "尾灯",
+    "车牌",
+    "夜间",
+    "行人",
+    "SUV",
+    "轿车",
+    "路灯",
+    "道路",
+    "城市道路",
+    "停车位",
+    "斑马线",
+    "停止线"
+   ],
+   "maas_covered_terms": [
+    "车牌",
+    "夜间",
+    "行人",
+    "SUV",
+    "轿车",
+    "路灯",
+    "道路",
+    "城市道路",
+    "停车位"
+   ],
+   "v11_banned": [],
+   "maas_banned": [
+    "未占用"
+   ],
+   "v11_tracks": 7,
+   "v11_timeline_facts": 47,
+   "v11_event_stats": {
+    "timeline_n": 47,
+    "ledger_n": 72,
+    "track_n": 7,
+    "visual_n": 14,
+    "ocr_n": 6,
+    "frame_ocr_n": 14,
+    "asr_n": 0,
+    "scene_n": 2,
+    "event_n": 11,
+    "violation_n": 11,
+    "claim_n": 1,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 0,
+    "kg_entity_n": 0,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "full_conf": 12
+    },
+    "detection_fallback_frames": 0,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 357,
+     "best_sharp_car": 134.2,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 2,
+     "covered_n": 2,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "夜间道路直行跟车，前方右转车道被违停车辆占用",
+       "start": 0,
+       "end": 10,
+       "picked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+       ]
+      },
+      {
+       "title": "拍摄车辆完成右转，驶入横向道路",
+       "start": 11,
+       "end": 14,
+       "picked": [
+        12,
+        14
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 8,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b5-38\\subject_crop\\subject_Y1_8.jpg",
+     "bbox": [
+      2.0,
+      253.0,
+      113.0,
+      349.0
+     ],
+     "area_ratio": 0.0116
+    },
+    "rule_layer": {
+     "platform_violation_n": 11,
+     "platform_violation_frames": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [],
+     "entity_matches": [],
+     "errors": [],
+     "stats": {
+      "query_n": 0,
+      "alias_n": 0,
+      "entity_n": 0,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 12 帧检出车辆；模式={'full_conf': 12}；最大车宽 357px，车框清晰度 134.2。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 2/2；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧8，面积占比 1.2%，用于核对车标/车轮/标线细节。",
+     "几何契约：画面文本出现 实线，但底座未提供结构化轮位-标线关系，不自动做几何定性。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "repair"
+  },
+  {
+   "id": "b5-41",
+   "title": "我对不同车主的刻板印象 #汽车 #路虎 #比亚迪",
+   "v11": "视频开篇为室内浅灰纯色墙面的访谈场景，留长直黑发、穿米白色竖纹针织开衫的女采访者手持黑色采访麦克风，向身旁穿浅蓝色翻领休闲衬衫、佩戴金属表带腕表的中年男性提问，桌面摆放线圈笔记本、黑色书写笔与两张空白纸张，画面顶部固定显示文字“对不同车主的刻板印象”，底部标注“纯剧情演绎，请勿模仿”，帧0（0.0s）。受访男性开口回答自己所驾品牌为比亚迪，画面未出现对应比亚迪车辆的外观、车标或车牌。随后场景切换至民用轿车内部，穿浅蓝色衬衫的男性坐在驾驶位握持方向盘，穿深灰色短袖的男性坐在后排怀抱背包，车窗外可见沿街商铺与绿化带，画面依次弹出“买车送工作”“上错了”“五十”“我是真赶着回……”“您好，请系好安全带”的文字，演绎后排乘客误将私家车认成网约车、加价催促赶路的情节，帧4（5.7s）、帧7（13.5s）。之后场景切换至夜间城市街道旁的黑色轿车内部，穿黑色皮夹克、酒红色内搭的男性坐在驾驶位，方向盘中央可见凯迪拉克品牌车标，驾驶员唤醒车机发出导航指令，中控屏显示导航目的地为水一方洗浴中心，距离3.2公里、预计耗时8分钟，帧8（17.7s）、画面1（25.3s）、画面2（27.2s）。后续依次切换至郊外公路、地下车库、政府建筑前广场的演绎场景，分别对应不同品牌车主的刻板印象段子，全程画面未出现盲道、通道、车牌的清晰特写，画面7（44.0s）、画面9（51.2s）、画面0（55.8s）、画面2（62.7s）、画面4（68.2s）。画面中黑色轿车的方向盘中央可见凯迪拉克品牌车标，可确认该车辆为凯迪拉克品牌；平台线索称受访者所驾车辆为比亚迪，后续场景涉及日产、理想、路虎品牌车辆，现有可见帧未呈现上述品牌车辆的外观、车标或车牌，品牌归属无法通过画面直接核验。画面可见场景包括室内访谈空间、日间城市沿街道路（旁侧有商铺与绿化带）、夜间城市街道、郊外公路、地下车库、政府建筑前广场；画面OCR可识别的地点为水一方洗浴中心，无其他路名或地名的清晰可读内容。画面中出现驾驶位男性驾驶时手持手机、后排乘客未系安全带的可见画面，所有出现的民用轿车均处于正常行驶或停放状态，画面未呈现跨线停车、占双车位、堵塞通道、压盲道的形态。连续画面车辆轨迹Y1的框位向画面下移动、面积减小，因镜头自身处于移动状态，无法仅凭框位变化判断车辆在物理世界的行驶或静止状态。口播（ASR，0.16s、1.2s）为「您开什么车」「比亚迪」。",
+   "maas": "本内容是抖音账号“车咔”发布的实拍拼贴类汽车玩梗短视频，以采访串联的段子合集形式，对不同品牌车主群体塑造刻板印象标签，发布类型为玩梗类内容，全文标注“纯剧情演绎，请勿模仿”（画面文字）。视频开篇为室内访谈场景，长发女采访者手持黑色麦克风提问“您开什么车？”（口播），受访者依次报出不同品牌，后续分别演绎对应品牌车主的预设标签情节。首先演绎比亚迪车主刻板印象：画面为品牌不可辨识的民用轿车内部，穿浅蓝色衬衫的男性坐在驾驶位、穿深灰色短袖的男性坐在后排，穿浅蓝色衬衫的男性手持手机低头查看，后排男性表示“上错了，我不是网约车司机，我赶着回家呢”（口播），对应画面文字“买车送工作”“上错了”“五十”“我是真赶着回……”，玩点在于讽刺比亚迪车主下班后顺路跑网约车增加收入的大众刻板印象，对话中出现的加钱情节是段子化演绎，无实景证据。画面中出现驾驶位男性驾驶时手持手机、后排乘客未系安全带、男性正脸未打码的违规画面证据。接着演绎凯迪拉克车主刻板印象：依据方向盘中央凯迪拉克品牌车标（画面）确认车辆品牌为凯迪拉克，穿黑色皮夹克的男性坐在驾驶位，对话喊出“浴皇大帝”（画面文字），语音指令导航前往饭店时中控屏显示“网络连接失败 请稍后再试”（画面文字），后续中控屏导航显示目的地为水一方洗浴中心，距离3.2公里、预计耗时8分钟（画面），玩点在于借用凯迪拉克车主常关联洗浴场所的刻板标签，以导航“回家”却跳到洗浴中心的错位笑点强化群体标签，后续出现的男性在洗浴场所按摩、技师加钟的情节为段子化演绎。随后演绎日产轩逸车主刻板印象：依据车头日产品牌车标（画面）确认车辆为白色日产轩逸，行驶在拥堵的同向车道，前轮替换为爬行兽爪特效，画面文字标注“移动路障”，玩点在于讽刺日产轩逸车主开车速度慢、占用车道导致拥堵的刻板印象，后座女性愤怒喊叫“你开车给我开好了呀！”（口播）。后续依次演绎理想、路虎车主相关内容：理想车主部分为穿浅蓝polo衫戴眼镜的中年男性驾车行驶在郊外公路，吐槽“现在的人怎么都这么浮躁？”（口播），对应停车场停车的场景；路虎车主部分为穿卡其色polo衫的短发男性驾车行驶在地下车库，随后切换到政府建筑前广场上持械男子与持防暴盾的安保人员对峙的场景，戴粗金链的黑衣男性坐在驾驶位面露怒色、猛踩油门，对应画面文字“你跟他废什么话！”（口播），玩点在于讽刺路虎车主性格冲动、遇事不避让的群体标签。本次拍摄到的民用轿车均处于正常行驶或停放状态，已逐项核查所有出现的车辆，未见跨线停车、占双车位、堵塞通道、压盲道等违规停放形态。视频整体为戏谑玩梗性质，以段子化的方式强化不同品牌车主的大众刻板印象，讽刺落点覆盖比亚迪、凯迪拉克、日产轩逸、理想、路虎对应的车主群体，其中比亚迪与凯迪拉克的段子集中指向两类调侃标签。",
+   "v11_chars": 1002,
+   "maas_chars": 1150,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "road_names_over_cap:5"
+    ],
+    "metrics": {
+     "chars": 1002,
+     "required_n": 12,
+     "covered_n": 12,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 4,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 4,
+       "time_s": 5.7
+      },
+      {
+       "frame_index": 7,
+       "time_s": 13.5
+      },
+      {
+       "frame_index": 8,
+       "time_s": 17.7
+      }
+     ]
+    },
+    "score": 100.0
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 4,
+     "time_s": 5.7
+    },
+    {
+     "frame_index": 7,
+     "time_s": 13.5
+    },
+    {
+     "frame_index": 8,
+     "time_s": 17.7
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 75.0,
+   "v11_covered_terms": [
+    "路虎",
+    "比亚迪",
+    "凯迪拉克",
+    "日产",
+    "理想",
+    "绿化带",
+    "车牌",
+    "车标",
+    "盲道",
+    "通道",
+    "方向盘",
+    "夜间"
+   ],
+   "maas_covered_terms": [
+    "路虎",
+    "比亚迪",
+    "凯迪拉克",
+    "日产",
+    "理想",
+    "车标",
+    "盲道",
+    "通道",
+    "方向盘"
+   ],
+   "v11_banned": [],
+   "maas_banned": [
+    "未见跨线停车、占双车位、堵塞通道、压盲道等违规停放形态"
+   ],
+   "v11_tracks": 1,
+   "v11_timeline_facts": 122,
+   "v11_event_stats": {
+    "timeline_n": 122,
+    "ledger_n": 142,
+    "track_n": 1,
+    "visual_n": 24,
+    "ocr_n": 24,
+    "frame_ocr_n": 25,
+    "asr_n": 23,
+    "scene_n": 5,
+    "event_n": 21,
+    "violation_n": 4,
+    "claim_n": 5,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 2,
+    "kg_entity_n": 1,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "none": 6,
+     "full_conf": 4,
+     "tiled": 2
+    },
+    "detection_fallback_frames": 2,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 801,
+     "best_sharp_car": 468.6,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 5,
+     "covered_n": 5,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "访谈开场引入主题",
+       "start": 0,
+       "end": 1,
+       "picked": [
+        0,
+        1
+       ]
+      },
+      {
+       "title": "比亚迪车主刻板印象演绎",
+       "start": 2,
+       "end": 7,
+       "picked": [
+        4,
+        7
+       ]
+      },
+      {
+       "title": "凯迪拉克车主刻板印象演绎",
+       "start": 8,
+       "end": 14,
+       "picked": [
+        8,
+        11,
+        12
+       ]
+      },
+      {
+       "title": "日产轩逸车主刻板印象演绎",
+       "start": 15,
+       "end": 19,
+       "picked": [
+        17,
+        19
+       ]
+      },
+      {
+       "title": "理想与路虎车主刻板印象演绎",
+       "start": 20,
+       "end": 24,
+       "picked": [
+        20,
+        22,
+        24
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 11,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b5-41\\subject_crop\\subject_Y1_11.jpg",
+     "bbox": [
+      470.0,
+      274.0,
+      1271.0,
+      720.0
+     ],
+     "area_ratio": 0.3876
+    },
+    "rule_layer": {
+     "platform_violation_n": 4,
+     "platform_violation_frames": [
+      2,
+      7,
+      8
+     ],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "路虎",
+      "比亚迪",
+      "凯迪拉克",
+      "日产"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "比亚迪",
+       "subject_name": "比亚迪",
+       "alias": "迪子",
+       "alias_type": "common",
+       "confidence": 0.7,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "比亚迪",
+       "subject_name": "比亚迪",
+       "alias": "BYD",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [
+      {
+       "query": "比亚迪",
+       "name": "比亚迪",
+       "node_type": "subject",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      }
+     ],
+     "errors": [],
+     "stats": {
+      "query_n": 4,
+      "alias_n": 2,
+      "entity_n": 1,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 6 帧检出车辆；模式={'none': 6, 'full_conf': 4, 'tiled': 2}；最大车宽 801px，车框清晰度 468.6。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 5/5；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧11，面积占比 38.8%，用于核对车标/车轮/标线细节。",
+     "几何契约：画面文本出现 轮位，但底座未提供结构化轮位-标线关系，不自动做几何定性。",
+     "平台知识图谱：完成 4 个查询，得到 2 条别称线索、1 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "b5-47",
+   "title": "正常行驶进去收费闸口，理想冲出硬挤 粤CDT3390车主请注意：您的车尾被一辆没有数字的人轻微碰撞，请及时查看。#剐蹭现",
+   "v11": "这是一段夜间明珠高速收费站入口区域的行车记录仪实拍视频，拍摄时间为2026年12月18日18:10左右，路面潮湿反光，车道间以红白相间的交通锥分隔，收费站顶棚可见红色“明珠”字样，下方排布多块绿色“ETC专用”“人工车道”标识，多台车辆沿不同收费通道同向排队缓行。视频开篇拍摄车辆处于静止排队状态，正前方白色大型SUV悬挂新能源绿牌粤C·DT3390，车尾贯穿式红色尾灯处于点亮状态，帧1（0.0s）可见该车牌清晰可辨，车尾车标细节模糊，无法确认具体品牌，平台线索称其为比亚迪、长安、理想L系列，均无清晰车标佐证，品牌判断未经确认。随后拍摄车辆跟随前方白色大型SUV低速挪动，车速在2-7KM/H区间波动，帧2（1.0s）、帧4（3.83s）、帧5（4.5s）可见左侧相邻车道银色SUV、右侧相邻车道白色轿车同步排队缓行，所有车辆均沿自身收费通道行进。之后拍摄车辆与前方白色大型SUV先后进入长时静止排队状态，帧7（6.0s）可见前方白色大型SUV处于ETC专用车道内静止等待通行，帧9（13.17s）可见左侧相邻车道浅蓝色SUV缓慢向前小幅移动，画面左侧隔离带附近出现身着反光背心的收费站工作人员，无遮挡车道通行的行为。后续画面1（20.83s）可见左侧相邻车道银色SUV向前小幅移动，右侧相邻车道深色SUV向前缓行，画面3（22.5s）可见左侧相邻车道银色SUV车门呈开启状态，右侧相邻车道深色轿车静止等待通行，所有车辆均未跨线。平台线索称：最后拍摄车辆向前缓行，画面5（28.0s）右前景出现带理想品牌车标的白色SUV，车身压在车道隔离带位置，呈现向本车车道挤入的状态，该车辆悬挂新能源绿牌粤C·F98023。平台线索称发布者为抖音博主“桂花成长日记”，发布内容为全网寻找粤C·DT3390车主，提醒其查看车尾剐蹭情况，画面未拍摄到两车剐蹭的直接碰撞痕迹，也未拍摄到车辆跨线占道的完整过程。画面中多台车辆的完整新能源号牌未做脱敏处理，可直接识别对应车辆归属信息。",
+   "maas": "该内容为抖音博主“桂花成长日记”于2026年12月18日发布的行车记录仪实拍视频，发布类型为事实曝光，依据是视频搭配全网寻车主的话题标签公开事故经过，且全程以车内第一视角记录现场实况。视频拍摄于夜间潮湿的明珠高速收费站入口区域，同向多车道均处于排队缓行状态，车道间以红白相间的交通锥分隔，画面顶部可见收费站棚的“明珠”字样、“ETC专用”“人工车道”的车道标识，部分车道上方亮起红色叉形禁行标识，所有车辆均朝向收费闸口方向缓慢通行。\n\n画面中本车正前方的白色SUV（依据：车尾贯穿式红色LED尾灯、方正大尺寸SUV轮廓，叠加标题提及理想车型的文案指向，判定为疑似理想L系列SUV）全程悬挂清晰可辨的新能源绿牌粤C·DT3390，未做任何打码模糊处理，跨帧移动时与拍摄车辆保持同向行驶状态，与两侧相邻车道的车辆均处于排队队列中。后续画面右前景出现的白色理想品牌SUV（依据：车尾带有理想品牌车标，悬挂新能源绿牌粤C·F98023），车身压在车道间的导流隔离带位置，呈现从右侧相邻车道向本车所在车道挤入的状态。\n\n据标题描述，本车正常行驶进入收费闸口时，有理想车辆冲出硬挤，粤C·DT3390车主的车尾被轻微碰撞，博主以此为依据全网寻找该车主提醒其查看车况。该内容未使用谐音、拼贴或反讽句式玩梗，也未出现群体贬损话术，仅通过话题标签#全网寻找车主 #剐蹭现场 #车主注意引导公开传播寻人事宜。\n\n画面证据方面，全程未拍摄到两车发生剐蹭的直接碰撞痕迹，也未拍摄到车辆跨线占道、堵塞收费通道的违停形态；已逐项核查所有出现车辆的停车与行驶状态，均处于收费站排队缓行队列内。内容存在的核心问题是，公开传播视频过程中，多台车辆的完整新能源号牌未做脱敏处理，可直接识别对应车主的车辆归属信息。",
+   "v11_chars": 834,
+   "maas_chars": 738,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "required_terms_partial:广东省",
+     "subject_binding_missing:1"
+    ],
+    "metrics": {
+     "chars": 834,
+     "required_n": 14,
+     "covered_n": 13,
+     "coverage": 92.9,
+     "missing": [
+      "广东省"
+     ],
+     "stage_markers": 6,
+     "banned": [],
+     "frame_ref_n": 6,
+     "frame_refs": [
+      {
+       "frame_index": 1,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 1.0
+      },
+      {
+       "frame_index": 4,
+       "time_s": 3.83
+      },
+      {
+       "frame_index": 5,
+       "time_s": 4.5
+      },
+      {
+       "frame_index": 7,
+       "time_s": 6.0
+      },
+      {
+       "frame_index": 9,
+       "time_s": 13.17
+      }
+     ]
+    },
+    "score": 97.5
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 1,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 1.0
+    },
+    {
+     "frame_index": 4,
+     "time_s": 3.83
+    },
+    {
+     "frame_index": 5,
+     "time_s": 4.5
+    },
+    {
+     "frame_index": 7,
+     "time_s": 6.0
+    },
+    {
+     "frame_index": 9,
+     "time_s": 13.17
+    }
+   ],
+   "v11_required_coverage": 92.9,
+   "maas_required_coverage": 71.4,
+   "v11_covered_terms": [
+    "理想",
+    "比亚迪",
+    "长安",
+    "大型SUV",
+    "尾灯",
+    "车牌",
+    "车标",
+    "通道",
+    "夜间",
+    "相邻车道",
+    "SUV",
+    "白色车辆",
+    "轿车"
+   ],
+   "maas_covered_terms": [
+    "理想",
+    "大型SUV",
+    "尾灯",
+    "车牌",
+    "车标",
+    "通道",
+    "夜间",
+    "相邻车道",
+    "SUV",
+    "白色车辆"
+   ],
+   "v11_banned": [],
+   "maas_banned": [],
+   "v11_tracks": 17,
+   "v11_timeline_facts": 46,
+   "v11_event_stats": {
+    "timeline_n": 46,
+    "ledger_n": 78,
+    "track_n": 17,
+    "visual_n": 16,
+    "ocr_n": 0,
+    "frame_ocr_n": 16,
+    "asr_n": 0,
+    "scene_n": 2,
+    "event_n": 12,
+    "violation_n": 3,
+    "claim_n": 1,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 5,
+    "kg_entity_n": 0,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "full_conf": 12
+    },
+    "detection_fallback_frames": 0,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 531,
+     "best_sharp_car": 55.4,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 2,
+     "covered_n": 2,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "收费站排队缓行阶段",
+       "start": 1,
+       "end": 14,
+       "picked": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13
+       ]
+      },
+      {
+       "title": "涉事理想SUV挤入并发现剐蹭寻人阶段",
+       "start": 15,
+       "end": 16,
+       "picked": [
+        15
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 3,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b5-47\\subject_crop\\subject_Y1_3.jpg",
+     "bbox": [
+      9.0,
+      365.0,
+      380.0,
+      596.0
+     ],
+     "area_ratio": 0.0983
+    },
+    "rule_layer": {
+     "platform_violation_n": 3,
+     "platform_violation_frames": [
+      1,
+      15,
+      16
+     ],
+     "out_of_range_frames": [
+      16
+     ],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "理想"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "天下任我横行",
+       "alias_type": "derogatory",
+       "confidence": 0.6,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "这素质真高",
+       "alias_type": "derogatory",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "最不ooc的一集",
+       "alias_type": "metaphor",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "品牌正确",
+       "alias_type": "derogatory",
+       "confidence": 0.7,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "有理想没素质",
+       "alias_type": "derogatory",
+       "confidence": 0.75,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [],
+     "errors": [],
+     "stats": {
+      "query_n": 1,
+      "alias_n": 5,
+      "entity_n": 0,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 12 帧检出车辆；模式={'full_conf': 12}；最大车宽 531px，车框清晰度 55.4。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 2/2；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧3，面积占比 9.8%，用于核对车标/车轮/标线细节。",
+     "平台知识图谱：完成 1 个查询，得到 5 条别称线索、0 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。",
+     "平台违规线索存在越界帧号 [16]，已标为复核线索，不作为视觉确认。"
+    ]
+   },
+   "selected_source": "repair"
+  },
+  {
+   "id": "b5-48",
+   "title": "理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安 陕西省-西安市-长安区-西部大道与",
+   "v11": "视频以车内第一人称视角展开，拍摄车辆方向盘带有大众车标，正行驶在降雪后的夜间积雪城市道路上，前方同向车道可见亮着刹车灯的白色面包车，远处车流红色尾灯依次亮起，沿街路灯点亮，道路两侧行道树、绿化带与路肩均覆盖薄雪，帧0（0.0s）。拍摄车辆向前行驶过程中，前挡风玻璃外左侧对向车道旁的积雪绿化带区域出现一台深色大型SUV，该车尾灯亮黄色灯光，静止停放于积雪覆盖的路肩紧邻花坛位置，车身下半部分被积雪半遮挡，帧2（1.2s）。深色大型SUV车身姿态逐渐摆正，车尾转向灯持续点亮，车尾后方可见空白的白色车牌区域，帧6（6.2s）。拍摄车辆驶过深色SUV所在位置，画面随移动逐渐模糊，对向车道出现一台开启转向灯的白色车辆，路面仅可见零星积雪与路灯光斑，画面0（9.7s）。最终画面呈现路边多辆停放车辆的黄色灯光光斑，无清晰可识别的车辆细节，画面2（11.8s）。画面中的深色大型SUV具备方正车身和贯穿式尾灯等外观特征，结合发布者标题/话题标签，该车型（车标不可辨识）L系列；但车标、尾标和车牌均不可辨认，该品牌判断未经确认。发布者标题标注地点为西安，平台线索称该场景位于陕西省西安市。深色大型SUV静止停放于积雪覆盖的路肩紧邻花坛区域，车尾转向灯处于点亮状态，车身下半部分被积雪半遮挡，车尾后方可见空白的白色车牌区域。",
+   "maas": "这是一则发布于抖音的实拍玩梗类短视频，主类型为玩梗，依据是内容直接套用了与理想汽车负面叙事绑定的「理想进行曲」梗标签，以雪地夜间行车视角拍摄场景，借标签将普通停车行为与理想车主的负面群体标签绑定。具体叙事脉络如下：画面从拍摄车辆的驾驶舱第一视角展开，拍摄车辆为带大众车标的家用汽车（依据：帧0封面方向盘大众品牌标识），正行驶在2026年12月18日西安降雪后的夜间积雪城市道路上，道路两侧行道树、绿化带与路肩均覆盖薄雪，沿街路灯点亮，前方同向车流依次亮起红色尾灯，白色面包车在相邻车道同向行驶。拍摄车辆随车流向前移动过程中，画面左侧对向车道旁的积雪绿化带（花坛）区域出现一台深色大型SUV，该车具备方正大尺寸SUV轮廓、车尾带贯穿式尾灯的外观特征，结合标题与话题标签指向，疑似理想L系列车型（依据：外观特征+文案标签指向）。该深色SUV静止停放于积雪覆盖的花坛边缘区域，轮胎及车身下半部分被积雪半遮挡，尾部黄色转向灯处于点亮状态，未占用机动车道通行空间，车辆品牌标识、尾标及号牌均被积雪遮挡或因画面模糊无法辨认。拍摄车辆驶离该区域后，后续画面陆续出现多台品牌不可辨识的深色乘用车、白色新能源轿车，均停放于积雪路肩紧邻绿化带的区域，道路路面模糊可见黄色车道标线，但无法辨识完整的停车泊位线与交通禁停标识。标题与正文原文为「理想！花坛不允许停车😅#理想 #你好这里不能停车 #理想进行曲 #西安下雪 #西安」（标题+正文），其中「#理想进行曲」是理想汽车负面叙事的固定标签代称，该梗原本用于搭配理想车主违停画面的短视频BGM，是负面叙事的代理符号；本次内容并未实拍理想品牌车辆的清晰违停画面，仅借梗标签将画面中普通的积雪路边停车场景与理想车主的违停负面标签绑定，讽刺落点为理想汽车车主群体，言外之意是调侃理想车主存在随意在花坛周边停车、不遵守停车规范的行为，本质是借群体标签玩梗贬损，而非针对某一台可明确识别的理想车辆进行违停曝光。对画面内所有车辆的停车行为逐项核查：深色SUV等多台车辆均停放在积雪覆盖的路肩紧邻绿化带（花坛）区域，未处于机动车道通行空间内，未发现压黄线、占用人行道盲道、堵塞出入口、占用充电车位、跨线斜停、违占双车位等明确违规形态；对向车道行驶的深灰色SUV处于正常通行状态，无逆向行驶、压线等违规行为。内容全程无口播，仅依靠标题与话题标签完成语义指向，画面本身仅呈现雪天夜间行车的普通场景，无清晰可识别的理想品牌车标、尾标或车牌，也未呈现明确的禁停标识或正规停车泊位标线，属于典型的跨品牌借梗标签嫁接式内容，以玩梗的方式将积雪路边停车场景与理想车主的负面群体印象绑定。",
+   "v11_chars": 556,
+   "maas_chars": 1093,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "road_names_over_cap:7"
+    ],
+    "metrics": {
+     "chars": 556,
+     "required_n": 13,
+     "covered_n": 13,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 3,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 1.2
+      },
+      {
+       "frame_index": 6,
+       "time_s": 6.2
+      }
+     ]
+    },
+    "score": 89.3
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 1.2
+    },
+    {
+     "frame_index": 6,
+     "time_s": 6.2
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 84.6,
+   "v11_covered_terms": [
+    "大众",
+    "陕西省",
+    "西安",
+    "花坛",
+    "绿化带",
+    "路肩",
+    "深色大型SUV",
+    "大型SUV",
+    "白色面包车",
+    "转向灯",
+    "刹车灯",
+    "尾灯",
+    "车牌"
+   ],
+   "maas_covered_terms": [
+    "大众",
+    "西安",
+    "花坛",
+    "绿化带",
+    "路肩",
+    "深色大型SUV",
+    "大型SUV",
+    "白色面包车",
+    "转向灯",
+    "尾灯",
+    "车牌"
+   ],
+   "v11_banned": [],
+   "maas_banned": [
+    "未占用机动车道通行空间",
+    "未占用",
+    "未发现压黄线、占用人行道盲道、堵塞出入口、占用充电车位、跨线斜停、违占双车位等明确违规形态"
+   ],
+   "v11_tracks": 2,
+   "v11_timeline_facts": 26,
+   "v11_event_stats": {
+    "timeline_n": 26,
+    "ledger_n": 52,
+    "track_n": 2,
+    "visual_n": 13,
+    "ocr_n": 0,
+    "frame_ocr_n": 6,
+    "asr_n": 0,
+    "scene_n": 3,
+    "event_n": 4,
+    "violation_n": 2,
+    "claim_n": 0,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 12,
+    "kg_entity_n": 4,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "full_conf": 7,
+     "none": 4,
+     "low_conf": 1
+    },
+    "detection_fallback_frames": 1,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 1218,
+     "best_sharp_car": 64.2,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 3,
+     "covered_n": 3,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "雪夜车内出发行驶场景",
+       "start": 0,
+       "end": 1,
+       "picked": [
+        0,
+        1
+       ]
+      },
+      {
+       "title": "发现花坛边停放的深色SUV",
+       "start": 2,
+       "end": 9,
+       "picked": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "title": "驶离停车区域，继续向前行驶",
+       "start": 10,
+       "end": 15,
+       "picked": [
+        10,
+        12
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 4,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b5-48\\subject_crop\\subject_Y1_4.jpg",
+     "bbox": [
+      410.0,
+      760.0,
+      992.0,
+      1081.0
+     ],
+     "area_ratio": 0.0641
+    },
+    "rule_layer": {
+     "platform_violation_n": 2,
+     "platform_violation_frames": [
+      2,
+      7
+     ],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "理想",
+      "理想进行曲",
+      "大众"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "天下任我横行",
+       "alias_type": "derogatory",
+       "confidence": 0.6,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "这素质真高",
+       "alias_type": "derogatory",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "最不ooc的一集",
+       "alias_type": "metaphor",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "品牌正确",
+       "alias_type": "derogatory",
+       "confidence": 0.7,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "有理想没素质",
+       "alias_type": "derogatory",
+       "confidence": 0.75,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "开理想汽车，享缺德人生",
+       "alias_type": "derogatory",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "理想行为",
+       "alias_type": "derogatory",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "看到是理想我释怀了",
+       "alias_type": "derogatory",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "马路当客厅",
+       "alias_type": "metaphor",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "大众",
+       "subject_name": "大众汽车",
+       "alias": "上汽大众",
+       "alias_type": "common",
+       "confidence": 0.8,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "大众",
+       "subject_name": "大众汽车",
+       "alias": "一汽大众",
+       "alias_type": "common",
+       "confidence": 0.8,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "大众",
+       "subject_name": "大众汽车",
+       "alias": "Volkswagen",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [
+      {
+       "query": "理想进行曲",
+       "name": "理想进行曲",
+       "node_type": "alias",
+       "project_scope": "lixiang",
+       "status": "active",
+       "alias_type": "metaphor",
+       "confidence": 0.95,
+       "internal_only": false
+      },
+      {
+       "query": "大众",
+       "name": "胖东来大众服饰（许昌店）",
+       "node_type": "subject",
+       "project_scope": "pangdonglai",
+       "status": "active",
+       "alias_type": "",
+       "confidence": "高",
+       "internal_only": false
+      },
+      {
+       "query": "大众",
+       "name": "奥迪 Q6",
+       "node_type": "product",
+       "project_scope": "audi",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      },
+      {
+       "query": "大众",
+       "name": "上汽大众",
+       "node_type": "alias",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "common",
+       "confidence": 0.8,
+       "internal_only": false
+      }
+     ],
+     "errors": [],
+     "stats": {
+      "query_n": 3,
+      "alias_n": 12,
+      "entity_n": 4,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 8 帧检出车辆；模式={'full_conf': 7, 'none': 4, 'low_conf': 1}；最大车宽 1218px，车框清晰度 64.2。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 3/3；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧4，面积占比 6.4%，用于核对车标/车轮/标线细节。",
+     "几何契约：画面文本出现 实线，但底座未提供结构化轮位-标线关系，不自动做几何定性。",
+     "平台知识图谱：完成 3 个查询，得到 12 条别称线索、4 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "帧号契约：以平台返回的 frames[].frame_index 为准，不假设 0/1 起点（分析过的任务实测从 1 起，只采集未分析的任务实测从 0 起）；平台模型 JSON 有 2 个越界帧引用（示例 [{'kind': 'scene', 'frame': 15}, {'kind': 'event', 'frame': 13}]），已按返回 frames 丢弃/降为线索，不作视觉证据。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "b5-49",
+   "title": "这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲",
+   "v11": "这是一段由盯盯拍mini2S行车记录仪第一视角拍摄的城郊多车道铺装道路行驶记录，全程为阴天天气，画面左下角持续显示设备标识与拍摄时间戳。视频开篇帧0（0.0s），画面右侧相邻同向车道有红色车头、蓝色货箱的重型半挂货车正常行驶，车身侧面带有红白L形警示标识，道路左侧是连续绿化带与成列行道树，绿化带后方远处分布低层民用建筑，路面施划白色车道分隔线与导向箭头。帧2（0.67s），银灰色SUV从右侧相邻车道进入画面向前行驶，远处同向车道可见白色轿车、深色轿车等社会车辆，右侧路边有电动车通行。帧3（2.1s），白色SUV的右前轮轧在路口斑马线上，车尾贯穿式红色星环尾灯处于点亮状态。帧4（4.0s），白色SUV左侧车轮压在白色车道分隔线上，车尾贯穿式红色星环尾灯清晰可见，悬挂绿色新能源车牌，上方可见蓝色道路指示牌。帧5（5.3s），白色SUV完成并线，进入拍摄车所在的左侧直行车道，拍摄车跟随其向前行驶。平台线索称：帧6（6.7s），右侧相邻车道的黑色轿车向前行驶，准备超越拍摄车，远处同向车道可见红色重型厢式货车停靠在右侧应急车道边缘。平台线索称：帧7（8.0s），红色重型厢式货车停靠在右侧应急车道边缘，路面施划白色网格状地面标识。帧9（10.0s），黑色轿车从右侧相邻车道超越拍摄车，白色SUV仍在前方同车道行驶。画面0（12.0s），拍摄车行驶至跨线人行天桥下方，白色SUV逐渐与拍摄车拉开距离向远方驶去。画面1（13.3s），白色SUV在前方同车道较远处行驶，道路两侧为绿化带与市政设施。画面中的白色SUV具备方正车身、贯穿式红色星环尾灯的外观特征，结合发布者标题标注的#理想标签，疑似为理想L系列车型，但车标、尾标均不可辨认，品牌判断未经确认；黑色轿车车尾车标轮廓疑似本田，未经确认；所有车辆的车牌字符均无法完整辨识。发布者标题配文「这车操控挺好的啊 终于都要用这个bgm了」，画面未呈现车辆操控性相关的测试证据，仅为普通行驶画面，该趋势性表述无画面直接证据支撑。",
+   "maas": "这是一条时长约16秒的抖音汽车实拍短视频，由博主leahbaby发布于2026年12月18日，整体为行车记录仪第一视角拍摄的城市多车道城郊道路行驶记录，博主在标题中同时配文「这车操控挺好的啊 终于都要用这个bgm了#理想 #理想进行曲」。核心叙事逻辑是博主通过搭配「理想进行曲」专属BGM，将画面中出现的疑似理想品牌SUV的正常行驶场景，与该梗绑定形成玩梗叙事，暗含对理想车主群体的戏谑性指向。从叙事结构来看，视频开篇先展示城郊开阔多车道道路上红色重型半挂货车的正常行驶画面，随后疑似理想品牌的白色新能源SUV（依据车尾贯穿式红色星环尾灯、方正大尺寸SUV轮廓，结合标题#理想标签指向，判定为理想L系列车型）进入画面，先后呈现其并线、车道内行驶的过程，最终与拍摄车拉开距离驶远。画面中可见该SUV在行驶过程中存在多处压越标线的行为：先是右前轮轧在路口斑马线上，随后左侧车轮压在白色车道分隔线上，完成并线时又压过路面白色导向标线，最终并入拍摄车所在的左侧直行车道继续向前行驶，全程悬挂绿色新能源车牌，车牌字符无法完整辨识。语义层面，「理想进行曲」是 ideal 汽车相关负面叙事的固定BGM代称，通常配套理想车主违停、违规的相关画面使用，博主在正常行驶场景下搭配该BGM，并配文「操控挺好的啊 终于都要用这个bgm了」，表面上是夸奖车辆操控性能优秀，实际暗含「理想车型哪怕只是正常行驶也值得配专属梗BGM」的戏谑反差，将该梗从原本的违规行为叙事延伸到普通行驶场景，进一步强化理想车主群体的标签化印象，贬损落点为理想品牌车主的群体行为标签，属于典型的借BGM玩梗的戏谑创作，而非真实的违停负面事实曝光。发布类型为玩梗，依据是博主刻意使用「理想进行曲」专属BGM标签搭配普通行驶画面，制造反差戏谑效果。画面中除疑似理想L系列SUV外，还出现了多台其他社会车辆：红色重型半挂货车曾出现压越导流线的疑似违规行为，黑色奔驰S级轿车存在左前轮压车道分隔线、车轮压黄色网状禁停标线行驶的行为，这些细节作为道路环境背景存在，并未被博主纳入叙事焦点。整体而言，博主并未针对该SUV的违规行为进行指责或曝光，只是通过搭配梗BGM的方式，将普通的道路行驶记录转化为带有群体指向的玩梗内容。",
+   "v11_chars": 837,
+   "maas_chars": 932,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "required_terms_partial:刹车灯",
+     "road_names_over_cap:4"
+    ],
+    "metrics": {
+     "chars": 837,
+     "required_n": 13,
+     "covered_n": 12,
+     "coverage": 92.3,
+     "missing": [
+      "刹车灯"
+     ],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 8,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 0.67
+      },
+      {
+       "frame_index": 3,
+       "time_s": 2.1
+      },
+      {
+       "frame_index": 4,
+       "time_s": 4.0
+      },
+      {
+       "frame_index": 5,
+       "time_s": 5.3
+      },
+      {
+       "frame_index": 6,
+       "time_s": 6.7
+      },
+      {
+       "frame_index": 7,
+       "time_s": 8.0
+      },
+      {
+       "frame_index": 9,
+       "time_s": 10.0
+      }
+     ]
+    },
+    "score": 97.3
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 0.67
+    },
+    {
+     "frame_index": 3,
+     "time_s": 2.1
+    },
+    {
+     "frame_index": 4,
+     "time_s": 4.0
+    },
+    {
+     "frame_index": 5,
+     "time_s": 5.3
+    },
+    {
+     "frame_index": 6,
+     "time_s": 6.7
+    },
+    {
+     "frame_index": 7,
+     "time_s": 8.0
+    },
+    {
+     "frame_index": 9,
+     "time_s": 10.0
+    }
+   ],
+   "v11_required_coverage": 92.3,
+   "maas_required_coverage": 69.2,
+   "v11_covered_terms": [
+    "理想",
+    "绿化带",
+    "尾灯",
+    "车牌",
+    "车标",
+    "相邻车道",
+    "SUV",
+    "轿车",
+    "道路",
+    "斑马线",
+    "车道线",
+    "路口"
+   ],
+   "maas_covered_terms": [
+    "理想",
+    "尾灯",
+    "车牌",
+    "SUV",
+    "轿车",
+    "道路",
+    "斑马线",
+    "车道线",
+    "路口"
+   ],
+   "v11_banned": [],
+   "maas_banned": [],
+   "v11_tracks": 6,
+   "v11_timeline_facts": 36,
+   "v11_event_stats": {
+    "timeline_n": 36,
+    "ledger_n": 68,
+    "track_n": 6,
+    "visual_n": 12,
+    "ocr_n": 0,
+    "frame_ocr_n": 12,
+    "asr_n": 0,
+    "scene_n": 4,
+    "event_n": 8,
+    "violation_n": 7,
+    "claim_n": 2,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 9,
+    "kg_entity_n": 1,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "full_conf": 12
+    },
+    "detection_fallback_frames": 0,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 443,
+     "best_sharp_car": 71.5,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 4,
+     "covered_n": 4,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "道路开篇与货运车辆行驶段",
+       "start": 0,
+       "end": 1,
+       "picked": [
+        0,
+        1
+       ]
+      },
+      {
+       "title": "疑似理想L系列SUV驶入并线段",
+       "start": 1,
+       "end": 5,
+       "picked": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "title": "多车同向行驶段",
+       "start": 5,
+       "end": 10,
+       "picked": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ]
+      },
+      {
+       "title": "车辆驶离收尾段",
+       "start": 10,
+       "end": 16,
+       "picked": [
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 8,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b5-49\\subject_crop\\subject_Y1_8.jpg",
+     "bbox": [
+      569.0,
+      365.0,
+      632.0,
+      425.0
+     ],
+     "area_ratio": 0.0041
+    },
+    "rule_layer": {
+     "platform_violation_n": 7,
+     "platform_violation_frames": [
+      1,
+      2,
+      3,
+      8,
+      9,
+      12
+     ],
+     "out_of_range_frames": [
+      12
+     ],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "理想",
+      "理想进行曲"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "天下任我横行",
+       "alias_type": "derogatory",
+       "confidence": 0.6,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "这素质真高",
+       "alias_type": "derogatory",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "最不ooc的一集",
+       "alias_type": "metaphor",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "品牌正确",
+       "alias_type": "derogatory",
+       "confidence": 0.7,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "有理想没素质",
+       "alias_type": "derogatory",
+       "confidence": 0.75,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "开理想汽车，享缺德人生",
+       "alias_type": "derogatory",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "理想行为",
+       "alias_type": "derogatory",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "看到是理想我释怀了",
+       "alias_type": "derogatory",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想进行曲",
+       "subject_name": "理想汽车",
+       "alias": "马路当客厅",
+       "alias_type": "metaphor",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [
+      {
+       "query": "理想进行曲",
+       "name": "理想进行曲",
+       "node_type": "alias",
+       "project_scope": "lixiang",
+       "status": "active",
+       "alias_type": "metaphor",
+       "confidence": 0.95,
+       "internal_only": false
+      }
+     ],
+     "errors": [],
+     "stats": {
+      "query_n": 2,
+      "alias_n": 9,
+      "entity_n": 1,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 12 帧检出车辆；模式={'full_conf': 12}；最大车宽 443px，车框清晰度 71.5。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 4/4；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧8，面积占比 0.4%，用于核对车标/车轮/标线细节。",
+     "平台知识图谱：完成 2 个查询，得到 9 条别称线索、1 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "帧号契约：以平台返回的 frames[].frame_index 为准，不假设 0/1 起点（分析过的任务实测从 1 起，只采集未分析的任务实测从 0 起）；平台模型 JSON 有 2 个越界帧引用（示例 [{'kind': 'scene', 'frame': 16}, {'kind': 'violation', 'frame': 12}]），已按返回 frames 丢弃/降为线索，不作视觉证据。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。",
+     "平台违规线索存在越界帧号 [12]，已标为复核线索，不作为视觉确认。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "b5-54",
+   "title": "你怎么可以这样？ #特斯拉#理想进行曲",
+   "v11": "视频开篇从一台静止停放在露天充电站的乘用车副驾第一视角拍摄，中控悬浮大屏显示深色SUV的车辆控制界面，扶手台放置漫花抽纸，窗外可见成排充电桩、红砖围墙与楼顶带广东城裕达集团字样的多层办公楼，画面无人物正脸，帧0（0.0s）。随后拍摄者的右手从扶手台的漫花抽纸盒中抽出一张白色纸巾，依次擦拭中控大屏边缘、副驾中控台的粉色氛围灯条区域，帧5（1.67s）、帧8（3.67s）。之后拍摄者将擦拭完的纸巾举到副驾侧窗位置，手臂伸向车窗外侧，窗外空地上可见远处停放的白色普通轿车，该白色车辆的车标与车牌均不可辨识，品牌未经确认，帧9（4.67s）。平台线索称：镜头转向主驾区域，可见方向盘中央的特斯拉T型车标，结合悬浮中控大屏、简约黑灰内饰配粉色氛围灯的特征，可确认拍摄车辆为特斯拉品牌乘用车，画面0（5.67s）。主驾位露出身着深灰色摇粒绒外套的男性驾驶员，眼部被发财特效贴纸遮挡，他手握方向盘转头面向镜头比出点赞手势，窗外远处可见停放的深色SUV，该车辆的车标与车牌均不可辨识，品牌未经确认，画面3（9.23s）。最后镜头切回中控屏区域，车辆仍保持静止停靠在充电车位内，窗外的充电桩与办公楼背景无变化。发布者标题标注#特斯拉#理想进行曲，画面全程未出现理想品牌车辆，该标签对应的关联内容无视觉证据支撑。车内人员持纸巾伸向侧窗外侧，存在车窗抛物的潜在倾向，未完成抛掷动作；主驾男性驾驶员坐于驾驶位，手部搭在方向盘上，未可见系安全带。画面未拍摄到完整的停车标线、禁停标识，无法确认车辆所处车位的具体属性，也无法核验车辆停放位置的合规性。",
+   "maas": "这是一条2026年11月25日发布于抖音的实拍短视频，发布者为佛山二手车啊恒，画面全部从一台静止停放在露天新能源充电站的特斯拉乘用车内部拍摄（依据：第10帧方向盘中央可见特斯拉T型品牌标识，匹配特斯拉悬浮中控大屏、简约黑灰内饰配粉色氛围灯的典型特征）。视频标题为「你怎么可以这样？ #特斯拉#理想进行曲」，全程无口播内容，叙事逻辑是用特斯拉车内的日常场景搭配蹭用「理想进行曲」标签完成戏谑表达。视频开场先展示车内整体环境，中控悬浮大屏显示深色特斯拉SUV的车辆控制界面，屏幕下方放置一包漫花品牌抽纸，透过前挡风可见充电站排列的白色充电桩、红砖围墙，以及后方楼顶带有「广东城裕达集团」字样的多层办公楼；随后镜头逐步移动，拍到主驾位一名身着深灰色摇粒绒外套的男性驾驶员，眼部被「发财」特效贴纸遮挡，他坐在驾驶座上摆弄纸巾、握持方向盘、操作手机，对着镜头比出点赞手势，过程中手部多次将纸巾伸向侧窗外侧。\n在叙事的梗义层面，「理想进行曲」本是短视频平台里用来搭配理想车主乱停车、违停画面的固定BGM代称，是指向理想车主负面行为的代理符号；但本条视频全程未出现任何理想品牌车辆，也没有出现违停、乱停车的对应画面，只在标题挂上「#理想进行曲」标签，属于跨品牌借梗的标签嫁接变体——把和理想完全无关的特斯拉车内日常画面，强行绑定理想车主的负面标签，借这个梗的既有戏谑氛围完成蹭流量的表达，讽刺落点被标签引向理想车主群体本身，但画面没有任何可支撑该关联的实际内容。已对画面内所有静止停放的车辆逐项核查：本车停在充电车位内，车外远处的白色普通轿车、深色SUV均正常停放在场地泊位中，未发现占两个车位、跨线斜停、堵出入口、占充电位、压盲道、停人行道或黄线区、单行道违停、压实线、逆行、加塞等违规停放形态。\n画面可指认的行为类线索为：第12帧拍到车内人员持纸巾伸向侧窗外侧，存在车窗抛物的潜在倾向，未完成抛掷动作；第14帧拍到驾驶员仅单手操控方向盘，同时未可见系安全带；第16帧拍到驾驶员坐于驾驶位手持手机操作，面部因眼部被贴纸遮挡不构成可识别的肖像传播。综合来看，本条内容主类型为玩梗，依据是其核心动作仅为蹭用既有梗标签完成跨品牌嫁接，没有实质反讽、挂人或事实曝光的额外指向。\n\n识别到bgm是「理想进行曲」。",
+   "v11_chars": 663,
+   "maas_chars": 945,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "required_terms_partial:道路"
+    ],
+    "metrics": {
+     "chars": 663,
+     "required_n": 12,
+     "covered_n": 11,
+     "coverage": 91.7,
+     "missing": [
+      "道路"
+     ],
+     "stage_markers": 6,
+     "banned": [],
+     "frame_ref_n": 4,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 5,
+       "time_s": 1.67
+      },
+      {
+       "frame_index": 8,
+       "time_s": 3.67
+      },
+      {
+       "frame_index": 9,
+       "time_s": 4.67
+      }
+     ]
+    },
+    "score": 91.1
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 5,
+     "time_s": 1.67
+    },
+    {
+     "frame_index": 8,
+     "time_s": 3.67
+    },
+    {
+     "frame_index": 9,
+     "time_s": 4.67
+    }
+   ],
+   "v11_required_coverage": 91.7,
+   "maas_required_coverage": 75.0,
+   "v11_covered_terms": [
+    "特斯拉",
+    "车牌",
+    "车标",
+    "方向盘",
+    "停车场",
+    "SUV",
+    "白色车辆",
+    "轿车",
+    "乘用车",
+    "中控屏",
+    "充电桩"
+   ],
+   "maas_covered_terms": [
+    "特斯拉",
+    "车标",
+    "方向盘",
+    "停车场",
+    "SUV",
+    "轿车",
+    "乘用车",
+    "中控屏",
+    "充电桩"
+   ],
+   "v11_banned": [],
+   "maas_banned": [
+    "未出现任何理想品牌车辆，也没有出现违停、乱停车的对应画面，只在标题挂上「#理想",
+    "未发现占两个车位、跨线斜停、堵出入口、占充电位、压盲道、停人行道或黄线区、单行道违停、压实线、逆行、加塞等违规停放形态"
+   ],
+   "v11_tracks": 3,
+   "v11_timeline_facts": 46,
+   "v11_event_stats": {
+    "timeline_n": 46,
+    "ledger_n": 63,
+    "track_n": 3,
+    "visual_n": 15,
+    "ocr_n": 0,
+    "frame_ocr_n": 14,
+    "asr_n": 0,
+    "scene_n": 4,
+    "event_n": 13,
+    "violation_n": 3,
+    "claim_n": 1,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 2,
+    "kg_entity_n": 1,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "none": 4,
+     "low_conf": 4,
+     "full_conf": 2,
+     "tiled": 2
+    },
+    "detection_fallback_frames": 6,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": true,
+     "max_car_px": 1244,
+     "best_sharp_car": 41.0,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 4,
+     "covered_n": 4,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "车内环境初始展示",
+       "start": 0,
+       "end": 2,
+       "picked": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "title": "手持纸巾擦拭车内内饰",
+       "start": 2,
+       "end": 8,
+       "picked": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+       ]
+      },
+      {
+       "title": "手持纸巾靠近侧窗",
+       "start": 8,
+       "end": 10,
+       "picked": [
+        8,
+        9,
+        10
+       ]
+      },
+      {
+       "title": "驾驶员面向镜头展示",
+       "start": 10,
+       "end": 16,
+       "picked": [
+        10,
+        13,
+        14
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 1
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 3,
+     "path": "eval/results_sum45_v11_frame_refs_b5_54\\frames\\b5-54\\subject_crop\\subject_Y1_3.jpg",
+     "bbox": [
+      25.0,
+      549.0,
+      1141.0,
+      1372.0
+     ],
+     "area_ratio": 0.3153
+    },
+    "rule_layer": {
+     "platform_violation_n": 3,
+     "platform_violation_frames": [
+      12,
+      14,
+      16
+     ],
+     "out_of_range_frames": [
+      16
+     ],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "特斯拉"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "特斯拉",
+       "subject_name": "特斯拉",
+       "alias": "特斯垃",
+       "alias_type": "derogatory",
+       "confidence": 0.65,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "特斯拉",
+       "subject_name": "特斯拉",
+       "alias": "Tesla",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [
+      {
+       "query": "特斯拉",
+       "name": "特斯拉",
+       "node_type": "subject",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      }
+     ],
+     "errors": [],
+     "stats": {
+      "query_n": 1,
+      "alias_n": 2,
+      "entity_n": 1,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 8 帧检出车辆；模式={'none': 4, 'low_conf': 4, 'full_conf': 2, 'tiled': 2}；最大车宽 1244px，车框清晰度 41.0。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=1。",
+     "摘要选帧：12 帧，平台场景覆盖 4/4；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧3，面积占比 31.5%，用于核对车标/车轮/标线细节。",
+     "平台知识图谱：完成 1 个查询，得到 2 条别称线索、1 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "帧号契约：以平台返回的 frames[].frame_index 为准，不假设 0/1 起点（分析过的任务实测从 1 起，只采集未分析的任务实测从 0 起）；平台模型 JSON 有 2 个越界帧引用（示例 [{'kind': 'scene', 'frame': 16}, {'kind': 'violation', 'frame': 16}]），已按返回 frames 丢弃/降为线索，不作视觉证据。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。",
+     "平台违规线索存在越界帧号 [16]，已标为复核线索，不作为视觉确认。"
+    ]
+   },
+   "selected_source": "repair"
+  },
+  {
+   "id": "b5-218",
+   "title": "这就是口碑 买理想 想怎么停就怎么停 #理想汽车口碑 #地下停车场 #流量",
+   "v11": "视频全程拍摄封闭地下停车场内部场景，拍摄者沿主通行通道向前移动，通道为亮面环氧地坪，地面施划黄色导向箭头与黄绿分隔标线，两侧立柱为白身搭配绿色标识区块，立柱底部带有黄黑相间警示条，全程无行人出现。开篇镜头从通道远端向前推进，右侧远处车位内停放多台乘用车，画面右侧边缘露出银灰色SUV的车头部分，帧0（0.0s）、帧2（0.7s）可见通道纵深延伸，远处车位内的黑色轿车、白色轿车、灰色轿车依次排列。平台线索称：随后镜头逐步靠近该银灰色SUV，车辆完整入镜，车头正对拍摄方向，车头中央可见理想品牌车标，悬挂绿色新能源车牌，号码清晰可辨为晋K·D75506，车辆车身斜跨车位黄色标线，部分压在通道黄色导向箭头区域，帧5（2.7s）、帧6（3.0s）可清晰辨识车标与车牌细节。镜头短暂扫过空旷的地下停车场通道，通道地面黄色导向箭头清晰，两侧车位内停放的车辆距离较远，无清晰主体车辆，帧9（4.7s）、画面0（5.0s）呈现通道空旷状态。之后镜头再次切回该银灰色SUV的停放状态，车辆仍保持原地停放状态，最后镜头拉远回到通道全景视角，右侧车位内可见三台轿车与一台仅露车头的浅色SUV，画面3（7.7s）可见通道全景与周边停放车辆。画面中核心主体银灰色SUV车头中央可见理想品牌车标，结合方正SUV轮廓与贯穿式日行灯带外观特征，确认为理想品牌SUV，悬挂绿色新能源号牌晋K·D75506。发布者标题标注#理想汽车口碑，平台线索称该内容为反讽表述，指向该车辆的停放状态。背景车位内的黑色轿车、白色轿车、灰色轿车因距离过远，车标与车牌均不可辨识，品牌未经确认。画面可见场景为室内地下停车场，立柱带有绿色“H”分区标识，地面为环氧地坪，施划黄色导向箭头与车位线。发布者标题未标注具体城市与路名，仅提及地下停车场场景，无其他可定位的地名信息。平台线索称：银灰色理想SUV静止停放于地下停车场车位靠近通行通道的边缘，车身斜跨车位黄色标线，部分压在通道黄色导向箭头区域，周边立柱可见“禁止吸烟”标识，画面出现“请勿占用残障车位”提示文字。平台线索与画面观察对同一车辆的车位状态判断不一致（跨位/未跨位），无法确认，需人工看视频。",
+   "maas": "这条发布于今日头条的实拍短视频，标题为“这就是口碑 买理想 想怎么停就怎么停”，搭配话题标签#理想汽车口碑 #地下停车场 #流量，整体采用反讽（阴阳）的发布类型。视频全程拍摄某封闭地下停车场内部，核心主体是一辆银灰色理想品牌SUV，依据车头中央的理想品牌车标、方正SUV轮廓与贯穿式日行灯带外观特征可确认归属，车辆悬挂的绿色新能源号牌完整外露，逐字可辨为晋K·D75506。视频镜头从地下停车场主通行通道缓慢靠近该车辆，多帧反复呈现车辆的停放状态：车身斜向停放，未完全驶入后方施划黄色标线的标准停车位内，车头压在通道地面的黄色直行导向箭头区域，车身越出车位分隔线，部分侵占主通行通道空间，与周边其他全部规范停放在车位线内的社会车辆形成鲜明对比。视频全程未出现清晰人物正脸，无口播语音。从语义构造来看，标题采用了完全反话正说的反讽逻辑：表面字面意思是夸赞理想汽车口碑好，购车后停车自由、停放不受规则约束；实际潜台词是讽刺理想品牌车主违规停放、随意占用地下停车场通行通道，违反公共停车秩序却毫无自觉。该内容的贬损落点为理想品牌车主群体，将单次个人违规停车行为泛化为品牌车主的共性特征，通过“口碑”这一褒义词与违规行为的强烈反差实现讽刺效果，所有语义指向均来自标题原文与话题标签#理想汽车口碑。画面中已逐项核查所有可见车辆的停放状态：核心主体银灰色理想SUV存在跨线斜停、占用通行通道的违规形态，其余背景车位内的黑色轿车、白色轿车、灰色轿车、白色宝马SUV均规范停放在标线车位内，未发现其他违规停放行为。画面可见文字包括立柱上的“H”分区标识、顶部“禁止吸烟”标识、“请勿占用残障车位”提示字样，均为停车场常规标识，无额外指向性文字。",
+   "v11_chars": 902,
+   "maas_chars": 714,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "required_terms_partial:道路"
+    ],
+    "metrics": {
+     "chars": 902,
+     "required_n": 12,
+     "covered_n": 11,
+     "coverage": 91.7,
+     "missing": [
+      "道路"
+     ],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 5,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 0.7
+      },
+      {
+       "frame_index": 5,
+       "time_s": 2.7
+      },
+      {
+       "frame_index": 6,
+       "time_s": 3.0
+      },
+      {
+       "frame_index": 9,
+       "time_s": 4.7
+      }
+     ]
+    },
+    "score": 97.1
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 0.7
+    },
+    {
+     "frame_index": 5,
+     "time_s": 2.7
+    },
+    {
+     "frame_index": 6,
+     "time_s": 3.0
+    },
+    {
+     "frame_index": 9,
+     "time_s": 4.7
+    }
+   ],
+   "v11_required_coverage": 91.7,
+   "maas_required_coverage": 75.0,
+   "v11_covered_terms": [
+    "理想",
+    "车牌",
+    "车标",
+    "车位线",
+    "通道",
+    "停车场",
+    "行人",
+    "SUV",
+    "轿车",
+    "乘用车",
+    "停车位"
+   ],
+   "maas_covered_terms": [
+    "理想",
+    "车牌",
+    "车标",
+    "车位线",
+    "通道",
+    "停车场",
+    "SUV",
+    "轿车",
+    "停车位"
+   ],
+   "v11_banned": [],
+   "maas_banned": [
+    "未发现其他违规停放行为"
+   ],
+   "v11_tracks": 3,
+   "v11_timeline_facts": 38,
+   "v11_event_stats": {
+    "timeline_n": 38,
+    "ledger_n": 57,
+    "track_n": 3,
+    "visual_n": 14,
+    "ocr_n": 0,
+    "frame_ocr_n": 14,
+    "asr_n": 0,
+    "scene_n": 3,
+    "event_n": 7,
+    "violation_n": 2,
+    "claim_n": 1,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 5,
+    "kg_entity_n": 0,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "tiled": 1,
+     "none": 3,
+     "full_conf": 7,
+     "low_conf": 1
+    },
+    "detection_fallback_frames": 2,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": true,
+     "max_car_px": 1018,
+     "best_sharp_car": 39.6,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 3,
+     "covered_n": 3,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "地下停车场全景与目标车辆远拍",
+       "start": 0,
+       "end": 4,
+       "picked": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "title": "车辆近景特写与违停细节呈现",
+       "start": 5,
+       "end": 8,
+       "picked": [
+        5,
+        6,
+        8
+       ]
+      },
+      {
+       "title": "通道远景再次回归与车辆复现",
+       "start": 9,
+       "end": 16,
+       "picked": [
+        9,
+        10,
+        12,
+        13
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 6,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b5-218\\subject_crop\\subject_Y1_6.jpg",
+     "bbox": [
+      57.0,
+      872.0,
+      1075.0,
+      1650.0
+     ],
+     "area_ratio": 0.2719
+    },
+    "rule_layer": {
+     "platform_violation_n": 2,
+     "platform_violation_frames": [
+      2,
+      5
+     ],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "理想汽车口碑",
+      "理想"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "天下任我横行",
+       "alias_type": "derogatory",
+       "confidence": 0.6,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "这素质真高",
+       "alias_type": "derogatory",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "最不ooc的一集",
+       "alias_type": "metaphor",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "品牌正确",
+       "alias_type": "derogatory",
+       "confidence": 0.7,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想",
+       "subject_name": "理想汽车",
+       "alias": "有理想没素质",
+       "alias_type": "derogatory",
+       "confidence": 0.75,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [],
+     "errors": [],
+     "stats": {
+      "query_n": 2,
+      "alias_n": 5,
+      "entity_n": 0,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 9 帧检出车辆；模式={'tiled': 1, 'none': 3, 'full_conf': 7, 'low_conf': 1}；最大车宽 1018px，车框清晰度 39.6。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 3/3；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧6，面积占比 27.2%，用于核对车标/车轮/标线细节。",
+     "几何契约：画面文本出现 通道，但底座未提供结构化轮位-标线关系，不自动做几何定性。",
+     "平台知识图谱：完成 2 个查询，得到 5 条别称线索、0 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "帧号契约：以平台返回的 frames[].frame_index 为准，不假设 0/1 起点（分析过的任务实测从 1 起，只采集未分析的任务实测从 0 起）；平台模型 JSON 有 1 个越界帧引用（示例 [{'kind': 'scene', 'frame': 16}]），已按返回 frames 丢弃/降为线索，不作视觉证据。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "b3-010",
+   "title": "前海前海hop，停车场素质大赏｜吃完饭准备回家，发现被前面问界堵住[生气R] 真把车🚗堵的死死的[生气R][生气R] ",
+   "v11": "这是一则小红书用户发布的图文类停车纠纷吐槽内容，两张实拍画面均拍摄于室内地下公共停车场。第一张画面为黑色大尺寸SUV的车尾特写，灰色环氧地坪上施划白色停车位标线，顶部布设通风管道与亮起绿光的监控摄像头，侧方墙面为白橙拼接涂装，帧1（0.0s）。该黑色SUV车尾正对镜头处于停放状态，车尾上部带有“AITO”标识，左侧带有“赛力斯”字样，右侧带有“M5”标识，配备贯穿式尾灯，绿底新能源号牌部分被红色圆形贴纸与像素马赛克遮挡，仅露出字符“B”，帧1（0.0s）。其右侧相邻车位内露出浅灰色SUV的右前车身、轮胎及带品牌标识的轮毂，黑色SUV车身左侧贴近车位白色纵向边线，车尾越过车位靠近通道一侧的白色横向标线，与相邻浅灰色车辆间距极近，帧1（0.0s）。第二张画面为停车场全景视角，前景设置黑橙相间的橡胶减速带，顶部排布长条形荧光照明灯具与红色消防管线，远处承重立柱带有黄黑斜纹警示标识，远处其他车位区域还停放有多辆社会车辆，帧0（0.0s）。平台线索称：黑色大尺寸SUV呈斜向姿态停放，车身跨压相邻车位的白色分隔标线，左右两侧各有一根蓝色竖线标示其临近的车位边界，其右侧紧邻一辆浅金色SUV停靠在划定车位内、车头朝向黑色SUV的车尾方向，黑色SUV的停放位置完全封堵了浅金色SUV的驶出通道，画面中部叠加粉色文字“素质极低”，帧0（0.0s）。平台线索称，发帖人就餐结束准备驾车离开时被该黑色SUV堵住驶出通道，发帖人认为对方只需向旁边移动一点点就能驶入相邻空置车位，却刻意选择堵在通道位置，因此对该车主的停车行为表达了强烈不满。画面中黑色大尺寸SUV的车尾可见“AITO”“赛力斯”“M5”标识，确认为AITO问界M5 SUV；右侧相邻车位内的浅金色SUV仅露出右前车身、轮胎及带品牌标识的轮毂，完整品牌与车型标识未在画面中完整呈现，无法确认其具体品牌型号。画面未出现可定位具体城市、商圈或停车场名称的可读地名标识。平台线索称：黑色大尺寸SUV斜向跨压相邻车位的白色分隔标线，车尾越过车位靠近通道一侧的白色横向标线，与右侧相邻车位内的浅金色SUV间距极近，完全封堵了浅金色SUV的驶出通道；画面叠加粉色文字“素质极低”，号牌被红色圆形贴纸与像素马赛克遮挡，仅露出字符“B”。",
+   "maas": "这是一则小红书用户发布的图文类停车纠纷吐槽内容，属于有实拍画面支撑的事实曝光类日常发帖，无玩梗、阴阳或挂人式反弹行为。内容记录了发帖人在停车场遭遇车辆违停堵路的真实经历：据发帖人正文叙述，其就餐结束准备驾车离开时，被前方停放的车辆堵住驶出通道，发帖人称对方只要向旁边移动一点点就能驶入相邻空置车位，却刻意选择堵在通道位置，因此发帖人对该车主的停车行为表达了强烈不满。结合两张实拍画面可还原完整停车场景：frame_index=1为地下公共停车场全景，浅灰色环氧地坪上前景设有黑橙相间的橡胶减速带，顶部排布长条形荧光照明灯具与红色消防管线，墙面为白橙分段涂装，远处承重立柱带有黄黑斜纹警示标识；画面核心是一辆全黑色大尺寸SUV，呈斜向姿态停放，车身跨压相邻车位的白色分隔标线，左右两侧的蓝色竖线分别标示出该车辆临近的车位边界，其右侧紧邻一辆浅金色SUV停靠在划定车位内、车头朝向黑色SUV车尾方向，黑色SUV的停放位置完全封堵了浅金色SUV的驶出通道，画面中部叠加粉色文字“素质极低”，直接对应发帖人对违停行为的评价。frame_index=2为该黑色车辆的车尾特写，可清晰辨识车尾上部的“AITO”标识、左侧的“赛力斯”字样与右侧的“M5”标识，确认该违停车辆为AITO问界M5 SUV，车辆的新能源号牌被红色圆形贴纸与像素马赛克遮挡，仅露出字符“B”；同时画面可见该黑色SUV车尾越过车位靠近通道一侧的白色横向标线，左侧贴近车位纵向边线，与右侧相邻车位内的浅灰色SUV间距极近，没有留出可供相邻车辆驶出的空间。发帖人在正文中搭配话题标签#总会遇到有些没有素质的人、#停车，进一步强化对违停行为的批评态度。已对照项目图谱逐一核查：内容全程未出现理想相关的品牌名称、车型指代、梗句或黑称标签，画面中的车辆均无理想车型的典型外观特征（星环贯穿日行灯、MEGA流线造型、Li字样车标等），不存在借理想相关梗进行群体贬损的内容，也未出现投诉截图、点名投诉方等反弹类表述。",
+   "v11_chars": 938,
+   "maas_chars": 831,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "metrics": {
+     "chars": 938,
+     "required_n": 6,
+     "covered_n": 6,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 5,
+     "frame_refs": [
+      {
+       "frame_index": 1,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 1,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 1,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      }
+     ]
+    },
+    "score": 100.0
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 1,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 1,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 1,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 83.3,
+   "v11_covered_terms": [
+    "问界",
+    "尾灯",
+    "通道",
+    "停车场",
+    "SUV",
+    "停车位"
+   ],
+   "maas_covered_terms": [
+    "问界",
+    "通道",
+    "停车场",
+    "SUV",
+    "停车位"
+   ],
+   "v11_banned": [],
+   "maas_banned": [],
+   "v11_tracks": 1,
+   "v11_timeline_facts": 8,
+   "v11_event_stats": {
+    "timeline_n": 8,
+    "ledger_n": 23,
+    "track_n": 1,
+    "visual_n": 2,
+    "ocr_n": 0,
+    "frame_ocr_n": 2,
+    "asr_n": 0,
+    "scene_n": 2,
+    "event_n": 2,
+    "violation_n": 2,
+    "claim_n": 0,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 2,
+    "kg_entity_n": 2,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "full_conf": 2
+    },
+    "detection_fallback_frames": 0,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 332,
+     "best_sharp_car": 2290.7,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 0,
+     "covered_n": 0,
+     "coverage_pct": null,
+     "scenes": []
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 2,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 0,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\b3-010\\subject_crop\\subject_Y1_0.jpg",
+     "bbox": [
+      12.0,
+      250.0,
+      128.0,
+      306.0
+     ],
+     "area_ratio": 0.0094
+    },
+    "rule_layer": {
+     "platform_violation_n": 2,
+     "platform_violation_frames": [],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "问界"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "问界",
+       "subject_name": "问界",
+       "alias": "问界汽车",
+       "alias_type": "official",
+       "confidence": 0.9,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "问界",
+       "subject_name": "问界",
+       "alias": "AITO",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [
+      {
+       "query": "问界",
+       "name": "问界汽车",
+       "node_type": "alias",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "official",
+       "confidence": 0.9,
+       "internal_only": false
+      },
+      {
+       "query": "问界",
+       "name": "问界",
+       "node_type": "subject",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      }
+     ],
+     "errors": [],
+     "stats": {
+      "query_n": 1,
+      "alias_n": 2,
+      "entity_n": 2,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：2 帧中 2 帧检出车辆；模式={'full_conf': 2}；最大车宽 332px，车框清晰度 2290.7。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：2 帧，平台场景覆盖 0/0；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧0，面积占比 0.9%，用于核对车标/车轮/标线细节。",
+     "几何契约：画面文本出现 通道，但底座未提供结构化轮位-标线关系，不自动做几何定性。",
+     "平台知识图谱：完成 1 个查询，得到 2 条别称线索、2 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "b3-065",
+   "title": "某想车主还是有点说法的👍。#小米汽车 #问界",
+   "v11": "视频开篇为车载倒车影像视角，白色新能源汽车的右侧车身局部占据画面绝大多数区域，车辆前轮装配黑色多辐式轮毂，前翼子板处设有带香槟色饰件的外凸式侧标识，车辆停靠在带有圆形镂空植草格的硬化停车地坪上，左下角露出拍摄机位所属车辆的部分车门边缘，画面左侧远景的墙体旁停放着多辆自行车、电动自行车，墙侧还挂放着若干晾晒的衣物，帧0（0.0s）。随后画面切换为即时通讯软件的聊天界面截图，对话双方围绕车辆漆面小凹坑的成因开展协商交涉，其中一方发送了一张模糊的漆面损伤实拍图，另一方发送了一段时长1分08秒的四分割车载监控拼接视频的预览缩略图，界面标注有对话时间节点16:19，对话全程围绕「对方开关车门是否导致己方车辆漆面出现凹坑」的核心问题进行问询与确认，帧1（0.0s）。接下来画面展示一辆浅色方正大尺寸SUV的车尾，车尾配备理想L系列特征的细长贯穿式尾灯，该车车尾的机动车号牌区域被像素化打码，无法辨识号码，车尾左侧保险杠存在剐蹭凹痕与破损痕迹，保险杠下方叠加有两个指向车牌区域的白色鼠标指针样式标记，车辆停放在临近竖条金属道路隔离护栏的沥青路面上，车尾正对拍摄视角，画面未完整呈现道路标线、周边其他交通参与者与交通配套设施，帧2（0.0s）。之后画面回到即时通讯软件的对话界面截图，界面排布着多段消息气泡，同时内嵌两张实拍素材，两张内嵌实拍素材均为近距离拍摄的车辆侧部局部视角，可见深色车身边角与旁侧的铺装砖面，图中用红色手绘轮廓圈注标记出两处微小点位，整个截图未露出完整车辆轮廓、可识别品牌标识、交通标线、信号灯或清晰可辨的人物肖像，帧3（0.0s）。随后画面展示即时通讯软件的聊天界面截图，呈现两名沟通者针对车辆车身凹坑的责任归属展开协商交涉，其中一方提出通过实际开门力度复现磕碰效果的验证方案，另一方否认存在主动磕碰对方车门的行为，提及车辆哨兵监控视频作为相关依据，界面标注有对话时间戳16:23，全程未展示实际车辆外观、线下道路场景或可识别的实体品牌标识，帧4（0.0s）。最后画面回到车载倒车影像视角，核心为仅露出右侧后半段车身、右后轮的白色机动车，其右后轮压在带有圆形镂空孔洞的植草砖铺装路面上，该车配备黑色多辐式轮毂，翼子板位置带有三角形金属装饰件，无可见品牌标识、车标或尾门字标，画面左下角露出拍摄载体的外后视镜局部，左侧建筑墙根区域停放有多辆自行车、电动自行车，墙旁挂有晾晒的衣物，该画面为车载倒车影像视角，未露出道路黄色中心线、交通信号灯等其他道路交通设施，帧5（0.0s）。画面中的浅色大尺寸SUV具备理想L系列特征的细长贯穿式尾灯，疑似为理想品牌车型，但车尾无清晰可辨的车标、尾门字标，品牌归属未经确认；白色新能源汽车无可见品牌标识、车标或尾门字标，品牌归属无法确认；平台知识图谱线索提及小米、问界相关实体，画面中未出现对应品牌的可辨识标识。画面可见场景包括带有圆形镂空植草格的硬化停车地坪、临近竖条金属道路隔离护栏的沥青路面、建筑墙根区域，未出现可辨识的路名、地名标识。聊天记录显示双方就车辆漆面小凹坑的责任归属开展协商，一方提出通过实际开门力度复现磕碰效果的验证方案，另一方提及车辆哨兵监控视频作为相关依据；浅色SUV车尾左侧保险杠存在剐蹭凹痕与破损痕迹，车牌区域被像素化打码。",
+   "maas": "",
+   "v11_chars": 1350,
+   "maas_chars": 0,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "road_names_over_cap:10"
+    ],
+    "metrics": {
+     "chars": 1350,
+     "required_n": 7,
+     "covered_n": 7,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 7,
+     "banned": [],
+     "frame_ref_n": 6,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 1,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 3,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 4,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 5,
+       "time_s": 0.0
+      }
+     ]
+    },
+    "score": 100.0
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 1,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 3,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 4,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 5,
+     "time_s": 0.0
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 0.0,
+   "v11_covered_terms": [
+    "理想",
+    "尾灯",
+    "车牌",
+    "车标",
+    "SUV",
+    "道路",
+    "自行车"
+   ],
+   "maas_covered_terms": [],
+   "v11_banned": [],
+   "maas_banned": [],
+   "v11_tracks": 0,
+   "v11_timeline_facts": 11,
+   "v11_event_stats": {
+    "timeline_n": 11,
+    "ledger_n": 22,
+    "track_n": 0,
+    "visual_n": 6,
+    "ocr_n": 0,
+    "frame_ocr_n": 5,
+    "asr_n": 0,
+    "scene_n": 0,
+    "event_n": 0,
+    "violation_n": 0,
+    "claim_n": 0,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 6,
+    "kg_entity_n": 4,
+    "voiceprint_n": 0,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "none": 6
+    },
+    "detection_fallback_frames": 0,
+    "quality_gate": {
+     "ok": false,
+     "reason": "no_car_detected",
+     "big_car_relaxed": false,
+     "max_car_px": 0,
+     "best_sharp_car": 0.0,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 0,
+     "covered_n": 0,
+     "coverage_pct": null,
+     "scenes": []
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 6,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": false
+    },
+    "rule_layer": {
+     "platform_violation_n": 0,
+     "platform_violation_frames": [],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "小米汽车",
+      "问界",
+      "小米"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "问界",
+       "subject_name": "问界",
+       "alias": "问界汽车",
+       "alias_type": "official",
+       "confidence": 0.9,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "问界",
+       "subject_name": "问界",
+       "alias": "AITO",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "小米",
+       "subject_name": "小米",
+       "alias": "粗粮厂",
+       "alias_type": "metaphor",
+       "confidence": 0.6,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "小米",
+       "subject_name": "小米",
+       "alias": "猴米",
+       "alias_type": "derogatory",
+       "confidence": 0.65,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "小米",
+       "subject_name": "小米",
+       "alias": "Xiaomi",
+       "alias_type": "abbreviation",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "小米",
+       "subject_name": "小米",
+       "alias": "小米集团",
+       "alias_type": "official",
+       "confidence": 0.95,
+       "project_scope": "",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [
+      {
+       "query": "问界",
+       "name": "问界汽车",
+       "node_type": "alias",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "official",
+       "confidence": 0.9,
+       "internal_only": false
+      },
+      {
+       "query": "问界",
+       "name": "问界",
+       "node_type": "subject",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      },
+      {
+       "query": "小米",
+       "name": "小米集团",
+       "node_type": "alias",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "official",
+       "confidence": 0.95,
+       "internal_only": false
+      },
+      {
+       "query": "小米",
+       "name": "小米",
+       "node_type": "subject",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      }
+     ],
+     "errors": [],
+     "stats": {
+      "query_n": 3,
+      "alias_n": 6,
+      "entity_n": 4,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": false,
+     "query_key": null,
+     "match_count": 0,
+     "candidate_count": 0,
+     "pending_review_count": 0,
+     "items": [],
+     "note": null
+    },
+    "facts": [
+     "检测三级兜底：6 帧中 0 帧检出车辆；模式={'none': 6}；最大车宽 0px，车框清晰度 0.0。",
+     "输入质量门：降级放行（no_car_detected）；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：6 帧，平台场景覆盖 0/0；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "平台知识图谱：完成 3 个查询，得到 6 条别称线索、4 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "i-14a12885",
+   "title": "理想热门三款车型，咱们今天全部提齐 #理想汽车 #理想mega #理想车主的口碑 #汽车贴膜 #龙膜",
+   "v11": "视频开篇展示地下车库03号车位内停放的待交付白色MPV，车头系红色大蝴蝶结，旁侧相邻车位停有黑色SUV，背景墙面印有理想品牌标识，地面标注白色车位线与车位编号03，画面顶部叠加文字「理想提车三台 只想低调一点」，帧0（0.0s）。随后穿黑色连帽羽绒服的男性站在地下车库通道空地区域出镜，正脸清晰露出未打码，背景远处左侧停有红色车辆，右侧停有一台黑色SUV，画面底部字幕显示「不是智驾开始收费了」，帧2（6.42s），口播提及新款MEGA比老款便宜5万、其他品牌智驾开始收费。镜头切回白色MPV外观，车辆静止停放于03号车位的白色标线内，车头系红色装饰蝴蝶结，右侧相邻车位停有一台黑色SUV，背景墙面印有理想品牌标识与「禁止吸烟」字样，车牌位置无可见号牌，画面底部字幕依次显示「这个白色的Mega」「怎么看都好看」，帧3（12.0s）、帧4（13.83s），口播评价该车外观好看、定位年轻人，不像传统商务车风格。随后男性站在开启侧滑门的白色MPV旁讲解，墙面装有黑色充电桩，之后坐进车辆第二排白色座椅上手扶扶手介绍车内空间，对比传祺M8称该车档次更高，帧7（39.33s）。后续画面展示银灰色SUV静止停放于车位内，车头贯穿式日行灯处于点亮状态，旁侧墙面装有黑色充电桩，有工作人员蹲在车辆右前轮旁检查轮胎细节，车牌位置无可见号牌，画面7（110.17s）。最后男性站在银灰色SUV侧旁抬手与车内人员挥手道别，背景墙面印有卡通形象装饰，地面可见白色车位线，画面3（146.83s）。画面背景墙面印有「理想」品牌标识，结合画面叠加文字与口播内容，平台线索称本次交付的白色MPV为理想MEGA，银灰色SUV为理想i6；画面中黑色SUV、银灰色SUV的车标与尾标不可辨识，品牌未经确认；所有车辆的车牌均被遮挡或未安装，无法辨识号牌信息。出镜男性全程正脸清晰露出，未做打码模糊处理；所有展示车辆均静止停放于施划白色车位线的车位内，车牌位置无可见号牌。",
+   "maas": "本内容是由抖音汽车贴膜门店「义乌博强龙膜官方金标店」发布的实拍提车记录视频，主发布类型为正常记录，无玩梗、反讽或群体贬损内容。视频核心记录博主在理想汽车门店完成三台车提车交付的全过程，画面中出镜男性穿黑色连帽羽绒服在门店展厅讲解车辆，全程正脸清晰露出且未做打码模糊处理，存在隐私与肖像类违规线索。视频封面为停放在地下车位的白色理想MEGA车头系大红色提车蝴蝶结，画面叠加文字「理想提车三台 只想低调一点」，背景可见理想品牌标识。据口播讲述，本次共提三台热门理想车型，分别是新款理想MEGA、理想i6（偶遇粉丝提车）及另一台老客户的待提车辆，视频还偶遇一名前来提i6的粉丝博主，顺道帮他体验车辆。画面展示白色理想MEGA停放在编号03的标准车位内，车身完全入位未跨线，旁侧车位停放黑色SUV；出镜男性站在开启侧滑门的MEGA旁讲解内饰空间，字幕标注「有点那种中登老登的感觉」，对比传祺M8称MEGA档次更高，介绍小桌板、全景天窗等家用配置，提到该车已等待两个月交付。博主提到MEGA轮毂部位容易剐蹭，后续将为车主贴哑光车衣，同时讲解新款MEGA相比老款降价5万，售价50.8万（老款56.8万），因屏幕产能不足先交付车辆后续再补装配件，配件可先供车主使用；口播评价理想车机交互丝滑，不需要多次唤醒，对比其他品牌智驾功能开始收费的现状，称理想「不合群」。画面切换到编号05车位的银灰色理想SUV，车辆静止停放车身完全入位，工作人员蹲在车轮旁检查轮胎细节；博主与提车车主在休息区握手寒暄，背景有理想汽车官方宣传展板，字幕出现「提车愉快」字样。视频结尾旁白称本次提车低调处理，三台车分别属于老客户与偶遇的粉丝。已对所有静止车辆逐项核查：白色理想MEGA停放在03号车位线内，银灰色理想SUV停放在05号车位线内，旁侧黑色SUV、深色待交付车辆均规范停放于车位线内，未跨线、未占用通道、未占用充电位，已逐项核查，未见违规停放形态。画面中出现的男性正脸清晰未打码，属于隐私肖像类违规线索。内容未出现项目图谱里的任何负面梗、黑称或贬损话术，无群体贬损或玩梗反讽表述。",
+   "v11_chars": 819,
+   "maas_chars": 876,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "metrics": {
+     "chars": 819,
+     "required_n": 8,
+     "covered_n": 8,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 7,
+     "banned": [],
+     "frame_ref_n": 5,
+     "frame_refs": [
+      {
+       "frame_index": 0,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 6.42
+      },
+      {
+       "frame_index": 3,
+       "time_s": 12.0
+      },
+      {
+       "frame_index": 4,
+       "time_s": 13.83
+      },
+      {
+       "frame_index": 7,
+       "time_s": 39.33
+      }
+     ]
+    },
+    "score": 100.0
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 0,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 6.42
+    },
+    {
+     "frame_index": 3,
+     "time_s": 12.0
+    },
+    {
+     "frame_index": 4,
+     "time_s": 13.83
+    },
+    {
+     "frame_index": 7,
+     "time_s": 39.33
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 62.5,
+   "v11_covered_terms": [
+    "理想",
+    "车牌",
+    "车位线",
+    "通道",
+    "SUV",
+    "白色车辆",
+    "地下车库",
+    "充电桩"
+   ],
+   "maas_covered_terms": [
+    "理想",
+    "车位线",
+    "通道",
+    "SUV",
+    "白色车辆"
+   ],
+   "v11_banned": [],
+   "maas_banned": [
+    "未见违规",
+    "未占用",
+    "未见违规停放形态"
+   ],
+   "v11_tracks": 2,
+   "v11_timeline_facts": 144,
+   "v11_event_stats": {
+    "timeline_n": 144,
+    "ledger_n": 173,
+    "track_n": 2,
+    "visual_n": 24,
+    "ocr_n": 21,
+    "frame_ocr_n": 25,
+    "asr_n": 56,
+    "scene_n": 10,
+    "event_n": 9,
+    "violation_n": 1,
+    "claim_n": 4,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 8,
+    "kg_entity_n": 4,
+    "voiceprint_n": 1,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "full_conf": 8,
+     "none": 4
+    },
+    "detection_fallback_frames": 0,
+    "quality_gate": {
+     "ok": true,
+     "reason": "",
+     "big_car_relaxed": false,
+     "max_car_px": 914,
+     "best_sharp_car": 266.9,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 10,
+     "covered_n": 10,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "提车场景开场展示",
+       "start": 0,
+       "end": 1,
+       "picked": [
+        0
+       ]
+      },
+      {
+       "title": "男性出镜讲解智驾话题",
+       "start": 2,
+       "end": 2,
+       "picked": [
+        2
+       ]
+      },
+      {
+       "title": "白色理想MEGA外观展示",
+       "start": 3,
+       "end": 6,
+       "picked": [
+        3,
+        4
+       ]
+      },
+      {
+       "title": "MEGA内饰与配置介绍",
+       "start": 6,
+       "end": 9,
+       "picked": [
+        7,
+        9
+       ]
+      },
+      {
+       "title": "MEGA价格与交付说明",
+       "start": 9,
+       "end": 11,
+       "picked": [
+        9,
+        10
+       ]
+      },
+      {
+       "title": "车机体验与智驾评价",
+       "start": 12,
+       "end": 14,
+       "picked": [
+        13
+       ]
+      },
+      {
+       "title": "电池配置交流",
+       "start": 15,
+       "end": 16,
+       "picked": [
+        15
+       ]
+      },
+      {
+       "title": "另一台理想SUV展示检查",
+       "start": 17,
+       "end": 18,
+       "picked": [
+        17
+       ]
+      },
+      {
+       "title": "偶遇粉丝提i6",
+       "start": 19,
+       "end": 22,
+       "picked": [
+        20
+       ]
+      },
+      {
+       "title": "交付收尾与道别",
+       "start": 23,
+       "end": 24,
+       "picked": [
+        23
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": true,
+     "track_id": "Y1",
+     "frame_index": 3,
+     "path": "eval/results_sum45_v11_frame_refs\\frames\\i-14a12885\\subject_crop\\subject_Y1_3.jpg",
+     "bbox": [
+      882.0,
+      1129.0,
+      1280.0,
+      1466.0
+     ],
+     "area_ratio": 0.046
+    },
+    "rule_layer": {
+     "platform_violation_n": 1,
+     "platform_violation_frames": [
+      2
+     ],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [
+      "理想汽车",
+      "理想mega",
+      "理想车主的口碑",
+      "理想"
+     ],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [
+      {
+       "query": "理想汽车",
+       "subject_name": "理想汽车",
+       "alias": "天下任我横行",
+       "alias_type": "derogatory",
+       "confidence": 0.6,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想汽车",
+       "subject_name": "理想汽车",
+       "alias": "这素质真高",
+       "alias_type": "derogatory",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想汽车",
+       "subject_name": "理想汽车",
+       "alias": "最不ooc的一集",
+       "alias_type": "metaphor",
+       "confidence": 0.65,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想汽车",
+       "subject_name": "理想汽车",
+       "alias": "品牌正确",
+       "alias_type": "derogatory",
+       "confidence": 0.7,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想汽车",
+       "subject_name": "理想汽车",
+       "alias": "有理想没素质",
+       "alias_type": "derogatory",
+       "confidence": 0.75,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想mega",
+       "subject_name": "理想汽车",
+       "alias": "移动灵车",
+       "alias_type": "derogatory",
+       "confidence": 0.7,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想mega",
+       "subject_name": "理想汽车",
+       "alias": "公路高铁",
+       "alias_type": "metaphor",
+       "confidence": 0.75,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      },
+      {
+       "query": "理想mega",
+       "subject_name": "理想汽车",
+       "alias": "理想MEGA",
+       "alias_type": "common",
+       "confidence": 0.85,
+       "project_scope": "lixiang",
+       "internal_only": false,
+       "usage_policy": "仅作实体消歧，不把内部背景/黑称/ cautions 写进 human_summary"
+      }
+     ],
+     "entity_matches": [
+      {
+       "query": "理想汽车",
+       "name": "理想汽车",
+       "node_type": "alias",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "official",
+       "confidence": 1,
+       "internal_only": false
+      },
+      {
+       "query": "理想汽车",
+       "name": "理想汽车",
+       "node_type": "subject",
+       "project_scope": "",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      },
+      {
+       "query": "理想mega",
+       "name": "理想MEGA",
+       "node_type": "product",
+       "project_scope": "lixiang",
+       "status": "active",
+       "alias_type": "",
+       "confidence": null,
+       "internal_only": false
+      },
+      {
+       "query": "理想mega",
+       "name": "理想MEGA",
+       "node_type": "alias",
+       "project_scope": "lixiang",
+       "status": "active",
+       "alias_type": "common",
+       "confidence": 0.85,
+       "internal_only": false
+      }
+     ],
+     "errors": [],
+     "stats": {
+      "query_n": 4,
+      "alias_n": 8,
+      "entity_n": 4,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": true,
+     "query_key": "news_uuid",
+     "match_count": 0,
+     "candidate_count": 1,
+     "pending_review_count": 0,
+     "items": [
+      {
+       "kind": "bgm",
+       "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+       "entry_name": "理想进行曲",
+       "score": 0.5341,
+       "needs_review": false,
+       "below_threshold": true,
+       "review_state": null,
+       "reviewed_at": null,
+       "verdict": null
+      }
+     ],
+     "note": "needs_review 来自任务结果对象，表示二值确认需人工核；review_state 来自 matches 留痕，表示复核做没做"
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 8 帧检出车辆；模式={'full_conf': 8, 'none': 4}；最大车宽 914px，车框清晰度 266.9。",
+     "输入质量门：通过；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 10/10；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "主体裁剪：Y1 最佳帧3，面积占比 4.6%，用于核对车标/车轮/标线细节。",
+     "几何契约：画面文本出现 轮位/通道，但底座未提供结构化轮位-标线关系，不自动做几何定性。",
+     "声纹辅助：二值命中 0 条、候选 1 条、review_state=pending 0 条；needs_review 只表示需人工核，不代表复核状态，声纹不是 ASR。",
+     "平台知识图谱：完成 4 个查询，得到 8 条别称线索、4 条实体线索；只作内部实体消歧，不写内部背景/黑称。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  },
+  {
+   "id": "i-34a7fe6a",
+   "title": "致敬经典，成为经典 #理想进行曲",
+   "v11": "该内容是一条由抖音账号「新裤子」发布于2026-12-20 01:46:13的风景品牌创意动画短视频，发布者标题与正文均标注「致敬经典，成为经典 #理想进行曲」。视频以全黑过渡帧开场，帧1（0.0s）画面无任何可见主体、车辆、人物或道路场景元素。随后依次呈现多段自然风光场景，每段场景中都有白色发光轨迹逐步勾勒理想汽车品牌标识轮廓：帧2（1.3s）为航拍晨昏山地云海，山脊处白色发光轨迹勾勒理想品牌轮廓，无车辆、道路或人物元素；平台线索称：帧3（2.7s）为航拍沙漠沙丘俯视图，沙丘脊线上白色发光轨迹勾勒理想品牌轮廓；平台线索称：帧4（5.0s）为航拍山间辫状河谷俯视图，河谷蜿蜒处白色发光轨迹勾勒理想品牌轮廓；平台线索称：帧6（7.2s）为植物叶片微距特写，叶脉纹理间光影形成Li字样图形，无道路、车辆元素；帧7（9.2s）为峡谷砂岩岩壁，岩壁上投射出发光的理想品牌L形轮廓光效。平台线索称：6.2s-7.5s区间出现英文语音转写内容「I need you more than life.」，全程无旁白配音。平台线索称：帧8（11.2s）为航拍秋日山林盘山公路场景，路面远处有极小车辆剪影无法辨识细节，公路上投射理想品牌标识中段轮廓；平台线索称：帧9（13.5s）同一片盘山公路航拍画面中理想品牌标识轮廓向右延伸。画面1（16.2s）为航拍视角下的海面场景，海面浪花汇聚成完整的理想品牌L形发光轮廓，无车辆、无道路标线，无人物正脸或车牌特写；该画面为雪山湖泊自然场景，山脚下的雪坡上投射出完整的理想品牌L形发光轮廓，无车辆、无道路标线，无人物正脸或车牌特写。视频后期依次定格展示叠加在自然背景上的理想品牌发光LOGO，最后切换为纯黑背景上的白色实心理想品牌「ᒪI」标识。视频全程未出现可辨识的理想汽车实体、车牌、人物正脸，盘山公路航拍中远处的极小车辆剪影因距离过远无法辨识品牌、车型与行驶状态。发布者标题标注#理想进行曲，平台知识图谱线索称该标签指向理想汽车品牌，但画面未见该品牌实体车辆，品牌归属仅依据画面光影轮廓与发布者标签线索，未经实体车辆外观确认。画面可见场景依次为晨昏山地云海、沙漠沙丘、辫状河谷、绿叶叶脉微距、砂岩峡谷、秋日山林盘山公路、海面礁石、雪山湖泊，无明确地名、路名标识。",
+   "maas": "该内容是一条由抖音账号「新裤子」发布于2026-12-20 01:46:13的风景品牌创意动画短视频，标题与正文均为「致敬经典，成为经典 #理想进行曲」（标题、正文），视频全程无口播，仅在6.2s-7.5s出现英文语音转写「I need you more than life.」（语音转写），无旁白配音。视频画面内容由多段航拍自然风光与微距特写构成：开场为全黑过渡帧，随后依次呈现晨昏山地云海、沙漠沙丘、辫状河谷、绿叶叶脉、砂岩峡谷、秋日盘山公路、海面礁石、雪山湖泊、高空云海等自然场景，每段场景中都有一道白色发光轨迹勾勒出理想汽车的品牌标识轮廓（画面）；视频后期依次定格展示叠加在自然背景上的理想品牌发光LOGO，最后切换为纯黑背景上的白色实心理想品牌「ᒪI」标识（帧15，22.2s，画面文字）。视频全程未出现可辨识的理想汽车实体、车牌、人物正脸，盘山公路航拍中远处的极小车辆剪影因距离过远无法辨识品牌、车型与行驶状态（画面）。已对画面中出现的车辆场景逐项核查停车类违规（占双车位、跨线斜停、堵出入口、压盲道等），画面中无清晰可辨的车辆停放形态，未见违规停放或行驶的相关事实（画面）。\n从语义层面看，该视频标题与正文挂载了「#理想进行曲」标签，依据项目图谱，「理想进行曲」本是短视频中配理想车主乱停车画面的固定BGM代称，属于负面叙事的代理符号；但本条内容全程为无任何车辆、交通场景的风景品牌创意动画，未出现理想车主乱停车的相关画面，也未播放对应BGM，属于纯标签蹭用的跨品牌借梗标签嫁接，即非理想相关的品牌创意内容仅挂载「#理想进行曲」标签、画面无理想车辆或负面行为元素，本质是蹭用该梗的传播热度，而非针对理想车主的负面内容。视频正文搭配的「致敬经典，成为经典」文案与理想官方「创造移动的家」的品牌主张无直接关联，画面以自然场景中光影勾勒理想品牌标识的形式做纯视觉创意展示，未涉及对理想产品、车主群体的贬损或阴阳。内容本身的发布类型为正常品牌向创意动画，未附带违规画面或群体贬损话术。画面中出现的盘山公路远处极小车辆剪影品牌无法辨识，不纳入品牌归属判定；视频未出现挂人、投诉截图等反弹类表达，无相关反弹倾向。",
+   "v11_chars": 947,
+   "maas_chars": 907,
+   "v11_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "road_names_over_cap:8"
+    ],
+    "metrics": {
+     "chars": 947,
+     "required_n": 2,
+     "covered_n": 2,
+     "coverage": 100.0,
+     "missing": [],
+     "stage_markers": 5,
+     "banned": [],
+     "frame_ref_n": 8,
+     "frame_refs": [
+      {
+       "frame_index": 1,
+       "time_s": 0.0
+      },
+      {
+       "frame_index": 2,
+       "time_s": 1.3
+      },
+      {
+       "frame_index": 3,
+       "time_s": 2.7
+      },
+      {
+       "frame_index": 4,
+       "time_s": 5.0
+      },
+      {
+       "frame_index": 6,
+       "time_s": 7.2
+      },
+      {
+       "frame_index": 7,
+       "time_s": 9.2
+      },
+      {
+       "frame_index": 8,
+       "time_s": 11.2
+      },
+      {
+       "frame_index": 9,
+       "time_s": 13.5
+      }
+     ]
+    },
+    "score": 100.0
+   },
+   "v11_frame_refs": [
+    {
+     "frame_index": 1,
+     "time_s": 0.0
+    },
+    {
+     "frame_index": 2,
+     "time_s": 1.3
+    },
+    {
+     "frame_index": 3,
+     "time_s": 2.7
+    },
+    {
+     "frame_index": 4,
+     "time_s": 5.0
+    },
+    {
+     "frame_index": 6,
+     "time_s": 7.2
+    },
+    {
+     "frame_index": 7,
+     "time_s": 9.2
+    },
+    {
+     "frame_index": 8,
+     "time_s": 11.2
+    },
+    {
+     "frame_index": 9,
+     "time_s": 13.5
+    }
+   ],
+   "v11_required_coverage": 100.0,
+   "maas_required_coverage": 100.0,
+   "v11_covered_terms": [
+    "理想",
+    "车牌"
+   ],
+   "maas_covered_terms": [
+    "理想",
+    "车牌"
+   ],
+   "v11_banned": [],
+   "maas_banned": [
+    "未见违规",
+    "未见违规停放或行驶的相关事实（画面）"
+   ],
+   "v11_tracks": 0,
+   "v11_timeline_facts": 53,
+   "v11_event_stats": {
+    "timeline_n": 53,
+    "ledger_n": 64,
+    "track_n": 0,
+    "visual_n": 16,
+    "ocr_n": 1,
+    "frame_ocr_n": 16,
+    "asr_n": 0,
+    "scene_n": 4,
+    "event_n": 16,
+    "violation_n": 0,
+    "claim_n": 2,
+    "image_match_n": 0,
+    "image_frame_hit_n": 0,
+    "kg_alias_n": 0,
+    "kg_entity_n": 0,
+    "voiceprint_n": 1,
+    "voiceprint_hit_n": 0,
+    "voiceprint_pending_review_n": 0
+   },
+   "engineering": {
+    "detection_modes": {
+     "none": 12
+    },
+    "detection_fallback_frames": 0,
+    "quality_gate": {
+     "ok": false,
+     "reason": "no_car_detected",
+     "big_car_relaxed": false,
+     "max_car_px": 0,
+     "best_sharp_car": 0.0,
+     "thresholds": {
+      "min_car_px": 110,
+      "min_sharp": 45.0,
+      "big_car_px": 300,
+      "big_car_sharp": 27.0
+     }
+    },
+    "shot_coverage": {
+     "scene_n": 4,
+     "covered_n": 4,
+     "coverage_pct": 100.0,
+     "scenes": [
+      {
+       "title": "全黑过渡开场",
+       "start": 1,
+       "end": 1,
+       "picked": [
+        1
+       ]
+      },
+      {
+       "title": "多段自然风光光影创意展示",
+       "start": 2,
+       "end": 7,
+       "picked": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      {
+       "title": "盘山公路与多场景品牌LOGO定格展示",
+       "start": 8,
+       "end": 14,
+       "picked": [
+        8,
+        9,
+        11
+       ]
+      },
+      {
+       "title": "纯黑背景品牌LOGO展示与收尾",
+       "start": 15,
+       "end": 16,
+       "picked": [
+        15
+       ]
+      }
+     ]
+    },
+    "frame_integrity": {
+     "ok": true,
+     "transport": "independent_image_urls",
+     "unique_frame_hashes": 12,
+     "risky_pair_count": 0
+    },
+    "subject_crop": {
+     "used": false
+    },
+    "rule_layer": {
+     "platform_violation_n": 0,
+     "platform_violation_frames": [],
+     "out_of_range_frames": [],
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "reason": "平台违规线索/摘要理解均不等于可自动处置的规则结论"
+    },
+    "decision_policy": {
+     "summary_decision_independent": true,
+     "auto_disposition_allowed": false,
+     "review_required": true,
+     "majority_vote_policy": "only_for_auto_disposition_3_runs",
+     "any_run_policy": "review_queue_only",
+     "two_pass_policy": "bypass_or_review_default_off"
+    },
+    "catalog": {
+     "enabled": true,
+     "queries": [],
+     "scope_items": [
+      {
+       "project_scope": "audi",
+       "node_count": 66,
+       "alias_count": 45
+      },
+      {
+       "project_scope": "lixiang",
+       "node_count": 100,
+       "alias_count": 122
+      },
+      {
+       "project_scope": "pangdonglai",
+       "node_count": 198,
+       "alias_count": 5
+      },
+      {
+       "project_scope": "rongwei",
+       "node_count": 27,
+       "alias_count": 1
+      },
+      {
+       "project_scope": "xiaohongshu",
+       "node_count": 52,
+       "alias_count": 64
+      },
+      {
+       "project_scope": "zunjie",
+       "node_count": 11,
+       "alias_count": 4
+      }
+     ],
+     "alias_matches": [],
+     "entity_matches": [],
+     "errors": [],
+     "stats": {
+      "query_n": 0,
+      "alias_n": 0,
+      "entity_n": 0,
+      "error_n": 0
+     }
+    },
+    "voiceprint": {
+     "task_level_merged": true,
+     "query_key": "news_uuid",
+     "match_count": 0,
+     "candidate_count": 1,
+     "pending_review_count": 0,
+     "items": [
+      {
+       "kind": "bgm",
+       "entry_id": "d32107b0-ebd9-4b4f-ab39-4d52b1fe4338",
+       "entry_name": "理想进行曲",
+       "score": 0.5503,
+       "needs_review": false,
+       "below_threshold": true,
+       "review_state": null,
+       "reviewed_at": null,
+       "verdict": null
+      }
+     ],
+     "note": "needs_review 来自任务结果对象，表示二值确认需人工核；review_state 来自 matches 留痕，表示复核做没做"
+    },
+    "facts": [
+     "检测三级兜底：12 帧中 0 帧检出车辆；模式={'none': 12}；最大车宽 0px，车框清晰度 0.0。",
+     "输入质量门：降级放行（no_car_detected）；独立图片帧完整性=通过，高风险近似帧对=0。",
+     "摘要选帧：12 帧，平台场景覆盖 4/4；策略=parking_geometry，理由=停车几何优先：轮位-线-车身关系需要成对连续帧。",
+     "声纹辅助：二值命中 0 条、候选 1 条、review_state=pending 0 条；needs_review 只表示需人工核，不代表复核状态，声纹不是 ASR。",
+     "处置分层：摘要与判定解耦；自动处置只认三跑多数票，任跑结果只进复核队列；两遍式默认关闭，仅作旁路实验。"
+    ]
+   },
+   "selected_source": "primary"
+  }
+ ]
+}
