@@ -37,6 +37,15 @@ def one(case, ak):
     src = {}
     for f in timeline:
         src[f.get("source") or "?"] = src.get(f.get("source") or "?", 0) + 1
+    stage_rows = []
+    carocr_raw = []
+    for s in bundle.get("stages") or []:
+        items = s.get("items") or []
+        stage_rows.append({"stage": s.get("stage"), "status": s.get("status"), "attempt": s.get("attempt"), "items_n": len(items)})
+        if s.get("stage") == "carocr":
+            for it in items:
+                if isinstance(it, dict):
+                    carocr_raw.append({"frame_index": it.get("frame_index"), "timestamp_ms": it.get("timestamp_ms"), "carocr_text": str(it.get("carocr_text") or "")[:2000]})
     return case["id"], {
         "id": case["id"],
         "title": case.get("title") or "",
@@ -45,6 +54,9 @@ def one(case, ak):
         "status": bundle.get("status") or "",
         "task_stages": bundle.get("task_stages") or {},
         "stage_names": [s.get("stage") for s in (bundle.get("stages") or [])],
+        "stages": stage_rows,
+        "stage_error": bundle.get("stage_error") or "",
+        "carocr_items_raw": carocr_raw,
         "channels": bundle.get("channels") or {},
         "counts": {
             "visual": len(bundle.get("visual") or []),

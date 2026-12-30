@@ -90,3 +90,6 @@ label-45-v9-annotate.html
 
 # A2 触发窗口为本地派生数据
 eval/a2_windows_*.json
+
+# A4 dry-run 明细为本地派生数据
+eval/a4_tier_dryrun_*.json
