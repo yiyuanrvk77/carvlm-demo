@@ -1,0 +1,7 @@
+{
+ "generated_at": "2026-12-30T09:45:41.193451+00:00",
+ "n": 15,
+ "template": "v2.1.0-20261230-contract-coverage",
+ "gate_pass": 15,
+ "postprocess_cases": 9
+}

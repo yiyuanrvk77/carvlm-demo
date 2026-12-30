@@ -1,0 +1,139 @@
+{
+ "cases": [
+  {
+   "id": "b5-16",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.05,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-18",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.021,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-22",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.039,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-35",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.022,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-38",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.01,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-41",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.007,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-47",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.035,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-48",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.081,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-49",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.124,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-54",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.082,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b5-218",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.006,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b3-010",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.087,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "b3-065",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.152,
+   "maas_summary_in_prompt_ratio": null,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "i-14a12885",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.019,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  },
+  {
+   "id": "i-34a7fe6a",
+   "human_label_n": 0,
+   "human_leak": [],
+   "question_12gram_in_prompt_ratio": 0.016,
+   "maas_summary_in_prompt_ratio": 1.0,
+   "case_id_in_prompt": 0,
+   "case_id_context": []
+  }
+ ]
+}
