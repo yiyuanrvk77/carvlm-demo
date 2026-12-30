@@ -9,7 +9,7 @@
 - `score_pilot.py`：读取三份导出 JSON，做 LLM 预评分并输出待人工复核的 CSV。
 - `union_coverage.py` / `union_adjudication.csv` / `union_summary.json`：两臂题面并集 + 人工裁口径。必含事实覆盖原先是 v11 自己 event pack 出题、再给 MaaS 打分（自证），一律不能当结论；在 CSV 里给 `keep_human` 填 1/0 后重跑脚本，得到人工题面下的两臂覆盖率。
 - `brand_trace_audit.py` / `brand_trace_audit.csv` / `brand_trace_audit.json`：摘要里点名的品牌逐个核对“有没有帧级视觉/OCR 事实”。没有帧级依据的品牌按规则只能写外观、不点名；`evidence` 空串要显示“平台未提供逐条依据”，不能显示“未提供可见依据”。
-- 版本：v2.1 = v2.0 契约 + 必含清单 + 疑似品牌状态 + 时间锚点转帧引用（`--v21`）；15 条 smoke 当前 15/15 过质检。
+- 版本：v2.1 = v2.0 契约 + 必含清单 + 疑似品牌状态 + 时间锚点转帧引用（`--v21`）；15 条 smoke 当前 15/15 过质检。公平评测用 `--no-maas-summary`（提示词里不带 MaaS 摘要）；审计见 `提示词泄露审计-20261230.md`，性能见 `提示词与性能实测-20261230.md`。
 - 根治层：`eval/claim_ledger.py`（证据→主张：来源类型/主体/绑定证据/冲突）+ `eval/claim_gate.py`（契约校验与确定性修补：平台线索必须归因、多主体冲突必须弃权、否定式结论禁止）；已接入 `summary_postprocess` 与 `validate_v11_text`。
 - 生成侧：`eval/summary_postprocess.py`（无帧级依据品牌降级、路名按 OCR 收窄、ASR 补采、越界引用清理、句末闭合）；`eval/refresh_summaries_v11.py` 已接入；`eval/rerun_summaries_v19.py` 复用已存证据只重跑提示词；选帧侧 `dedupe_same_time` 去掉同时间戳重复帧。
 - 回收侧：`eval/summary_equivalence_pilot/score_ab_review.py`（ab_review.json → A/B 胜负表）；`eval/lock_fixed_45.py`（45 条固定集指纹与类型配比锁定）。

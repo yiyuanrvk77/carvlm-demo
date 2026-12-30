@@ -469,6 +469,18 @@ def build_v11_summary_messages_v20(frames, event_pack_text: str, platform_summar
 
 V11_TEMPLATE_VERSION_V21 = "v2.1.0-20261230-contract-coverage"
 
+
+def strip_local_paths(text):
+    """提示词里不要带本地绝对路径/用例目录（会泄露 case id 和目录结构）。"""
+    import re as _re
+    s = str(text or "")
+    s = _re.sub(r"[A-Za-z]:\\[^\s\"']+", lambda m: m.group(0).replace("\\", "/").split("/")[-1], s)
+    s = _re.sub(r"(?:^|\s)(?:eval|results|frames)/[^\s\"']+", lambda m: " " + m.group(0).strip().replace("\\", "/").split("/")[-1], s)
+    s = _re.sub(r"(?:^|\s)results_[A-Za-z0-9_]+/", " ", s)
+    s = _re.sub(r"[^\s\"]*results_sum45[^\s\"]*", lambda m: _re.split(r"[\\/]+", m.group(0))[-1], s)
+    s = _re.sub(r"[^\s\"]*subject_crop[^\s\"]*", lambda m: _re.split(r"[\\/]+", m.group(0))[-1], s)
+    return s
+
 V11_COVERAGE_BLOCK = """
 22. 必含覆盖：证据包/必含事实里列出、且能在画面或可用证据里找到的对象、车牌、车位号、道路/地点、品牌状态词，必须在 human_summary 里出现至少一次；宁可多写一句可核验事实，不要为了简洁省略。
 23. 疑似品牌：brand_candidates 中 status=suspected 的品牌，摘要里若出现必须写“疑似X（依据：…），未经确认”；画面没有车标/尾标证据时写“平台线索称其为X，画面未见车标/尾标，品牌未经确认”，既不能只删品牌名，也不能裸写“X品牌SUV”。
@@ -480,7 +492,7 @@ V11_SUMMARY_USER_V21 = V11_SUMMARY_USER_V20.replace("输出结构：", V11_COVER
 
 def build_v11_summary_messages_v21(frames, event_pack_text: str, platform_summary: str = "", extra_images=None) -> list:
     frame_lines = "\n".join("- 帧%s（%.2fs）" % (no, t) for no, t, _ in frames)
-    text = V11_SUMMARY_USER_V21.format(n=len(frames), event_pack=event_pack_text[:30000],
+    text = V11_SUMMARY_USER_V21.format(n=len(frames), event_pack=strip_local_paths(event_pack_text)[:30000],
                                        platform_summary=(platform_summary or "（无）")[:5000])
     text = text.replace("【v11 时序证据包】", "【帧清单】\n" + frame_lines + "\n\n【v11 时序证据包】")
     content = [{"type": "text", "text": text}]

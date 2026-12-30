@@ -80,7 +80,7 @@ def run_one(row, args):
     if getattr(args, 'v21', False) and pack.get('required_terms'):
         pack_text = '【必含事实清单（能在证据找到依据的必须覆盖）】' + '、'.join(str(x) for x in pack['required_terms']) + '\n\n' + pack_text
     if getattr(args, 'v21', False):
-        msgs = P.build_v11_summary_messages_v21(payload, pack_text, MAAS.get(cid) or '')
+        msgs = P.build_v11_summary_messages_v21(payload, pack_text, '' if getattr(args, 'no_maas_summary', False) else (MAAS.get(cid) or ''))
     elif getattr(args, 'v20', False):
         msgs = P.build_v11_summary_messages_v20(payload, pack_text, MAAS.get(cid) or '')
     else:
@@ -172,6 +172,7 @@ def main(argv=None):
     ap.add_argument('--v20', action='store_true')
     ap.add_argument('--v21', action='store_true')
     ap.add_argument('--only', default='')
+    ap.add_argument('--no-maas-summary', action='store_true')
     args = ap.parse_args(argv)
     if args.postprocess_only:
         return postprocess_only(args)
