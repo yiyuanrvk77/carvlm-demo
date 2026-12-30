@@ -77,7 +77,10 @@ def run_one(row, args):
         if os.path.exists(path):
             payload.append((idx, refs.get(idx, 0.0), data_url(path, 0)))
     pack_text = VE.format_event_pack(pack, max_items=36)
-    msgs = P.build_v11_summary_messages(payload, pack_text, MAAS.get(cid) or '')
+    if getattr(args, 'v20', False):
+        msgs = P.build_v11_summary_messages_v20(payload, pack_text, MAAS.get(cid) or '')
+    else:
+        msgs = P.build_v11_summary_messages(payload, pack_text, MAAS.get(cid) or '')
     calls = []
     candidates = []
     try:
@@ -114,7 +117,7 @@ def run_one(row, args):
     val = VE.validate_v11_text(text, pack, min_chars=args.min_chars, declared_stages=len(ans.get('timeline_narrative') or []))
     return {
         'id': cid, 'title': row.get('title') or '', 'status': 'ok' if text else 'error', 'stage': 'summary_only_v11_v19',
-        'model': args.model, 'temperature': 0, 'thinking': 'disabled', 'prompt_template': P.V11_TEMPLATE_VERSION,
+        'model': args.model, 'temperature': 0, 'thinking': 'disabled', 'prompt_template': (P.V11_TEMPLATE_VERSION_V20 if getattr(args, 'v20', False) else P.V11_TEMPLATE_VERSION),
         'generated_at': datetime.now(timezone.utc).isoformat(),
         'summary': {
             'slots': ans.get('slots') or {}, 'machine_facts': ans.get('machine_facts') or [],
@@ -160,7 +163,9 @@ def main(argv=None):
     ap.add_argument('--min-chars', type=int, default=500)
     ap.add_argument('--repair', action='store_true', default=True)
     ap.add_argument('--out', default=OUT)
+    default_out = OUT
     ap.add_argument('--postprocess-only', action='store_true')
+    ap.add_argument('--v20', action='store_true')
     args = ap.parse_args(argv)
     if args.postprocess_only:
         return postprocess_only(args)
@@ -185,7 +190,8 @@ def main(argv=None):
     with io.open(os.path.join(args.out, 'results.jsonl'), 'w', encoding='utf-8') as f:
         for rec in results:
             f.write(json.dumps(rec, ensure_ascii=False) + '\n')
-    report = {'generated_at': datetime.now(timezone.utc).isoformat(), 'n': len(results), 'template': P.V11_TEMPLATE_VERSION,
+    template = P.V11_TEMPLATE_VERSION_V20 if getattr(args, 'v20', False) else P.V11_TEMPLATE_VERSION
+    report = {'generated_at': datetime.now(timezone.utc).isoformat(), 'n': len(results), 'template': template,
               'gate_pass': sum(1 for r in results if not ((r.get('summary') or {}).get('validation_errors'))),
               'postprocess_cases': sum(1 for r in results if (r.get('summary') or {}).get('postprocess'))}
     json.dump(report, open(os.path.join(args.out, 'run_report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
+import claim_gate as CG  # noqa: E402
 import prompts_v18_snapshot as P18  # noqa: E402
 import prompts as P19  # noqa: E402
 import summary_postprocess as SP  # noqa: E402
@@ -34,11 +35,11 @@ PACK = '''【帧清单】
 统计：3 帧；carocr 3 条；平台逐帧卡 4 条。
 
 时间线事实：
-- 帧1（0.00s）[visual]：室内地下停车场，环氧地坪，地面施划白色停车标线与导向箭头，无黄色中心隔离线，场内多根防撞警示条混凝土立柱，天花板布消防管道与照明灯管；画面右侧停放一辆黑色 JETOUR 方盒子造型 SUV，车身停在单个车位标线范围内，车头下方车牌被蓝色遮挡物覆盖、号码不可辨识。
-- 帧2（0.00s）[visual]：停车场 13 号车位分区；画面中央黑色捷途 SUV 横跨两个相邻车位，左侧车位部分区域与右侧车位全部区域均被其占据，车头下方车牌被模糊遮挡；画面右侧相邻车位内停放白色 SUV，完整停在车位标线范围内。
-- 帧2（0.00s）[visual]：画面左侧有黑色理想品牌 SUV，斜停并占用两个相邻车位，车身跨在两个白色边界线上；右侧黑色捷途 SUV 车身压在车位白色边界线。
-- 帧3（0.00s）[visual]：前挡近镜头处黑色理想 SUV 车头朝向画面左前方，车身倾斜停放，左半部分位于地面喷涂编号 209 的车位区域，右半部分超出车位标线、侵入相邻空置车位空间；相邻车位另停一辆黑色 SUV，完整停靠在标注 208 的车位内。
-- 帧3（0.00s）[visual]：画面中三辆车的绿色新能源车牌均被遮挡，均未按车位标线规范停放；立柱遮挡半段车身。
+- 帧1（0.00s）[平台线索]：室内地下停车场，环氧地坪，地面施划白色停车标线与导向箭头，无黄色中心隔离线，场内多根防撞警示条混凝土立柱，天花板布消防管道与照明灯管；画面右侧停放一辆黑色 JETOUR 方盒子造型 SUV，车身停在单个车位标线范围内，车头下方车牌被蓝色遮挡物覆盖、号码不可辨识。
+- 帧2（0.00s）[平台线索]：停车场 13 号车位分区；画面中央黑色捷途 SUV 横跨两个相邻车位，左侧车位部分区域与右侧车位全部区域均被其占据，车头下方车牌被模糊遮挡；画面右侧相邻车位内停放白色 SUV，完整停在车位标线范围内。
+- 帧2（0.00s）[平台线索]：画面左侧有黑色理想品牌 SUV，斜停并占用两个相邻车位，车身跨在两个白色边界线上；右侧黑色捷途 SUV 车身压在车位白色边界线。
+- 帧3（0.00s）[平台线索]：前挡近镜头处黑色理想 SUV 车头朝向画面左前方，车身倾斜停放，左半部分位于地面喷涂编号 209 的车位区域，右半部分超出车位标线、侵入相邻空置车位空间；相邻车位另停一辆黑色 SUV，完整停靠在标注 208 的车位内。
+- 帧3（0.00s）[平台线索]：画面中三辆车的绿色新能源车牌均被遮挡，均未按车位标线规范停放；立柱遮挡半段车身。
 - OCR [帧1]：13 JETOUR / JETOUR 13 / 208（像素 OCR，可能有错字）。
 
 平台线索（只能写成“平台线索称”，不得当结论）：
@@ -49,9 +50,9 @@ PACK = '''【帧清单】
 
 PACK_DICT = {
     'timeline': [
-        {'frame': 1, 'time_s': 0.0, 'source': 'visual', 'text': '室内地下停车场，黑色 JETOUR SUV 停在单个车位内，车牌被遮挡' },
-        {'frame': 2, 'time_s': 0.0, 'source': 'visual', 'text': '黑色捷途 SUV 横跨两个相邻车位；黑色理想 SUV 斜停占用两个相邻车位' },
-        {'frame': 3, 'time_s': 0.0, 'source': 'visual', 'text': '黑色理想 SUV 左半在 209 号车位、右半越出车位线；另一辆黑色 SUV 停在 208 号车位；三辆绿牌被遮挡' },
+        {'frame': 1, 'time_s': 0.0, 'source': 'platform_scene', 'text': '室内地下停车场，黑色 JETOUR SUV 停在单个车位内，车牌被遮挡' },
+        {'frame': 2, 'time_s': 0.0, 'source': 'platform_scene', 'text': '黑色捷途 SUV 横跨两个相邻车位；黑色理想 SUV 斜停占用两个相邻车位' },
+        {'frame': 3, 'time_s': 0.0, 'source': 'platform_scene', 'text': '黑色理想 SUV 左半在 209 号车位、右半越出车位线；另一辆黑色 SUV 停在 208 号车位；三辆绿牌被遮挡' },
         {'frame': 1, 'time_s': 0.0, 'source': 'carocr', 'text': '13 JETOUR 208' },
     ],
     'engineering': {'frame_refs': [{'frame_index': i, 'time_s': 0.0} for i in (1, 2, 3)]},
@@ -128,7 +129,10 @@ def main():
     v19r['text_raw'] = v19r['text']
     v19r['text'] = post
     v19r['post'] = notes
-    rows = [('MaaS 原分析 A', MAAS_A), ('v1.8 摘要', v18['text']), ('v1.9 摘要（含后处理）', v19r['text'])]
+    v18['text_raw'] = v18['text']
+    v18['text'], v18['contract'] = CG.repair_contract(v18['text_raw'], PACK_DICT)
+    v19r['contract'] = v19r.get('post') or {}
+    rows = [('MaaS 原分析 A', MAAS_A), ('v1.8 摘要（含契约修补）', v18['text']), ('v1.9 摘要（含后处理+契约修补）', v19r['text'])]
     f18, f19 = flags(v18['text']), flags(v19r['text'])
     md = ['# 捷途案（all-114 / jetour-01）三方对比：MaaS vs v1.8 vs v1.9', '',
           '> 证据：3 帧 + OCR（13 JETOUR 208）+ 平台逐帧卡（任务页截图转录）。v1.8/v1.9 用同一份证据、同一模型（doubao-seed-2-1-lite），只换提示词；v1.9 额外跑生成后处理。平台逐帧卡不是金标，MaaS 原分析 A 来自 20261219 报告引用。', '',

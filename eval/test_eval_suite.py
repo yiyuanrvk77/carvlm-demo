@@ -301,6 +301,38 @@ def test_summary_postprocess_and_dedupe():
     picked = [(0, 0.0, "a"), (1, 0.0, "b"), (2, 1.5, "c"), (3, 1.5, "d")]
     check("同时间帧去重", [x[0] for x in RV.dedupe_same_time(picked)], [0, 2])
 
+def test_claim_contract():
+    """根治层：平台线索必须归因、主体冲突必须弃权、否定式结论禁止。"""
+    import claim_gate as CG
+    import claim_ledger as CL
+    print("[主张账本与输出契约]")
+    pack = {"timeline": [
+        {"frame": 2, "time_s": 1.0, "source": "platform_scene", "text": "黑色捷途SUV横跨两个相邻车位"},
+        {"frame": 3, "time_s": 2.0, "source": "platform_scene", "text": "黑色理想SUV左半在209号车位、右半越出车位线"},
+        {"frame": 1, "time_s": 0.0, "source": "carocr", "text": "13 JETOUR 208 209"},
+    ]}
+    claims = CL.build_claims(pack)
+    check("平台来源归为 clue", claims[0]["source_type"], "platform_clue")
+    check("OCR 归为 ocr", claims[2]["source_type"], "ocr")
+    check("车位号绑定", "slot:209" in claims[1]["binding"], True)
+    bad = "黑色捷途SUV横跨两个相邻车位，黑色理想SUV停在209号车位内，未超出车位标线。"
+    v = CG.validate_contract(bad, pack)
+    check("平台线索写成事实被拦", any(x.startswith("platform_clue_as_fact") for x in v["errors"]), True)
+    check("否定式结论被拦", any(x.startswith("negative_conclusion") for x in v["errors"]), True)
+    fixed, notes = CG.repair_contract(bad, pack)
+    v2 = CG.validate_contract(fixed, pack)
+    check("修补后平台线索归因", "平台线索称" in fixed, True)
+    check("修补后契约通过", v2["errors"], [])
+    conflict_pack = {"timeline": [
+        {"frame": 1, "time_s": 0.0, "source": "platform_scene", "text": "黑色理想SUV斜停跨压两个车位"},
+        {"frame": 1, "time_s": 0.0, "source": "platform_scene", "text": "黑色捷途SUV横跨两个相邻车位"},
+    ]}
+    text = "黑色理想SUV和黑色捷途SUV都跨压了两个车位。"
+    v3 = CG.validate_contract(text, conflict_pack)
+    check("多主体冲突未弃权被拦", any(x.startswith("subject_conflict_unresolved") for x in v3["errors"]), True)
+    fixed3, _ = CG.repair_contract(text, conflict_pack)
+    check("冲突修补后含弃权", any(w in fixed3 for w in ("无法区分", "需人工")), True)
+
 def test_geometry_and_policy():
     print("[几何与帧策略]")
     slot = [(0, 0), (10, 0), (10, 10), (0, 10)]
@@ -336,6 +368,7 @@ def main():
     test_summary_sanitizer_keeps_citations()
     test_summary_side_checks()
     test_summary_postprocess_and_dedupe()
+    test_claim_contract()
     print()
     if FAILED:
         print("失败 %d 项：%s" % (len(FAILED), ", ".join(FAILED)))

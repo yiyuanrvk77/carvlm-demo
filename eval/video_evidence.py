@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import detector as DET  # noqa: E402
+import claim_gate as CG
 import eval_policy as EP
 import summary_postprocess as SP  # noqa: E402
 import frame_policy as FP  # noqa: E402
@@ -645,6 +646,9 @@ def validate_v11_text(text, pack, *, min_chars=650, target_chars=800, declared_s
     roads=SP.road_names(s)
     if len(roads)>3: warnings.append("road_names_over_cap:%d"%len(roads))
     if SP.redundancy_pct(s)>12.0: warnings.append("high_redundancy:%.1f"%SP.redundancy_pct(s))
+    contract=CG.validate_contract(s,pack)
+    errors.extend(contract["errors"])
+    warnings.extend(contract["warnings"])
     score=min(1.0,len(s)/float(target_chars))*35+(len(present)/max(1,len(required)))*35+min(4,stage_count)/4.0*15+(10 if not banned else 0)+(5 if not brand_errors else 0)
     return {"ok":not errors,"errors":errors,"warnings":warnings,"metrics":{"chars":len(s),"required_n":len(required),"covered_n":len(present),"coverage":round(100.0*len(present)/max(1,len(required)),1),"missing":missing,"stage_markers":stage_count,"banned":banned,"frame_ref_n":len(citations),"frame_refs":citations},"score":round(score,1)}
 

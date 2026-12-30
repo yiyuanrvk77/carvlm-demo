@@ -439,6 +439,34 @@ V11_SUMMARY_USER = """这是同一段视频的 {n} 个叙事帧（按时间顺�
  "human_summary": "给人读的高密度完整摘要"
 }}"""
 
+V11_TEMPLATE_VERSION_V20 = "v2.0.0-20261230-contract"
+
+V11_CONTRACT_BLOCK = """
+17. 证据来源必须分清：证据包中标注 platform_scene/platform_violation/平台线索 的内容，只能写成“平台线索称……”，不得写成视觉事实；只有 visual/ocr/asr 事实可以直接陈述。
+18. 主体绑定：跨位、占用、斜停、品牌、车牌类断言必须带 帧引用 或 车位编号 或 相对位置（左/右/立柱/相邻/通道）之一；绑定不上就写“无法区分，需人工看视频”，禁止猜哪台车。
+19. 冲突弃权：平台线索把同类违规指向多台车，或同一车出现“跨位/未跨位”矛盾时，一律写“无法区分/需人工看视频”，不得选边下结论。
+20. 禁止否定式结论：不得写“未超出/未越过/未违规/未占用/不构成”等；无法确认时写“无法确认是否……”，并说明缺什么可见信息。
+21. 多车同色场景：先用 车位编号/立柱/相对位置 把主体绑定，再写品牌与状态；同一段话里不得混指两台车。
+
+"""
+V11_SUMMARY_USER_V20 = V11_SUMMARY_USER.replace("输出结构：", V11_CONTRACT_BLOCK + "输出结构：")
+
+
+def build_v11_summary_messages_v20(frames, event_pack_text: str, platform_summary: str = "", extra_images=None) -> list:
+    frame_lines = "\n".join("- 帧%s（%.2fs）" % (no, t) for no, t, _ in frames)
+    text = V11_SUMMARY_USER_V20.format(n=len(frames), event_pack=event_pack_text[:30000],
+                                       platform_summary=(platform_summary or "（无）")[:5000])
+    text = text.replace("【v11 时序证据包】", "【帧清单】\n" + frame_lines + "\n\n【v11 时序证据包】")
+    content = [{"type": "text", "text": text}]
+    for _, _, data_url in frames:
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+    for item in extra_images or []:
+        label, data_url = item
+        content.append({"type": "text", "text": "[主体裁剪核对图] " + str(label)})
+        content.append({"type": "image_url", "image_url": {"url": data_url}})
+    return [{"role": "system", "content": V11_SYSTEM}, {"role": "user", "content": content}]
+
+
 V11_REPAIR_USER = """下面是一版 v11 摘要草稿，但没有通过确定性质检。请依据证据包重写，不要补造新事实。
 
 【质检错误】

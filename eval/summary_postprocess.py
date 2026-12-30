@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import re
 
+import claim_gate as CG
+
 BRANDS = ("华为 智界 小鹏 蔚来 极氪 特斯拉 理想 比亚迪 长安 路虎 日产 奔驰 宝马 奥迪 大众 丰田 本田 吉利 问界 AITO 赛力斯 小米 五菱 别克 奇瑞 埃安 深蓝 岚图 领克 腾势 凯迪拉克 宝骏 极越 智己").split()
 ROAD_RE = re.compile(r"[\u4e00-\u9fa5]{2,4}路")
 
@@ -216,7 +218,10 @@ def redundancy_pct(text):
 def apply_postprocess(text, pack):
     """依次：品牌降级 → 路名收窄 → ASR 补采 → 句末闭合。返回 (文本, 修订记录)。"""
     notes = {}
-    out, brands = downgrade_unbacked_brands(text, pack)
+    out, contract_notes = CG.repair_contract(text, pack)
+    if contract_notes:
+        notes["contract"] = contract_notes
+    out, brands = downgrade_unbacked_brands(out, pack)
     if brands:
         notes["brand_downgraded"] = brands
     out, roads = cap_road_names(out, pack)
