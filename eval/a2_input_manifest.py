@@ -33,6 +33,7 @@ V11 = os.path.join(HERE, "results_sum45_v11_frame_refs", "results.jsonl")
 OUT_A = os.path.join(HERE, "a2_inputs_A.jsonl")
 OUT_B = os.path.join(HERE, "a2_inputs_B.jsonl")
 OUT_S = os.path.join(HERE, "a2_manifest_summary.json")
+MAX_CROP_PAIRS = 2  # 32k 保守基线下，2 张 crop ≈ 34.7k，仍在 35k 内；3 张需先裁证据包
 
 
 def load_jsonl(path):
@@ -187,7 +188,7 @@ def build_case(case_id, spec, snapshot, rows):
         frames = sorted({int(x) for x in (g.get("frames") or []) if x is not None})
         for fi in frames[:2]:
             for subject in subjects[:2]:
-                if len(desired) >= 3:
+                if len(desired) >= MAX_CROP_PAIRS:
                     break
                 key = (fi, subject_key(subject))
                 if key in seen_desired:
@@ -248,8 +249,8 @@ def validate(a_rows, b_rows):
         for p in b.get("pairs") or []:
             if p.get("frame_index") not in pano:
                 issues.append(a["case_id"] + ": crop frame %s not in panorama" % p.get("frame_index"))
-        if len(b.get("pairs") or []) > 3:
-            issues.append(a["case_id"] + ": more than 3 crop pairs")
+        if len(b.get("pairs") or []) > MAX_CROP_PAIRS:
+            issues.append(a["case_id"] + ": more than %d crop pairs" % MAX_CROP_PAIRS)
     return issues
 
 
@@ -295,7 +296,15 @@ def main(argv=None):
         "crop_ready": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") == "ready"),
         "crop_needs_generation": sum(1 for r in b_rows for p in (r.get("pairs") or []) if p.get("crop_status") != "ready"),
         "validation_issues": issues,
-        "per_case": {r["case_id"]: {"panorama": len(r.get("panorama") or []), "pairs": len(r.get("pairs") or [])} for r in b_rows},
+        "per_case": {r["case_id"]: {
+            "panorama": len(r.get("panorama") or []),
+            "pairs": len(r.get("pairs") or []),
+            "est_extra_tokens": len(r.get("pairs") or []) * 1330,
+            "est_B_tokens_conservative": 32000 + len(r.get("pairs") or []) * 1330,
+            "within_35k": 32000 + len(r.get("pairs") or []) * 1330 <= 35000,
+        } for r in b_rows},
+        "budget_ok_cases": sum(1 for r in b_rows if 32000 + len(r.get("pairs") or []) * 1330 <= 35000),
+        "over_budget_cases": sum(1 for r in b_rows if 32000 + len(r.get("pairs") or []) * 1330 > 35000),
     }
     json.dump(summary, open(OUT_S, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
