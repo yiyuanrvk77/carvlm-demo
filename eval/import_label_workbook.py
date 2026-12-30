@@ -20,6 +20,7 @@ FIELDS = {
     "可定位帧": "evidence",
     "该不该处置": "disp",
     "漏判归因": "cause",
+    "人眼能否一眼判定": "human_easy",
     "摘要①发生了什么": "s_what",
     "摘要②品牌型号": "s_brand",
     "摘要③在哪": "s_loc",
@@ -60,6 +61,7 @@ def main(argv=None):
         item["evidence"] = item.get("evidence") or "待定"
         item["disp"] = item.get("disp") or "待定"
         item["cause"] = item.get("cause") or "不适用"
+        item["human_easy"] = item.get("human_easy") or "待定"
         for s in ("s_what", "s_brand", "s_loc", "s_disp"):
             item[s] = item.get(s) or "未评"
         out.append(item)

@@ -15,6 +15,7 @@ sys.path.insert(0, HERE)
 
 import violations as VIO  # noqa: E402
 from modelname_map import brands_of, match_all, match_brand  # noqa: E402
+import platform_evidence as PE  # noqa: E402
 
 FAILED = []
 
@@ -84,6 +85,9 @@ def test_model_map():
     check("长词优先：series", match_brand("理想L7停在门口")[1], "L7")
     check("无命中返回 None", match_brand("一辆白色轿车停在路边")[0], None)
     check("Tesla 双型号同品牌", brands_of("Model Y 与 Model 3 同框"), ["特斯拉"])
+    check("智界前缀归一", PE._brand_mention("疑似华为智界")["brands"], ["华为"])
+    check("小鹏型号归一", PE._brand_mention("疑似小鹏X9")["brands"], ["小鹏"])
+    check("平台内部标记剥离", PE.clean_fact_text("可见车身压线\n【细判 L1 候选：内部话术】\n后续"), "可见车身压线")
 
 
 def main():

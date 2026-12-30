@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""核验 v8 固定集 45 条摘要是否都来自同一轮新模型生成。"""
+"""核验 v10 固定集 45 条摘要是否都来自同一轮多源对齐模型生成。"""
 from __future__ import annotations
 
 import argparse
@@ -19,11 +19,11 @@ def load_json(path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", default=os.path.join(HERE, "results_sum45_new", "results.jsonl"))
+    ap.add_argument("--run", default=os.path.join(HERE, "results_sum45_v3", "results.jsonl"))
     ap.add_argument("--out-json", default=os.path.join(ROOT, "summary-provenance-45.json"))
     args = ap.parse_args(argv)
     rows = [json.loads(line) for line in open(args.run, encoding="utf-8") if line.strip()]
-    fx = {x["id"]: x for x in load_json(os.path.join(ROOT, "_fx45v5.json"))}
+    fx = {x["id"]: x for x in load_json(os.path.join(ROOT, "_fx45v7.json"))}
     out = []
     for row in rows:
         cid = row.get("id")
@@ -32,8 +32,8 @@ def main(argv=None):
         generated = str(summary.get("human_summary") or "").strip()
         out.append({
             "id": cid,
-            "source_kind": "model_fresh",
-            "source_file": "eval/results_sum45_new/results.jsonl",
+            "source_kind": "model_fresh_multisource_final",
+            "source_file": "eval/results_sum45_v3/results.jsonl",
             "source_field": "summary.human_summary",
             "exact_match": bool(target and generated == target),
             "summary_chars": len(target),
@@ -46,6 +46,7 @@ def main(argv=None):
             "tokens": summary.get("tokens"),
             "generated_at": row.get("generated_at"),
             "validation_errors": summary.get("validation_errors") or [],
+            "platform_evidence": row.get("platform_evidence") or {},
         })
     with open(args.out_json, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

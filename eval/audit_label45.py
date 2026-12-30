@@ -20,6 +20,7 @@ import eval_suite as ES  # noqa: E402
 MANUAL_FIELDS = [
     "主体品牌", "行为类型", "可定位帧", "该不该处置", "漏判归因",
     "摘要①发生了什么", "摘要②品牌型号", "摘要③在哪", "摘要④是否需处置", "人工备注",
+    "人眼能否一眼判定",
 ]
 
 
@@ -50,6 +51,8 @@ def missing_for_row(row):
         missing.append("evidence")
     if str(row.get("disp") or "待定") == "待定":
         missing.append("disp")
+    if str(row.get("human_easy") or "待定") == "待定":
+        missing.append("human_easy")
     for slot in ("s_what", "s_brand", "s_loc", "s_disp"):
         if str(row.get(slot) or "未评") == "未评":
             missing.append(slot)
@@ -84,6 +87,7 @@ def main(argv=None):
         "摘要③在哪": "未评",
         "摘要④是否需处置": "未评",
     }
+    defaults["人眼能否一眼判定"] = "待定"
     wb_counts = {}
     for f in MANUAL_FIELDS:
         dv = defaults.get(f)
@@ -114,7 +118,7 @@ def main(argv=None):
     L.append("- 45 条的“可定位帧”全为 `待定`；")
     L.append("- 45 条的“该不该处置”全为 `待定`；")
     L.append("- 45×4=180 个摘要槽全为 `未评`；")
-    L.append("- Excel 工作簿的 10 个人工列实际填写量为 0（默认值不算人工填写）。")
+    L.append("- Excel 工作簿的 11 个人工列实际填写量为 0（默认值不算人工填写）。")
     L.append("")
     L.append("## 严格校验问题计数")
     L.append("")

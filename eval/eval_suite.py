@@ -43,6 +43,7 @@ KNOWN_TYPES = {"压线", "占两个车位", "堵通道", "停禁停区",
 SUMMARY_LEVELS = {"未评", "没提", "说全了", "说了一半", "说错了"}
 EVIDENCE_VALUES = {"有", "无", "待定"}
 DISP_VALUES = {"待定", "可处置", "不可处置"}
+HUMAN_EASY_VALUES = {"待定", "能", "不能", "犹豫"}
 
 
 def wilson_ci(k: int, n: int, z: float = 1.96):
@@ -121,6 +122,11 @@ def validate_labels(rows, strict: bool = False):
             issues.append({"code": "disp_invalid", "id": cid, "value": disp})
         elif strict and disp == "待定":
             issues.append({"code": "disp_unjudged", "id": cid})
+        easy = str(row.get("human_easy") or "待定").strip()
+        if easy not in HUMAN_EASY_VALUES:
+            issues.append({"code": "human_easy_invalid", "id": cid, "value": easy})
+        elif strict and easy == "待定":
+            issues.append({"code": "human_easy_unjudged", "id": cid})
         for slot in SUMMARY_SLOTS:
             val = str(row.get(slot) or "未评").strip()
             if val not in SUMMARY_LEVELS:
@@ -134,7 +140,7 @@ def validate_labels(rows, strict: bool = False):
         issues.append({"code": "expected_45", "actual": len(rows)})
     hard = [x for x in issues if x["code"] not in
             ("type_unjudged", "brand_unjudged", "evidence_unjudged",
-             "disp_unjudged", "summary_slot_unjudged")]
+             "disp_unjudged", "human_easy_unjudged", "summary_slot_unjudged")]
     ok = not issues if strict else not hard
     return {
         "ok": ok,
@@ -161,6 +167,7 @@ def freeze_rows(rows):
             "evidence": str(row.get("evidence") or "待定").strip(),
             "disp": str(row.get("disp") or "待定").strip(),
             "cause": str(row.get("cause") or "不适用").strip(),
+            "human_easy": str(row.get("human_easy") or "待定").strip(),
             "s_what": str(row.get("s_what") or "未评").strip(),
             "s_brand": str(row.get("s_brand") or "未评").strip(),
             "s_loc": str(row.get("s_loc") or "未评").strip(),

@@ -72,6 +72,7 @@ def main(argv=None):
         "历史品牌建议", "主体品牌", "行为类型", "可定位帧", "该不该处置",
         "漏判归因", "摘要①发生了什么", "摘要②品牌型号", "摘要③在哪",
         "摘要④是否需处置", "摘要全文（只读）", "人工备注", "首帧", "帧目录",
+        "人眼能否一眼判定",
     ]
     ws.append(headers)
     header_fill = PatternFill("solid", fgColor="1F4E78")
@@ -106,17 +107,18 @@ def main(argv=None):
         ws.cell(i, 17, str(r.get("summary_full") or r.get("summary") or ""))
         ws.cell(i, 18, "")
         ws.cell(i, 20, str(r.get("frames_dir") or ""))
+        ws.cell(i, 21, "待定")
         img = thumb_from_data_url((r.get("thumbs") or [None])[0])
         if img:
             ws.add_image(img, "S%d" % i)
         ws.row_dimensions[i].height = 68
-        for col in range(1, 21):
+        for col in range(1, 22):
             cell = ws.cell(i, col)
             cell.alignment = Alignment(vertical="top", wrap_text=(col in (3, 6, 7, 17, 20)))
     widths = {
         "A": 6, "B": 12, "C": 36, "D": 22, "E": 12, "F": 18, "G": 14,
         "H": 14, "I": 20, "J": 12, "K": 14, "L": 26, "M": 18, "N": 16,
-        "O": 16, "P": 18, "Q": 50, "R": 24, "S": 22, "T": 36,
+        "O": 16, "P": 18, "Q": 50, "R": 24, "S": 22, "T": 36, "U": 18,
     }
     for col, width in widths.items():
         ws.column_dimensions[col].width = width
@@ -124,6 +126,7 @@ def main(argv=None):
     add_dv(ws, EVIDENCE_OPTIONS, ["J2:J46"])
     add_dv(ws, DISP_OPTIONS, ["K2:K46"])
     add_dv(ws, CAUSE_OPTIONS, ["L2:L46"])
+    add_dv(ws, ["待定", "能", "不能", "犹豫"], ["U2:U46"])
     for col in ("M", "N", "O", "P"):
         add_dv(ws, SLOT_OPTIONS, ["%s2:%s46" % (col, col)])
     # 说明页

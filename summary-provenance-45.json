@@ -1,767 +1,4031 @@
 [
  {
   "id": "b5-16",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 147,
+  "summary_chars": 543,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17101,
-  "generated_at": "2026-12-27T16:25:37.492278+00:00",
-  "validation_errors": []
+  "tokens": 22513,
+  "generated_at": "2026-12-28T06:58:14.143061+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "cb3c9ab9-fa29-452a-a1f1-3402106f9046",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/03e0b8d4e536aaee32e86372b07d76b0e9c24f710fdac2eabb27176f46f9a23e.jpeg",
+     "content_hash": "03e0b8d4e536aaee32e86372b07d76b0e9c24f710fdac2eabb27176f46f9a23e",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490046
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/39c0d7af6511f835311a55bf4c942c83fb23e718e999af54fb55d301ba98b112.mp4",
+     "content_hash": "39c0d7af6511f835311a55bf4c942c83fb23e718e999af54fb55d301ba98b112",
+     "duration_ms": 17947,
+     "duration_sec": 17,
+     "asset_id": 490047
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "疑似华为智界",
+     "clean": "华为智界",
+     "brands": [
+      "华为"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "疑似小鹏X9",
+     "clean": "小鹏X9",
+     "brands": [
+      "小鹏"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "疑似蔚来ET7",
+     "clean": "蔚来ET7",
+     "brands": [
+      "蔚来"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "疑似极氪",
+     "clean": "极氪",
+     "brands": [
+      "极氪"
+     ],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 15,
+   "ocr_count": 11,
+   "asr_count": 0,
+   "platform_summary_chars": 1112,
+   "platform_fact_count": 6,
+   "event_timeline_count": 11,
+   "violation_count": 7,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-18",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 188,
+  "summary_chars": 362,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17158,
-  "generated_at": "2026-12-27T16:25:56.898046+00:00",
-  "validation_errors": []
+  "tokens": 21514,
+  "generated_at": "2026-12-28T06:58:10.421084+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "6a171099-bd3a-480d-a47e-e9fe906544cc",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": false,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/59df64f4981d1d6c84a020b020b342ddbce81249a8433f2b4c3105386e5e2a99.jpeg",
+     "content_hash": "59df64f4981d1d6c84a020b020b342ddbce81249a8433f2b4c3105386e5e2a99",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490044
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/afdeb05c6036a034a2073c13a5847d3df02f74fe0851a28dd0676edfeb36d9c8.mp4",
+     "content_hash": "afdeb05c6036a034a2073c13a5847d3df02f74fe0851a28dd0676edfeb36d9c8",
+     "duration_ms": 20757,
+     "duration_sec": 20,
+     "asset_id": 490045
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "Wahaha",
+     "clean": "Wahaha",
+     "brands": [],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 15,
+   "asr_count": 2,
+   "platform_summary_chars": 1071,
+   "platform_fact_count": 5,
+   "event_timeline_count": 17,
+   "violation_count": 0,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-19",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 192,
+  "summary_chars": 399,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 10,
   "frame_source": "cached_even",
-  "tokens": 13891,
-  "generated_at": "2026-12-27T16:25:53.384368+00:00",
-  "validation_errors": []
+  "tokens": 18301,
+  "generated_at": "2026-12-28T06:58:13.653028+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "e82546ff-620b-4e51-9544-b407b9885311",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/804df08aa588201d7ccb72fe0a31f760288c059d5b7097644d85e72dd0890a7a.jpeg",
+     "content_hash": "804df08aa588201d7ccb72fe0a31f760288c059d5b7097644d85e72dd0890a7a",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490042
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/4d1ebd92bbd522a764776234cc7074eda230f20df26ff0e8163cff277182cf48.mp4",
+     "content_hash": "4d1ebd92bbd522a764776234cc7074eda230f20df26ff0e8163cff277182cf48",
+     "duration_ms": 24066,
+     "duration_sec": 24,
+     "asset_id": 490043
+    }
+   ],
+   "returned_frame_count": 10,
+   "frame_count_reported": 10,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车（疑似L系列，依据车尾细长贯穿式红色尾灯、方正大尺寸SUV轮廓结合话题标签指向）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "疑似L系列，依据车尾细长贯穿式红色尾灯、方正大尺寸SUV轮廓结合话题标签指向"
+    }
+   ],
+   "visual_count": 9,
+   "ocr_count": 9,
+   "asr_count": 0,
+   "platform_summary_chars": 1035,
+   "platform_fact_count": 6,
+   "event_timeline_count": 7,
+   "violation_count": 3,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-21",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 150,
+  "summary_chars": 402,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17018,
-  "generated_at": "2026-12-27T16:25:54.935779+00:00",
-  "validation_errors": []
+  "tokens": 20037,
+  "generated_at": "2026-12-28T06:58:25.345822+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "b882a42e-3804-4b9c-bf4b-0fa8b19c4378",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/c2a3e0e0eb2f81e2c6b388a4b3cb82f2393b88cfb9a6fa06d82170717bc43336.jpeg",
+     "content_hash": "c2a3e0e0eb2f81e2c6b388a4b3cb82f2393b88cfb9a6fa06d82170717bc43336",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490040
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/c9589e183fe38919de609837ee5b311a838009d33ac5141f25d421fe57a81aa7.mp4",
+     "content_hash": "c9589e183fe38919de609837ee5b311a838009d33ac5141f25d421fe57a81aa7",
+     "duration_ms": 10029,
+     "duration_sec": 10,
+     "asset_id": 490041
+    }
+   ],
+   "returned_frame_count": 15,
+   "frame_count_reported": 15,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 15,
+   "ocr_count": 1,
+   "asr_count": 1,
+   "platform_summary_chars": 672,
+   "platform_fact_count": 5,
+   "event_timeline_count": 4,
+   "violation_count": 2,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-22",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 287,
+  "summary_chars": 538,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17332,
-  "generated_at": "2026-12-27T16:26:08.898211+00:00",
-  "validation_errors": []
+  "tokens": 22474,
+  "generated_at": "2026-12-28T06:58:36.909034+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "0f585651-cea8-4201-b0e6-694215b23153",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/f567f9ed64898a9a9c1d125bb416833c120c97cb246f6187670fa8c6fd977068.jpeg",
+     "content_hash": "f567f9ed64898a9a9c1d125bb416833c120c97cb246f6187670fa8c6fd977068",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490038
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/e69db0b135fb1262adde6562625d635ba1e95f4e239bf31fac3ef0ae777e1b14.mp4",
+     "content_hash": "e69db0b135fb1262adde6562625d635ba1e95f4e239bf31fac3ef0ae777e1b14",
+     "duration_ms": 31800,
+     "duration_sec": 31,
+     "asset_id": 490039
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 17,
+   "ocr_count": 17,
+   "asr_count": 2,
+   "platform_summary_chars": 827,
+   "platform_fact_count": 5,
+   "event_timeline_count": 6,
+   "violation_count": 2,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-34",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 195,
+  "summary_chars": 346,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 16855,
-  "generated_at": "2026-12-27T16:26:14.252817+00:00",
-  "validation_errors": []
+  "tokens": 20587,
+  "generated_at": "2026-12-28T06:58:31.784116+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "edd76a0d-5dc4-4524-9231-407220a5c9aa",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/85bdc616023d4f5f85888816b6d932bd611666a49cb0ae3af8c60a8294b2e1ab.jpeg",
+     "content_hash": "85bdc616023d4f5f85888816b6d932bd611666a49cb0ae3af8c60a8294b2e1ab",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490048
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/faddd00708fdbaf8d7d1583fd6c690fb3a24b4d23842512c9362fd346f1cf86b.mp4",
+     "content_hash": "faddd00708fdbaf8d7d1583fd6c690fb3a24b4d23842512c9362fd346f1cf86b",
+     "duration_ms": 37933,
+     "duration_sec": 37,
+     "asset_id": 490049
+    }
+   ],
+   "returned_frame_count": 13,
+   "frame_count_reported": 13,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车（疑似）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "疑似"
+    }
+   ],
+   "visual_count": 13,
+   "ocr_count": 13,
+   "asr_count": 0,
+   "platform_summary_chars": 674,
+   "platform_fact_count": 5,
+   "event_timeline_count": 7,
+   "violation_count": 1,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-35",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 159,
+  "summary_chars": 505,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 9,
   "frame_source": "cached_even",
-  "tokens": 13102,
-  "generated_at": "2026-12-27T16:26:12.730986+00:00",
-  "validation_errors": []
+  "tokens": 16939,
+  "generated_at": "2026-12-28T06:58:45.850557+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "bbbbef09-1a8f-4ca6-a96a-888d7ca51072",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/1986f3268d0126d125b7c9ebf32045698972386dcf8c4306b1d4c48550579dc9.jpeg",
+     "content_hash": "1986f3268d0126d125b7c9ebf32045698972386dcf8c4306b1d4c48550579dc9",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490034
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/37d3ae35a558283907bdc5bd7b82e6a50ff3c916cf618de787efc4ca6675cc2e.mp4",
+     "content_hash": "37d3ae35a558283907bdc5bd7b82e6a50ff3c916cf618de787efc4ca6675cc2e",
+     "duration_ms": 15069,
+     "duration_sec": 15,
+     "asset_id": 490035
+    }
+   ],
+   "returned_frame_count": 9,
+   "frame_count_reported": 9,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想（依据画面外观特征与文案指向的疑似品牌）",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "依据画面外观特征与文案指向的疑似品牌"
+    }
+   ],
+   "visual_count": 9,
+   "ocr_count": 9,
+   "asr_count": 2,
+   "platform_summary_chars": 862,
+   "platform_fact_count": 8,
+   "event_timeline_count": 5,
+   "violation_count": 3,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-38",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 292,
+  "summary_chars": 515,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17167,
-  "generated_at": "2026-12-27T16:26:23.000599+00:00",
-  "validation_errors": []
+  "tokens": 21990,
+  "generated_at": "2026-12-28T06:58:53.509952+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "628b162e-b1b8-4da0-9133-ae61a508e499",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/ee7855b9710a65f46922cd3e562b7a9c42dccee6228c0e4fbff4856c9a2bc72b.jpeg",
+     "content_hash": "ee7855b9710a65f46922cd3e562b7a9c42dccee6228c0e4fbff4856c9a2bc72b",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490032
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/183f4c0171a5ce018e7e121b935849c27f7ad97e58b245a117272b940cb2e353.mp4",
+     "content_hash": "183f4c0171a5ce018e7e121b935849c27f7ad97e58b245a117272b940cb2e353",
+     "duration_ms": 14681,
+     "duration_sec": 14,
+     "asset_id": 490033
+    }
+   ],
+   "returned_frame_count": 15,
+   "frame_count_reported": 15,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [],
+   "visual_count": 14,
+   "ocr_count": 6,
+   "asr_count": 0,
+   "platform_summary_chars": 1272,
+   "platform_fact_count": 5,
+   "event_timeline_count": 11,
+   "violation_count": 11,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-39",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 178,
+  "summary_chars": 392,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17081,
-  "generated_at": "2026-12-27T16:26:24.600653+00:00",
-  "validation_errors": []
+  "tokens": 21019,
+  "generated_at": "2026-12-28T06:58:57.096406+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "5d37ca8f-600b-42d1-af6c-bdc82220c06b",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": false,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/d6ee2252ba73492b64386732f12e3a82a463d02f5225d2666afe477d7401577f.jpeg",
+     "content_hash": "d6ee2252ba73492b64386732f12e3a82a463d02f5225d2666afe477d7401577f",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490030
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/f952b44e17e4d442fc397e6ea9f3558b424cf74a6a1eccbb871e94b135834764.mp4",
+     "content_hash": "f952b44e17e4d442fc397e6ea9f3558b424cf74a6a1eccbb871e94b135834764",
+     "duration_ms": 13366,
+     "duration_sec": 13,
+     "asset_id": 490031
+    }
+   ],
+   "returned_frame_count": 13,
+   "frame_count_reported": 13,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想（仅文案/标签指向，画面无明确车标）",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "仅文案/标签指向，画面无明确车标"
+    }
+   ],
+   "visual_count": 13,
+   "ocr_count": 13,
+   "asr_count": 0,
+   "platform_summary_chars": 660,
+   "platform_fact_count": 6,
+   "event_timeline_count": 7,
+   "violation_count": 0,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-40",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 321,
+  "summary_chars": 536,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17380,
-  "generated_at": "2026-12-27T16:26:31.168694+00:00",
-  "validation_errors": []
+  "tokens": 22206,
+  "generated_at": "2026-12-28T06:59:06.177866+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "2a241464-a706-45aa-9281-7a4dccf21950",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/16091f03d42035339099b39b61ee3ea7046685108ca155bc6cb94bc62b6b6548.jpeg",
+     "content_hash": "16091f03d42035339099b39b61ee3ea7046685108ca155bc6cb94bc62b6b6548",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490028
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/10a09df46cb4c1826a840c3837c496c2aae71b692b74127010adf63e4b6c6ff7.mp4",
+     "content_hash": "10a09df46cb4c1826a840c3837c496c2aae71b692b74127010adf63e4b6c6ff7",
+     "duration_ms": 10916,
+     "duration_sec": 10,
+     "asset_id": 490029
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 14,
+   "asr_count": 0,
+   "platform_summary_chars": 1313,
+   "platform_fact_count": 7,
+   "event_timeline_count": 6,
+   "violation_count": 2,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "b5-41",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 425,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17906,
-  "generated_at": "2026-12-27T16:26:48.504445+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-46",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 278,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 4,
-  "frame_source": "cached_even",
-  "tokens": 6730,
-  "generated_at": "2026-12-27T16:26:35.113090+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-47",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 169,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 16940,
-  "generated_at": "2026-12-27T16:26:44.512040+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-48",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 217,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17268,
-  "generated_at": "2026-12-27T16:26:48.976070+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-49",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 260,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17558,
-  "generated_at": "2026-12-27T16:27:00.930722+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-54",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 150,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17317,
-  "generated_at": "2026-12-27T16:27:02.645915+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-55",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 295,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17355,
-  "generated_at": "2026-12-27T16:27:11.670799+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-72",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 187,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17162,
-  "generated_at": "2026-12-27T16:27:16.442564+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-6",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 273,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17375,
-  "generated_at": "2026-12-27T16:27:17.867475+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-36",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 221,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17196,
-  "generated_at": "2026-12-27T16:27:26.047121+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-93",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 278,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17542,
-  "generated_at": "2026-12-27T16:27:35.195449+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-134",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 342,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17531,
-  "generated_at": "2026-12-27T16:27:36.071105+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-161",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 180,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17236,
-  "generated_at": "2026-12-27T16:27:39.761425+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-165",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 450,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17623,
-  "generated_at": "2026-12-27T16:28:21.225167+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-172",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 641,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 18339,
-  "generated_at": "2026-12-27T16:28:27.017633+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-218",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 187,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17114,
-  "generated_at": "2026-12-27T16:28:16.165994+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b5-226",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 240,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17206,
-  "generated_at": "2026-12-27T16:28:29.001477+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-010",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 220,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 2,
-  "frame_source": "cached_even",
-  "tokens": 4009,
-  "generated_at": "2026-12-27T16:28:32.025506+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-018",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 464,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17941,
-  "generated_at": "2026-12-27T16:28:47.802624+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-035",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 262,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17400,
-  "generated_at": "2026-12-27T16:28:44.584848+00:00",
-  "validation_errors": []
- },
- {
-  "id": "i-b42da35f",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 207,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 3,
-  "frame_source": "cached_even",
-  "tokens": 5391,
-  "generated_at": "2026-12-27T16:28:44.793825+00:00",
-  "validation_errors": []
- },
- {
-  "id": "i-7637e181",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 370,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 5,
-  "frame_source": "cached_even",
-  "tokens": 8135,
-  "generated_at": "2026-12-27T16:29:00.684800+00:00",
-  "validation_errors": []
- },
- {
-  "id": "i-d6bcb9f5",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 434,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 5,
-  "frame_source": "cached_even",
-  "tokens": 8411,
-  "generated_at": "2026-12-27T16:29:00.353532+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-059",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 365,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 8,
-  "frame_source": "cached_even",
-  "tokens": 12295,
-  "generated_at": "2026-12-27T16:29:06.971401+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-036",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 305,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17521,
-  "generated_at": "2026-12-27T16:29:17.368384+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-063",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 230,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17021,
-  "generated_at": "2026-12-27T16:29:19.226998+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-003",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 385,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17614,
-  "generated_at": "2026-12-27T16:29:27.097640+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-028",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 243,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 3,
-  "frame_source": "cached_even",
-  "tokens": 5371,
-  "generated_at": "2026-12-27T16:29:26.715393+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-054",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
-  "source_field": "summary.human_summary",
-  "exact_match": true,
-  "summary_chars": 214,
-  "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
-  "temperature": 0,
-  "thinking": "disabled",
-  "frames": 12,
-  "frame_source": "cached_even",
-  "tokens": 17130,
-  "generated_at": "2026-12-27T16:29:33.417862+00:00",
-  "validation_errors": []
- },
- {
-  "id": "b3-065",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
   "summary_chars": 585,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 24652,
+  "generated_at": "2026-12-28T06:59:19.085611+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "e87a1791-e33f-4960-ae0f-666684f81c66",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/97d627ec0b3fb4aaa301ef1937c4cf3699a3a8da40ce87cb7af60d17f6f04fcf.jpeg",
+     "content_hash": "97d627ec0b3fb4aaa301ef1937c4cf3699a3a8da40ce87cb7af60d17f6f04fcf",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490026
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/748de3b005467dcdaea9c658df0a50ba6fc15f77594f6b14be6ebae22594eb86.mp4",
+     "content_hash": "748de3b005467dcdaea9c658df0a50ba6fc15f77594f6b14be6ebae22594eb86",
+     "duration_ms": 74302,
+     "duration_sec": 74,
+     "asset_id": 490027
+    },
+    {
+     "kind": "audio",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/audio/f9734c3f98d696ff5c44eeb813b7d66639946d5b110e9c57651bb8ebedb7f32c.m4a",
+     "content_hash": "f9734c3f98d696ff5c44eeb813b7d66639946d5b110e9c57651bb8ebedb7f32c",
+     "duration_ms": 74328,
+     "duration_sec": 74,
+     "asset_id": 490729
+    }
+   ],
+   "returned_frame_count": 25,
+   "frame_count_reported": 25,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "比亚迪",
+     "clean": "比亚迪",
+     "brands": [
+      "比亚迪"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "凯迪拉克",
+     "clean": "凯迪拉克",
+     "brands": [
+      "凯迪拉克"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "日产",
+     "clean": "日产",
+     "brands": [
+      "日产"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "路虎",
+     "clean": "路虎",
+     "brands": [
+      "路虎"
+     ],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 24,
+   "ocr_count": 24,
+   "asr_count": 23,
+   "platform_summary_chars": 1150,
+   "platform_fact_count": 6,
+   "event_timeline_count": 21,
+   "violation_count": 4,
+   "claims_count": 5,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-46",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 340,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 4,
+  "frame_source": "cached_even",
+  "tokens": 9933,
+  "generated_at": "2026-12-28T06:59:13.597516+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "df727309-4c37-403f-b15e-5acc726e09e1",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/934ea2c719a6ccdf48480f09d73d6bc9f2228c0f4f62a84f9918c52de1c7e6c9.jpeg",
+     "content_hash": "934ea2c719a6ccdf48480f09d73d6bc9f2228c0f4f62a84f9918c52de1c7e6c9",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490022
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/d1362d1c352e751cdb7bac51c87b4f74b378cd02ae18d88cd40736e247c2b2fc.mp4",
+     "content_hash": "d1362d1c352e751cdb7bac51c87b4f74b378cd02ae18d88cd40736e247c2b2fc",
+     "duration_ms": 22933,
+     "duration_sec": 22,
+     "asset_id": 490023
+    }
+   ],
+   "returned_frame_count": 4,
+   "frame_count_reported": 4,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车（疑似L系列）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "疑似L系列"
+    },
+    {
+     "raw": "本田",
+     "clean": "本田",
+     "brands": [
+      "本田"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 4,
+   "ocr_count": 4,
+   "asr_count": 1,
+   "platform_summary_chars": 901,
+   "platform_fact_count": 5,
+   "event_timeline_count": 6,
+   "violation_count": 2,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-47",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 332,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22155,
+  "generated_at": "2026-12-28T06:59:25.962243+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "b3daac9c-eea3-48fd-b6ed-a2349b292c84",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/86c5e69ac76a3073233a1f0d9d41ded812b57868ca28ce9d531e4cc086cae8be.jpeg",
+     "content_hash": "86c5e69ac76a3073233a1f0d9d41ded812b57868ca28ce9d531e4cc086cae8be",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490020
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/3508fa93e550b1a519507dc95e2c62c6ef882938580696d596ee20e6d0526ec8.mp4",
+     "content_hash": "3508fa93e550b1a519507dc95e2c62c6ef882938580696d596ee20e6d0526ec8",
+     "duration_ms": 32433,
+     "duration_sec": 32,
+     "asset_id": 490021
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 16,
+   "asr_count": 0,
+   "platform_summary_chars": 738,
+   "platform_fact_count": 5,
+   "event_timeline_count": 12,
+   "violation_count": 3,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-48",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 468,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 21332,
+  "generated_at": "2026-12-28T06:59:37.386336+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "83e7643a-8758-47f0-80ac-3f588016abf6",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/c3225d47df2b4c3e5952662c60c2438de7723e68958ec0a9b49880d23734b561.jpeg",
+     "content_hash": "c3225d47df2b4c3e5952662c60c2438de7723e68958ec0a9b49880d23734b561",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490018
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/8af67886730fec3f7e9187edf7c32e68fe7d494c9d07e3060d5ee4cd69c61733.mp4",
+     "content_hash": "8af67886730fec3f7e9187edf7c32e68fe7d494c9d07e3060d5ee4cd69c61733",
+     "duration_ms": 13163,
+     "duration_sec": 13,
+     "asset_id": 490019
+    }
+   ],
+   "returned_frame_count": 13,
+   "frame_count_reported": 13,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "大众（拍摄车辆方向盘可见标识）",
+     "clean": "大众",
+     "brands": [
+      "大众"
+     ],
+     "evidence": "拍摄车辆方向盘可见标识"
+    },
+    {
+     "raw": "疑似理想L系列（深色大型SUV，依据方正大尺寸轮廓、贯穿式尾灯外观特征+文案标签指向）",
+     "clean": "理想L系列",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "深色大型SUV，依据方正大尺寸轮廓、贯穿式尾灯外观特征+文案标签指向"
+    }
+   ],
+   "visual_count": 13,
+   "ocr_count": 6,
+   "asr_count": 0,
+   "platform_summary_chars": 1093,
+   "platform_fact_count": 5,
+   "event_timeline_count": 4,
+   "violation_count": 2,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-49",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 406,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22313,
+  "generated_at": "2026-12-28T06:59:38.177099+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "32b42eae-9cc1-4849-ad89-50ad12f2ccd5",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/5f563a4635aac2cda336c66dd5f2fd38bc32de2339f6bbfee39d922bbb6c449e.jpeg",
+     "content_hash": "5f563a4635aac2cda336c66dd5f2fd38bc32de2339f6bbfee39d922bbb6c449e",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490050
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/9606bcad0e8e194427adc80e0d7c2e793625b310d54e770d4c9ea6c0d2560069.mp4",
+     "content_hash": "9606bcad0e8e194427adc80e0d7c2e793625b310d54e770d4c9ea6c0d2560069",
+     "duration_ms": 14813,
+     "duration_sec": 14,
+     "asset_id": 490051
+    }
+   ],
+   "returned_frame_count": 12,
+   "frame_count_reported": 12,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "盯盯拍（ddpai）",
+     "clean": "盯盯拍",
+     "brands": [],
+     "evidence": "ddpai"
+    },
+    {
+     "raw": "理想汽车（疑似L系列）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "疑似L系列"
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 12,
+   "ocr_count": 12,
+   "asr_count": 0,
+   "platform_summary_chars": 932,
+   "platform_fact_count": 6,
+   "event_timeline_count": 8,
+   "violation_count": 7,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-54",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 561,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22658,
+  "generated_at": "2026-12-28T06:59:51.428129+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "69269470-bf71-4476-b471-ab3e8c2bd530",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/f3678675c3722d9bac26e7b9783ddbdda48b92c487c6cb7e03dfb8d8ef8b281b.jpeg",
+     "content_hash": "f3678675c3722d9bac26e7b9783ddbdda48b92c487c6cb7e03dfb8d8ef8b281b",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490014
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/096daec7b9b6d00efdc98f107ba53ec803491bed49d3ecca13f96c240ebd5310.mp4",
+     "content_hash": "096daec7b9b6d00efdc98f107ba53ec803491bed49d3ecca13f96c240ebd5310",
+     "duration_ms": 10800,
+     "duration_sec": 10,
+     "asset_id": 490015
+    }
+   ],
+   "returned_frame_count": 15,
+   "frame_count_reported": 15,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "特斯拉",
+     "clean": "特斯拉",
+     "brands": [
+      "特斯拉"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "漫花",
+     "clean": "漫花",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "广东城裕达集团",
+     "clean": "广东城裕达集团",
+     "brands": [],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 15,
+   "ocr_count": 14,
+   "asr_count": 0,
+   "platform_summary_chars": 945,
+   "platform_fact_count": 6,
+   "event_timeline_count": 13,
+   "violation_count": 3,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-55",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 593,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22974,
+  "generated_at": "2026-12-28T07:00:00.337359+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "20f1df52-4921-46ed-8dde-a6ebc988b493",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/790dccc26015097d1d3f505ed5dccb69ec12225d34961d3a31c06df6783d043a.jpeg",
+     "content_hash": "790dccc26015097d1d3f505ed5dccb69ec12225d34961d3a31c06df6783d043a",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490012
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/c9d86135ea941e7314c409b6e15e50028327c1032916a3dd8cc70e377a676366.mp4",
+     "content_hash": "c9d86135ea941e7314c409b6e15e50028327c1032916a3dd8cc70e377a676366",
+     "duration_ms": 26770,
+     "duration_sec": 26,
+     "asset_id": 490013
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "岚图汽车",
+     "clean": "岚图汽车",
+     "brands": [
+      "岚图"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "理想汽车（疑似，依据话题标签+外观特征）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "疑似，依据话题标签+外观特征"
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 13,
+   "asr_count": 4,
+   "platform_summary_chars": 1095,
+   "platform_fact_count": 6,
+   "event_timeline_count": 9,
+   "violation_count": 7,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-72",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 458,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22373,
+  "generated_at": "2026-12-28T07:00:01.837548+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "12ee6f76-6f82-4c15-9717-c2a7c9ad6712",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/bba4c31d4254fbcd7488762d8766b4a54688ed1eb9511c13515883edddc9624b.jpeg",
+     "content_hash": "bba4c31d4254fbcd7488762d8766b4a54688ed1eb9511c13515883edddc9624b",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490010
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/8b1ca58947bd1fd9274bc06dc58831fa8f4fdf55a6a5c18bc5144ce2eb8f6a7f.mp4",
+     "content_hash": "8b1ca58947bd1fd9274bc06dc58831fa8f4fdf55a6a5c18bc5144ce2eb8f6a7f",
+     "duration_ms": 22233,
+     "duration_sec": 22,
+     "asset_id": 490011
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "丰田",
+     "clean": "丰田",
+     "brands": [
+      "丰田"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 15,
+   "ocr_count": 2,
+   "asr_count": 9,
+   "platform_summary_chars": 975,
+   "platform_fact_count": 7,
+   "event_timeline_count": 12,
+   "violation_count": 11,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-6",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 585,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 21849,
+  "generated_at": "2026-12-28T07:00:11.243397+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "e85138b4-8d6b-49e0-8399-b4af16ddcab7",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/fe8bfd4347d254b7455cadc965f95bab0c959c637517b23ce7db3cc1628a7b7b.jpeg",
+     "content_hash": "fe8bfd4347d254b7455cadc965f95bab0c959c637517b23ce7db3cc1628a7b7b",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490008
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/4a93d7d8d3a9a831a00096d48a5ac83af94a3cd0d772f935ba2e4c0edd5cf5fc.mp4",
+     "content_hash": "4a93d7d8d3a9a831a00096d48a5ac83af94a3cd0d772f935ba2e4c0edd5cf5fc",
+     "duration_ms": 55845,
+     "duration_sec": 55,
+     "asset_id": 490009
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 17,
+   "ocr_count": 16,
+   "asr_count": 4,
+   "platform_summary_chars": 802,
+   "platform_fact_count": 6,
+   "event_timeline_count": 10,
+   "violation_count": 5,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-36",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 451,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 24249,
+  "generated_at": "2026-12-28T07:00:26.679663+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "43fce3b8-d461-4fa7-9f5e-1f2940e9cad0",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/80c0d8b685ffef936af40cb5a22c64b50fa7a42e4fe7b9ee5c3341af0a1504e2.jpeg",
+     "content_hash": "80c0d8b685ffef936af40cb5a22c64b50fa7a42e4fe7b9ee5c3341af0a1504e2",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490006
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/bc0ecbcf9b6cd69b0fd8b50fffc6c33e0eb10abb588d7158c5ea173d29663db1.mp4",
+     "content_hash": "bc0ecbcf9b6cd69b0fd8b50fffc6c33e0eb10abb588d7158c5ea173d29663db1",
+     "duration_ms": 85418,
+     "duration_sec": 85,
+     "asset_id": 490007
+    }
+   ],
+   "returned_frame_count": 15,
+   "frame_count_reported": 15,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想MEGA",
+     "clean": "理想MEGA",
+     "brands": [
+      "理想"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "极氪",
+     "clean": "极氪",
+     "brands": [
+      "极氪"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "传祺",
+     "clean": "传祺",
+     "brands": [],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 15,
+   "ocr_count": 15,
+   "asr_count": 2,
+   "platform_summary_chars": 1181,
+   "platform_fact_count": 7,
+   "event_timeline_count": 15,
+   "violation_count": 16,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-93",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 579,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22372,
+  "generated_at": "2026-12-28T07:00:21.064572+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "622d817f-71b5-4af5-b82d-5c0e1a1c77de",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/2cc56549ae70031eefe4dcb552cb31b544079c9f57eb6984cb74be016efbd88b.jpeg",
+     "content_hash": "2cc56549ae70031eefe4dcb552cb31b544079c9f57eb6984cb74be016efbd88b",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 498361
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/acaf110ffdea49441f41998e6bf24de35f33acc4ae4311d0c34ffdc58fcbe5d0.mp4",
+     "content_hash": "acaf110ffdea49441f41998e6bf24de35f33acc4ae4311d0c34ffdc58fcbe5d0",
+     "duration_ms": 16746,
+     "duration_sec": 16,
+     "asset_id": 498362
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车（依据：车头理想品牌Li字标、贯穿式星环日行灯带）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "依据：车头理想品牌Li字标、贯穿式星环日行灯带"
+    },
+    {
+     "raw": "五菱（依据：车尾五菱专属车标）",
+     "clean": "五菱",
+     "brands": [
+      "五菱"
+     ],
+     "evidence": "依据：车尾五菱专属车标"
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 16,
+   "asr_count": 3,
+   "platform_summary_chars": 994,
+   "platform_fact_count": 8,
+   "event_timeline_count": 7,
+   "violation_count": 4,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-134",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 425,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22814,
+  "generated_at": "2026-12-28T07:00:28.935454+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "c7b1ef02-ada7-4c3e-84d4-4a88fcb4a427",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/88011c0a16b36e9fa74ceb302a2a474f6da2ef5254894b9fa6f8dad48b93129a.jpeg",
+     "content_hash": "88011c0a16b36e9fa74ceb302a2a474f6da2ef5254894b9fa6f8dad48b93129a",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 498359
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/2a979bf8e9b46456a154c082d026dec31c42458eb0eddae93422082dcc727c7f.mp4",
+     "content_hash": "2a979bf8e9b46456a154c082d026dec31c42458eb0eddae93422082dcc727c7f",
+     "duration_ms": 69800,
+     "duration_sec": 69,
+     "asset_id": 498360
+    }
+   ],
+   "returned_frame_count": 25,
+   "frame_count_reported": 25,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车（疑似L系列）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "疑似L系列"
+    },
+    {
+     "raw": "比亚迪",
+     "clean": "比亚迪",
+     "brands": [
+      "比亚迪"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 25,
+   "ocr_count": 24,
+   "asr_count": 9,
+   "platform_summary_chars": 1057,
+   "platform_fact_count": 6,
+   "event_timeline_count": 12,
+   "violation_count": 9,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-161",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 466,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22706,
+  "generated_at": "2026-12-28T07:00:47.015140+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "fcbb261c-18ca-4535-ac43-5b64afa0cd6f",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/32a4da3bd74cf34f6ebb4f26b871c278048f1ff584a1d56aa6d917221eb2724e.jpeg",
+     "content_hash": "32a4da3bd74cf34f6ebb4f26b871c278048f1ff584a1d56aa6d917221eb2724e",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 490004
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/e2790e240c397d128f7c4af4886d1a8828ff32e72333a59a645491d12fc38fe6.mp4",
+     "content_hash": "e2790e240c397d128f7c4af4886d1a8828ff32e72333a59a645491d12fc38fe6",
+     "duration_ms": 46655,
+     "duration_sec": 46,
+     "asset_id": 490005
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车（疑似）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "疑似"
+    }
+   ],
+   "visual_count": 15,
+   "ocr_count": 15,
+   "asr_count": 1,
+   "platform_summary_chars": 745,
+   "platform_fact_count": 8,
+   "event_timeline_count": 14,
+   "violation_count": 2,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-165",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 518,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 23652,
+  "generated_at": "2026-12-28T07:00:53.392177+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "8d60518c-02e2-4048-8e99-a7d175a0f972",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/f8c6becb7880f3eef5456a29b152a8cb0cc3a08dc5841ee612af6ae3c6ce51f8.jpeg",
+     "content_hash": "f8c6becb7880f3eef5456a29b152a8cb0cc3a08dc5841ee612af6ae3c6ce51f8",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 498373
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/94b421863e56cae6ed59e4524401756f73b55368d22574fedc863ded6fdffd3e.mp4",
+     "content_hash": "94b421863e56cae6ed59e4524401756f73b55368d22574fedc863ded6fdffd3e",
+     "duration_ms": 26588,
+     "duration_sec": 26,
+     "asset_id": 498374
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车（依据：车头Li品牌标识、贯穿式星环日行灯带外观特征）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "依据：车头Li品牌标识、贯穿式星环日行灯带外观特征"
+    },
+    {
+     "raw": "奥迪（依据：车头四环品牌标识）",
+     "clean": "奥迪",
+     "brands": [
+      "奥迪"
+     ],
+     "evidence": "依据：车头四环品牌标识"
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 16,
+   "asr_count": 7,
+   "platform_summary_chars": 1323,
+   "platform_fact_count": 6,
+   "event_timeline_count": 8,
+   "violation_count": 2,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-172",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 381,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 23986,
+  "generated_at": "2026-12-28T07:00:45.365627+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "883f38a7-4ad6-47eb-9ba0-656c79521825",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": false,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/7a8cce1f514e71d62e86f8431f00ee1826be7ee28b85bc597f856fa70b5405a5.jpeg",
+     "content_hash": "7a8cce1f514e71d62e86f8431f00ee1826be7ee28b85bc597f856fa70b5405a5",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 489913
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/1207103616fa4dbe4cfe249402ba1af141afb9bcf38fb10b26b786e6a8f3485c.mp4",
+     "content_hash": "1207103616fa4dbe4cfe249402ba1af141afb9bcf38fb10b26b786e6a8f3485c",
+     "duration_ms": 63740,
+     "duration_sec": 63,
+     "asset_id": 489914
+    }
+   ],
+   "returned_frame_count": 24,
+   "frame_count_reported": 24,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 23,
+   "ocr_count": 23,
+   "asr_count": 8,
+   "platform_summary_chars": 1316,
+   "platform_fact_count": 7,
+   "event_timeline_count": 11,
+   "violation_count": 0,
+   "claims_count": 3,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-218",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 478,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 21450,
+  "generated_at": "2026-12-28T07:01:00.651072+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "290c077b-190b-4070-99b8-bc080ac6b690",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/baf56d7373df583fedf55f576c24a1a47276146d63f2624025091ab7e391d6af.jpeg",
+     "content_hash": "baf56d7373df583fedf55f576c24a1a47276146d63f2624025091ab7e391d6af",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 489826
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/6466c05398fa9215ca0d78f72eecd4a15af199f636e2719bffa8f63b78a84802.mp4",
+     "content_hash": "6466c05398fa9215ca0d78f72eecd4a15af199f636e2719bffa8f63b78a84802",
+     "duration_ms": 8310,
+     "duration_sec": 8,
+     "asset_id": 489827
+    }
+   ],
+   "returned_frame_count": 14,
+   "frame_count_reported": 14,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 14,
+   "ocr_count": 14,
+   "asr_count": 0,
+   "platform_summary_chars": 714,
+   "platform_fact_count": 7,
+   "event_timeline_count": 7,
+   "violation_count": 2,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b5-226",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 344,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 21803,
+  "generated_at": "2026-12-28T07:01:02.799920+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "12daa444-c3fc-457f-ba27-95a2d3cab6e7",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/586e1120b82e5d33b8968c5b94ac2f76da2620ad413c4602827cd4b5f69c6444.jpg",
+     "content_hash": "586e1120b82e5d33b8968c5b94ac2f76da2620ad413c4602827cd4b5f69c6444",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 498994
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/84d32a040d930236436509f93a28624b28f5b5c35a86bb912c36a37a62869d4b.mp4",
+     "content_hash": "84d32a040d930236436509f93a28624b28f5b5c35a86bb912c36a37a62869d4b",
+     "duration_ms": 17002,
+     "duration_sec": 17,
+     "asset_id": 498995
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "DDPAI（盯盯拍）",
+     "clean": "DDPAI",
+     "brands": [],
+     "evidence": "盯盯拍"
+    },
+    {
+     "raw": "理想（疑似）",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "疑似"
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 16,
+   "asr_count": 0,
+   "platform_summary_chars": 810,
+   "platform_fact_count": 7,
+   "event_timeline_count": 11,
+   "violation_count": 6,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-010",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 282,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 2,
+  "frame_source": "cached_even",
+  "tokens": 6348,
+  "generated_at": "2026-12-28T07:01:04.341108+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "e24fc588-197a-4ea2-8130-2ff9ef0a2047",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": false
+   },
+   "media": [
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/60ab566dada924153eacebaaceef827b416cabc979e45056e3f19d9f227c7a00.jpg",
+     "content_hash": "60ab566dada924153eacebaaceef827b416cabc979e45056e3f19d9f227c7a00",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 346868
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/3bcd8e4362522758bc25dbb8d5a7d2ab8b2e844e21aa43d06af4af45ba313eff.jpg",
+     "content_hash": "3bcd8e4362522758bc25dbb8d5a7d2ab8b2e844e21aa43d06af4af45ba313eff",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 346869
+    }
+   ],
+   "returned_frame_count": 2,
+   "frame_count_reported": 2,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "AITO（问界）",
+     "clean": "AITO",
+     "brands": [],
+     "evidence": "问界"
+    },
+    {
+     "raw": "赛力斯",
+     "clean": "赛力斯",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "问界",
+     "clean": "问界",
+     "brands": [
+      "问界"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 2,
+   "ocr_count": 2,
+   "asr_count": 0,
+   "platform_summary_chars": 831,
+   "platform_fact_count": 7,
+   "event_timeline_count": 2,
+   "violation_count": 2,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-018",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 979,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 23952,
+  "generated_at": "2026-12-28T07:01:26.240591+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "25b9659a-1459-4dcb-aa2a-056564676fff",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done",
+    "voiceprint": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/68c557c6b7503442d2718bee765ae99c0304cfa5d55d1147ee6c7bff53ee9b32.jpeg",
+     "content_hash": "68c557c6b7503442d2718bee765ae99c0304cfa5d55d1147ee6c7bff53ee9b32",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 340768
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/b34f27e13e2f10ab97a0da12074d7f412c95f1f93223843e8435138e8787e6e7.mp4",
+     "content_hash": "b34f27e13e2f10ab97a0da12074d7f412c95f1f93223843e8435138e8787e6e7",
+     "duration_ms": 48000,
+     "duration_sec": 48,
+     "asset_id": 340769
+    },
+    {
+     "kind": "audio",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/audio/3abbb3c9e9912d3ccd605b42645eaa7fa7e497355c613f2ae9278212f8dae67b.m4a",
+     "content_hash": "3abbb3c9e9912d3ccd605b42645eaa7fa7e497355c613f2ae9278212f8dae67b",
+     "duration_ms": 47832,
+     "duration_sec": 47,
+     "asset_id": 340813
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [],
+   "visual_count": 16,
+   "ocr_count": 16,
+   "asr_count": 1,
+   "platform_summary_chars": 1432,
+   "platform_fact_count": 6,
+   "event_timeline_count": 10,
+   "violation_count": 1,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-035",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 559,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22109,
+  "generated_at": "2026-12-28T07:01:24.811955+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "2d063b8c-f3e7-4cc8-b67d-c1067eb01226",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "parse": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/234e51672c336951008c3443004286238c146d262a7b255305e8551a4332f1a7.jpg",
+     "content_hash": "234e51672c336951008c3443004286238c146d262a7b255305e8551a4332f1a7",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 347123
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/441080a2d8aee2de70fb79b00325445d2b9d22622e8bf412b85d58d53755a705.mp4",
+     "content_hash": "441080a2d8aee2de70fb79b00325445d2b9d22622e8bf412b85d58d53755a705",
+     "duration_ms": 31705,
+     "duration_sec": 31,
+     "asset_id": 347124
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "乘龙（未出现，不列入）",
+     "clean": "乘龙",
+     "brands": [],
+     "evidence": "未出现，不列入"
+    }
+   ],
+   "visual_count": 17,
+   "ocr_count": 17,
+   "asr_count": 0,
+   "platform_summary_chars": 863,
+   "platform_fact_count": 5,
+   "event_timeline_count": 17,
+   "violation_count": 1,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "i-b42da35f",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 435,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 3,
+  "frame_source": "cached_even",
+  "tokens": 9518,
+  "generated_at": "2026-12-28T07:01:19.715751+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "b42da35f-4ee5-4587-962f-b8849c5738bd",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "download": "done",
+    "framevlm": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": false
+   },
+   "media": [
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/1a7c8a9c2fc60b825263b7e4e2e72a7f3acba1d83c0ee6b6b5b20c2bef1bdc34.jpg",
+     "content_hash": "1a7c8a9c2fc60b825263b7e4e2e72a7f3acba1d83c0ee6b6b5b20c2bef1bdc34",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484022
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/55cc4ea7888295d49a82c7202ec9e9b5e9c78940278cce447666ad0d8d2a5dd7.jpg",
+     "content_hash": "55cc4ea7888295d49a82c7202ec9e9b5e9c78940278cce447666ad0d8d2a5dd7",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484023
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/cec733c5a61b2b1b0938acfa0c5183dbba5c47e08ec136a52c7facfc3438ff87.jpg",
+     "content_hash": "cec733c5a61b2b1b0938acfa0c5183dbba5c47e08ec136a52c7facfc3438ff87",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484024
+    }
+   ],
+   "returned_frame_count": 3,
+   "frame_count_reported": 3,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "Li Auto",
+     "clean": "Li Auto",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 3,
+   "ocr_count": 3,
+   "asr_count": 0,
+   "platform_summary_chars": 1270,
+   "platform_fact_count": 8,
+   "event_timeline_count": 3,
+   "violation_count": 2,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "i-7637e181",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 437,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 5,
+  "frame_source": "cached_even",
+  "tokens": 12615,
+  "generated_at": "2026-12-28T07:01:38.377362+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "7637e181-ed45-413d-a62a-f7f829eee7c4",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "covervlm": "done",
+    "download": "done",
+    "framevlm": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": false
+   },
+   "media": [
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/ca1b508980935d545d0c486a5084d9e20897728a4c7812ec557bf5cb62883f78.jpg",
+     "content_hash": "ca1b508980935d545d0c486a5084d9e20897728a4c7812ec557bf5cb62883f78",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 483864
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/17ae4075ef2808fc6d060ed3e7d9cd98284b2df6a03cea3710002663a19fa965.jpg",
+     "content_hash": "17ae4075ef2808fc6d060ed3e7d9cd98284b2df6a03cea3710002663a19fa965",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 483865
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/d5970c3d074b2d6042234d4290419815a0b029d2ea581a910ca86d49c81dc79f.jpg",
+     "content_hash": "d5970c3d074b2d6042234d4290419815a0b029d2ea581a910ca86d49c81dc79f",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 483866
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/936e4e0d44cfc8483614bf23bc6e9921435a9107b67a8b4568ad49acce272f55.jpg",
+     "content_hash": "936e4e0d44cfc8483614bf23bc6e9921435a9107b67a8b4568ad49acce272f55",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 483867
+    },
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/797f37725e343abee6b294d1cd697da7b161cb4e8fa1b3964335808ac49f97a5.jpeg",
+     "content_hash": "797f37725e343abee6b294d1cd697da7b161cb4e8fa1b3964335808ac49f97a5",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 483868
+    }
+   ],
+   "returned_frame_count": 5,
+   "frame_count_reported": 5,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想L6",
+     "clean": "理想L6",
+     "brands": [
+      "理想"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "小米",
+     "clean": "小米",
+     "brands": [
+      "小米"
+     ],
+     "evidence": ""
+    },
+    {
+     "raw": "V-KOOL",
+     "clean": "V-KOOL",
+     "brands": [],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 5,
+   "ocr_count": 5,
+   "asr_count": 0,
+   "platform_summary_chars": 1064,
+   "platform_fact_count": 5,
+   "event_timeline_count": 9,
+   "violation_count": 4,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "i-d6bcb9f5",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 537,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 5,
+  "frame_source": "cached_even",
+  "tokens": 14131,
+  "generated_at": "2026-12-28T07:01:53.853231+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "d6bcb9f5-3d45-4ba5-84a5-bac51fef6720",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "covervlm": "done",
+    "download": "done",
+    "framevlm": "done",
+    "parse": "done",
+    "summary": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": false
+   },
+   "media": [
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/0bfce0b8dfac62cb18ea2a2b0a14f807bd66def7f29cffdad99e93350d3c130c.jpg",
+     "content_hash": "0bfce0b8dfac62cb18ea2a2b0a14f807bd66def7f29cffdad99e93350d3c130c",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484318
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/177db9e75587c6afc4f7db58c8db51d83930a591f268976a01a63815b18174b0.jpg",
+     "content_hash": "177db9e75587c6afc4f7db58c8db51d83930a591f268976a01a63815b18174b0",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484319
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/4087a10353bce1f0ff15cc1834f9f9b211154b4d5b49dbd57cfb15b2ea80f334.jpg",
+     "content_hash": "4087a10353bce1f0ff15cc1834f9f9b211154b4d5b49dbd57cfb15b2ea80f334",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484320
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/25e179af11e101049a27c7af06c055aff34f40335ac8947661e60cf0ba134dd3.jpg",
+     "content_hash": "25e179af11e101049a27c7af06c055aff34f40335ac8947661e60cf0ba134dd3",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484321
+    },
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/dd1b8ec929196a68aa583b8e3c64579e843d045a28a68bef193323c8c2d49b2e.jpeg",
+     "content_hash": "dd1b8ec929196a68aa583b8e3c64579e843d045a28a68bef193323c8c2d49b2e",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484322
+    }
+   ],
+   "returned_frame_count": 5,
+   "frame_count_reported": 5,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想（疑似品牌指向）",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "疑似品牌指向"
+    }
+   ],
+   "visual_count": 5,
+   "ocr_count": 5,
+   "asr_count": 0,
+   "platform_summary_chars": 861,
+   "platform_fact_count": 4,
+   "event_timeline_count": 8,
+   "violation_count": 5,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-059",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 419,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 8,
+  "frame_source": "cached_even",
+  "tokens": 15048,
+  "generated_at": "2026-12-28T07:01:45.307229+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "4b78c264-9f6e-45d7-8e5b-0bcba9f067f3",
+   "strategy_id": "collect",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": false,
+    "platform_analysis": false,
+    "platform_violations": false,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": false
+   },
+   "media": [
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/9062770a2be037915869eb3bc8ca78597854916a98abbe11e2d37936f645e95b.jpg",
+     "content_hash": "9062770a2be037915869eb3bc8ca78597854916a98abbe11e2d37936f645e95b",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 403528
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/0d03b4603be3b28f3e954552c59cac0d5f447ead44087111cd7a4d4be225b6da.jpg",
+     "content_hash": "0d03b4603be3b28f3e954552c59cac0d5f447ead44087111cd7a4d4be225b6da",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 403529
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/07ef523be66a16fcce8ae75114968f483f1eae461d402bc15b23d6fa88bc1e62.jpg",
+     "content_hash": "07ef523be66a16fcce8ae75114968f483f1eae461d402bc15b23d6fa88bc1e62",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 403530
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/6978c6bfa5b507b30987eb152760103564e384e18cd6f54b2bd5e0d22597d688.jpg",
+     "content_hash": "6978c6bfa5b507b30987eb152760103564e384e18cd6f54b2bd5e0d22597d688",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 403531
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/d42845fdb338db51f9365b53e8285cf5117cb87f172163c6c047bfd9eb253fc5.jpg",
+     "content_hash": "d42845fdb338db51f9365b53e8285cf5117cb87f172163c6c047bfd9eb253fc5",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 403532
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/3e6c5d7eae9fee020a6685d8b0ec45c9fad5e82d79119b68e2bb1f17d4be55bb.jpg",
+     "content_hash": "3e6c5d7eae9fee020a6685d8b0ec45c9fad5e82d79119b68e2bb1f17d4be55bb",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 403533
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/ca48ddf4bf922fea76e4e7274396f2af8ebb9accaaf0f4749d49fec4af311a30.jpg",
+     "content_hash": "ca48ddf4bf922fea76e4e7274396f2af8ebb9accaaf0f4749d49fec4af311a30",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 403534
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/90895722e767df0877b89b48e1ac7b55e1077f24261fbb530507f5c9677836f3.jpg",
+     "content_hash": "90895722e767df0877b89b48e1ac7b55e1077f24261fbb530507f5c9677836f3",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 403535
+    }
+   ],
+   "returned_frame_count": 8,
+   "frame_count_reported": 8,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 8,
+   "ocr_count": 4,
+   "asr_count": 0,
+   "platform_summary_chars": 0,
+   "platform_fact_count": 0,
+   "event_timeline_count": 0,
+   "violation_count": 0,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-036",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 498,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 23765,
+  "generated_at": "2026-12-28T07:02:00.634438+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "e5b2b136-71ca-4a61-8f75-c2dcbf01b6df",
+   "strategy_id": "default",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/b4d56344837977a1891c2dd3f1b46a00b9271303d99ca1b3ceb9d11b2f69a1a3.jpeg",
+     "content_hash": "b4d56344837977a1891c2dd3f1b46a00b9271303d99ca1b3ceb9d11b2f69a1a3",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 343353
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/04d81dcde49e9171b87390f0f77d519b7804f76aea88cc980868fc1a006fafbf.mp4",
+     "content_hash": "04d81dcde49e9171b87390f0f77d519b7804f76aea88cc980868fc1a006fafbf",
+     "duration_ms": 26986,
+     "duration_sec": 26,
+     "asset_id": 343354
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想（依据：车头星环贯穿日行灯带、车头品牌字标，标题/口播双重指向）",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "依据：车头星环贯穿日行灯带、车头品牌字标，标题/口播双重指向"
+    }
+   ],
+   "visual_count": 17,
+   "ocr_count": 17,
+   "asr_count": 5,
+   "platform_summary_chars": 914,
+   "platform_fact_count": 6,
+   "event_timeline_count": 12,
+   "violation_count": 3,
+   "claims_count": 3,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-063",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 527,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 22675,
+  "generated_at": "2026-12-28T07:02:01.883158+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "97ec6f00-1276-4005-9964-b544a5bfb512",
+   "strategy_id": "collect",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/7554963af9723200cf45e088b882d53fa15b5ef2993d50d480750684de42f6c3.jpeg",
+     "content_hash": "7554963af9723200cf45e088b882d53fa15b5ef2993d50d480750684de42f6c3",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 356401
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/d8b4cbe47318b60a44f65f02e825608c88cd893ca1a17eeebb1948f0a60a1c3c.mp4",
+     "content_hash": "d8b4cbe47318b60a44f65f02e825608c88cd893ca1a17eeebb1948f0a60a1c3c",
+     "duration_ms": 20269,
+     "duration_sec": 20,
+     "asset_id": 356402
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想ONE",
+     "clean": "理想ONE",
+     "brands": [
+      "理想"
+     ],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 17,
+   "ocr_count": 16,
+   "asr_count": 1,
+   "platform_summary_chars": 1016,
+   "platform_fact_count": 6,
+   "event_timeline_count": 6,
+   "violation_count": 4,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-003",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 372,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 20697,
+  "generated_at": "2026-12-28T07:02:09.452467+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "06c49fa9-b0a5-4830-8430-02efd55bab57",
+   "strategy_id": "collect",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": false,
+    "platform_analysis": false,
+    "platform_violations": false,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/4da78e2c0cdd3c7bdb0108e902b6fe08b2d3442de9b867dd028c7b0a13d0afe4.jpeg",
+     "content_hash": "4da78e2c0cdd3c7bdb0108e902b6fe08b2d3442de9b867dd028c7b0a13d0afe4",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 371201
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/d0307169524322cf340379af8347d54828ead23c54312015dcdb8b7010c24d00.mp4",
+     "content_hash": "d0307169524322cf340379af8347d54828ead23c54312015dcdb8b7010c24d00",
+     "duration_ms": 27724,
+     "duration_sec": 27,
+     "asset_id": 371202
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [],
+   "visual_count": 17,
+   "ocr_count": 16,
+   "asr_count": 1,
+   "platform_summary_chars": 0,
+   "platform_fact_count": 0,
+   "event_timeline_count": 0,
+   "violation_count": 0,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-028",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 374,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 3,
+  "frame_source": "cached_even",
+  "tokens": 8545,
+  "generated_at": "2026-12-28T07:02:14.975159+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "afc1db58-6310-4baa-9ddb-af290460be4b",
+   "strategy_id": "default",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": false
+   },
+   "media": [
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/88f45a87b07f7e2eb728bae59f3000cc98bd468b445b51a9534673ae1940e67c.jpg",
+     "content_hash": "88f45a87b07f7e2eb728bae59f3000cc98bd468b445b51a9534673ae1940e67c",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 438588
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/0bb745b0826d561486827185033b4e9d4fd96b3925a8e629659bd1d70e835c37.jpg",
+     "content_hash": "0bb745b0826d561486827185033b4e9d4fd96b3925a8e629659bd1d70e835c37",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 438589
+    },
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/a8c183cefcc617fc89125738ed6bce4bc7b25351b4316d7230827c9db9a70196.jpeg",
+     "content_hash": "a8c183cefcc617fc89125738ed6bce4bc7b25351b4316d7230827c9db9a70196",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 438590
+    }
+   ],
+   "returned_frame_count": 3,
+   "frame_count_reported": 3,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 3,
+   "ocr_count": 3,
+   "asr_count": 0,
+   "platform_summary_chars": 389,
+   "platform_fact_count": 9,
+   "event_timeline_count": 5,
+   "violation_count": 1,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-054",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 372,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
+  "temperature": 0,
+  "thinking": "disabled",
+  "frames": 12,
+  "frame_source": "cached_even",
+  "tokens": 20362,
+  "generated_at": "2026-12-28T07:02:16.646658+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "d6da4080-4155-4fd9-936e-0f142ae71467",
+   "strategy_id": "collect",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": false,
+    "platform_analysis": false,
+    "platform_violations": false,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/dcc12de0fb8eb3217c54d8a8e7cda06b6f65ecb5061db47a765adc2fa0cc2fd7.jpeg",
+     "content_hash": "dcc12de0fb8eb3217c54d8a8e7cda06b6f65ecb5061db47a765adc2fa0cc2fd7",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 340419
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/0727a8b7a934e6302c4009a13cd3e06b9fd668cdb7b83f0c68769c30a23731a6.mp4",
+     "content_hash": "0727a8b7a934e6302c4009a13cd3e06b9fd668cdb7b83f0c68769c30a23731a6",
+     "duration_ms": 22966,
+     "duration_sec": 22,
+     "asset_id": 340420
+    }
+   ],
+   "returned_frame_count": 12,
+   "frame_count_reported": 12,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [],
+   "visual_count": 12,
+   "ocr_count": 12,
+   "asr_count": 0,
+   "platform_summary_chars": 0,
+   "platform_fact_count": 0,
+   "event_timeline_count": 0,
+   "violation_count": 0,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
+ },
+ {
+  "id": "b3-065",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
+  "source_field": "summary.human_summary",
+  "exact_match": true,
+  "summary_chars": 460,
+  "model": "doubao-seed-2-1-lite",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 6,
   "frame_source": "cached_even",
-  "tokens": 10093,
-  "generated_at": "2026-12-27T16:29:47.548143+00:00",
-  "validation_errors": []
+  "tokens": 11485,
+  "generated_at": "2026-12-28T07:02:32.815713+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "4330dbf0-ef24-4175-9559-f5031bcefb65",
+   "strategy_id": "collect",
+   "status": "completed",
+   "task_stages": {
+    "parse": "failed"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": false,
+    "platform_analysis": false,
+    "platform_violations": false,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": false
+   },
+   "media": [
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/faaf12c313ad87fc623ac36b36d498de98f2a5d97562938e3ae7ca07c88d7a01.jpg",
+     "content_hash": "faaf12c313ad87fc623ac36b36d498de98f2a5d97562938e3ae7ca07c88d7a01",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 343184
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/02afeb93c07d969a73b005e189bad7daecc544d733b0ed821952c51c0846844e.jpg",
+     "content_hash": "02afeb93c07d969a73b005e189bad7daecc544d733b0ed821952c51c0846844e",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 343185
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/5d3fdbe5ae86cca88672a7645e1f04141dec3e22b3e3096d5e0b745678cbf59a.jpg",
+     "content_hash": "5d3fdbe5ae86cca88672a7645e1f04141dec3e22b3e3096d5e0b745678cbf59a",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 343186
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/e2459281a86afb6f94d38e72c9de9f501a99c4e0e2d169e2af90b7dca906bc3f.jpg",
+     "content_hash": "e2459281a86afb6f94d38e72c9de9f501a99c4e0e2d169e2af90b7dca906bc3f",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 343187
+    },
+    {
+     "kind": "image",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/91790bbef4c757deb21335f94fa981e123c6547b02ab5534277df2d3c668f751.jpg",
+     "content_hash": "91790bbef4c757deb21335f94fa981e123c6547b02ab5534277df2d3c668f751",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 343188
+    },
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/35f926215b354ece1bc2c918ca3d3a69c27cb78ae342f9559723d8d76aa9e88b.jpeg",
+     "content_hash": "35f926215b354ece1bc2c918ca3d3a69c27cb78ae342f9559723d8d76aa9e88b",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 343189
+    }
+   ],
+   "returned_frame_count": 6,
+   "frame_count_reported": 6,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "小米",
+     "clean": "小米",
+     "brands": [
+      "小米"
+     ],
+     "evidence": "title/body"
+    },
+    {
+     "raw": "问界",
+     "clean": "问界",
+     "brands": [
+      "问界"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 6,
+   "ocr_count": 5,
+   "asr_count": 0,
+   "platform_summary_chars": 0,
+   "platform_fact_count": 0,
+   "event_timeline_count": 0,
+   "violation_count": 0,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "i-00be55cd",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 251,
+  "summary_chars": 400,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17603,
-  "generated_at": "2026-12-27T16:29:46.137873+00:00",
-  "validation_errors": []
+  "tokens": 25952,
+  "generated_at": "2026-12-28T07:02:42.246348+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "00be55cd-acf1-4769-b37f-fc24ddd65778",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done",
+    "voiceprint": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/7032b3a1ec496b3420e193c0171cf5a283ce770fa5028faeeebbdca85aaf1ceb.jpeg",
+     "content_hash": "7032b3a1ec496b3420e193c0171cf5a283ce770fa5028faeeebbdca85aaf1ceb",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484072
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/da334ac3117c931325d7ee4339f07ea7d179648eea18f6edd31ac6aaef0d3c3f.mp4",
+     "content_hash": "da334ac3117c931325d7ee4339f07ea7d179648eea18f6edd31ac6aaef0d3c3f",
+     "duration_ms": 139459,
+     "duration_sec": 139,
+     "asset_id": 484073
+    }
+   ],
+   "returned_frame_count": 25,
+   "frame_count_reported": 25,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车（拍摄车辆疑似品牌）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "拍摄车辆疑似品牌"
+    },
+    {
+     "raw": "雷军《Are You OK》",
+     "clean": "雷军《Are You OK》",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "QQ音乐",
+     "clean": "QQ音乐",
+     "brands": [],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 24,
+   "ocr_count": 24,
+   "asr_count": 67,
+   "platform_summary_chars": 466,
+   "platform_fact_count": 5,
+   "event_timeline_count": 29,
+   "violation_count": 1,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "i-066a0856",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 195,
+  "summary_chars": 382,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17619,
-  "generated_at": "2026-12-27T16:29:51.564963+00:00",
-  "validation_errors": []
+  "tokens": 21894,
+  "generated_at": "2026-12-28T07:02:31.440588+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "066a0856-1f42-435a-b26e-cfbf78646d3a",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done",
+    "voiceprint": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": false,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/1e9a16c632a73ac7a7e2f77d97f9c9b6b001550539d8895e8a58e826f2a845ad.jpeg",
+     "content_hash": "1e9a16c632a73ac7a7e2f77d97f9c9b6b001550539d8895e8a58e826f2a845ad",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484048
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/79c94fd0def3da9f63bb4793d4b4ee2eb03753f3c0ff8269b94ed766d9f36808.mp4",
+     "content_hash": "79c94fd0def3da9f63bb4793d4b4ee2eb03753f3c0ff8269b94ed766d9f36808",
+     "duration_ms": 38833,
+     "duration_sec": 38,
+     "asset_id": 484049
+    },
+    {
+     "kind": "audio",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/audio/6b57bdf268eb0d0c53f98850748b0378764184bcf901952f6e0de93878931246.m4a",
+     "content_hash": "6b57bdf268eb0d0c53f98850748b0378764184bcf901952f6e0de93878931246",
+     "duration_ms": 38800,
+     "duration_sec": 38,
+     "asset_id": 484098
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "守望先锋",
+     "clean": "守望先锋",
+     "brands": [],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 14,
+   "asr_count": 0,
+   "platform_summary_chars": 453,
+   "platform_fact_count": 4,
+   "event_timeline_count": 8,
+   "violation_count": 0,
+   "claims_count": 1,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "i-14a12885",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 529,
+  "summary_chars": 420,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 18187,
-  "generated_at": "2026-12-27T16:30:11.241275+00:00",
-  "validation_errors": []
+  "tokens": 23614,
+  "generated_at": "2026-12-28T07:02:54.438926+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "14a12885-32be-43ff-a2e2-ef1068d4f24d",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done",
+    "voiceprint": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/57e3b8dc1cad964fd96c3ea3f220915d0282bfd1de9d6b0e7b3895fbf7f5cea6.jpeg",
+     "content_hash": "57e3b8dc1cad964fd96c3ea3f220915d0282bfd1de9d6b0e7b3895fbf7f5cea6",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484078
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/93970bf07a892968f8a76f8319336ffb881ab3c40d7db650d52cd279de08b1aa.mp4",
+     "content_hash": "93970bf07a892968f8a76f8319336ffb881ab3c40d7db650d52cd279de08b1aa",
+     "duration_ms": 161533,
+     "duration_sec": 161,
+     "asset_id": 484079
+    }
+   ],
+   "returned_frame_count": 25,
+   "frame_count_reported": 25,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "龙膜",
+     "clean": "龙膜",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想",
+     "clean": "理想",
+     "brands": [
+      "理想"
+     ],
+     "evidence": "title/body"
+    }
+   ],
+   "visual_count": 24,
+   "ocr_count": 21,
+   "asr_count": 56,
+   "platform_summary_chars": 876,
+   "platform_fact_count": 7,
+   "event_timeline_count": 9,
+   "violation_count": 1,
+   "claims_count": 4,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "i-fb0173a4",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 202,
+  "summary_chars": 324,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17130,
-  "generated_at": "2026-12-27T16:30:00.085770+00:00",
-  "validation_errors": []
+  "tokens": 22139,
+  "generated_at": "2026-12-28T07:02:51.241811+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "fb0173a4-e45f-4edc-8128-628b12c09a50",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "covervlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done",
+    "voiceprint": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": true,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": true,
+    "claims_without_visual_evidence": false,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/5a44adad5fb50f59c859217e6059c3c267b53b2e528d035157e9b6227ffcfe26.jpeg",
+     "content_hash": "5a44adad5fb50f59c859217e6059c3c267b53b2e528d035157e9b6227ffcfe26",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484044
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/197c430edb103aae2474687ef73935e79af78fb2ee709f13a8fa4be7c9812995.mp4",
+     "content_hash": "197c430edb103aae2474687ef73935e79af78fb2ee709f13a8fa4be7c9812995",
+     "duration_ms": 36633,
+     "duration_sec": 36,
+     "asset_id": 484045
+    }
+   ],
+   "returned_frame_count": 17,
+   "frame_count_reported": 17,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "斯柯达",
+     "clean": "斯柯达",
+     "brands": [],
+     "evidence": ""
+    },
+    {
+     "raw": "理想汽车（仅车机界面指向，画面无理想品牌车辆）",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": "仅车机界面指向，画面无理想品牌车辆"
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 16,
+   "asr_count": 6,
+   "platform_summary_chars": 653,
+   "platform_fact_count": 6,
+   "event_timeline_count": 12,
+   "violation_count": 2,
+   "claims_count": 0,
+   "image_recognition_count": 0
+  }
  },
  {
   "id": "i-34a7fe6a",
-  "source_kind": "model_fresh",
-  "source_file": "eval/results_sum45_new/results.jsonl",
+  "source_kind": "model_fresh_multisource_final",
+  "source_file": "eval/results_sum45_v3/results.jsonl",
   "source_field": "summary.human_summary",
   "exact_match": true,
-  "summary_chars": 166,
+  "summary_chars": 376,
   "model": "doubao-seed-2-1-lite",
-  "prompt_template": "v1.5.1-20261221",
+  "prompt_template": "v1.6.0-20261227",
   "temperature": 0,
   "thinking": "disabled",
   "frames": 12,
   "frame_source": "cached_even",
-  "tokens": 17429,
-  "generated_at": "2026-12-27T16:30:07.742272+00:00",
-  "validation_errors": []
+  "tokens": 20499,
+  "generated_at": "2026-12-28T07:02:58.851559+00:00",
+  "validation_errors": [],
+  "platform_evidence": {
+   "task_id": "34a7fe6a-cb85-4d8d-a7fa-0d7f1ea8ea4c",
+   "strategy_id": "car",
+   "status": "completed",
+   "task_stages": {
+    "asr": "done",
+    "audioextract": "done",
+    "carocr": "done",
+    "carvlm": "done",
+    "download": "done",
+    "extract": "done",
+    "parse": "done",
+    "summary": "done",
+    "voiceprint": "done"
+   },
+   "channels": {
+    "visual": true,
+    "ocr": true,
+    "asr": false,
+    "platform_summary": true,
+    "platform_analysis": true,
+    "platform_violations": false,
+    "claims_without_visual_evidence": true,
+    "image_recognition": false,
+    "media_video": true
+   },
+   "media": [
+    {
+     "kind": "cover",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/34efccbf303329288a6654db9af18b0860bace7b5812bb7b613020270afcf14b.jpeg",
+     "content_hash": "34efccbf303329288a6654db9af18b0860bace7b5812bb7b613020270afcf14b",
+     "duration_ms": null,
+     "duration_sec": null,
+     "asset_id": 484076
+    },
+    {
+     "kind": "video",
+     "url": "https://volcengine-video-analyse.tos-s3-cn-beijing.volces.com/media/raw/391f34a6b2409de45105f5d7e34b26c5d1a923e2c9941035e39de910ad1c87d6.mp4",
+     "content_hash": "391f34a6b2409de45105f5d7e34b26c5d1a923e2c9941035e39de910ad1c87d6",
+     "duration_ms": 26004,
+     "duration_sec": 26,
+     "asset_id": 484077
+    }
+   ],
+   "returned_frame_count": 16,
+   "frame_count_reported": 16,
+   "frame_hard_limit": 200,
+   "frames_may_be_truncated": false,
+   "brand_mentions": [
+    {
+     "raw": "理想汽车",
+     "clean": "理想汽车",
+     "brands": [],
+     "evidence": ""
+    }
+   ],
+   "visual_count": 16,
+   "ocr_count": 1,
+   "asr_count": 0,
+   "platform_summary_chars": 907,
+   "platform_fact_count": 7,
+   "event_timeline_count": 16,
+   "violation_count": 0,
+   "claims_count": 2,
+   "image_recognition_count": 0
+  }
  }
 ]

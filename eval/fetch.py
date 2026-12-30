@@ -209,9 +209,13 @@ def from_maas_video(task_url: str, ak: str, dst: str) -> bool:
     return False
 
 def maas_frames(task_url: str, ak: str, outdir: str) -> list:
-    """从 MaaS 任务详情里下载已抽好的帧图（只要像素，不要它给的 ocr/vlm 文本）。
+    """从 MaaS 任务详情下载已抽好的帧图，只取像素。
 
-    返回 [(frame_index, path)]。帧数由平台决定，通常 2–14。
+    当前底座约定：
+      - frames 按 frame_index 升序返回，接口硬上限 200 帧；
+      - frame_count 是本次返回帧数，不是全片总帧数；
+      - frame_index=0 是封面帧；
+      - 如需保留原始 frame_index 与 OCR/VLM 对应，请使用 platform_evidence.py。
     """
     import re
     task_id = task_url.rstrip("/").split("/")[-1]
@@ -258,4 +262,7 @@ def maas_media_info(task_url: str, ak: str) -> dict:
             "n_frames": len(frames),
             "n_media": len(media),
             "kinds": kinds,
-            "frame_count": result.get("frame_count")}
+            "frame_count": result.get("frame_count"),
+            "frame_limit": 200,
+            "frame_count_is_returned_count": True,
+            "frame_index_zero_is_cover": True}
