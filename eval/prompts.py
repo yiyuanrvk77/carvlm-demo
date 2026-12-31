@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import hashlib
 
-TEMPLATE_VERSION = "v1.6.0-20261227"
+TEMPLATE_VERSION = "v1.6.1-20261230-target-brand"
 
 # 官方违规场景词表（平台 KG）。共享词表在审计时会被忽略——它不属于任何一条用例。
 VIOLATION_ENUM = ("跨线斜停|占用双车位|堵出入口|占充电位|压盲道|停人行道或黄线区|"
@@ -28,7 +28,7 @@ SYSTEM = (
 USER = """这是同一段视频的 {n} 帧，按时间顺序排列（第 1 帧最靠前）。
 {frame_lines}
 
-{ocr_block}{hint_block}{ignore_block}
+{ocr_block}{hint_block}{ignore_block}{target_block}{target_block}
 
 请输出 JSON，字段如下：
 {{
@@ -177,6 +177,17 @@ def _inject_check_field(text: str) -> str:
     return text
 
 
+def _target_block(target_brand: str) -> str:
+    brand = str(target_brand or "").strip()
+    if not brand:
+        return ""
+    return ("\n【任务目标品牌】\n"
+            "本次分析目标品牌固定为：%s。\n"
+            "- 目标主体必须有可读品牌/车标证据，且能被判定为%s；\n"
+            "- 画面中找不到可辨识的%s车辆时，不得把最大、最清晰或最显著的其他品牌车辆当作目标；\n"
+            "- 其他品牌车辆只能写进 background，不得写针对它们的违规事实。\n" % (brand, brand, brand))
+
+
 def _hint_block(subject_hint: str) -> str:
     if not subject_hint:
         return ""
@@ -201,7 +212,8 @@ DENSE_HINT = """
 
 
 def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "",
-                   compact: bool = False, dense: bool = False, checklist: bool = False) -> list:
+                   compact: bool = False, dense: bool = False, checklist: bool = False,
+                   target_brand: str = "") -> list:
     """frames: [(frame_no, time_s, image_data_url)]，ocr_text 来自画面 OCR。
 
     dense=True：追加「信息量要求」，让模型多写描述类事实（这是卢章提的"分析结果信息量不够"）。
@@ -214,7 +226,7 @@ def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_te
         ocr_block = "画面 OCR（来自像素，可能有错字）：\n" + ocr_text[:1200]
     text = (USER_COMPACT if compact else USER).format(n=len(frames), frame_lines=frame_lines, ocr_block=ocr_block,
                        hint_block=_hint_block(subject_hint), ignore_block=_ignore_block(ignore_text),
-                       type_enum=VIOLATION_ENUM)
+                       target_block=_target_block(target_brand), type_enum=VIOLATION_ENUM)
     if dense:
         text = text + DENSE_HINT
     if checklist:
@@ -231,7 +243,7 @@ def build_messages(frames, ocr_text: str = "", subject_hint: str = "", ignore_te
 
 
 def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignore_text: str = "",
-                      compact: bool = False, dense: bool = False) -> str:
+                      compact: bool = False, dense: bool = False, target_brand: str = "") -> str:
     """把提示词渲染成纯文本，用于泄露审计和人工抽样（图片以占位符表示）。"""
     frame_lines = "\n".join(
         f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
@@ -242,6 +254,7 @@ def render_prompt_text(frames, ocr_text: str = "", subject_hint: str = "", ignor
     text = (USER_COMPACT if compact else USER).format(n=len(frames), frame_lines=frame_lines,
                                              ocr_block=ocr_block, hint_block=_hint_block(subject_hint),
                                              ignore_block=_ignore_block(ignore_text),
+                                             target_block=_target_block(target_brand),
                                              type_enum=VIOLATION_ENUM)
     if dense:
         text = text + DENSE_HINT
@@ -311,7 +324,7 @@ SUMMARY_USER = """这是同一段内容的 {n} 个叙事帧（按时间顺序）
 多源证据（每条已带 source + frame/time；title/platform 只作元数据/线索，不得伪装成视觉事实）：
 {evidence_block}
 
-{hint_block}
+{hint_block}{target_block}
 
 请严格输出下面这个扁平 JSON（不要在槽位里再嵌 value/sources）：
 {{"what_happened": "按时间顺序说清发生了什么；不写违规定性",
@@ -341,7 +354,8 @@ SUMMARY_USER = """这是同一段内容的 {n} 个叙事帧（按时间顺序）
 
 def build_summary_messages(frames, ocr_text: str = "", audio_text: str = "", title_text: str = "",
                            platform_meta: str = "", subject_hint: str = "",
-                           evidence_block: str = "", dense: bool = False) -> list:
+                           evidence_block: str = "", dense: bool = False,
+                           target_brand: str = "") -> list:
     """摘要链：帧、OCR、音频、标题/平台元数据都进同一事实集，但来源分开标注。"""
     frame_lines = "\n".join(
         f"- 第 {i + 1} 帧（frame={no}, t={t:.1f}s）" for i, (no, t, _) in enumerate(frames)
@@ -354,6 +368,7 @@ def build_summary_messages(frames, ocr_text: str = "", audio_text: str = "", tit
         platform_meta=(platform_meta or "（无）")[:500],
         evidence_block=(evidence_block or "（无）")[:12000],
         hint_block=_hint_block(subject_hint),
+        target_block=_target_block(target_brand),
     )
     content = [{"type": "text", "text": text}]
     for _, _, data_url in frames:

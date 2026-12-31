@@ -107,7 +107,7 @@ def placeholder_frames(n=8, step=4.0):
 # ---------------- 审计 ----------------
 
 def audit_all(cases, out_md, args=None):
-    template_text = P.render_prompt_text(placeholder_frames(8), "")
+    template_text = P.render_prompt_text(placeholder_frames(8), "", target_brand=(str(getattr(args, "target_brand", "") or "") if getattr(args, "vision_only", False) else ""))
     tpl = L.audit_template(template_text, cases, ignore=[P.VIOLATION_ENUM])
 
     rows, fails = [], 0
@@ -115,7 +115,7 @@ def audit_all(cases, out_md, args=None):
         h = HINTS.extract(c.get("title", "")) if getattr(args, "hint_from_title", False) else ""
         if h and not HINTS.is_safe(h):
             h = ""
-        strict_prompt = P.render_prompt_text(placeholder_frames(8), "", h)
+        strict_prompt = P.render_prompt_text(placeholder_frames(8), "", h, target_brand=(str(getattr(args, "target_brand", "") or "") if getattr(args, "vision_only", False) else ""))
         rep = L.audit(strict_prompt, L.case_sources(c), ignore=[P.VIOLATION_ENUM])
 
         ocr_warn = []
@@ -458,7 +458,8 @@ def run_summary_pass(case, args, frames, subject_hint=""):
         audio_text="" if vision_only else str(case.get("audio_text") or case.get("asr") or ""),
         title_text="" if vision_only else str(case.get("title") or ""),
         platform_meta="" if vision_only else str(case.get("platform_meta") or ""),
-        subject_hint="" if vision_only else subject_hint,
+        subject_hint=subject_hint,
+        target_brand=(str(getattr(args, "target_brand", "") or "") if vision_only else ""),
     )
     prompt_audit = audit_prompt_messages(msgs, case) if getattr(args, "strict_prompt_audit", False) else None
     if prompt_audit and prompt_audit.get("fail"):
@@ -685,14 +686,16 @@ def run_one(case, args):
         except Exception as _e:
             rec["asr_error"] = str(_e)[:80]
     msgs = P.build_messages(frames, _ocr, hint, ignore_text, compact=_compact,
-                            dense=bool(getattr(args, "facts_dense", False)))
+                            dense=bool(getattr(args, "facts_dense", False)),
+                            target_brand=(str(getattr(args, "target_brand", "") or "") if getattr(args, "vision_only", False) else ""))
     _describe_after = bool(getattr(args, "describe_pass", False))
 
     if args.dump_prompts:
         os.makedirs(os.path.join(args.out, "prompts"), exist_ok=True)
         with open(os.path.join(args.out, "prompts", case["id"] + ".txt"), "w", encoding="utf-8") as f:
-            f.write(P.render_prompt_text(frames, case.get("ocr", ""), hint, ignore_text,
-                                         dense=bool(getattr(args, "facts_dense", False))))
+            f.write(P.render_prompt_text(frames, "" if getattr(args, "vision_only", False) else case.get("ocr", ""), hint, ignore_text,
+                                         dense=bool(getattr(args, "facts_dense", False)),
+                                         target_brand=(str(getattr(args, "target_brand", "") or "") if getattr(args, "vision_only", False) else "")))
             f.write("\n\n--- 帧 ---\n" + "\n".join("%s @ %.1fs" % (n, t) for n, t, _ in frames))
 
     if getattr(args, "strict_prompt_audit", False):
@@ -985,8 +988,9 @@ def silent_retry(case, args, rec, first, res, brand1):
         rec["silent_retry"] = {"ok": False, "error": rec2.get("status")}
         return rec
     frames2 = [(no, t, data_url(path, int(getattr(args, "max_side", 0) or 0))) for no, t, path in got2]
-    msgs = P.build_messages(frames2, case.get("ocr", ""), rec.get("hint") or "", "",
-                            compact=bool(getattr(args, "compact_prompt", False)))
+    msgs = P.build_messages(frames2, "" if getattr(args, "vision_only", False) else case.get("ocr", ""), rec.get("hint") or "", "",
+                            compact=bool(getattr(args, "compact_prompt", False)),
+                            target_brand=(str(getattr(args, "target_brand", "") or "") if getattr(args, "vision_only", False) else ""))
     try:
         res2 = model_call(msgs, model=args.model, api_key=args.api_key, base_url=args.base_url,
                           thinking_disabled=not args.thinking, max_tokens=_mt())
@@ -1070,6 +1074,7 @@ def main():
     ap.add_argument("--dump-prompts", action="store_true")
     ap.add_argument("--frames-source", choices=["maas", "video", "cached"], default="video", help="maas=平台帧；video=本地视频；cached=复用已有帧目录")
     ap.add_argument("--vision-only", action="store_true", help="评测模式：不向提示词注入标题/OCR/ASR/平台摘要，防止测试集泄露")
+    ap.add_argument("--target-brand", default=os.environ.get("CARVLM_TARGET_BRAND", "理想"), help="全局任务目标品牌；vision-only 只注入这个固定任务常量，不注入用例标题")
     ap.add_argument("--strict-prompt-audit", action="store_true", help="对实际摘要/判定提示词做泄露审计，命中即不调模型")
     ap.add_argument("--maas-ak", default=os.environ.get("MAAS_API_KEY", ""))
     ap.add_argument("--api-key", default=os.environ.get("ARK_API_KEY", ""))

@@ -34,7 +34,7 @@ class TestPromptIsolation(unittest.TestCase):
             case = {"id": "c1", "title": "不该进提示词", "ocr": "不该进OCR", "label": "金标:有/压线", "expect": "", "summary": "", "subtype": "", "review_note": ""}
             args = SimpleNamespace(mock=True, vision_only=True, strict_prompt_audit=True, max_side=0,
                                    model="x", api_key="", base_url="", thinking=False,
-                                   _summary_frame_source="cached")
+                                   target_brand="理想", _summary_frame_source="cached")
             captured = {}
             fake_msgs = [{"role": "user", "content": [{"type": "text", "text": "vision only"}]}]
             def fake_build(frames, **kwargs):
@@ -46,6 +46,9 @@ class TestPromptIsolation(unittest.TestCase):
             self.assertEqual(captured.get("title_text"), "")
             self.assertEqual(captured.get("audio_text"), "")
             self.assertEqual(captured.get("platform_meta"), "")
+            self.assertEqual(captured.get("target_brand"), "理想")
+            self.assertEqual(captured.get("subject_hint"), "")
+            self.assertNotIn("不该进提示词", captured.get("subject_hint", ""))
             self.assertFalse(out["prompt_audit"]["fail"])
 
 

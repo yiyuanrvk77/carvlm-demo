@@ -81,6 +81,8 @@ def main():
     records = []
     for c in cases:
         cid = str(c.get("id"))
+        if cid not in rows:
+            continue
         r = rows.get(cid) or {}
         ans = parse_answer(r.get("answer") or "")
         lab = labels.get(cid) or {}
@@ -88,7 +90,12 @@ def main():
         gold_type = str(lab.get("act_type") or "").strip()
         types = list(r.get("violation_types") or [])
         if gold == "有":
-            outcome = "TP" if types else "FN"
+            if types and gold_type and gold_type not in types:
+                outcome = "TYPE"
+            elif types:
+                outcome = "TP"
+            else:
+                outcome = "FN"
         elif gold == "无":
             outcome = "FP" if types else "TN"
         else:
@@ -108,14 +115,14 @@ def main():
         })
     toks = [r["row"].get("total_tokens") for r in records]
     secs = [r["row"].get("total_s") for r in records]
-    cnt = {k: sum(1 for r in records if r["outcome"] == k) for k in ("TP", "FP", "FN", "TN", "未标")}
+    cnt = {k: sum(1 for r in records if r["outcome"] == k) for k in ("TP", "TYPE", "FP", "FN", "TN", "未标")}
     leak = sum(1 for r in records if ("prompt_audit" in r["summary"] and r["summary"].get("prompt_audit", {}).get("fail")) or r["row"].get("judge_prompt_audit", {}).get("fail"))
     P = []; P.append("<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>本地失败集前后对比</title>")
-    P.append("<style>body{margin:0;background:#f4f6f9;color:#1d2129;font:13px/1.65 -apple-system,Microsoft YaHei,sans-serif}.wrap{max-width:1450px;margin:0 auto;padding:18px}h1{font-size:22px;margin:0 0 6px}.sub{color:#4e5969}.kpis{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.kpi{background:#fff;border:1px solid #e1e6ee;border-radius:8px;padding:7px 11px}.kpi b{font-size:16px;color:#165dff}.case{background:#fff;border:1px solid #dfe5ee;border-radius:10px;margin:14px 0;padding:12px}.head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cid{background:#1f4e79;color:#fff;border-radius:3px;padding:1px 6px}.tag{border-radius:3px;padding:0 6px;font-size:12px}.TP,.TN{background:#f6ffed;color:#237804;border:1px solid #b7eb8f}.FN{background:#fff7e8;color:#d25f00;border:1px solid #ffd591}.FP{background:#fff1f0;color:#cb2634;border:1px solid #ffccc7}.leak{background:#fff1f0;color:#cb2634;border:1px solid #ffccc7}.meta{color:#86909c;font-size:12px;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pane{border:1px solid #e5e6eb;border-radius:6px;padding:9px;background:#fbfcfe;min-width:0}.pane.old{background:#f7f9ff}.pane.new{background:#f6fffa}.pane h3{font-size:13px;margin:0 0 6px}.q{white-space:pre-wrap;word-break:break-word;color:#344054;margin:4px 0}.facts{margin:4px 0;padding-left:17px}.facts li{margin:2px 0}.imgs{display:flex;gap:5px;overflow-x:auto;margin-top:8px}.imgs img{height:112px;border-radius:3px}.btns{margin:8px 0}.btns button{margin-right:4px;padding:3px 9px;border:1px solid #c9cdd4;background:#fff;border-radius:12px}.btns button.on{background:#165dff;color:#fff}.hide{display:none}.badge{background:#f2f3f5;color:#4e5969;border-radius:3px;padding:0 5px;font-size:11px}a{color:#165dff}</style></head><body><div class=\"wrap\">")
+    P.append("<style>body{margin:0;background:#f4f6f9;color:#1d2129;font:13px/1.65 -apple-system,Microsoft YaHei,sans-serif}.wrap{max-width:1450px;margin:0 auto;padding:18px}h1{font-size:22px;margin:0 0 6px}.sub{color:#4e5969}.kpis{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.kpi{background:#fff;border:1px solid #e1e6ee;border-radius:8px;padding:7px 11px}.kpi b{font-size:16px;color:#165dff}.case{background:#fff;border:1px solid #dfe5ee;border-radius:10px;margin:14px 0;padding:12px}.head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cid{background:#1f4e79;color:#fff;border-radius:3px;padding:1px 6px}.tag{border-radius:3px;padding:0 6px;font-size:12px}.TP,.TN{background:#f6ffed;color:#237804;border:1px solid #b7eb8f}.FN,.TYPE{background:#fff7e8;color:#d25f00;border:1px solid #ffd591}.FP{background:#fff1f0;color:#cb2634;border:1px solid #ffccc7}.leak{background:#fff1f0;color:#cb2634;border:1px solid #ffccc7}.meta{color:#86909c;font-size:12px;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pane{border:1px solid #e5e6eb;border-radius:6px;padding:9px;background:#fbfcfe;min-width:0}.pane.old{background:#f7f9ff}.pane.new{background:#f6fffa}.pane h3{font-size:13px;margin:0 0 6px}.q{white-space:pre-wrap;word-break:break-word;color:#344054;margin:4px 0}.facts{margin:4px 0;padding-left:17px}.facts li{margin:2px 0}.imgs{display:flex;gap:5px;overflow-x:auto;margin-top:8px}.imgs img{height:112px;border-radius:3px}.btns{margin:8px 0}.btns button{margin-right:4px;padding:3px 9px;border:1px solid #c9cdd4;background:#fff;border-radius:12px}.btns button.on{background:#165dff;color:#fff}.hide{display:none}.badge{background:#f2f3f5;color:#4e5969;border-radius:3px;padding:0 5px;font-size:11px}a{color:#165dff}</style></head><body><div class=\"wrap\">")
     P.append("<h1>本地失败集：MaaS 原分析 vs vision-only 新分析</h1>")
     P.append("<div class=\"sub\">本批为“历史表现差”样本，不是全量准确率；每案都显示原摘要、原结构化、新摘要、新结构化、MaaS 链接与证据帧。提示词已关闭标题/OCR/ASR/平台摘要，并做了实际提示词泄露审计。</div>")
-    P.append("<div class=\"kpis\"><span class=\"kpi\">样本 <b>%d</b></span><span class=\"kpi\">TP <b>%d</b> / FP <b>%d</b> / FN <b>%d</b> / TN <b>%d</b></span><span class=\"kpi\">tokens p50/p95/max <b>%s / %s / %s</b></span><span class=\"kpi\">总耗时 p50/p95/max <b>%s / %s / %s s</b></span><span class=\"kpi\">提示词泄露阻断 <b>%d</b></span></div>" % (len(records), cnt["TP"], cnt["FP"], cnt["FN"], cnt["TN"], pct(toks,50), pct(toks,95), pct(toks,100), pct(secs,50), pct(secs,95), pct(secs,100), leak))
-    P.append("<div class=\"btns\"><button data-f=\"all\" class=\"on\">全部</button><button data-f=\"FN\">漏判 FN</button><button data-f=\"FP\">过判 FP</button><button data-f=\"TN\">正确无违规 TN</button><button data-f=\"TP\">正确违规 TP</button></div>")
+    P.append("<div class=\"kpis\"><span class=\"kpi\">样本 <b>%d</b></span><span class=\"kpi\">TP <b>%d</b> / 类型错 <b>%d</b> / FP <b>%d</b> / FN <b>%d</b> / TN <b>%d</b></span><span class=\"kpi\">tokens p50/p95/max <b>%s / %s / %s</b></span><span class=\"kpi\">总耗时 p50/p95/max <b>%s / %s / %s s</b></span><span class=\"kpi\">提示词泄露阻断 <b>%d</b></span></div>" % (len(records), cnt["TP"], cnt["TYPE"], cnt["FP"], cnt["FN"], cnt["TN"], pct(toks,50), pct(toks,95), pct(toks,100), pct(secs,50), pct(secs,95), pct(secs,100), leak))
+    P.append("<div class=\"btns\"><button data-f=\"all\" class=\"on\">全部</button><button data-f=\"FN\">漏判 FN</button><button data-f=\"FP\">过判 FP</button><button data-f=\"TN\">正确无违规 TN</button><button data-f=\"TP\">正确违规 TP</button><button data-f=\"TYPE\">类型错</button></div>")
     for r in records:
         c, row, ans, old = r["case"], r["row"], r["answer"], r["old"]
         cid = str(c.get("id"))
@@ -143,12 +150,12 @@ def main():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write("".join(P))
     if args.out_md:
-        L = ["# 本地失败集前后对比", "", "> 本批是历史失败样本压力测试，不是全量准确率；提示词已关闭标题/OCR/ASR/平台摘要并通过实际提示词泄露审计。", "", "- 样本 %d；TP %d / FP %d / FN %d / TN %d" % (len(records), cnt["TP"], cnt["FP"], cnt["FN"], cnt["TN"]), "- tokens p50/p95/max：%s / %s / %s" % (pct(toks,50), pct(toks,95), pct(toks,100)), "- 总耗时 p50/p95/max：%s / %s / %s s" % (pct(secs,50), pct(secs,95), pct(secs,100)), "- 提示词泄露阻断：%d" % leak, "", "| 用例 | 金标 | MaaS | 原facts | 新facts | 原判定类型 | 新判定类型 | 结果 | tokens | total_s |", "|---|---|---|---:|---:|---|---|---|---:|---:|"]
+        L = ["# 本地失败集前后对比", "", "> 本批是历史失败样本压力测试，不是全量准确率；提示词已关闭标题/OCR/ASR/平台摘要并通过实际提示词泄露审计。", "", "- 样本 %d；TP %d / 类型错 %d / FP %d / FN %d / TN %d" % (len(records), cnt["TP"], cnt["TYPE"], cnt["FP"], cnt["FN"], cnt["TN"]), "- tokens p50/p95/max：%s / %s / %s" % (pct(toks,50), pct(toks,95), pct(toks,100)), "- 总耗时 p50/p95/max：%s / %s / %s s" % (pct(secs,50), pct(secs,95), pct(secs,100)), "- 提示词泄露阻断：%d" % leak, "", "| 用例 | 金标 | MaaS | 原facts | 新facts | 原判定类型 | 新判定类型 | 结果 | tokens | total_s |", "|---|---|---|---:|---:|---|---|---|---:|---:|"]
         for r in records:
             link = "[MaaS](%s)" % r["case"].get("maas_task") if r["case"].get("maas_task") else "-"
             L.append("| %s | %s %s | %s | %d | %d | %s | %s | %s | %s | %s |" % (r["case"].get("id"), r["gold"], r["gold_type"], link, len((r["old"] or {}).get("facts") or []), len(r["answer"].get("facts") or []), "/".join((r["baseline"] or {}).get("violation_types") or []) or "无", "/".join(r["types"]) or "无", r["outcome"], r["row"].get("total_tokens"), r["row"].get("total_s")))
         open(os.path.abspath(args.out_md), "w", encoding="utf-8").write("\n".join(L) + "\n")
-    print(out, "cases", len(records), "TP/FP/FN/TN", cnt["TP"], cnt["FP"], cnt["FN"], cnt["TN"], "leak", leak)
+    print(out, "cases", len(records), "TP/TYPE/FP/FN/TN", cnt["TP"], cnt["TYPE"], cnt["FP"], cnt["FN"], cnt["TN"], "leak", leak)
 
 
 if __name__ == "__main__":
