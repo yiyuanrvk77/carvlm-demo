@@ -27,6 +27,7 @@
 - **`A4-三档claim规格与dryrun-20261230.md`：三档挂在单条 claim 的字段/判档函数/导出列 + 10 条 dry-run（当前 0 可确认 / 6 疑似 / 4 无法确认）**
 - `eval/claim_tier.py`：A4 三档纯函数；`eval/a4_tier_dryrun.py`：10 条 dry-run，不接自动处置
 - `eval/audit_public_repo_privacy.py`：公开仓库隐私/密钥审计（扫 tracked 文本，命中只打印脱敏样例）
+- `eval/run.py --vision-only`：本地失败集复测模式，关闭标题/OCR/ASR/平台摘要等测试集信息注入，并对实际摘要/判定提示词做泄露审计；`eval/build_local_failure_report.py` 生成 MaaS 原分析 vs 本地新分析的前后对比页（MaaS 链接、token、耗时、结构化要素）
 - `eval/subject_binding_probe.py`：A1 可复算探针（格式校验、车位号抽取、车辆指称、归属级别、Wilson 区间）
 - `eval/agreement.py`：unclear、manual_types、brand_status 的观察一致率与 Cohen kappa
 - **v3 摘要主出口完整流程图见 `策略流程图-现行-20261222.md` / `assets/flowchart-20261223.png`**

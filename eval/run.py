@@ -73,6 +73,25 @@ def _strip_surrogates(o):
     return o
 
 
+def messages_text(messages):
+    """只取多模态消息里的文本，供泄露审计；忽略图片 data URL。"""
+    parts = []
+    for m in messages or []:
+        content = m.get("content") if isinstance(m, dict) else None
+        if isinstance(content, str):
+            parts.append(content)
+        elif isinstance(content, list):
+            for x in content:
+                if isinstance(x, dict) and x.get("type") == "text":
+                    parts.append(str(x.get("text") or ""))
+    return "\n".join(parts)
+
+
+def audit_prompt_messages(messages, case):
+    """审计实际送入模型的文本，而不只审模板。"""
+    return L.audit(messages_text(messages), L.case_sources(case), ignore=[P.VIOLATION_ENUM])
+
+
 def pct(values, p):
     if not values:
         return None
@@ -432,14 +451,18 @@ def run_summary_pass(case, args, frames, subject_hint=""):
         frame_audit = VINT.audit_frame_sequence([p for _, _, p in frames])
     except Exception as _e:
         frame_audit = {"ok": False, "error": str(_e)[:200]}
+    vision_only = bool(getattr(args, "vision_only", False))
     msgs = P.build_summary_messages(
         payload_frames,
-        ocr_text=str(case.get("ocr") or ""),
-        audio_text=str(case.get("audio_text") or case.get("asr") or ""),
-        title_text=str(case.get("title") or ""),
-        platform_meta=str(case.get("platform_meta") or ""),
-        subject_hint=subject_hint,
+        ocr_text="" if vision_only else str(case.get("ocr") or ""),
+        audio_text="" if vision_only else str(case.get("audio_text") or case.get("asr") or ""),
+        title_text="" if vision_only else str(case.get("title") or ""),
+        platform_meta="" if vision_only else str(case.get("platform_meta") or ""),
+        subject_hint="" if vision_only else subject_hint,
     )
+    prompt_audit = audit_prompt_messages(msgs, case) if getattr(args, "strict_prompt_audit", False) else None
+    if prompt_audit and prompt_audit.get("fail"):
+        return {"blocked_leak": True, "leak": prompt_audit.get("hits", [])[:3], "frames": len(payload_frames), "s": 0, "tokens": 0, "prompt_audit": prompt_audit}
     if getattr(args, "mock", False):
         ans = {"slots": {k: {"value": "画面未呈现", "sources": ["none"]} for k in EP.SUMMARY_SLOTS},
                "machine_facts": [], "human_summary": "MOCK：未真实生成摘要。"}
@@ -484,6 +507,7 @@ def run_summary_pass(case, args, frames, subject_hint=""):
         "finish_reason": (r.get("finish_reason") if not getattr(args, "mock", False) else "mock"),
         "raw_text": (raw_text[:8000] if not getattr(args, "mock", False) else ""),
         "input_integrity": frame_audit,
+        "prompt_audit": prompt_audit,
     }
 
 
@@ -492,7 +516,7 @@ def run_summary_pass(case, args, frames, subject_hint=""):
 def run_one(case, args):
     rec = {"id": case["id"], "title": case["title"], "status": "ok"}
 
-    hint = HINTS.extract(case.get("title", "")) if getattr(args, "hint_from_title", False) else ""
+    hint = HINTS.extract(case.get("title", "")) if (getattr(args, "hint_from_title", False) and not getattr(args, "vision_only", False)) else ""
     if hint and not HINTS.is_safe(hint):
         hint = ""
     rec["hint"] = hint
@@ -538,6 +562,12 @@ def run_one(case, args):
                 summary_s = float(rec["summary"].get("s") or 0.0)
             except Exception as e:
                 rec["summary"] = {"error": str(e)[:200], "frames": len(sf), "frame_source": sf_src}
+            if rec["summary"].get("blocked_leak"):
+                rec["status"] = "BLOCKED_leak"
+                rec["leak"] = rec["summary"].get("leak")
+                rec["total_s"] = round(time.time() - t0, 2)
+                rec["total_tokens"] = 0
+                return rec
             rec["summary"]["unconditional"] = True
             rec["summary"]["decision_independent"] = True
     if got is None:
@@ -579,7 +609,7 @@ def run_one(case, args):
             rec["track_hint"] = tr_hint
 
     # 内容分流（保守）：只有高置信的「提车玩梗/宣传广告」才跳过
-    if getattr(args, "prefilter", False):
+    if getattr(args, "prefilter", False) and not getattr(args, "vision_only", False):
         # 只用标题判：实测加图没有带来增量，成本却高 8 倍
         ct = CLS.classify(case.get("title", ""), None,
                           model=args.model, api_key=args.api_key, base_url=args.base_url)
@@ -643,7 +673,7 @@ def run_one(case, args):
     _max_side = int(getattr(args, "max_side", 0) or 0)
     frames = [(no, t, data_url(p, _max_side)) for no, t, p in got]
     _compact = bool(getattr(args, "compact_prompt", False))
-    _ocr = case.get("ocr", "") or ""
+    _ocr = "" if getattr(args, "vision_only", False) else (case.get("ocr", "") or "")
     if getattr(args, "use_asr", False):
         try:
             _ev = PE.evidence(case.get("maas_task") or "", args.maas_ak) if case.get("maas_task") else {}
@@ -664,6 +694,16 @@ def run_one(case, args):
             f.write(P.render_prompt_text(frames, case.get("ocr", ""), hint, ignore_text,
                                          dense=bool(getattr(args, "facts_dense", False))))
             f.write("\n\n--- 帧 ---\n" + "\n".join("%s @ %.1fs" % (n, t) for n, t, _ in frames))
+
+    if getattr(args, "strict_prompt_audit", False):
+        judge_audit = audit_prompt_messages(msgs, case)
+        rec["judge_prompt_audit"] = judge_audit
+        if judge_audit.get("fail"):
+            rec["status"] = "BLOCKED_leak"
+            rec["leak"] = judge_audit.get("hits", [])[:3]
+            rec["total_s"] = round(time.time() - t0, 2)
+            rec["total_tokens"] = summary_tok
+            return rec
 
     if args.mock:
         res = model_mock(len(frames), len(case.get("ocr", "")))
@@ -1029,8 +1069,10 @@ def main():
     ap.add_argument("--synthetic", type=int, default=30)
     ap.add_argument("--dump-prompts", action="store_true")
     ap.add_argument("--frames-source", choices=["maas", "video", "cached"], default="video", help="maas=平台帧；video=本地视频；cached=复用已有帧目录")
-    ap.add_argument("--maas-ak", default="")
-    ap.add_argument("--api-key", default="")
+    ap.add_argument("--vision-only", action="store_true", help="评测模式：不向提示词注入标题/OCR/ASR/平台摘要，防止测试集泄露")
+    ap.add_argument("--strict-prompt-audit", action="store_true", help="对实际摘要/判定提示词做泄露审计，命中即不调模型")
+    ap.add_argument("--maas-ak", default=os.environ.get("MAAS_API_KEY", ""))
+    ap.add_argument("--api-key", default=os.environ.get("ARK_API_KEY", ""))
     ap.add_argument("--model", default="doubao-seed-2-1-lite")
     ap.add_argument("--min-frames", type=int, default=6,
                     help="MaaS 帧少于此数时回退到原片两遍式")
@@ -1112,6 +1154,11 @@ def main():
     ap.set_defaults(prefilter=True, gate=True, hint_from_title=True, long_video=True,
                     silent_retry=False, summary_pass=True)
     args = ap.parse_args()
+    if args.vision_only:
+        args.hint_from_title = False
+        args.prefilter = False
+        args.use_asr = False
+        args.strict_prompt_audit = True
 
     if args.frames_source == "maas" and not args.maas_ak:
         print("frames-source=maas 需要 --maas-ak")

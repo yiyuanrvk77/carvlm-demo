@@ -108,3 +108,6 @@ eval/a2_crop_decisions*.json
 
 # 本地飞书粘贴草稿（不入库）
 飞书粘贴版-*
+
+# 本地失败集复测产物（含原始摘要、prompt dump、对比页，不入库）
+eval/results_local_failure_*/
